@@ -42,7 +42,7 @@ jobs:
           import datetime, json, pathlib
           paused = pathlib.Path("data/youtube_paused.json").exists()
           log_path = pathlib.Path("data/social_log.json")
-          log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
+          log = json.loads(log_path.read_text(encoding="utf-8-sig")) if log_path.exists() else {}
           today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
           yt_today = sum(
               1 for v in log.values()
