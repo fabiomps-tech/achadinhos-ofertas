@@ -1,0 +1,9 @@
+pillow
+opencv-python-headless
+numpy
+edge-tts
+imageio-ffmpeg
+google-api-python-client
+google-auth-oauthlib
+google-auth
+requests

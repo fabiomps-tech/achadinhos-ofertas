@@ -1,0 +1,744 @@
+"""Gerador de SEO Programático (home + páginas de categorias + páginas individuais + sitemap.xml)."""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+
+from affiliate import AffiliateConverter
+from config import Settings
+from copywriter import format_brl
+
+CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
+    (
+        "games",
+        "Games e Consoles",
+        ("ps5", "playstation", "dualsense", "xbox", "nintendo", "controle", "gamer", "jogo", "headset"),
+    ),
+    (
+        "eletronicos",
+        "Eletrônicos e Tecnologia",
+        (
+            "celular",
+            "smartphone",
+            "motorola",
+            "samsung",
+            "iphone",
+            "fone",
+            "bluetooth",
+            "smartwatch",
+            "relogio",
+            "garmin",
+            "notebook",
+            "ssd",
+            "monitor",
+            "echo",
+            "alexa",
+            "kindle",
+            "tv",
+            "tablet",
+            "pen drive",
+            "pendrive",
+            "carregador",
+            "cabo",
+            "power bank",
+            "caixa de som",
+        ),
+    ),
+    (
+        "casa",
+        "Casa, Cozinha e Ferramentas",
+        (
+            "airfryer",
+            "air fryer",
+            "fritadeira",
+            "ventilador",
+            "cafeteira",
+            "ferramenta",
+            "sparta",
+            "furadeira",
+            "parafusadeira",
+            "aspirador",
+            "panela",
+            "cozinha",
+            "liquidificador",
+            "pote",
+            "marmita",
+            "garrafa",
+            "luminaria",
+            "organizador",
+            "escova eletrica",
+            "balanca",
+            "chaves",
+        ),
+    ),
+]
+
+
+def slugify(text: str, max_len: int = 64) -> str:
+    normalized = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    cleaned = re.sub(r"[^a-zA-Z0-9]+", "-", normalized.lower()).strip("-")
+    return (cleaned[:max_len].strip("-")) or "oferta"
+
+
+def classify_category(title: str) -> tuple[str, str]:
+    norm = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii").lower()
+    for slug, label, keywords in CATEGORY_RULES:
+        if any(kw in norm for kw in keywords):
+            return slug, label
+    return "ofertas-gerais", "Ofertas em Destaque"
+
+
+BASE_CSS = """
+:root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#22c55e; --tg:#229ed9; --border:#334155; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+a { color:inherit; }
+header { text-align:center; padding:2.2rem 1rem 1.25rem; max-width:1040px; margin:0 auto; }
+header h1, .brand-title { font-size:2rem; font-weight:800; margin-bottom:.45rem; }
+header p { color:var(--muted); margin-bottom:1.1rem; }
+.cta-bar { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.25rem; }
+.tg-btn { background:var(--tg); color:#fff; text-decoration:none; padding:.75rem 1.3rem; border-radius:999px; font-weight:700; display:inline-block; }
+.nav-cats { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin:0 auto 1.25rem; max-width:960px; padding:0 1rem; }
+.cat-pill { background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; padding:.45rem .9rem; border-radius:999px; font-size:.9rem; font-weight:600; cursor:pointer; }
+.cat-pill:hover, .cat-pill.active { border-color:var(--accent); color:var(--accent); }
+.cat-banner { max-width:960px; margin:0 auto 1.25rem; background:linear-gradient(90deg,#1e293b,#0f172a); border:1px solid #22c55e; border-radius:14px; padding:.85rem 1.1rem; text-align:center; font-size:.95rem; }
+.cat-banner a { color:#38bdf8; font-weight:700; text-decoration:none; }
+.cat-banner a:hover { text-decoration:underline; }
+.search-box { max-width:520px; margin:0 auto 1rem; }
+.search-box input { width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid var(--border); background:#0b1220; color:#fff; font-size:1rem; }
+.controls-bar { max-width:960px; margin:0 auto 1.25rem; padding:0 1rem; display:flex; gap:.6rem; justify-content:center; align-items:center; flex-wrap:wrap; }
+.controls-bar select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:.45rem .95rem; font-size:.9rem; font-weight:600; }
+main { max-width:1080px; margin:1.5rem auto 4.5rem; padding:0 1rem; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1rem; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.25rem; display:flex; flex-direction:column; gap:.75rem; }
+.card-top { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; }
+.thumb { width:100%; height:180px; object-fit:contain; background:#fff; border-radius:10px; padding:.5rem; }
+.detail-thumb { width:100%; max-height:300px; object-fit:contain; background:#fff; border-radius:12px; padding:.75rem; margin-bottom:1rem; }
+.store { color:var(--muted); font-weight:600; }
+.badge { background:#dc2626; color:#fff; padding:.2rem .55rem; border-radius:999px; font-weight:700; font-size:.78rem; }
+.card h2 { font-size:1.05rem; flex:1; }
+.card h2 a { text-decoration:none; }
+.card h2 a:hover { text-decoration:underline; }
+.old-price { color:var(--muted); text-decoration:line-through; font-size:.9rem; display:block; }
+.price { color:var(--accent); font-size:1.4rem; font-weight:800; }
+.btn { background:var(--accent); color:#052e16; text-align:center; text-decoration:none; padding:.75rem 1rem; border-radius:10px; font-weight:800; display:block; }
+.btn-sec { background:#334155; color:#fff; text-align:center; text-decoration:none; padding:.6rem .9rem; border-radius:10px; font-weight:600; font-size:.9rem; display:block; }
+.detail-box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:1.75rem; max-width:760px; margin:0 auto 2rem; }
+.detail-box h1 { font-size:1.55rem; margin-bottom:1rem; line-height:1.3; }
+.breadcrumb { font-size:.88rem; color:var(--muted); margin-bottom:1rem; }
+.breadcrumb a { color:var(--muted); text-decoration:none; }
+.breadcrumb a:hover { text-decoration:underline; }
+.section-title { font-size:1.25rem; margin:2rem 0 1rem; }
+.empty { text-align:center; padding:2rem; background:var(--card); border-radius:16px; }
+footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem 1rem 5.5rem; border-top:1px solid #1e293b; }
+.sticky-cta { position:fixed; left:0; right:0; bottom:0; background:rgba(15,23,42,.96); border-top:1px solid var(--border); padding:.7rem 1rem; display:none; align-items:center; justify-content:space-between; gap:.75rem; z-index:99; backdrop-filter:blur(8px); }
+.sticky-cta .sticky-price { color:var(--accent); font-weight:800; font-size:1.15rem; white-space:nowrap; }
+.sticky-cta .btn { flex:1; padding:.7rem 1rem; }
+@media (max-width: 768px) { .sticky-cta { display:flex; } }
+"""
+
+
+class SiteBuilder:
+    def __init__(self, settings: Settings, site_dir: Path | None = None) -> None:
+        self.settings = settings
+        self.site_dir = site_dir or (settings.db_path.parent / "site")
+        self.base_url = settings.site_url.rstrip("/")
+        self.converter = AffiliateConverter(settings)
+        self.default_og_image = f"{self.base_url}/logo_canal.jpg"
+
+    def _verification_meta(self) -> str:
+        # Aceita vários códigos separados por vírgula (uma meta por conta Google).
+        codes = [c.strip() for c in self.settings.google_site_verification.split(",") if c.strip()]
+        return "".join(
+            f'  <meta name="google-site-verification" content="{html.escape(code)}">\n' for code in codes
+        )
+
+    def _social_meta(self, title: str, description: str, url: str, image_url: str = "", og_type: str = "website") -> str:
+        img = image_url.strip() if image_url and image_url.strip().startswith("http") else self.default_og_image
+        t_safe = html.escape(title)
+        d_safe = html.escape(description)
+        u_safe = html.escape(url)
+        i_safe = html.escape(img)
+        return (
+            f'  <meta property="og:type" content="{og_type}">\n'
+            f'  <meta property="og:title" content="{t_safe}">\n'
+            f'  <meta property="og:description" content="{d_safe}">\n'
+            f'  <meta property="og:url" content="{u_safe}">\n'
+            f'  <meta property="og:image" content="{i_safe}">\n'
+            f'  <meta name="twitter:card" content="summary_large_image">\n'
+            f'  <meta name="twitter:title" content="{t_safe}">\n'
+            f'  <meta name="twitter:description" content="{d_safe}">\n'
+            f'  <meta name="twitter:image" content="{i_safe}">\n'
+        )
+
+    def _whatsapp_buttons_html(self) -> str:
+        btns: list[str] = []
+        if self.settings.whatsapp_channel_link:
+            wa_ch = html.escape(self.settings.whatsapp_channel_link)
+            btns.append(
+                f'<a class="tg-btn" style="background:#16a34a" href="{wa_ch}" target="_blank" rel="noopener">'
+                "💬 Canal no WhatsApp</a>"
+            )
+        if self.settings.whatsapp_group_link:
+            wa_gr = html.escape(self.settings.whatsapp_group_link)
+            btns.append(
+                f'<a class="tg-btn" style="background:#15803d" href="{wa_gr}" target="_blank" rel="noopener">'
+                "👥 Grupo no WhatsApp</a>"
+            )
+        return "\n      ".join(btns)
+
+    def _enrich_deals(self, deals: list[dict]) -> list[dict]:
+        enriched: list[dict] = []
+        used_slugs: set[str] = set()
+        for idx, d in enumerate(deals):
+            title = str(d.get("title", "Oferta")).strip()
+            base_slug = slugify(title)
+            slug = base_slug
+            if slug in used_slugs:
+                slug = f"{base_slug}-{idx + 1}"
+            used_slugs.add(slug)
+            cat_slug, cat_label = classify_category(title)
+
+            raw_url = str(d.get("url") or d.get("affiliate_url") or "#")
+            aff_url = str(d.get("affiliate_url") or raw_url)
+            if raw_url.startswith("http"):
+                conv = self.converter.convert(raw_url, channel="site")
+                if conv.monetized:
+                    aff_url = conv.affiliate_url
+
+            enriched.append(
+                {
+                    **d,
+                    "title": title,
+                    "slug": slug,
+                    "page_path": f"/ofertas/{slug}/",
+                    "cat_slug": cat_slug,
+                    "cat_label": cat_label,
+                    "affiliate_url": aff_url,
+                    "order_idx": idx,
+                }
+            )
+        return enriched
+
+    @staticmethod
+    def _render_card(d: dict) -> str:
+        title = html.escape(d["title"])
+        source_raw = str(d.get("source", "Loja"))
+        source = html.escape(source_raw)
+        aff_url = html.escape(str(d.get("affiliate_url", "#")))
+        page_path = html.escape(d["page_path"])
+        price = float(d.get("price") or 0)
+        orig = d.get("original_price")
+        discount = int(d.get("discount_percent") or 0)
+        order_idx = int(d.get("order_idx") or 0)
+
+        badge = f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ""
+        old_price_html = (
+            f'<span class="old-price">{format_brl(float(orig))}</span>'
+            if orig and float(orig) > price > 0
+            else ""
+        )
+        price_html = format_brl(price) if price > 0 else "Ver preço atualizado"
+        img_url = str(d.get("image_url") or "").strip()
+        img_html = (
+            f'<a href="{page_path}"><img class="thumb" src="{html.escape(img_url)}" alt="{title}" loading="lazy"></a>'
+            if img_url.startswith("http")
+            else ""
+        )
+
+        return f"""
+        <article class="card" data-title="{title.lower()}" data-store="{html.escape(source_raw.lower())}" data-discount="{discount}" data-price="{price:.2f}" data-order="{order_idx}">
+          <div class="card-top">
+            <span class="store">{source}</span>
+            {badge}
+          </div>
+          {img_html}
+          <h2><a href="{page_path}">{title}</a></h2>
+          <div class="pricing">
+            {old_price_html}
+            <div class="price">{price_html}</div>
+          </div>
+          <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">
+            🛒 Pegar Oferta Agora
+          </a>
+          <a class="btn-sec" href="{page_path}">Ver detalhes do desconto</a>
+        </article>
+        """
+
+    def _render_category_nav(self, categories: dict[str, tuple[str, list[dict]]]) -> str:
+        pills = ['<a class="cat-pill" href="/">🔥 Todas as Ofertas</a>']
+        for slug, (label, items) in categories.items():
+            pills.append(
+                f'<a class="cat-pill" href="/categoria/{slug}/">{html.escape(label)} ({len(items)})</a>'
+            )
+        return '<nav class="nav-cats" aria-label="Categorias">' + "".join(pills) + "</nav>"
+
+    def _write_offer_page(self, deal: dict, all_deals: list[dict], updated_at: str) -> str:
+        title = html.escape(deal["title"])
+        source = html.escape(str(deal.get("source", "Loja")))
+        aff_url = html.escape(str(deal.get("affiliate_url", "#")))
+        invite = html.escape(self.settings.channel_invite_link)
+        canonical = f"{self.base_url}{deal['page_path']}"
+        price = float(deal.get("price") or 0)
+        orig = deal.get("original_price")
+        discount = int(deal.get("discount_percent") or 0)
+
+        price_str = format_brl(price) if price > 0 else "preço promocional"
+        desc_text = (
+            f"{deal['title']} em promoção por {price_str}"
+            + (f" (-{discount}% OFF)" if discount > 0 else "")
+            + f" na {deal.get('source', 'loja oficial')}. Oferta verificada na Amazon, Mercado Livre e Shopee."
+        )
+        desc_safe = html.escape(desc_text)
+
+        schema_data: list[dict] = [
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Ofertas", "item": f"{self.base_url}/"},
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": deal["cat_label"],
+                        "item": f"{self.base_url}/categoria/{deal['cat_slug']}/",
+                    },
+                    {"@type": "ListItem", "position": 3, "name": deal["title"], "item": canonical},
+                ],
+            }
+        ]
+        if price > 0:
+            product_schema: dict = {
+                "@context": "https://schema.org",
+                "@type": "Product",
+                "name": deal["title"],
+                "category": deal["cat_label"],
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": "BRL",
+                    "price": f"{price:.2f}",
+                    "url": deal.get("affiliate_url", canonical),
+                    "availability": "https://schema.org/InStock",
+                    "seller": {"@type": "Organization", "name": deal.get("source", "Parceiro")},
+                },
+            }
+            if str(deal.get("image_url") or "").startswith("http"):
+                product_schema["image"] = deal["image_url"]
+            schema_data.append(product_schema)
+
+        img_url = str(deal.get("image_url") or "").strip()
+        detail_img_html = (
+            f'<img class="detail-thumb" src="{html.escape(img_url)}" alt="{title}">'
+            if img_url.startswith("http")
+            else ""
+        )
+
+        # Prioriza ofertas relacionadas da mesma categoria antes de completar com outras
+        same_cat = [d for d in all_deals if d["slug"] != deal["slug"] and d["cat_slug"] == deal["cat_slug"]]
+        other_cat = [d for d in all_deals if d["slug"] != deal["slug"] and d["cat_slug"] != deal["cat_slug"]]
+        related = (same_cat + other_cat)[:3]
+        related_html = (
+            '<h2 class="section-title">Outras ofertas em alta hoje</h2><div class="grid">'
+            + "".join(self._render_card(r) for r in related)
+            + "</div>"
+            if related
+            else ""
+        )
+
+        old_html = (
+            f'<span class="old-price">De: {format_brl(float(orig))}</span>'
+            if orig and float(orig) > price > 0
+            else ""
+        )
+        savings_html = (
+            f"<p style='color:#94a3b8;margin:.4rem 0 1rem'>Economia estimada de <strong>{format_brl(float(orig) - price)}</strong> (-{discount}% OFF).</p>"
+            if orig and float(orig) > price > 0
+            else ""
+        )
+
+        social_meta = self._social_meta(
+            title=f"{deal['title']} — {price_str}",
+            description=desc_text,
+            url=canonical,
+            image_url=img_url,
+            og_type="product",
+        )
+
+        page_html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} em Promoção{f' (-{discount}% OFF)' if discount > 0 else ''} — Achadinhos e Ofertas</title>
+  <meta name="description" content="{desc_safe}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{social_meta}{self._verification_meta()}  <script type="application/ld+json">{json.dumps(schema_data, ensure_ascii=False)}</script>
+  <style>{BASE_CSS}</style>
+</head>
+<body>
+  <header>
+    <p class="brand-title">🔥 Achadinhos e Ofertas Relâmpago</p>
+    <div class="cta-bar">
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal no Telegram</a>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" style="background:#334155" href="/">⬅ Ver Todas as Ofertas</a>
+    </div>
+  </header>
+  <main>
+    <article class="detail-box">
+      <div class="breadcrumb">
+        <a href="/">Início</a> ›
+        <a href="/categoria/{deal['cat_slug']}/">{html.escape(deal['cat_label'])}</a> ›
+        <span>{title}</span>
+      </div>
+      <div class="card-top" style="margin-bottom:.75rem">
+        <span class="store">🏬 Loja: {source}</span>
+        {f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ''}
+      </div>
+      <h1>{title}</h1>
+      {detail_img_html}
+      {old_html}
+      <div class="price" style="font-size:2rem;margin:.25rem 0">{price_str}</div>
+      {savings_html}
+      <a class="btn" style="font-size:1.1rem;padding:1rem" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">
+        🛒 Ir para a Oferta na {source}
+      </a>
+      <p style="color:#94a3b8;font-size:.9rem;margin-top:1rem">
+        ⚡ Oferta monitorada em {updated_at}. Preços e estoques podem mudar a qualquer momento na loja parceira.
+        Quer receber alertas parecidos assim que o preço cair?
+        <a href="{invite}" style="color:#38bdf8;font-weight:700" target="_blank" rel="noopener">Entre grátis no nosso canal do Telegram</a>.
+      </p>
+    </article>
+    {related_html}
+  </main>
+  <div class="sticky-cta" aria-label="Compra rápida">
+    <span class="sticky-price">{price_str}</span>
+    <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">🛒 Comprar na {source}</a>
+  </div>
+  <footer>
+    Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
+  </footer>
+</body>
+</html>
+"""
+        out_dir = self.site_dir / "ofertas" / deal["slug"]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(page_html, encoding="utf-8")
+        return canonical
+
+    def _write_category_page(
+        self,
+        cat_slug: str,
+        cat_label: str,
+        cat_deals: list[dict],
+        categories: dict[str, tuple[str, list[dict]]],
+        updated_at: str,
+    ) -> str:
+        invite = html.escape(self.settings.channel_invite_link)
+        canonical = f"{self.base_url}/categoria/{cat_slug}/"
+        label_safe = html.escape(cat_label)
+        cards = "".join(self._render_card(d) for d in cat_deals)
+        cat_title = f"Ofertas de {cat_label} em Promoção — Amazon, Mercado Livre e Shopee"
+        cat_desc = f"Melhores promoções e descontos reais em {cat_label} na Amazon, Mercado Livre e Shopee. Atualizado em {updated_at}."
+        social_meta = self._social_meta(cat_title, cat_desc, canonical, og_type="website")
+
+        page_html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(cat_title)}</title>
+  <meta name="description" content="{html.escape(cat_desc)}">
+  <link rel="canonical" href="{html.escape(canonical)}">
+{social_meta}{self._verification_meta()}  <style>{BASE_CSS}</style>
+</head>
+<body>
+  <header>
+    <h1>🔥 Ofertas de {label_safe}</h1>
+    <p>Descontos verificados na Amazon, Mercado Livre e Shopee • Atualizado em {updated_at}</p>
+    <div class="cta-bar">
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Receber no Telegram (Grátis)</a>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
+    </div>
+  </header>
+  {self._render_category_nav(categories)}
+  <main>
+    <div class="grid">{cards}</div>
+  </main>
+  <footer>
+    Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
+  </footer>
+</body>
+</html>
+"""
+        out_dir = self.site_dir / "categoria" / cat_slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(page_html, encoding="utf-8")
+        return canonical
+
+    LEGAL_FOOTER = (
+        '<br><a href="/termos/" style="color:inherit">Termos de Uso</a> · '
+        '<a href="/privacidade/" style="color:inherit">Política de Privacidade</a>'
+    )
+
+    def write_legal_pages(self) -> list[str]:
+        """Gera /termos/ e /privacidade/ (exigidas pelo TikTok for Developers). Retorna as URLs."""
+        invite = html.escape(self.settings.channel_invite_link)
+        updated = datetime.now().strftime("%d/%m/%Y")
+        pages = {
+            "termos": (
+                "Termos de Uso",
+                f"""
+<p>Última atualização: {updated}.</p>
+<h2>1. O que é este site</h2>
+<p>O <b>Achadinhos e Ofertas Relâmpago</b> é uma vitrine de ofertas de lojas como Amazon, Mercado Livre e Shopee.
+Não vendemos produtos: cada oferta leva à página da própria loja, onde a compra acontece.</p>
+<h2>2. Links de afiliado</h2>
+<p>Os links das ofertas são links de afiliado. Ao comprar por eles, o canal pode receber uma comissão da loja,
+sem custo extra para você.</p>
+<h2>3. Preços e disponibilidade</h2>
+<p>Preços, descontos e estoque são definidos pelas lojas e podem mudar a qualquer momento.
+Sempre confira o valor final na página da loja antes de comprar. Não nos responsabilizamos por diferenças de preço,
+entrega, garantia ou atendimento, que são de responsabilidade da loja.</p>
+<h2>4. Vídeos e redes sociais</h2>
+<p>Publicamos vídeos sobre as ofertas no YouTube, TikTok, Instagram e outras redes, sempre na conta do próprio canal.
+O aplicativo "Achadinhos e Ofertas Publicador" usa a API oficial do TikTok apenas para enviar esses vídeos,
+como rascunho, para a conta do canal.</p>
+<h2>5. Contato</h2>
+<p>Fale com a gente pelo canal do Telegram: <a href="{invite}">{invite}</a>.</p>
+""",
+            ),
+            "privacidade": (
+                "Política de Privacidade",
+                f"""
+<p>Última atualização: {updated}.</p>
+<h2>1. Dados de visitantes</h2>
+<p>Este site não tem cadastro, login nem formulários, e não coleta nome, e-mail ou outros dados pessoais dos visitantes.
+A hospedagem (Netlify) pode registrar dados técnicos de acesso, como endereço IP e navegador, para segurança e
+funcionamento do serviço, conforme a política da própria Netlify.</p>
+<h2>2. Lojas parceiras</h2>
+<p>Ao clicar em uma oferta, você vai para o site da loja (Amazon, Mercado Livre, Shopee etc.), que segue a sua própria
+política de privacidade e pode usar cookies para registrar a indicação do afiliado.</p>
+<h2>3. Aplicativo do TikTok</h2>
+<p>O aplicativo "Achadinhos e Ofertas Publicador" é usado somente pelo dono do canal, na própria conta do canal.
+Ele recebe da API do TikTok apenas o identificador da conta e as permissões autorizadas
+(<code>user.info.basic</code> e <code>video.upload</code>), usadas só para enviar os vídeos do canal como rascunho.
+O token de acesso fica guardado no computador do canal e não é compartilhado com terceiros.
+Não coletamos dados de outros usuários do TikTok. O acesso pode ser revogado a qualquer momento nas configurações
+do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
+<h2>4. Contato</h2>
+<p>Dúvidas ou pedidos sobre privacidade: canal do Telegram <a href="{invite}">{invite}</a>.</p>
+""",
+            ),
+        }
+        urls = []
+        for slug, (title, body) in pages.items():
+            canonical = f"{self.base_url}/{slug}/"
+            page_html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title} — Achadinhos e Ofertas Relâmpago</title>
+  <link rel="canonical" href="{html.escape(canonical)}">
+  <style>{BASE_CSS}
+  .legal {{ max-width:760px; margin:0 auto; padding:1rem 1.25rem 2rem; line-height:1.6; }}
+  .legal h2 {{ font-size:1.1rem; margin-top:1.5rem; }}
+  .legal a {{ color:#38bdf8; }}</style>
+</head>
+<body>
+  <header>
+    <h1>{title}</h1>
+    <p><a href="/" style="color:inherit">← Voltar para as ofertas</a></p>
+  </header>
+  <main class="legal">{body}</main>
+  <footer>
+    Achadinhos e Ofertas Relâmpago{self.LEGAL_FOOTER}
+  </footer>
+</body>
+</html>
+"""
+            out_dir = self.site_dir / slug
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "index.html").write_text(page_html, encoding="utf-8")
+            urls.append(canonical)
+        return urls
+
+    def build(self, deals: list[dict]) -> Path:
+        self.site_dir.mkdir(parents=True, exist_ok=True)
+        invite = html.escape(self.settings.channel_invite_link)
+        updated_at = datetime.now().strftime("%d/%m/%Y às %H:%M")
+        iso_today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+        enriched = self._enrich_deals(deals)
+        categories: dict[str, tuple[str, list[dict]]] = {}
+        for d in enriched:
+            c_slug = d["cat_slug"]
+            if c_slug not in categories:
+                categories[c_slug] = (d["cat_label"], [])
+            categories[c_slug][1].append(d)
+
+        sitemap_urls: list[tuple[str, str, str]] = [(f"{self.base_url}/", "hourly", "1.0")]
+        for legal_url in self.write_legal_pages():
+            sitemap_urls.append((legal_url, "monthly", "0.2"))
+
+        for c_slug, (c_label, c_deals) in categories.items():
+            cat_url = self._write_category_page(c_slug, c_label, c_deals, categories, updated_at)
+            sitemap_urls.append((cat_url, "daily", "0.8"))
+
+        for d in enriched:
+            offer_url = self._write_offer_page(d, enriched, updated_at)
+            sitemap_urls.append((offer_url, "daily", "0.9"))
+
+        cards_html = [self._render_card(d) for d in enriched]
+        schema_items = [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "url": f"{self.base_url}{d['page_path']}",
+                "item": {
+                    "@type": "Product",
+                    "name": d["title"],
+                    "offers": {
+                        "@type": "Offer",
+                        "priceCurrency": "BRL",
+                        "price": f"{float(d.get('price') or 0):.2f}",
+                        "url": d.get("affiliate_url", ""),
+                        "availability": "https://schema.org/InStock",
+                    },
+                },
+            }
+            for idx, d in enumerate(enriched, start=1)
+            if float(d.get("price") or 0) > 0
+        ]
+
+        if not cards_html:
+            cards_html.append(
+                f"""
+                <div class="empty">
+                  <p>Novas ofertas relâmpago chegam a cada hora no nosso canal do Telegram!</p>
+                  <a class="btn" href="{invite}" target="_blank" rel="noopener">
+                    🔔 Entrar no Canal Gratuito
+                  </a>
+                </div>
+                """
+            )
+
+        json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": "Achadinhos e Ofertas Relâmpago",
+                "itemListElement": schema_items,
+            },
+            ensure_ascii=False,
+        )
+
+        home_title = "Achadinhos e Ofertas Relâmpago — Promoções Amazon, Mercado Livre e Shopee"
+        home_desc = "Melhores ofertas, descontos reais e achadinhos da Amazon, Mercado Livre e Shopee atualizados automaticamente. Entre no canal gratuito do Telegram e WhatsApp!"
+        home_social = self._social_meta(home_title, home_desc, f"{self.base_url}/", og_type="website")
+
+        page_html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(home_title)}</title>
+  <meta name="description" content="{html.escape(home_desc)}">
+  <link rel="canonical" href="{html.escape(self.base_url)}/">
+{home_social}{self._verification_meta()}  <script type="application/ld+json">{json_ld}</script>
+  <style>{BASE_CSS}</style>
+</head>
+<body>
+  <header>
+    <h1>🔥 Achadinhos e Ofertas Relâmpago</h1>
+    <p>Descontos reais na Amazon, Mercado Livre, Magazine Luiza e Shopee atualizados automaticamente • Última atualização: {updated_at}</p>
+    <div class="cat-banner">
+      🐱 Veio pelos vídeos do <strong>Gatinho das Ofertas</strong>?
+      <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a> para receber os descontos antes de esgotar!
+    </div>
+    <div class="cta-bar">
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
+    </div>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Filtrar ofertas (ex: airfryer, ps5, celular, kit...)" oninput="applyFilters()">
+    </div>
+  </header>
+  {self._render_category_nav(categories)}
+  <div class="controls-bar" aria-label="Filtros e ordenação">
+    <button type="button" class="cat-pill active" data-store-filter="all" onclick="setStoreFilter('all', this)">Todas</button>
+    <button type="button" class="cat-pill" data-store-filter="amazon" onclick="setStoreFilter('amazon', this)">Amazon</button>
+    <button type="button" class="cat-pill" data-store-filter="mercado livre" onclick="setStoreFilter('mercado livre', this)">Mercado Livre</button>
+    <button type="button" class="cat-pill" data-store-filter="magazine luiza" onclick="setStoreFilter('magazine luiza', this)">Magalu</button>
+    <button type="button" class="cat-pill" data-store-filter="shopee" onclick="setStoreFilter('shopee', this)">Shopee</button>
+    <select id="sortSelect" aria-label="Ordenar ofertas" onchange="applyFilters()">
+      <option value="recent">Mais Recentes</option>
+      <option value="discount">Maior Desconto</option>
+      <option value="price">Menor Preço</option>
+    </select>
+  </div>
+  <main>
+    <div class="grid" id="grid">
+      {"".join(cards_html)}
+    </div>
+  </main>
+  <footer>
+    Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
+  </footer>
+  <script>
+    let currentStore = 'all';
+    function setStoreFilter(store, btn) {{
+      currentStore = store;
+      document.querySelectorAll('[data-store-filter]').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      applyFilters();
+    }}
+    function applyFilters() {{
+      const term = document.getElementById('q').value.toLowerCase().trim();
+      const sortBy = document.getElementById('sortSelect').value;
+      const grid = document.getElementById('grid');
+      const cards = Array.from(grid.querySelectorAll('.card'));
+      cards.sort((a, b) => {{
+        if (sortBy === 'discount') return Number(b.dataset.discount) - Number(a.dataset.discount);
+        if (sortBy === 'price') return Number(a.dataset.price) - Number(b.dataset.price);
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      }});
+      cards.forEach(c => {{
+        const matchTerm = !term || c.dataset.title.includes(term);
+        const matchStore = currentStore === 'all' || c.dataset.store === currentStore;
+        c.style.display = (matchTerm && matchStore) ? 'flex' : 'none';
+        grid.appendChild(c);
+      }});
+    }}
+  </script>
+</body>
+</html>
+"""
+        index_path = self.site_dir / "index.html"
+        index_path.write_text(page_html, encoding="utf-8")
+
+        url_entries = "\n".join(
+            f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{iso_today}</lastmod>\n"
+            f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+            for u, freq, prio in sitemap_urls
+        )
+        sitemap_xml = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{url_entries}\n"
+            "</urlset>\n"
+        )
+        (self.site_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+        (self.site_dir / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\nSitemap: {self.base_url}/sitemap.xml\n",
+            encoding="utf-8",
+        )
+        return index_path
