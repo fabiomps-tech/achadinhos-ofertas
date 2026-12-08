@@ -1,0 +1,25 @@
+name: Tick (despertador externo)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disparar workflow da hora (UTC)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          H=$(date -u +%H | sed 's/^0//'); H=${H:-0}
+          echo "Hora UTC: $H"
+          run() { echo "-> $1"; gh workflow run "$1" -R "$REPO" ${2:+-f "$2"}; }
+          if [ $((H % 3)) -eq 0 ]; then run update_deals.yml; fi
+          if [ "$H" -eq 11 ] || [ "$H" -eq 16 ] || [ "$H" -eq 21 ]; then run render_media.yml "limit=2"; fi
+          if [ "$H" -eq 2 ]; then run daily_report.yml; fi
