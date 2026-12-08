@@ -1,0 +1,119 @@
+name: Render and publish Shorts
+
+on:
+  schedule:
+    - cron: "37 11 * * *"
+    - cron: "23 16 * * *"
+    - cron: "41 21 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Quantidade de Shorts por disparo"
+        default: "2"
+      publish_now:
+        description: "Publicar imediatamente no YouTube (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-media
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Check daily YouTube quota and pause flag
+        id: quota
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import datetime, json, pathlib
+          paused = pathlib.Path("data/youtube_paused.json").exists()
+          log_path = pathlib.Path("data/social_log.json")
+          log = json.loads(log_path.read_text(encoding="utf-8")) if log_path.exists() else {}
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          yt_today = sum(
+              1 for v in log.values()
+              if isinstance(v, dict)
+              and isinstance(v.get("youtube"), dict)
+              and str(v["youtube"].get("uploaded_at") or "").startswith(today)
+          )
+          print(f"yt_today={yt_today}")
+          print("skip=" + ("true" if (paused or yt_today >= 6) else "false"))
+          PY
+      - name: Render and publish Shorts
+        if: steps.quota.outputs.skip != 'true'
+        env:
+          DB_PATH: data/deals.db
+          DRY_RUN: "false"
+          MAX_YOUTUBE_PER_DAY: "6"
+          MAX_INSTAGRAM_PER_DAY: "3"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          YOUTUBE_PUBLISH_HOURS: ${{ secrets.YOUTUBE_PUBLISH_HOURS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
+          AMAZON_TRACKING_IDS: ${{ secrets.AMAZON_TRACKING_IDS }}
+          ML_AFFILIATE_MATT_TOOL: ${{ secrets.ML_AFFILIATE_MATT_TOOL }}
+          ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
+          SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
+          MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          LIMIT="${{ github.event.inputs.limit || '2' }}"
+          EXTRA=""
+          if [ "${{ github.event.inputs.publish_now }}" = "true" ]; then
+            EXTRA="--publish-now"
+          fi
+          python -u main.py --publish-shorts "$LIMIT" --no-bf-check --max-instagram 1 $EXTRA
+      - name: Commit publish logs to main
+        if: steps.quota.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/deals.db data/published.json data/social_log.json data/youtube_paused.json; do
+            if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+              git add -f -- "$f"
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -qm "chore: social publish log [skip ci]"
+            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main
+          fi
+      - name: Push rendered media to orphan media branch
+        if: steps.quota.outputs.skip != 'true'
+        run: |
+          if [ ! -d output ] || [ -z "$(ls -A output 2>/dev/null)" ]; then
+            exit 0
+          fi
+          mkdir -p /tmp/out && cp -r output/. /tmp/out/
+          git checkout -q --orphan media-tmp
+          git rm -rq --cached . && git clean -fdq -e output
+          rm -rf output && mkdir output && cp -r /tmp/out/. output/
+          find output -type f -size +90M -delete
+          git add -f output
+          if ! git diff --cached --quiet; then
+            git commit -qm "media: render $(date -u +%FT%TZ) [skip ci]"
+            git push -qf origin media-tmp:media
+          fi

@@ -442,19 +442,22 @@ class AffiliateAgent:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    def _load_published_json_ids(self) -> set[str]:
+        path = self._data_dir() / "published.json"
+        if not path.exists():
+            return set()
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            return {str(x) for x in raw} if isinstance(raw, list) else set()
+        except (json.JSONDecodeError, OSError):
+            return set()
+
     def _mark_published_json(self, deal_id: str) -> None:
         path = self._data_dir() / "published.json"
         path.parent.mkdir(parents=True, exist_ok=True)
-        items: list[str] = []
-        if path.exists():
-            try:
-                raw = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(raw, list):
-                    items = [str(x) for x in raw]
-            except (json.JSONDecodeError, OSError):
-                items = []
+        items = self._load_published_json_ids()
         if deal_id not in items:
-            items.append(deal_id)
+            items.add(deal_id)
             path.write_text(json.dumps(sorted(items), ensure_ascii=False, indent=2), encoding="utf-8")
 
     def _count_today_uploads(self, platform: str) -> int:
@@ -524,7 +527,7 @@ class AffiliateAgent:
                 )
             )
 
-        if not candidates:
+        if not candidates and self.settings.dry_run:
             candidates = self.hunter.demo_deals()
 
         # Prioriza sempre a data mais recente (YYYY-MM-DD), desempatando por maior desconto
@@ -532,7 +535,11 @@ class AffiliateAgent:
             key=lambda d: ((d.added_at[:10] if d.added_at else ""), d.discount_percent, -d.price),
             reverse=True,
         )
-        filtered = [d for d in candidates if not self.db.is_video_published(d.deal_id, "youtube")]
+        published_ids = self._load_published_json_ids()
+        filtered = [
+            d for d in candidates
+            if d.deal_id not in published_ids and not self.db.is_video_published(d.deal_id, "youtube")
+        ]
         return filtered[: max(1, limit)]
 
     def _post_tiktok_webhook(self, payload: dict) -> str:
