@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import re
 import unicodedata
 from datetime import datetime, timedelta, timezone
@@ -152,17 +154,33 @@ def next_publish_slot_iso(
     return fallback.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _env_clean(name: str) -> str:
+    raw = os.getenv(name, "")
+    return "".join(raw.split()) if raw else ""
+
+
 class YouTubeUploader:
     def __init__(self, base_dir: Path) -> None:
         self.base_dir = base_dir
         self.secrets_path = base_dir / "youtube_client_secrets.json"
         self.token_path = base_dir / "youtube_token.json"
 
+    @staticmethod
+    def _env_oauth_tuple() -> tuple[str, str, str]:
+        return (
+            _env_clean("YT_CLIENT_ID"),
+            _env_clean("YT_CLIENT_SECRET"),
+            _env_clean("YT_REFRESH_TOKEN"),
+        )
+
+    def has_env_token(self) -> bool:
+        return all(self._env_oauth_tuple())
+
     def is_configured(self) -> bool:
-        return self.secrets_path.exists()
+        return self.secrets_path.exists() or self.has_env_token()
 
     def has_token(self) -> bool:
-        return self.token_path.exists()
+        return self.token_path.exists() or self.has_env_token()
 
     def _get_service(self, force_new_login: bool = False):
         try:
@@ -175,6 +193,24 @@ class YouTubeUploader:
                 "Instale as bibliotecas oficiais do Google primeiro: "
                 "pip install google-api-python-client google-auth-oauthlib"
             ) from exc
+
+        if self.has_env_token() and not self.token_path.exists() and not force_new_login:
+            cid, sec, rt = self._env_oauth_tuple()
+            creds = Credentials(
+                token=None,
+                refresh_token=rt,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=cid,
+                client_secret=sec,
+                scopes=SCOPES,
+            )
+            try:
+                creds.refresh(Request())
+            except Exception as exc:
+                raise RuntimeError(
+                    "Token do YouTube via variáveis de ambiente expirou ou foi revogado."
+                ) from exc
+            return build("youtube", "v3", credentials=creds)
 
         if not self.secrets_path.exists():
             raise FileNotFoundError(
@@ -216,6 +252,8 @@ class YouTubeUploader:
         publish_at_iso: str | None = None,
         store: str = "",
         category: str = "",
+        expected_channel_id: str = "",
+        pause_file: Path | None = None,
     ) -> str:
         from googleapiclient.http import MediaFileUpload
 
@@ -240,5 +278,29 @@ class YouTubeUploader:
             _, response = request.next_chunk()
 
         video_id = response["id"]
+        expected = (expected_channel_id or os.getenv("YT_CHANNEL_ID", "")).strip()
+        actual = str((response.get("snippet") or {}).get("channelId") or "").strip()
+        if expected and actual and actual != expected:
+            reason = (
+                f"Token enviou para o canal {actual}, esperado {expected}. "
+                f"Vídeo {video_id} deve ser revisado/removido e YT_REFRESH_TOKEN reemitido."
+            )
+            target_pause = pause_file or (self.base_dir / "data" / "youtube_paused.json")
+            target_pause.parent.mkdir(parents=True, exist_ok=True)
+            target_pause.write_text(
+                json.dumps(
+                    {
+                        "reason": reason,
+                        "expected": expected,
+                        "actual": actual,
+                        "wrong_videos": [video_id],
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+            raise RuntimeError(reason)
+
         return f"https://youtube.com/shorts/{video_id}"
 

@@ -47,7 +47,7 @@ class Copywriter:
                 "",
                 f"🛒 <a href=\"{link}\"><b>PEGAR OFERTA AGORA</b></a>",
                 "",
-                "⚡ <i>Preço sujeito a alteração a qualquer momento.</i>",
+                "⚡ <i>Preço sujeito a alteração a qualquer momento. #publi · link de afiliado</i>",
             ]
         )
         return "\n".join(lines)

@@ -111,6 +111,9 @@ class Settings:
     whatsapp_channel_link: str = ""
     whatsapp_group_link: str = ""
     auto_upload_youtube: bool = False
+    yt_channel_id: str = ""
+    max_youtube_per_day: int = 6
+    max_instagram_per_day: int = 3
     youtube_publish_hours: list[str] = field(
         default_factory=lambda: ["11:30", "18:30", "21:00"]
     )
@@ -171,6 +174,9 @@ class Settings:
             whatsapp_channel_link=os.getenv("WHATSAPP_CHANNEL_LINK", "").strip(),
             whatsapp_group_link=os.getenv("WHATSAPP_GROUP_LINK", "").strip(),
             auto_upload_youtube=_env_bool("AUTO_UPLOAD_YOUTUBE", False),
+            yt_channel_id=os.getenv("YT_CHANNEL_ID", "").strip(),
+            max_youtube_per_day=_env_int("MAX_YOUTUBE_PER_DAY", 6),
+            max_instagram_per_day=_env_int("MAX_INSTAGRAM_PER_DAY", 3),
             youtube_publish_hours=_env_list(
                 "YOUTUBE_PUBLISH_HOURS", ["11:30", "18:30", "21:00"]
             ),
@@ -182,5 +188,17 @@ class Settings:
             instagram_account_id=os.getenv("INSTAGRAM_ACCOUNT_ID", "").strip(),
             instagram_video_base_url=os.getenv("INSTAGRAM_VIDEO_BASE_URL", "").strip().rstrip("/"),
             dry_run=_env_bool("DRY_RUN", True),
+            db_path=cls._resolve_db_path(),
         )
+
+    @staticmethod
+    def _resolve_db_path() -> Path:
+        raw = os.getenv("DB_PATH", "").strip()
+        if not raw:
+            return BASE_DIR / "deals.db"
+        p = Path(raw)
+        if not p.is_absolute():
+            p = BASE_DIR / p
+        p.parent.mkdir(parents=True, exist_ok=True)
+        return p
 

@@ -7,7 +7,7 @@ import shutil
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from affiliate import AffiliateConverter
@@ -424,7 +424,72 @@ class AffiliateAgent:
 
         return handled
 
-    def _load_unpublished_short_deals(self, limit: int = 3, max_age_hours: int = 48) -> list[Deal]:
+    def _data_dir(self) -> Path:
+        return self.settings.db_path.parent
+
+    def _load_social_log(self) -> dict:
+        path = self._data_dir() / "social_log.json"
+        if not path.exists():
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
+        except (json.JSONDecodeError, OSError):
+            return {}
+
+    def _save_social_log(self, log: dict) -> None:
+        path = self._data_dir() / "social_log.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _mark_published_json(self, deal_id: str) -> None:
+        path = self._data_dir() / "published.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        items: list[str] = []
+        if path.exists():
+            try:
+                raw = json.loads(path.read_text(encoding="utf-8"))
+                if isinstance(raw, list):
+                    items = [str(x) for x in raw]
+            except (json.JSONDecodeError, OSError):
+                items = []
+        if deal_id not in items:
+            items.append(deal_id)
+            path.write_text(json.dumps(sorted(items), ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _count_today_uploads(self, platform: str) -> int:
+        today = datetime.now(timezone.utc).date().isoformat()
+        log = self._load_social_log()
+        count = 0
+        for entry in log.values():
+            if not isinstance(entry, dict):
+                continue
+            plat = entry.get(platform)
+            if isinstance(plat, dict) and str(plat.get("uploaded_at") or "").startswith(today):
+                count += 1
+        return count
+
+    def _record_social_upload(
+        self,
+        deal_id: str,
+        platform: str,
+        remote_url: str,
+        scheduled_for: str = "",
+    ) -> None:
+        log = self._load_social_log()
+        entry = log.get(deal_id)
+        if not isinstance(entry, dict):
+            entry = {}
+        entry[platform] = {
+            "url": remote_url,
+            "scheduled_for": scheduled_for,
+            "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        log[deal_id] = entry
+        self._save_social_log(log)
+        self._mark_published_json(deal_id)
+
+    def _load_unpublished_short_deals(self, limit: int = 3, max_age_hours: int = 24) -> list[Deal]:
         """Carrega as ofertas mais recentes (até max_age_hours) ainda sem vídeo publicado no YouTube."""
         candidates: list[Deal] = []
         seen_ids: set[str] = set()
@@ -517,6 +582,9 @@ class AffiliateAgent:
         instagram_dir.mkdir(parents=True, exist_ok=True)
 
         results: list[dict] = []
+        yt_pause_file = self._data_dir() / "youtube_paused.json"
+        yt_today = self._count_today_uploads("youtube")
+        ig_today = self._count_today_uploads("instagram")
         ig_published_in_run = 0
         non_real_in_run = 0  # equilibrio: no maximo (limit-1) videos que nao sejam "DESCONTO REAL" por rodada
         for idx, deal in enumerate(deals):
@@ -645,7 +713,7 @@ class AffiliateAgent:
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"
-                    f"#shorts"
+                    "#shorts #publi #linkdeafiliado"
                 )
             else:
                 yt_title = f"{deal.title[:62]} por {format_brl(deal.price)} (-{deal.discount_percent}% OFF)"
@@ -657,14 +725,20 @@ class AffiliateAgent:
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"
-                    f"#shorts #ofertas #achadinhos #promocao"
+                    "#shorts #ofertas #achadinhos #promocao #publi"
                 )
             yt_tags = extract_dynamic_tags(deal.title, store=deal.source)
 
             yt_url = ""
             yt_status = "dry_run"
             if not self.settings.dry_run:
-                if uploader.has_token():
+                if yt_pause_file.exists():
+                    yt_status = "paused_wrong_channel"
+                    print(f"[Shorts] YouTube pausado ({yt_pause_file.name})", flush=True)
+                elif yt_today >= max(0, self.settings.max_youtube_per_day):
+                    yt_status = "daily_limit_reached"
+                    print(f"[Shorts] Limite diário do YouTube atingido ({yt_today}/{self.settings.max_youtube_per_day})", flush=True)
+                elif uploader.has_token():
                     if publish_now:
                         print(
                             "[Shorts] Subindo para o YouTube Shorts (PUBLICAÇÃO IMEDIATA)...",
@@ -683,13 +757,22 @@ class AffiliateAgent:
                             tags=yt_tags,
                             publish_at_iso=publish_at_iso,
                             store=deal.source,
+                            expected_channel_id=self.settings.yt_channel_id,
+                            pause_file=yt_pause_file,
                         )
                         yt_status = "published" if publish_now else "scheduled"
+                        yt_today += 1
                         self.db.mark_video_published(
                             deal_id=deal.deal_id,
                             platform="youtube",
                             video_path=str(video_path),
                             remote_url=yt_url,
+                            scheduled_for=publish_at_iso or "",
+                        )
+                        self._record_social_upload(
+                            deal.deal_id,
+                            "youtube",
+                            yt_url,
                             scheduled_for=publish_at_iso or "",
                         )
                     except Exception as exc:
@@ -712,7 +795,7 @@ class AffiliateAgent:
                         f"{price_line}\n"
                         f"🏬 Loja: {deal.source}\n"
                         f'🛒 <a href="{deal.affiliate_url}"><b>PEGAR OFERTA AGORA</b></a>\n\n'
-                        "⚡ <i>Preço sujeito a alteração a qualquer momento.</i>"
+                        "⚡ <i>Preço sujeito a alteração a qualquer momento. #publi · link de afiliado</i>"
                     )
                     self.telegram.send_video(
                         self.settings.telegram_channel_id,
@@ -741,7 +824,7 @@ class AffiliateAgent:
                     f"🔗 O link com desconto está na vitrine: link na bio!\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
-                    f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')}"
+                    f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #publi"
                 )
             else:
                 tiktok_caption = (
@@ -749,7 +832,7 @@ class AffiliateAgent:
                     f"🔗 O link com desconto está na vitrine: link na bio!\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
-                    f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #tiktokmademebuyit"
+                    f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #tiktokmademebuyit #publi"
                 )
             tiktok_status = "ready_folder"
             tiktok_target = ""
@@ -830,7 +913,7 @@ class AffiliateAgent:
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"
-                    f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #reelsbrasil"
+                    f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #reelsbrasil #publi"
                 )
             else:
                 ig_caption = (
@@ -839,14 +922,15 @@ class AffiliateAgent:
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"
-                    f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #reelsbrasil #desconto"
+                    f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #reelsbrasil #desconto #publi"
                 )
             ig_status = "ready_folder"
             ig_url = ""
             ig_mp4 = instagram_dir / f"{slug}.mp4"
             ig_txt = instagram_dir / f"{slug}.txt"
             ig_within_quota = (
-                max_instagram_per_run is None or ig_published_in_run < max(0, max_instagram_per_run)
+                (max_instagram_per_run is None or ig_published_in_run < max(0, max_instagram_per_run))
+                and (ig_today + ig_published_in_run) < max(0, self.settings.max_instagram_per_day)
             )
             if not self.settings.dry_run and self.instagram.enabled and ig_within_quota:
                 if self.db.is_video_published(deal.deal_id, "instagram"):
@@ -863,6 +947,7 @@ class AffiliateAgent:
                             video_path=str(video_path),
                             remote_url=ig_url,
                         )
+                        self._record_social_upload(deal.deal_id, "instagram", ig_url)
                     except Exception as exc:
                         ig_status = f"error:{type(exc).__name__}"
                         print(f"[Shorts] Aviso Instagram ({deal.title[:35]}): {exc}", flush=True)
