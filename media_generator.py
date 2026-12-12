@@ -943,13 +943,22 @@ class MediaGenerator:
             ed.rounded_rectangle((ex0, 14, ex0 + ew, 90), radius=32, fill=(250, 204, 21, 240))
             _draw_centered_text(ed, eco_txt, 30, eco_font, "#0f172a")
 
-        cta_ov = Image.new("RGBA", (WIDTH, 240), (0, 0, 0, 0))
-        cd = ImageDraw.Draw(cta_ov)
-        cd.rounded_rectangle((VIRAL_SIDE_MARGIN, 10, WIDTH - VIRAL_SIDE_MARGIN, 106), radius=30, fill=(249, 115, 22, 245))
+        # CTA final em destaque: bloco maior, com borda branca, número grande e instrução clara
         _num = achadinho_num(deal.deal_id)
-        _draw_centered_text(cd, f"Nº {_num} NA VITRINE!" if _num else "LINK NA VITRINE!", 30, cta_big_font, "#ffffff")
-        cd.rounded_rectangle((VIRAL_SIDE_MARGIN, 124, WIDTH - VIRAL_SIDE_MARGIN, 210), radius=26, fill=(15, 23, 42, 225))
-        _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 146, cta_sub_font, "#f8fafc")
+        cta_h = 300
+        cta_ov = Image.new("RGBA", (WIDTH, cta_h), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(cta_ov)
+        cta_x0, cta_x1 = VIRAL_SIDE_MARGIN - 40, WIDTH - VIRAL_SIDE_MARGIN + 40
+        cd.rounded_rectangle((cta_x0 - 6, 4, cta_x1 + 6, 156), radius=40, fill=(255, 255, 255, 255))
+        cd.rounded_rectangle((cta_x0, 10, cta_x1, 150), radius=36, fill=(234, 88, 12, 255))
+        _draw_centered_text(cd, f"Nº {_num} NA VITRINE!" if _num else "LINK NA VITRINE!", 34, _load_font(68, bold=True), "#ffffff")
+        cd.rounded_rectangle((cta_x0 + 30, 172, cta_x1 - 30, 268), radius=30, fill=(250, 204, 21, 255))
+        _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 192, _load_font(46, bold=True), "#0f172a")
+        # Faixa fixa durante o vídeo: o espectador já sabe onde achar o produto antes do fim
+        link_strip = Image.new("RGBA", (WIDTH, 96), (0, 0, 0, 0))
+        ls = ImageDraw.Draw(link_strip)
+        ls.rounded_rectangle((VIRAL_SIDE_MARGIN - 20, 6, WIDTH - VIRAL_SIDE_MARGIN + 20, 90), radius=28, fill=(15, 23, 42, 235), outline=(250, 204, 21, 255), width=4)
+        _draw_centered_text(ls, (f"Nº {_num} • LINK NO PERFIL" if _num else "LINK NA VITRINE DO PERFIL"), 24, _load_font(40, bold=True), "#facc15")
 
         # Capa/gancho do Ato 1: foto do produto num disco branco dentro do anel pulsante
         # (antes o Ato 1 mostrava só o anel vazio, e esse quadro virava a capa no TikTok/Shorts)
@@ -1051,12 +1060,15 @@ class MediaGenerator:
 
                     # Selo pulsante "ECONOMIZE R$ XX" (Ato 2) ou CTA pulsante em zona segura (Ato 3)
                     if f_idx >= act2_end_frame:
-                        pulse_cta = 1.0 + 0.035 * math.sin((t_sec - act2_end) * 9.0)
-                        cw, ch = int(WIDTH * pulse_cta), int(240 * pulse_cta)
+                        pulse_cta = 1.0 + 0.06 * math.sin((t_sec - act2_end) * 9.0)
+                        cw, ch = int(WIDTH * pulse_cta), int(cta_h * pulse_cta)
                         cta_scaled = cta_ov.resize((cw, ch), Image.Resampling.BILINEAR)
-                        _blend_rgba_roi(frame, cta_scaled, (WIDTH - cw) // 2, VIRAL_PILL_Y + (240 - ch) // 2)
-                    elif t_sec >= 3.7 and eco_ov is not None:
-                        _blend_rgba_roi(frame, eco_ov, 0, VIRAL_PILL_Y + 6)
+                        _blend_rgba_roi(frame, cta_scaled, (WIDTH - cw) // 2, VIRAL_PILL_Y + (cta_h - ch) // 2)
+                    else:
+                        if t_sec >= 3.7 and eco_ov is not None:
+                            _blend_rgba_roi(frame, eco_ov, 0, VIRAL_PILL_Y + 6)
+                        if t_sec >= 2.6:
+                            _blend_rgba_roi(frame, link_strip, 0, VIRAL_PILL_Y + 140)
 
                 # Transição flash branco rápida (4 frames) entre Ato 1 e Ato 2
                 if act1_frames - 2 <= f_idx <= act1_frames + 1:
