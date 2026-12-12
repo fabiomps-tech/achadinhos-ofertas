@@ -151,6 +151,30 @@ footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem
 .sticky-cta .sticky-price { color:var(--accent); font-weight:800; font-size:1.15rem; white-space:nowrap; }
 .sticky-cta .btn { flex:1; padding:.7rem 1rem; }
 @media (max-width: 768px) { .sticky-cta { display:flex; } }
+.head-note { font-size:.8rem; }
+.main-top { margin-top:0; margin-bottom:0; }
+.follow-box { max-width:960px; margin:0 auto 2rem; padding:0 1rem; text-align:center; }
+@media (max-width: 600px) {
+  header.home-head { padding:1rem .8rem .4rem; }
+  header.home-head h1 { font-size:1.3rem; margin-bottom:.2rem; }
+  .head-note { margin-bottom:.6rem; font-size:.72rem; }
+  .search-box { margin-bottom:.4rem; }
+  .nav-cats, .controls-bar { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .nav-cats .cat-pill, .controls-bar .cat-pill, .controls-bar select { flex:0 0 auto; }
+  main { padding:0 .6rem; margin-top:.8rem; }
+  .video-spotlight, .amazon-spotlight, .christmas-spotlight { padding:.7rem; margin-bottom:1.2rem; }
+  .grid { grid-template-columns:1fr 1fr; gap:.55rem; }
+  .card { padding:.55rem; gap:.35rem; border-radius:12px; }
+  .card-top { font-size:.68rem; flex-wrap:wrap; gap:.2rem; }
+  .badge { font-size:.66rem; padding:.12rem .4rem; }
+  .badge-video { display:none; }
+  .thumb { height:120px; padding:.25rem; }
+  .card h2 { font-size:.82rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+  .old-price { font-size:.72rem; }
+  .price { font-size:1.08rem; }
+  .btn { padding:.5rem .3rem; font-size:.8rem; border-radius:8px; }
+  .btn-sec { display:none; }
+}
 """
 
 
@@ -247,6 +271,19 @@ class SiteBuilder:
         return enriched
 
     @staticmethod
+    def _store_cta(source: str) -> str:
+        s = (source or "").lower()
+        if "amazon" in s:
+            return "Ver na Amazon"
+        if "mercado" in s:
+            return "Ver no Mercado Livre"
+        if "shopee" in s:
+            return "Ver na Shopee"
+        if "magazine" in s or "magalu" in s:
+            return "Ver na Magalu"
+        return "Ver oferta na loja"
+
+    @staticmethod
     def _render_card(d: dict) -> str:
         title = html.escape(d["title"])
         source_raw = str(d.get("source", "Loja"))
@@ -287,7 +324,7 @@ class SiteBuilder:
             <div class="price">{price_html}</div>
           </div>
           <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">
-            🛒 Pegar Oferta Agora
+            🛒 {SiteBuilder._store_cta(source_raw)}
           </a>
           <a class="btn-sec" href="{page_path}">Ver detalhes do desconto</a>
         </article>
@@ -494,6 +531,16 @@ class SiteBuilder:
   <main>
     <div class="grid">{cards}</div>
   </main>
+  <section class="follow-box">
+    <div class="cat-banner">
+      📲 Quer receber as próximas ofertas? <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a>.
+    </div>
+    <div class="cta-bar">
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
+    </div>
+  </section>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
@@ -625,7 +672,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             video_cards = "".join(self._render_card(d) for d in video_deals)
             video_spotlight_html = (
                 '<section class="video-spotlight" aria-label="Ofertas vistas nos vídeos">'
-                '<h2 class="spotlight-title">🎬 Visto nos Vídeos — Clique Direto</h2>'
+                '<h2 class="spotlight-title">🎬 Dos vídeos de hoje — toque e confira</h2>'
                 f'<div class="grid">{video_cards}</div>'
                 "</section>"
             )
@@ -745,22 +792,16 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <style>{BASE_CSS}</style>
 </head>
 <body>
-  <header>
+  <header class="home-head">
     <h1>🔥 Achadinhos e Ofertas Relâmpago</h1>
-    <p>Descontos reais na Amazon, Mercado Livre, Magazine Luiza e Shopee atualizados automaticamente • Última atualização: {updated_at}</p>
-    <div class="cat-banner">
-      🐱 Veio pelos vídeos do <strong>Gatinho das Ofertas</strong>?
-      <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a> para receber os descontos antes de esgotar!
-    </div>
-    <div class="cta-bar">
-      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
-      {self._whatsapp_buttons_html()}
-      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
-    </div>
+    <p class="head-note">Links de afiliado (#publi) • Promoção por tempo limitado — o preço pode mudar a qualquer momento • Atualizado {updated_at}</p>
     <div class="search-box">
-      <input id="q" type="search" placeholder="Filtrar ofertas (ex: airfryer, ps5, celular, kit...)" oninput="applyFilters()">
+      <input id="q" type="search" placeholder="🔎 Digite o produto que você viu no vídeo" oninput="applyFilters()">
     </div>
   </header>
+  <main class="main-top">
+    {video_spotlight_html}
+  </main>
   {self._render_category_nav(categories)}
   <div class="controls-bar" aria-label="Filtros e ordenação">
     <button type="button" class="cat-pill active" data-store-filter="all" onclick="setStoreFilter('all', this)">Todas</button>
@@ -775,7 +816,6 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     </select>
   </div>
   <main>
-    {video_spotlight_html}
     {christmas_spotlight_html}
     {amazon_spotlight_html}
     <div class="grid" id="grid">
@@ -795,6 +835,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     }}
     function applyFilters() {{
       const term = document.getElementById('q').value.toLowerCase().trim();
+      document.querySelectorAll('.video-spotlight,.christmas-spotlight,.amazon-spotlight').forEach(sec => sec.style.display = term ? 'none' : '');
       const sortBy = document.getElementById('sortSelect').value;
       const grid = document.getElementById('grid');
       const cards = Array.from(grid.querySelectorAll('.card'));
