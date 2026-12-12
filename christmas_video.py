@@ -38,10 +38,10 @@ GIFT_LABELS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("boneca", "brinquedo", "lego", "carrinho", "pelucia", "patinete", "cama elastica", "pista", "infantil"), "Para a criançada"),
     (("shampoo", "condicionador", "serum", "perfume", "colonia", "chapinha", "secador", "maquiagem", "hidratante", "brae", "elseve"), "Para ela"),
     (("barbeador", "aparador", "oneblade", "parafusadeira", "furadeira", "lavadora", "karcher", "ferramenta", "chave"), "Para o pai"),
+    (("panela", "air fryer", "airfryer", "fritadeira", "jantar", "prato", "cafeteira", "liquidificador", "travesseiro", "colchao"), "Para a casa e a família"),
     (("ps5", "playstation", "xbox", "nintendo", "controle", "jogo ", "gamer", "headset", "fone"), "Para quem joga e curte música"),
     (("meia", "copo", "caneca", "chinelo", "squeeze"), "Amigo secreto"),
     (("stanley", "garrafa", "termica"), "Presente que todo mundo quer"),
-    (("panela", "air fryer", "airfryer", "fritadeira", "jantar", "prato", "cafeteira", "liquidificador", "travesseiro", "colchao"), "Para a casa e a família"),
 )
 
 
@@ -101,12 +101,36 @@ def _center(draw: ImageDraw.ImageDraw, text: str, y: int, font, fill, x0: int = 
     draw.text((x0 + (x1 - x0 - (b[2] - b[0])) // 2, y), text, font=font, fill=fill)
 
 
-def render_intro(settings: Settings, total: int) -> Image.Image:
+def _stores_line(deals: list[Deal] | None) -> str:
+    stores = {("Amazon" if "amazon" in d.source.lower() else "Mercado Livre") for d in (deals or [])}
+    if stores == {"Amazon"}:
+        return "Amazon • do mais barato ao mais caro"
+    if stores == {"Mercado Livre"}:
+        return "Mercado Livre • do mais barato ao mais caro"
+    return "Amazon e Mercado Livre • do mais barato ao mais caro"
+
+
+def _wrap_px(draw: ImageDraw.ImageDraw, text: str, font, max_w: int) -> list[str]:
+    lines: list[str] = []
+    cur = ""
+    for word in text.split():
+        test = f"{cur} {word}".strip()
+        if cur and draw.textbbox((0, 0), test, font=font)[2] > max_w:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = test
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def render_intro(settings: Settings, total: int, deals: list[Deal] | None = None) -> Image.Image:
     c = _make_gradient_bg((127, 29, 29), (20, 83, 45))
     d = ImageDraw.Draw(c)
     _center(d, f"{total} PRESENTES DE NATAL", 150, _load_font(84, bold=True), "#ffffff")
     _center(d, "COM DESCONTO DE VERDADE", 260, _load_font(56, bold=True), "#facc15")
-    _center(d, "Amazon e Mercado Livre • do mais barato ao mais caro", 350, _load_font(34), "#f1f5f9")
+    _center(d, _stores_line(deals), 350, _load_font(34), "#f1f5f9")
     d.rounded_rectangle((200, 445, W16 - 200, 570), radius=36, fill=(250, 204, 21, 255))
     _center(d, "Cada presente tem um Nº na vitrine", 470, _load_font(38, bold=True), "#0f172a")
     _center(d, _site(settings), 515, _load_font(30, bold=True), "#0f172a")
@@ -139,8 +163,9 @@ def render_gift(deal: Deal, idx: int, total: int, settings: Settings, fetch_remo
     d.text((rx, 160), f"{deal.source.upper()}" + (f"  •  -{deal.discount_percent}% OFF" if deal.discount_percent > 0 else ""),
            font=_load_font(26, bold=True), fill="#e2e8f0")
     ty = 204
-    for line in textwrap.wrap(deal.title, width=30)[:3]:
-        d.text((rx, ty), line, font=_load_font(36, bold=True), fill="#ffffff", stroke_width=2, stroke_fill=(0, 0, 0, 200))
+    tf = _load_font(36, bold=True)
+    for line in _wrap_px(d, deal.title, tf, W16 - rx - 40)[:3]:
+        d.text((rx, ty), line, font=tf, fill="#ffffff", stroke_width=2, stroke_fill=(0, 0, 0, 200))
         ty += 46
     py = max(ty + 14, 350)
     if deal.original_price and deal.original_price > deal.price > 0:
@@ -240,7 +265,7 @@ def build(settings: Settings, n: int = 8, fetch_remote_image: bool = True, with_
         segs.append(mp4)
 
     site = _site(settings)
-    add(render_intro(settings, total),
+    add(render_intro(settings, total, gifts),
         f"{total} presentes de Natal com desconto de verdade, do mais barato ao mais caro! "
         f"Cada um tem um número. É só procurar o número na vitrine, no link da descrição.",
         "s00_intro", "Abertura")
