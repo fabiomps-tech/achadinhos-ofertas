@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-deals
+  group: deals-db
   cancel-in-progress: false
 
 jobs:
