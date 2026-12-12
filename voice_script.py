@@ -139,8 +139,7 @@ def build_script(deal) -> str:
     price = int(round(deal.price or 0))
     if deal.original_price and deal.original_price > (deal.price or 0) > 0:
         old = int(round(deal.original_price))
-        sav = int(round(deal.original_price - deal.price))
-        parts.append(f"De {old} por {price} reais {loja}. Você economiza {sav} reais!")
+        parts.append(f"De {old} por {price} reais {loja}!")  # a economia já aparece na tela
     elif price > 0:
         parts.append(f"Por {price} reais {loja}!")
     else:
@@ -148,7 +147,7 @@ def build_script(deal) -> str:
     parts.append("O preço pode mudar a qualquer momento.")
     num = achadinho_num(deal.deal_id)
     if num:
-        parts.append(f"Procure o número {num} na vitrine, no link do perfil!")
+        parts.append(f"Procure o {num} na vitrine, no link do perfil!")
     else:
         parts.append("O link está na vitrine, no link do perfil!")
     return " ".join(parts)

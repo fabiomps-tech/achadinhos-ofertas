@@ -110,8 +110,8 @@ def test_voice_script_and_ab():
     d = Deal(deal_id="queue_abc_296", source="Mercado Livre", title="Lavadora de Alta Pressão Kärcher Compacta 1500 PSI 1400W",
              price=299.0, original_price=550.0, discount_percent=45, url="u")
     txt = vs.build_script(d)
-    assert "no Mercado Livre" in txt and "Você economiza 251 reais" in txt
-    assert "número 297 na vitrine, no link do perfil" in txt and "Lava carro" in txt
+    assert "De 550 por 299 reais no Mercado Livre!" in txt
+    assert "Procure o 297 na vitrine, no link do perfil" in txt and "Lava carro" in txt
     assert vs.spoken_name("Stanley Copo Quencher Rose Quartz 1,18L Original") == "Stanley Copo Quencher Rose Quartz"
     assert vs.store_phrase("Amazon") == "na Amazon"
     assert vs.voice_for("queue_abc_296") in vs.VOICES.values()

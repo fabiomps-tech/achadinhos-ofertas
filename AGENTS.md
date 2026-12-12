@@ -36,6 +36,6 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - A capa (primeiro quadro) dos Shorts mostra a foto do produto e o preço dentro do anel.
 
 ## Atualização 12/12/2026: roteiro de voz e teste A/B
-- Narração em `voice_script.py`: gancho com o nome curto do produto → benefício em 1 frase (por tipo de produto) → "De X por Y reais no/na loja. Você economiza Z reais!" → "O preço pode mudar a qualquer momento." → "Procure o número N na vitrine, no link do perfil!".
+- Narração em `voice_script.py`: gancho com o nome curto do produto → benefício em 1 frase (por tipo de produto) → "De X por Y reais no/na loja!" (a economia aparece na tela) → "O preço pode mudar a qualquer momento." → "Procure o N na vitrine, no link do perfil!". Alvo: Short de até ~15 s.
 - Loja sempre com a preposição certa (`store_phrase`): "no Mercado Livre", "na Amazon".
 - Teste A/B de voz desde 13/12/2026: metade das ofertas com pt-BR-AntonioNeural (A), metade com pt-BR-FranciscaNeural (B), fixo por oferta. O relatório diário compara as views. `VOICE_AB=off` volta a usar só a voz A.
