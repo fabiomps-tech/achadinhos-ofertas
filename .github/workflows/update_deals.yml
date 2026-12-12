@@ -44,7 +44,20 @@ jobs:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
         run: python -u main.py --once
+      - name: Check for fresh deals (evita subir vitrine velha por cima da do PC)
+        id: fresh
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import sqlite3, datetime
+          cut = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=24)).isoformat()
+          try:
+              n = sqlite3.connect("data/deals.db").execute("SELECT COUNT(*) FROM posted_deals WHERE posted_at >= ?", (cut,)).fetchone()[0]
+          except Exception:
+              n = 0
+          print(f"fresh={n}")
+          PY
       - name: Build and deploy vitrine to Cloudflare Pages
+        if: steps.fresh.outputs.fresh != '0'
         env:
           DB_PATH: data/deals.db
           SITE_URL: ${{ secrets.SITE_URL }}
