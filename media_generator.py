@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import re
 import json
 import math
 import subprocess
@@ -106,6 +107,18 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
             except OSError:
                 continue
     return ImageFont.load_default()
+
+
+def _fit_font(text: str, max_w: int, size: int, bold: bool = True):
+    """Fonte do maior tamanho (até `size`) em que o texto cabe em `max_w` pixels."""
+    probe = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    while size > 18:
+        f = _load_font(size, bold=bold)
+        b = probe.textbbox((0, 0), text, font=f)
+        if b[2] - b[0] <= max_w:
+            return f
+        size -= 2
+    return _load_font(size, bold=bold)
 
 
 def _download_image(url: str, timeout: int = 10) -> Image.Image | None:
@@ -945,7 +958,8 @@ class MediaGenerator:
 
         # CTA final em destaque: bloco maior, com borda branca, número grande e instrução clara
         _num = achadinho_num(deal.deal_id)
-        cta_h = 300
+        site_txt = re.sub(r"^https?://", "", str(self.settings.site_url or "")).strip("/")
+        cta_h = 360 if site_txt else 300
         cta_ov = Image.new("RGBA", (WIDTH, cta_h), (0, 0, 0, 0))
         cd = ImageDraw.Draw(cta_ov)
         cta_x0, cta_x1 = VIRAL_SIDE_MARGIN - 40, WIDTH - VIRAL_SIDE_MARGIN + 40
@@ -954,11 +968,15 @@ class MediaGenerator:
         _draw_centered_text(cd, f"Nº {_num} NA VITRINE!" if _num else "LINK NA VITRINE!", 34, _load_font(68, bold=True), "#ffffff")
         cd.rounded_rectangle((cta_x0 + 30, 172, cta_x1 - 30, 268), radius=30, fill=(250, 204, 21, 255))
         _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 192, _load_font(46, bold=True), "#0f172a")
+        if site_txt:
+            _draw_centered_text(cd, site_txt, 292, _fit_font(site_txt, WIDTH - 2 * VIRAL_SIDE_MARGIN + 60, 44), "#ffffff")
         # Faixa fixa durante o vídeo: o espectador já sabe onde achar o produto antes do fim
-        link_strip = Image.new("RGBA", (WIDTH, 96), (0, 0, 0, 0))
+        link_strip = Image.new("RGBA", (WIDTH, 150 if site_txt else 96), (0, 0, 0, 0))
         ls = ImageDraw.Draw(link_strip)
-        ls.rounded_rectangle((VIRAL_SIDE_MARGIN - 20, 6, WIDTH - VIRAL_SIDE_MARGIN + 20, 90), radius=28, fill=(15, 23, 42, 235), outline=(250, 204, 21, 255), width=4)
-        _draw_centered_text(ls, (f"Nº {_num} • LINK NO PERFIL" if _num else "LINK NA VITRINE DO PERFIL"), 24, _load_font(40, bold=True), "#facc15")
+        ls.rounded_rectangle((VIRAL_SIDE_MARGIN - 20, 6, WIDTH - VIRAL_SIDE_MARGIN + 20, 144 if site_txt else 90), radius=28, fill=(15, 23, 42, 235), outline=(250, 204, 21, 255), width=4)
+        _draw_centered_text(ls, (f"Nº {_num} • LINK NO PERFIL" if _num else "LINK NA VITRINE DO PERFIL"), 20, _load_font(40, bold=True), "#facc15")
+        if site_txt:
+            _draw_centered_text(ls, site_txt, 84, _fit_font(site_txt, WIDTH - 2 * VIRAL_SIDE_MARGIN, 36), "#ffffff")
 
         # Capa/gancho do Ato 1: foto do produto num disco branco dentro do anel pulsante
         # (antes o Ato 1 mostrava só o anel vazio, e esse quadro virava a capa no TikTok/Shorts)
