@@ -17,6 +17,7 @@ from copywriter import Copywriter, format_brl
 from database import DealDatabase
 from instagram_client import InstagramClient
 from scraper import Deal, DealHunter, achadinho_num
+from voice_script import store_phrase
 from site_builder import SiteBuilder, slugify
 from telegram_client import TelegramClient
 
@@ -758,11 +759,11 @@ class AffiliateAgent:
                     "#shorts #publi #linkdeafiliado"
                 )
             else:
-                disc_tag = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" na {deal.source}"
+                disc_tag = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" {store_phrase(deal.source)}"
                 disc_store_tag = (
-                    f" (-{deal.discount_percent}% OFF na {deal.source})"
+                    f" (-{deal.discount_percent}% OFF {store_phrase(deal.source)})"
                     if deal.discount_percent > 0
-                    else f" na {deal.source}"
+                    else f" {store_phrase(deal.source)}"
                 )
                 yt_title = f"{deal.title[:62]} por {format_brl(deal.price)}{disc_tag}"
                 yt_desc = (
@@ -875,7 +876,7 @@ class AffiliateAgent:
                     f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #publi"
                 )
             else:
-                tt_disc = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" na {deal.source}"
+                tt_disc = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" {store_phrase(deal.source)}"
                 tiktok_caption = (
                     f"🔥 {deal.title} por {format_brl(deal.price)}{tt_disc}!\n"
                     f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
@@ -966,9 +967,9 @@ class AffiliateAgent:
                 )
             else:
                 ig_disc = (
-                    f" (-{deal.discount_percent}% OFF na {deal.source})"
+                    f" (-{deal.discount_percent}% OFF {store_phrase(deal.source)})"
                     if deal.discount_percent > 0
-                    else f" na {deal.source}"
+                    else f" {store_phrase(deal.source)}"
                 )
                 ig_caption = (
                     f"🔥 {deal.title} por {format_brl(deal.price)}{ig_disc}!\n\n"

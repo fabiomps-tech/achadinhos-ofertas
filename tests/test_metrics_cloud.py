@@ -102,3 +102,20 @@ def test_vitrine_parses_cloudflare_graphql():
 
 def test_vitrine_without_setup_is_reported():
     assert mc.collect_vitrine(datetime(2026, 12, 12, tzinfo=timezone.utc), token="t", account="a", site_tag="")["ok"] is False
+
+
+def test_voice_script_and_ab():
+    import voice_script as vs
+    from scraper import Deal
+    d = Deal(deal_id="queue_abc_296", source="Mercado Livre", title="Lavadora de Alta Pressão Kärcher Compacta 1500 PSI 1400W",
+             price=299.0, original_price=550.0, discount_percent=45, url="u")
+    txt = vs.build_script(d)
+    assert "no Mercado Livre" in txt and "Você economiza 251 reais" in txt
+    assert "número 297 na vitrine, no link do perfil" in txt and "Lava carro" in txt
+    assert vs.spoken_name("Stanley Copo Quencher Rose Quartz 1,18L Original") == "Stanley Copo Quencher Rose Quartz"
+    assert vs.store_phrase("Amazon") == "na Amazon"
+    assert vs.voice_for("queue_abc_296") in vs.VOICES.values()
+    vids = [{"title": "Lavadora de Alta Pressão Kärcher Compacta 1500 PSI por R$ 299", "published_at": "2026-12-13T10:00:00Z", "views": 40},
+            {"title": "Velho", "published_at": "2026-12-01T10:00:00Z", "views": 999}]
+    ab = mc.voice_ab_summary(vids, {"Lavadora de Alta Pressão Kärcher Compacta 1500 PSI 1400W": "queue_abc_296"})
+    assert sum(len(x) for x in ab.values()) == 1

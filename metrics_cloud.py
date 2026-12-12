@@ -211,6 +211,36 @@ def _norm(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
 
+def match_title(title: str, by_title: dict[str, str]) -> str | None:
+    """Valor associado ao título do Short (o título do YouTube traz o produto + " por R$ ...")."""
+    key = _norm(title)
+    if not key:
+        return None
+    for t, v in by_title.items():
+        n = _norm(t)
+        if n and (key.startswith(n[:35]) or n.startswith(key[:35])):
+            return v
+    return None
+
+
+VOICE_AB_START = "2026-12-13"
+
+
+def voice_ab_summary(videos: list[dict], deal_by_title: dict[str, str]) -> dict[str, list[int]]:
+    """Views por voz (A = Antonio, B = Francisca) dos Shorts publicados desde o início do teste."""
+    from voice_script import voice_variant
+
+    out: dict[str, list[int]] = {"A": [], "B": []}
+    for v in videos:
+        if str(v.get("published_at") or "")[:10] < VOICE_AB_START:
+            continue
+        deal_id = match_title(v.get("title", ""), deal_by_title)
+        if not deal_id:
+            continue
+        out[voice_variant(deal_id, v.get("title", ""))].append(int(v.get("views", 0)))
+    return out
+
+
 def store_of(title: str, store_by_title: dict[str, str]) -> str:
     """Loja do Short pelo título (o título do YouTube traz o produto + " por R$ ...")."""
     key = _norm(title)

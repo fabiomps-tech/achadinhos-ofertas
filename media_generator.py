@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 from config import Settings
 from copywriter import format_brl
 from scraper import achadinho_num
+from voice_script import VOICES, build_script, voice_for
 from scraper import Deal
 from site_builder import slugify
 
@@ -591,28 +592,11 @@ class MediaGenerator:
 
     @staticmethod
     def build_voiceover_script(deal: Deal) -> str:
-        """Narração direta focada em retenção: abre direto com economia em reais e desconto."""
-        short_name = deal.title.split(" - ")[0].split(",")[0][:55].strip()
-        price_int = int(round(deal.price))
-        if deal.original_price and deal.original_price > deal.price > 0:
-            savings_int = int(round(deal.original_price - deal.price))
-            old_int = int(round(deal.original_price))
-            hook = (
-                f"{deal.discount_percent} por cento de desconto hoje! "
-                f"Economize {savings_int} reais no {short_name}: "
-                f"de {old_int} por apenas {price_int} reais na {deal.source}!"
-            )
-        elif deal.price > 0:
-            hook = f"Caiu o preço hoje! {short_name} por apenas {price_int} reais na {deal.source}!"
-        else:
-            hook = f"Oferta relâmpago encontrada na {deal.source}: {short_name}!"
-        num = achadinho_num(deal.deal_id)
-        if num:
-            return f"{hook} Procure o número {num} na vitrine, no link do perfil!"
-        return f"{hook} O link está na vitrine, no link do perfil!"
+        """Narração com técnicas de marketing de voz (ver voice_script.py)."""
+        return build_script(deal)
 
     def _generate_voiceover_mp3(
-        self, text: str, mp3_path: Path, rate: str = "+12%"
+        self, text: str, mp3_path: Path, rate: str = "+12%", voice: str | None = None
     ) -> tuple[bool, list[WordTiming]]:
         """Sintetiza narração em português com edge-tts e captura WordBoundary timestamps."""
         timings: list[WordTiming] = []
@@ -621,7 +605,7 @@ class MediaGenerator:
 
             async def _synth() -> None:
                 comm = edge_tts.Communicate(
-                    text, voice="pt-BR-AntonioNeural", rate=rate, boundary="WordBoundary"
+                    text, voice=voice or VOICES["A"], rate=rate, boundary="WordBoundary"
                 )
                 audio_chunks: list[bytes] = []
                 async for chunk in comm.stream():
@@ -817,7 +801,7 @@ class MediaGenerator:
 
         voice_script = self.build_voiceover_script(deal)
         has_voice, timings = (
-            self._generate_voiceover_mp3(voice_script, mp3_path, rate="+12%")
+            self._generate_voiceover_mp3(voice_script, mp3_path, rate="+12%", voice=voice_for(deal.deal_id, deal.title))
             if with_voiceover
             else (False, [])
         )

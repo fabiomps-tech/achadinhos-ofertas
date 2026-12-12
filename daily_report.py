@@ -108,6 +108,19 @@ def _store_by_title() -> dict[str, str]:
         conn.close()
 
 
+def _deal_by_title() -> dict[str, str]:
+    db_path = DATA_DIR / "deals.db"
+    if not db_path.exists():
+        return {}
+    conn = sqlite3.connect(db_path)
+    try:
+        return {t or "": d or "" for t, d in conn.execute("SELECT title, deal_id FROM posted_deals")}
+    except sqlite3.Error:
+        return {}
+    finally:
+        conn.close()
+
+
 def _metrics_section(now_utc: datetime) -> tuple[list[str], list[str]]:
     """Views e alcance por API oficial/página pública. Devolve (linhas, pontos de atenção)."""
     hist_path = DATA_DIR / "metrics_history.json"
@@ -148,6 +161,10 @@ def _metrics_section(now_utc: datetime) -> tuple[list[str], list[str]]:
         resumo = ", ".join(f"{s}: {len(vs)} vídeos, média {sum(vs) // max(len(vs), 1)} views" for s, vs in sorted(by_store.items()))
         if resumo:
             lines.append(f"- Média por loja (últimos {len(deltas)} vídeos): {resumo}")
+        ab = mc.voice_ab_summary(yt["videos"], _deal_by_title())
+        if ab["A"] or ab["B"]:
+            fmt_ab = lambda xs: f"{len(xs)} vídeos, média {sum(xs) // max(len(xs), 1)} views"
+            lines.append(f"- Teste de voz (desde {mc.VOICE_AB_START}): Antonio {fmt_ab(ab['A'])} · Francisca {fmt_ab(ab['B'])}")
     else:
         lines.append(f"- YouTube: indisponível — {yt.get('error')}")
         attention.append(f"Métricas do YouTube indisponíveis: {yt.get('error')}")

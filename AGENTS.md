@@ -34,3 +34,8 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Legendas do TikTok/Instagram e descrição do YouTube: "Procure o nº {n}." logo após a chamada da vitrine.
 - Vitrine: selo amarelo "nº {n}" em cada card; a busca aceita "27", "nº 27" ou "#27" e acha só aquele número.
 - A capa (primeiro quadro) dos Shorts mostra a foto do produto e o preço dentro do anel.
+
+## Atualização 12/12/2026: roteiro de voz e teste A/B
+- Narração em `voice_script.py`: gancho com o nome curto do produto → benefício em 1 frase (por tipo de produto) → "De X por Y reais no/na loja. Você economiza Z reais!" → "O preço pode mudar a qualquer momento." → "Procure o número N na vitrine, no link do perfil!".
+- Loja sempre com a preposição certa (`store_phrase`): "no Mercado Livre", "na Amazon".
+- Teste A/B de voz desde 13/12/2026: metade das ofertas com pt-BR-AntonioNeural (A), metade com pt-BR-FranciscaNeural (B), fixo por oferta. O relatório diário compara as views. `VOICE_AB=off` volta a usar só a voz A.

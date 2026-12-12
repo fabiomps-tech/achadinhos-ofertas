@@ -15,6 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from copywriter import format_brl
+from voice_script import store_phrase, voice_for
 from media_generator import (
     HEIGHT,
     WIDTH,
@@ -147,7 +148,7 @@ class BlackFridayCheckVideo:
             d.line((x - 8, mid, x + bb[2] - bb[0] + 8, mid), fill="#ef4444", width=6)
             y += 80
         _draw_centered_text(d, f"por {format_brl(deal.price)}", y, _load_font(96, bold=True), "#22c55e")
-        _draw_centered_text(d, f"na {deal.source}", y + 125, _load_font(40), "#cbd5e1")
+        _draw_centered_text(d, store_phrase(deal.source), y + 125, _load_font(40), "#cbd5e1")
         return img
 
     def _hook_text(self) -> Image.Image:
@@ -276,7 +277,8 @@ class BlackFridayCheckVideo:
         total = TOTAL
         if with_audio:
             has_voice, _ = self.gen._generate_voiceover_mp3(
-                build_narration(deal, verdict), mp3_path, rate=NARRATION_RATE
+                build_narration(deal, verdict), mp3_path, rate=NARRATION_RATE,
+                voice=voice_for(deal.deal_id, deal.title),
             )
             if has_voice:
                 total = max(TOTAL, self.gen._probe_audio_duration(mp3_path, fallback=TOTAL) + 0.8)
