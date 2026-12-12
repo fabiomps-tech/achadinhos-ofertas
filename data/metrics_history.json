@@ -1,25 +1,32 @@
 [
  {
   "date": "2026-12-12",
-  "collected_at": "2026-12-12T14:12:20.774391+00:00",
+  "collected_at": "2026-12-12T15:50:49.610782+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 5,
-   "total_views": 7674,
-   "video_count": 195,
+   "total_views": 7826,
+   "video_count": 196,
    "videos": [
+    {
+     "id": "ykbQ_UbOleQ",
+     "title": "Travesseiro Ortopédico Cervical Ajustável Viscoelástico GT Com por R$ 99,99 (-66% OFF) #shorts",
+     "published_at": "2026-12-12T15:17:04Z",
+     "views": 2,
+     "likes": 0
+    },
     {
      "id": "sRW-3uO4ACQ",
      "title": "Jogo de Jantar e Chá Oxford Mendi Marfim Cerâmica 20 Peças por R$ 174,70 (-61% OFF) #shorts",
      "published_at": "2026-12-12T12:30:12Z",
-     "views": 3,
+     "views": 21,
      "likes": 0
     },
     {
      "id": "mynPEhWljn8",
      "title": "God of War Ragnarök Edição Standard PlayStation 5 por R$ 155,90 (-61% OFF) #shorts",
      "published_at": "2026-12-12T01:35:14Z",
-     "views": 23,
+     "views": 24,
      "likes": 0
     },
     {
@@ -33,14 +40,14 @@
      "id": "cqlAhEntQIY",
      "title": "Mouse Sem Fio Logitech M170 USB com Pilha Inclusa Preto (Mais  por R$ 49,90 na Amazon #shorts",
      "published_at": "2026-12-12T00:30:16Z",
-     "views": 27,
+     "views": 29,
      "likes": 0
     },
     {
      "id": "GRvsVnF2als",
      "title": "Módulo Closet Cabideiro Compacto Estilo Industrial Florence por R$ 349,80 (-56% OFF) #shorts",
      "published_at": "2026-12-11T20:30:14Z",
-     "views": 48,
+     "views": 46,
      "likes": 0
     },
     {
@@ -54,7 +61,7 @@
      "id": "VCFP0jylpFc",
      "title": "Boneca Bebê Reborn Silicone Realista Pode Dar Banho por R$ 76,93 (-64% OFF) #shorts",
      "published_at": "2026-12-11T12:30:32Z",
-     "views": 37,
+     "views": 40,
      "likes": 0
     },
     {
@@ -159,7 +166,7 @@
      "id": "2yfsgFzEtLM",
      "title": "Caixa de Som Sabala DR-909 Bluetooth 5.4 200W À Prova d'Água por R$ 1.119,00 (-44% OFF) #shorts",
      "published_at": "2026-12-09T16:30:13Z",
-     "views": 57,
+     "views": 58,
      "likes": 0
     },
     {
@@ -350,13 +357,6 @@
      "published_at": "2026-12-04T00:30:05Z",
      "views": 246,
      "likes": 0
-    },
-    {
-     "id": "FiEo7UbNAXc",
-     "title": "Bicicleta Aro 20 Infantil Feminina XGT Mariinha com Cesta por R$ 549,90 (-38% OFF) #shorts",
-     "published_at": "2026-12-03T23:49:21Z",
-     "views": 46,
-     "likes": 0
     }
    ]
   },
@@ -376,23 +376,23 @@
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 50,
-   "visits": 49,
+   "pageviews": 61,
+   "visits": 57,
    "top_pages": [
     [
-     "/ofertas/modulo-closet-cabideiro-compacto-estilo-industrial-florence/",
-     4
-    ],
-    [
-     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
-     3
-    ],
-    [
-     "/ofertas",
-     3
+     "/",
+     14
     ],
     [
      "/ofertas/kit-9-pares-meias-puma-algodao-sapatilha-invisivel-original/",
+     3
+    ],
+    [
+     "/ofertas/modulo-closet-cabideiro-compacto-estilo-industrial-florence/",
+     3
+    ],
+    [
+     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
      3
     ],
     [
@@ -400,7 +400,7 @@
      3
     ],
     [
-     "/ofertas/vara-de-pesca-completa-2-varas-2-molinetes-itens/",
+     "/ofertas",
      3
     ],
     [
@@ -408,29 +408,33 @@
      3
     ],
     [
-     "/ofertas/tenis-asics-revelation-couro-corrida-e-caminhada/",
-     2
-    ],
-    [
-     "/",
-     2
-    ],
-    [
      "/ofertas/tenis-vans-ultrarange-vr3-neo-preto-azul-e-branco/",
+     2
+    ],
+    [
+     "/ofertas/vara-de-pesca-completa-2-varas-2-molinetes-itens/",
+     2
+    ],
+    [
+     "/ofertas/tenis-asics-revelation-couro-corrida-e-caminhada/",
      2
     ]
    ],
    "referrers": [
     [
      "(direto/app)",
-     48
+     51
     ],
     [
-     "go.bsky.app",
-     1
+     "m.facebook.com",
+     5
     ],
     [
      "achadinhos-ofertas-7316.pages.dev",
+     4
+    ],
+    [
+     "go.bsky.app",
      1
     ]
    ]
