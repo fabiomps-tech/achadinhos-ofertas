@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-12",
-  "collected_at": "2026-12-12T13:35:35.795297+00:00",
+  "collected_at": "2026-12-12T14:09:19.458781+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 5,
@@ -54,7 +54,7 @@
      "id": "VCFP0jylpFc",
      "title": "Boneca Bebê Reborn Silicone Realista Pode Dar Banho por R$ 76,93 (-64% OFF) #shorts",
      "published_at": "2026-12-11T12:30:32Z",
-     "views": 37,
+     "views": 38,
      "likes": 0
     },
     {
@@ -159,7 +159,7 @@
      "id": "2yfsgFzEtLM",
      "title": "Caixa de Som Sabala DR-909 Bluetooth 5.4 200W À Prova d'Água por R$ 1.119,00 (-44% OFF) #shorts",
      "published_at": "2026-12-09T16:30:13Z",
-     "views": 57,
+     "views": 58,
      "likes": 0
     },
     {
@@ -370,9 +370,16 @@
   "bluesky": {
    "ok": true,
    "followers": 0,
-   "posts": 289,
+   "posts": 292,
    "likes_last_100": 1,
    "reposts_last_100": 0
+  },
+  "vitrine": {
+   "ok": true,
+   "pageviews": 0,
+   "visits": 0,
+   "top_pages": [],
+   "referrers": []
   }
  }
 ]
