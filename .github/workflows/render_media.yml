@@ -13,6 +13,9 @@ on:
       publish_now:
         description: "Publicar imediatamente no YouTube (true/false)"
         default: "false"
+      extra_test:
+        description: "Extra de teste: libera 1 Short além do limite diário só neste disparo (true/false)"
+        default: "false"
 
 permissions:
   contents: write
@@ -64,14 +67,17 @@ jobs:
           print(f"yt_last3h={recent}")
           # Agendamento reserva (schedule) não roda se o despertador já publicou nas últimas 3 h
           backup_dup = "${{ github.event_name }}" == "schedule" and recent > 0
-          print("skip=" + ("true" if (paused or yt_today >= 6 or backup_dup) else "false"))
+          extra = "${{ github.event.inputs.extra_test }}" == "true"
+          limit_today = 7 if extra else 6
+          print(f"max_today={limit_today}")
+          print("skip=" + ("true" if (paused or yt_today >= limit_today or backup_dup) else "false"))
           PY
       - name: Render and publish Shorts
         if: steps.quota.outputs.skip != 'true'
         env:
           DB_PATH: data/deals.db
           DRY_RUN: "false"
-          MAX_YOUTUBE_PER_DAY: "6"
+          MAX_YOUTUBE_PER_DAY: ${{ steps.quota.outputs.max_today }}
           MAX_INSTAGRAM_PER_DAY: "3"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
