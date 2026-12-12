@@ -1,0 +1,79 @@
+name: Vídeo longo — Presentes de Natal (sem publicar)
+
+on:
+  workflow_dispatch:
+    inputs:
+      quantidade:
+        description: "Quantos presentes (só ofertas com preço das últimas 24 h)"
+        default: "8"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals-db
+  cancel-in-progress: false
+
+jobs:
+  natal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Montar o vídeo (não publica)
+        env:
+          DB_PATH: data/deals.db
+          CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
+          AMAZON_TRACKING_IDS: ${{ secrets.AMAZON_TRACKING_IDS }}
+          ML_AFFILIATE_MATT_TOOL: ${{ secrets.ML_AFFILIATE_MATT_TOOL }}
+          ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
+          SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
+          MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          DRY_RUN: true
+        run: |
+          python -u christmas_video.py ${{ github.event.inputs.quantidade }}
+          rm -rf output/youtube_long/_tmp_natal
+      - name: Guardar na branch media (3 dias)
+        run: |
+          if [ ! -d output ] || [ -z "$(ls -A output 2>/dev/null)" ]; then
+            exit 0
+          fi
+          rm -rf /tmp/out && mkdir -p /tmp/out && cp -r output/. /tmp/out/
+          rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media
+          git init -q && git remote add origin "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -c http.extraheader="$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" fetch -q --depth=1 origin media && git checkout -q -B media FETCH_HEAD || git checkout -q --orphan media
+          mkdir -p output && cp -r /tmp/out/. output/
+          find output -type f -size +90M -delete
+          python3 - <<'PY'
+          import json, datetime, pathlib
+          root = pathlib.Path("output"); idx_p = root / "_index.json"
+          idx = json.loads(idx_p.read_text()) if idx_p.exists() else {}
+          now = datetime.datetime.now(datetime.timezone.utc)
+          src = pathlib.Path("/tmp/out")
+          for f in src.rglob("*"):
+              if f.is_file():
+                  idx[str(f.relative_to(src))] = now.isoformat()
+          cut = (now - datetime.timedelta(days=3)).isoformat()
+          for rel, ts in list(idx.items()):
+              if ts < cut:
+                  (root / rel).unlink(missing_ok=True); idx.pop(rel)
+          for f in root.rglob("*"):
+              if f.is_file() and f.name != "_index.json" and str(f.relative_to(root)) not in idx:
+                  idx[str(f.relative_to(root))] = now.isoformat()
+          idx_p.write_text(json.dumps(idx, indent=1, sort_keys=True))
+          PY
+          git add -A output
+          if ! git diff --cached --quiet; then
+            git commit -qm "media: render $(date -u +%FT%TZ) [skip ci]"
+            git -c http.extraheader="$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" push -q origin HEAD:media
+          fi
