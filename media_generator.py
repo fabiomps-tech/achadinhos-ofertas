@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from config import Settings
 from copywriter import format_brl
+from scraper import achadinho_num
 from scraper import Deal
 from site_builder import slugify
 
@@ -84,12 +85,17 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
             "C:/Windows/Fonts/segoeuib.ttf",
             "C:/Windows/Fonts/arialbd.ttf",
             "C:/Windows/Fonts/calibrib.ttf",
+            # Linux (GitHub Actions instala fonts-dejavu-core)
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
         ]
         if bold
         else [
             "C:/Windows/Fonts/segoeui.ttf",
             "C:/Windows/Fonts/arial.ttf",
             "C:/Windows/Fonts/calibri.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
         ]
     )
     for path in candidates:
@@ -600,6 +606,9 @@ class MediaGenerator:
             hook = f"Caiu o preço hoje! {short_name} por apenas {price_int} reais na {deal.source}!"
         else:
             hook = f"Oferta relâmpago encontrada na {deal.source}: {short_name}!"
+        num = achadinho_num(deal.deal_id)
+        if num:
+            return f"{hook} Procure o número {num} na vitrine, no link do perfil!"
         return f"{hook} O link está na vitrine, no link do perfil!"
 
     def _generate_voiceover_mp3(
@@ -953,7 +962,8 @@ class MediaGenerator:
         cta_ov = Image.new("RGBA", (WIDTH, 240), (0, 0, 0, 0))
         cd = ImageDraw.Draw(cta_ov)
         cd.rounded_rectangle((VIRAL_SIDE_MARGIN, 10, WIDTH - VIRAL_SIDE_MARGIN, 106), radius=30, fill=(249, 115, 22, 245))
-        _draw_centered_text(cd, "LINK NA VITRINE!", 30, cta_big_font, "#ffffff")
+        _num = achadinho_num(deal.deal_id)
+        _draw_centered_text(cd, f"Nº {_num} NA VITRINE!" if _num else "LINK NA VITRINE!", 30, cta_big_font, "#ffffff")
         cd.rounded_rectangle((VIRAL_SIDE_MARGIN, 124, WIDTH - VIRAL_SIDE_MARGIN, 210), radius=26, fill=(15, 23, 42, 225))
         _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 146, cta_sub_font, "#f8fafc")
 

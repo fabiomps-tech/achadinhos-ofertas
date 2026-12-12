@@ -10,6 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from scraper import achadinho_num
+
 BRT = ZoneInfo("America/Sao_Paulo")
 
 from affiliate import AffiliateConverter
@@ -125,6 +127,7 @@ main { max-width:1080px; margin:1.5rem auto 4.5rem; padding:0 1rem; }
 .store { color:var(--muted); font-weight:600; }
 .badge { background:#dc2626; color:#fff; padding:.2rem .55rem; border-radius:999px; font-weight:700; font-size:.78rem; }
 .badge-video { background:#7c3aed; }
+.num { background:#facc15; color:#0f172a; font-weight:800; border-radius:6px; padding:.05rem .35rem; margin-right:.35rem; }
 .badges { display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
 .video-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(34,197,94,.08)); border:1px solid #7c3aed; }
 .video-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#f8fafc; }
@@ -296,6 +299,9 @@ class SiteBuilder:
         order_idx = int(d.get("order_idx") or 0)
 
         badge = f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ""
+        num = achadinho_num(str(d.get("deal_id") or ""))
+        num_html = f'<span class="num">nº {num}</span>' if num else ""
+        search_key = f"{title.lower()} nº {num} n{num} #{num} {num}" if num else title.lower()
         video_badge = '<span class="badge badge-video">🎬 Visto no Vídeo</span>' if d.get("featured_video") else ""
         badges_html = f'<div class="badges">{video_badge}{badge}</div>' if (video_badge or badge) else ""
         old_price_html = (
@@ -312,9 +318,9 @@ class SiteBuilder:
         )
 
         return f"""
-        <article class="card" data-title="{title.lower()}" data-store="{html.escape(source_raw.lower())}" data-discount="{discount}" data-price="{price:.2f}" data-order="{order_idx}">
+        <article class="card" data-title="{search_key}" data-store="{html.escape(source_raw.lower())}" data-discount="{discount}" data-price="{price:.2f}" data-order="{order_idx}">
           <div class="card-top">
-            <span class="store">{source}</span>
+            <span class="store">{num_html}{source}</span>
             {badges_html}
           </div>
           {img_html}
@@ -531,16 +537,6 @@ class SiteBuilder:
   <main>
     <div class="grid">{cards}</div>
   </main>
-  <section class="follow-box">
-    <div class="cat-banner">
-      📲 Quer receber as próximas ofertas? <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a>.
-    </div>
-    <div class="cta-bar">
-      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
-      {self._whatsapp_buttons_html()}
-      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
-    </div>
-  </section>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
@@ -796,7 +792,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     <h1>🔥 Achadinhos e Ofertas Relâmpago</h1>
     <p class="head-note">Links de afiliado (#publi) • Promoção por tempo limitado — o preço pode mudar a qualquer momento • Atualizado {updated_at}</p>
     <div class="search-box">
-      <input id="q" type="search" placeholder="🔎 Digite o produto que você viu no vídeo" oninput="applyFilters()">
+      <input id="q" type="search" placeholder="🔎 Nº do vídeo ou nome do produto" oninput="applyFilters()">
     </div>
   </header>
   <main class="main-top">
@@ -822,6 +818,16 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
       {"".join(cards_html)}
     </div>
   </main>
+  <section class="follow-box">
+    <div class="cat-banner">
+      📲 Quer receber as próximas ofertas? <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a>.
+    </div>
+    <div class="cta-bar">
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
+    </div>
+  </section>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
@@ -845,7 +851,8 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         return Number(a.dataset.order) - Number(b.dataset.order);
       }});
       cards.forEach(c => {{
-        const matchTerm = !term || c.dataset.title.includes(term);
+        const num = term.replace(/^(n[ºo°]?\\s*|#)/, '');
+        const matchTerm = !term || (/^\\d+$/.test(num) ? c.dataset.title.split(' ').includes(num) : c.dataset.title.includes(term));
         const matchStore = currentStore === 'all' || c.dataset.store === currentStore;
         c.style.display = (matchTerm && matchStore) ? 'flex' : 'none';
         grid.appendChild(c);

@@ -16,7 +16,7 @@ from config import Settings
 from copywriter import Copywriter, format_brl
 from database import DealDatabase
 from instagram_client import InstagramClient
-from scraper import Deal, DealHunter
+from scraper import Deal, DealHunter, achadinho_num
 from site_builder import SiteBuilder, slugify
 from telegram_client import TelegramClient
 
@@ -629,6 +629,8 @@ class AffiliateAgent:
         non_real_in_run = 0  # equilibrio: no maximo (limit-1) videos que nao sejam "DESCONTO REAL" por rodada
         for idx, deal in enumerate(deals):
             self.monetize_deal(deal, channel="telegram")
+            _num = achadinho_num(deal.deal_id)
+            num_hint = f" Procure o nº {_num}." if _num else ""
             slug = slugify(deal.title)
             existing_mp4 = gen.shorts_dir / f"{slug}.mp4"
 
@@ -766,7 +768,7 @@ class AffiliateAgent:
                 yt_desc = (
                     f"🔥 {deal.title}\n"
                     f"💰 Por {format_brl(deal.price)}{disc_store_tag}\n\n"
-                    f"🔗 O link com desconto está na VITRINE: toque no link do perfil do canal\n"
+                    f"🔗 O link com desconto está na VITRINE: toque no link do perfil do canal{num_hint}\n"
                     f"🌐 Vitrine: {self.settings.site_url}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
@@ -867,7 +869,7 @@ class AffiliateAgent:
             if used_bf_check and bf_verdict:
                 tiktok_caption = (
                     f"🧐 REAL ou FALSA? {deal.title} por {format_brl(deal.price)} → {bf_verdict.label}!\n"
-                    f"🔗 O link com desconto está na vitrine: link na bio!\n"
+                    f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #publi"
@@ -876,7 +878,7 @@ class AffiliateAgent:
                 tt_disc = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" na {deal.source}"
                 tiktok_caption = (
                     f"🔥 {deal.title} por {format_brl(deal.price)}{tt_disc}!\n"
-                    f"🔗 O link com desconto está na vitrine: link na bio!\n"
+                    f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #tiktokmademebuyit #publi"
@@ -956,7 +958,7 @@ class AffiliateAgent:
                 ig_caption = (
                     f"🧐 REAL ou FALSA? {deal.title} por {format_brl(deal.price)} → {bf_verdict.label}!\n\n"
                     f"📊 Histórico verificado no {bf_history_source}\n"
-                    f"🔗 O link com desconto está na vitrine: link na bio!\n"
+                    f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"
@@ -970,7 +972,7 @@ class AffiliateAgent:
                 )
                 ig_caption = (
                     f"🔥 {deal.title} por {format_brl(deal.price)}{ig_disc}!\n\n"
-                    f"🔗 O link com desconto está na vitrine: link na bio!\n"
+                    f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     "\n"

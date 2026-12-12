@@ -27,3 +27,10 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Narração e texto na tela continuam só com a vitrine (sem t.me).
 - Toda legenda/descrição leva: "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link." Sem data/hora da verificação (decisão do dono).
 - Onde está: `agent.py` (descrições do YouTube, legendas do TikTok e do Instagram).
+
+## Atualização 12/12/2026: número do achadinho
+- Cada oferta da fila tem um número fixo (`achadinho_num`, em scraper.py = posição na fila + 1).
+- Vídeo: a faixa final mostra "Nº {n} NA VITRINE!" + "TOQUE NO LINK DO PERFIL"; a narração termina com "Procure o número {n} na vitrine, no link do perfil!" (continua com "vitrine" e "perfil").
+- Legendas do TikTok/Instagram e descrição do YouTube: "Procure o nº {n}." logo após a chamada da vitrine.
+- Vitrine: selo amarelo "nº {n}" em cada card; a busca aceita "27", "nº 27" ou "#27" e acha só aquele número.
+- A capa (primeiro quadro) dos Shorts mostra a foto do produto e o preço dentro do anel.

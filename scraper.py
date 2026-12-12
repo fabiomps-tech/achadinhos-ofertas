@@ -31,6 +31,12 @@ class Deal:
     added_at: str = ""
 
 
+def achadinho_num(deal_id: str) -> int | None:
+    """Número fixo do achadinho (posição na fila, começando em 1). Usado no vídeo, na legenda e na vitrine."""
+    m = re.match(r"^queue_[0-9a-f]+_(\d+)$", str(deal_id or ""))
+    return int(m.group(1)) + 1 if m else None
+
+
 class DealHunter:
     USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AgenteOfertas/1.0"
 
