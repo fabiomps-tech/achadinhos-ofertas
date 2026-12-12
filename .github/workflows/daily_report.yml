@@ -30,7 +30,7 @@ jobs:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
-          CF_WA_SITE_TAG: ${{ secrets.CF_WA_SITE_TAG }}
+          CF_WA_SITE_TAG: 46342ccb59cd4345af76084d768a1285  # identificador público do site no Web Analytics
         run: python -u daily_report.py
       - name: Salvar histórico de métricas
         if: always()
