@@ -22,4 +22,4 @@ jobs:
           run() { echo "-> $1"; gh workflow run "$1" -R "$REPO" ${2:+-f "$2"}; }
           if [ $((H % 3)) -eq 0 ]; then run update_deals.yml; fi
           if [ "$H" -eq 11 ] || [ "$H" -eq 16 ] || [ "$H" -eq 21 ]; then run render_media.yml "limit=2"; fi
-          if [ "$H" -eq 2 ]; then run daily_report.yml; fi
+          if [ "$H" -eq 10 ]; then run daily_report.yml; fi

@@ -12,6 +12,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import metrics_cloud as mc
+
 BRT_TZ = ZoneInfo("America/Sao_Paulo")
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -93,6 +95,71 @@ def _db_deal_counts(cutoff_utc: datetime) -> tuple[int, int]:
         conn.close()
 
 
+def _store_by_title() -> dict[str, str]:
+    db_path = DATA_DIR / "deals.db"
+    if not db_path.exists():
+        return {}
+    conn = sqlite3.connect(db_path)
+    try:
+        return {t or "": s or "" for t, s in conn.execute("SELECT title, source FROM posted_deals")}
+    except sqlite3.Error:
+        return {}
+    finally:
+        conn.close()
+
+
+def _metrics_section(now_utc: datetime) -> tuple[list[str], list[str]]:
+    """Views e alcance por API oficial/página pública. Devolve (linhas, pontos de atenção)."""
+    hist_path = DATA_DIR / "metrics_history.json"
+    history = mc.load_history(hist_path)
+    snap = mc.build_snapshot(now_utc)
+    prev = mc.previous_snapshot(history, snap["date"])
+    mc.save_history(hist_path, history, snap)
+
+    lines = ["", "### Views e alcance (APIs oficiais, sem navegador)"]
+    attention: list[str] = []
+    yt = snap["youtube"]
+    if yt.get("ok"):
+        p_yt = (prev or {}).get("youtube", {}) if prev else {}
+        d_views = yt["total_views"] - p_yt.get("total_views", yt["total_views"]) if p_yt.get("ok") else None
+        d_subs = yt["subscribers"] - p_yt.get("subscribers", yt["subscribers"]) if p_yt.get("ok") else None
+        fmt = lambda d: "" if d is None else f" ({d:+d} desde {prev['date']})"
+        lines.append(f"- YouTube: {yt['total_views']} views no canal{fmt(d_views)} · {yt['subscribers']} inscritos{fmt(d_subs)} · {yt['video_count']} vídeos")
+        deltas = mc.youtube_deltas(yt, prev)
+        stores = _store_by_title()
+        top = [v for v in deltas if v["gained"] > 0][:8]
+        if top:
+            lines.append("- Shorts que mais ganharam views:")
+            for v in top:
+                tag = "novo" if v["is_new"] else f"+{v['gained']}"
+                lines.append(f"  - {v['title'][:70]} · {v['views']} views ({tag}) · loja: {mc.store_of(v['title'], stores)}")
+        by_store: dict[str, list[int]] = {}
+        for v in deltas:
+            by_store.setdefault(mc.store_of(v["title"], stores), []).append(v["views"])
+        resumo = ", ".join(f"{s}: {len(vs)} vídeos, média {sum(vs) // max(len(vs), 1)} views" for s, vs in sorted(by_store.items()))
+        if resumo:
+            lines.append(f"- Média por loja (últimos {len(deltas)} vídeos): {resumo}")
+    else:
+        lines.append(f"- YouTube: indisponível — {yt.get('error')}")
+        attention.append(f"Métricas do YouTube indisponíveis: {yt.get('error')}")
+    tg = snap["telegram"]
+    lines.append(
+        f"- Telegram (@{tg['channel']}): {tg['subscribers'] if tg['subscribers'] is not None else '?'} inscritos · "
+        f"{tg['views_recent_posts']} views nos {tg['posts_read']} posts mais recentes"
+        if tg.get("ok") else f"- Telegram: indisponível — {tg.get('error')}"
+    )
+    bs = snap["bluesky"]
+    lines.append(
+        f"- Bluesky: {bs['followers']} seguidores · {bs['posts']} posts · {bs['likes_last_100']} curtidas e {bs['reposts_last_100']} reposts nos últimos 100"
+        if bs.get("ok") else f"- Bluesky: indisponível — {bs.get('error')}"
+    )
+    lines += [
+        "- TikTok e Instagram: sem leitura automática (o token do TikTok só tem permissão de upload; Instagram precisa de permissão de insights).",
+        "- Vendas e comissões (Mercado Livre, Amazon, Shopee): os programas não têm API oficial de relatório; conferir nos painéis.",
+    ]
+    return lines, attention
+
+
 def _ensure_label(name: str = "daily-report") -> None:
     requests.post(
         f"{API}/labels",
@@ -168,7 +235,12 @@ def main() -> int:
     if site_status != 200:
         attention.append(f"Vitrine ({SITE_URL}) retornou HTTP {site_status} (esperado 200)")
     if not yt_today:
-        attention.append("Nenhum Short enviado ao YouTube hoje")
+        attention.append("Nenhum Short enviado ao YouTube hoje pela nuvem")
+    if new_deals_24h == 0:
+        attention.append("Nenhuma oferta nova entrou no banco da nuvem em 24 h (a vitrine e os Shorts ficam parados)")
+
+    metric_lines, metric_attention = _metrics_section(now_utc)
+    attention.extend(metric_attention)
 
     if attention:
         title = f"⚠️ Relatório diário {date_brt} — {len(attention)} ponto(s) de atenção"
@@ -192,9 +264,10 @@ def main() -> int:
             f"- Vitrine ({SITE_URL}): HTTP {site_status}",
             f"- Rede pausada: {'SIM ⚠️' if paused_info else 'Nenhuma'}",
             "",
-            "### Pontos de atenção",
         ]
     )
+    lines.extend(metric_lines)
+    lines.extend(["", "### Pontos de atenção"])
     if attention:
         lines.extend(f"- {item}" for item in attention)
     else:

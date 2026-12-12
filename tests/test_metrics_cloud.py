@@ -1,0 +1,73 @@
+from datetime import datetime, timezone
+from unittest import mock
+
+import metrics_cloud as mc
+
+
+class _Resp:
+    def __init__(self, payload=None, text=""):
+        self._payload = payload
+        self.text = text
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self._payload
+
+
+def _fake_get(url, params=None, timeout=None, headers=None):
+    if url.endswith("/channels"):
+        return _Resp({"items": [{"statistics": {"subscriberCount": "5", "viewCount": "7823", "videoCount": "193"},
+                                 "contentDetails": {"relatedPlaylists": {"uploads": "UUx"}}}]})
+    if url.endswith("/playlistItems"):
+        return _Resp({"items": [{"contentDetails": {"videoId": "a"}}, {"contentDetails": {"videoId": "b"}}]})
+    if url.endswith("/videos"):
+        return _Resp({"items": [
+            {"id": "a", "snippet": {"title": "Patinete Atentu", "publishedAt": "2026-12-08"}, "statistics": {"viewCount": "40"}},
+            {"id": "b", "snippet": {"title": "Stanley Copo", "publishedAt": "2026-12-12"}, "statistics": {"viewCount": "12", "likeCount": "1"}},
+        ]})
+    if "t.me/s/" in url:
+        html = ('<span class="counter_value">4</span> <span class="counter_type">subscribers</span>'
+                + '<span class="tgme_widget_message_views">1</span>' * 3
+                + '<span class="tgme_widget_message_views">1.2K</span>')
+        return _Resp(text=html)
+    raise AssertionError(url)
+
+
+def test_youtube_collects_channel_and_videos():
+    with mock.patch.object(mc.requests, "get", side_effect=_fake_get):
+        yt = mc.collect_youtube(api_key=" k \n", channel_id="UC1")
+    assert yt["ok"] and yt["total_views"] == 7823 and yt["subscribers"] == 5
+    assert [v["views"] for v in yt["videos"]] == [40, 12]
+
+
+def test_youtube_without_key_is_reported_not_raised():
+    assert mc.collect_youtube(api_key="", channel_id="UC1")["ok"] is False
+
+
+def test_telegram_parses_public_page():
+    with mock.patch.object(mc.requests, "get", side_effect=_fake_get):
+        tg = mc.collect_telegram("https://t.me/achadinhos_ofertas_br_7316")
+    assert tg["ok"] and tg["subscribers"] == 4 and tg["views_recent_posts"] == 1203 and tg["posts_read"] == 4
+
+
+def test_telegram_private_invite_has_no_public_page():
+    assert mc.collect_telegram("https://t.me/joinchat/AAAA")["ok"] is False
+
+
+def test_deltas_and_history(tmp_path):
+    prev = {"date": "2026-12-11", "youtube": {"ok": True, "videos": [{"id": "a", "views": 30}]}}
+    cur = {"videos": [{"id": "a", "title": "x", "views": 40}, {"id": "b", "title": "y", "views": 12}]}
+    d = mc.youtube_deltas(cur, prev)
+    assert [(v["id"], v["gained"], v["is_new"]) for v in d] == [("b", 12, True), ("a", 10, False)]
+    path = tmp_path / "h.json"
+    h = mc.save_history(path, [prev], {"date": "2026-12-12", "youtube": {"ok": False}})
+    h = mc.save_history(path, h, {"date": "2026-12-12", "youtube": {"ok": True}})
+    assert [x["date"] for x in mc.load_history(path)] == ["2026-12-11", "2026-12-12"]
+    assert mc.previous_snapshot(h, "2026-12-12")["date"] == "2026-12-11"
+
+
+def test_store_lookup():
+    assert mc.store_of("Stanley Copo", {"stanley copo": "Amazon"}) == "Amazon"
+    assert mc.store_of("Outro", {}) == "?"
