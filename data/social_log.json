@@ -283,5 +283,12 @@
       "scheduled_for": "2026-12-13T00:30:00Z",
       "uploaded_at": "2026-12-12T09:32:04+00:00"
     }
+  },
+  "queue_8285c17e5c3f_301": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/ykbQ_UbOleQ",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-12T15:16:46+00:00"
+    }
   }
 }
