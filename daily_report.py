@@ -183,7 +183,7 @@ def _ensure_label(name: str = "daily-report") -> None:
     )
 
 
-def _today_issue_exists(date_brt: str) -> bool:
+def _today_issue(date_brt: str) -> dict | None:
     r = requests.get(
         f"{API}/issues",
         headers=HEADERS,
@@ -191,7 +191,7 @@ def _today_issue_exists(date_brt: str) -> bool:
         timeout=TIMEOUT,
     )
     r.raise_for_status()
-    return any(date_brt in (issue.get("title") or "") for issue in r.json())
+    return next((i for i in r.json() if date_brt in (i.get("title") or "")), None)
 
 
 def _close_old_issues() -> None:
@@ -301,8 +301,17 @@ def main() -> int:
         return 0
 
     _ensure_label("daily-report")
-    if _today_issue_exists(date_brt):
-        print(f"[report] Issue de {date_brt} já existe; não duplicando.")
+    existing = _today_issue(date_brt)
+    if existing:
+        # Rodada extra no mesmo dia: atualiza a issue de hoje em vez de duplicar
+        r = requests.patch(
+            f"{API}/issues/{existing['number']}",
+            headers=HEADERS,
+            json={"title": title, "body": body, "state": "open"},
+            timeout=TIMEOUT,
+        )
+        r.raise_for_status()
+        print(f"[report] Issue de {date_brt} atualizada: {existing['html_url']}")
         return 0
 
     _close_old_issues()
