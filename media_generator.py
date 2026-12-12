@@ -957,6 +957,20 @@ class MediaGenerator:
         cd.rounded_rectangle((VIRAL_SIDE_MARGIN, 124, WIDTH - VIRAL_SIDE_MARGIN, 210), radius=26, fill=(15, 23, 42, 225))
         _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 146, cta_sub_font, "#f8fafc")
 
+        # Capa/gancho do Ato 1: foto do produto num disco branco dentro do anel pulsante
+        # (antes o Ato 1 mostrava só o anel vazio, e esse quadro virava a capa no TikTok/Shorts)
+        hook_disc = None
+        hook_disc_r = 250
+        if product_img:
+            d = hook_disc_r * 2
+            hook_disc = Image.new("RGBA", (d, d), (0, 0, 0, 0))
+            ImageDraw.Draw(hook_disc).ellipse((0, 0, d - 1, d - 1), fill=(255, 255, 255, 255))
+            pi = product_img.copy()
+            pi.thumbnail((int(d * 0.66), int(d * 0.66)), Image.Resampling.LANCZOS)
+            hook_disc.alpha_composite(pi, ((d - pi.width) // 2, (d - pi.height) // 2))
+        hook_price_ov = Image.new("RGBA", (WIDTH, 120), (0, 0, 0, 0))
+        _draw_centered_text(ImageDraw.Draw(hook_price_ov), f"POR {format_brl(deal.price)}", 10, _load_font(84, bold=True), "#ffffff")
+
         cap_cache: dict[tuple[int, int], Image.Image] = {}
         total_frames = max(1, int(total_dur * fps))
         act1_frames = int(act1_dur * fps)
@@ -977,7 +991,13 @@ class MediaGenerator:
                         c_bot = bot_bgr * (0.9 + 0.2 * (1.0 - pulse))
                         col = np.clip(c_top * (1.0 - y_lin) + c_bot * y_lin, 0, 255).astype(np.uint8)
                         frame = np.broadcast_to(col, (HEIGHT, WIDTH, 3)).copy()
-                        cv2.circle(frame, (WIDTH // 2, HEIGHT // 2), int(260 + 180 * pulse), acc_bgr, 12)
+                        ring_r = int(260 + 180 * pulse)
+                        if hook_disc is not None:
+                            ring_r = int(hook_disc_r + 20 + 70 * pulse)
+                            _blend_rgba_roi(frame, hook_disc, WIDTH // 2 - hook_disc_r, HEIGHT // 2 - hook_disc_r)
+                        cv2.circle(frame, (WIDTH // 2, HEIGHT // 2), ring_r, acc_bgr, 12)
+                    if hook_disc is not None and deal.price > 0:
+                        _blend_rgba_roi(frame, hook_price_ov, 0, HEIGHT // 2 + hook_disc_r + 110)
 
                     # Headline de choque com pop-in scale easing (0.65 -> 1.06 -> 1.0)
                     scale = _ease_pop_in(t_sec / 0.45, start_scale=0.65, peak=1.06)
