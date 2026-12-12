@@ -1,0 +1,51 @@
+{
+ "video": "presentes_natal_2026-12-12.mp4",
+ "thumb": "presentes_natal_2026-12-12_thumb.png",
+ "descricao": "presentes_natal_2026-12-12_descricao.txt",
+ "titulo": "7 PRESENTES DE NATAL COM DESCONTO (de R$ 66,20 a R$ 349,00)",
+ "duracao_s": 136,
+ "presentes": [
+  {
+   "num": 291,
+   "titulo": "Maleta Container com 48 Carrinhos + Tapete Pista Infantil",
+   "loja": "Mercado Livre",
+   "preco": 66.2
+  },
+  {
+   "num": 302,
+   "titulo": "Travesseiro Ortopédico Cervical Ajustável Viscoelástico GT Comfort",
+   "loja": "Mercado Livre",
+   "preco": 99.99
+  },
+  {
+   "num": 301,
+   "titulo": "Conjunto 6 Pratos Fundos Oxford Ryo Maresia 22,5cm Porcelana",
+   "loja": "Mercado Livre",
+   "preco": 105.35
+  },
+  {
+   "num": 297,
+   "titulo": "Jogo de Jantar e Chá Oxford Mendi Marfim Cerâmica 20 Peças",
+   "loja": "Mercado Livre",
+   "preco": 174.7
+  },
+  {
+   "num": 295,
+   "titulo": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C",
+   "loja": "Mercado Livre",
+   "preco": 229.08
+  },
+  {
+   "num": 296,
+   "titulo": "Lavadora de Alta Pressão Kärcher Compacta 1500 PSI 1400W",
+   "loja": "Mercado Livre",
+   "preco": 299.0
+  },
+  {
+   "num": 294,
+   "titulo": "Air Fryer Philips Walita Série 1000 NA130/00 6,2L 127V",
+   "loja": "Mercado Livre",
+   "preco": 349.0
+  }
+ ]
+}
