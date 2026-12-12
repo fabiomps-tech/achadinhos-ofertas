@@ -121,6 +121,14 @@ main { max-width:1080px; margin:1.5rem auto 4.5rem; padding:0 1rem; }
 .detail-thumb { width:100%; max-height:300px; object-fit:contain; background:#fff; border-radius:12px; padding:.75rem; margin-bottom:1rem; }
 .store { color:var(--muted); font-weight:600; }
 .badge { background:#dc2626; color:#fff; padding:.2rem .55rem; border-radius:999px; font-weight:700; font-size:.78rem; }
+.badge-video { background:#7c3aed; }
+.badges { display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+.video-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(34,197,94,.08)); border:1px solid #7c3aed; }
+.video-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#f8fafc; }
+.amazon-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(15,23,42,.4)); border:1px solid #f59e0b; }
+.amazon-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#fde68a; }
+.christmas-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(220,38,38,.16),rgba(22,163,74,.14)); border:1px solid #ef4444; }
+.christmas-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#fecaca; }
 .card h2 { font-size:1.05rem; flex:1; }
 .card h2 a { text-decoration:none; }
 .card h2 a:hover { text-decoration:underline; }
@@ -174,6 +182,16 @@ class SiteBuilder:
             f'  <meta name="twitter:title" content="{t_safe}">\n'
             f'  <meta name="twitter:description" content="{d_safe}">\n'
             f'  <meta name="twitter:image" content="{i_safe}">\n'
+        )
+
+    def _amazon_coupons_button_html(self) -> str:
+        conv = self.converter.convert("https://www.amazon.com.br/cupons", channel="site")
+        if not conv.monetized:
+            return ""
+        url = html.escape(conv.affiliate_url)
+        return (
+            f'<a class="tg-btn" style="background:#f59e0b;color:#0f172a" href="{url}" '
+            'target="_blank" rel="nofollow sponsored noopener">🎟️ Cupons Ativos na Amazon</a>'
         )
 
     def _whatsapp_buttons_html(self) -> str:
@@ -238,6 +256,8 @@ class SiteBuilder:
         order_idx = int(d.get("order_idx") or 0)
 
         badge = f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ""
+        video_badge = '<span class="badge badge-video">🎬 Visto no Vídeo</span>' if d.get("featured_video") else ""
+        badges_html = f'<div class="badges">{video_badge}{badge}</div>' if (video_badge or badge) else ""
         old_price_html = (
             f'<span class="old-price">{format_brl(float(orig))}</span>'
             if orig and float(orig) > price > 0
@@ -255,7 +275,7 @@ class SiteBuilder:
         <article class="card" data-title="{title.lower()}" data-store="{html.escape(source_raw.lower())}" data-discount="{discount}" data-price="{price:.2f}" data-order="{order_idx}">
           <div class="card-top">
             <span class="store">{source}</span>
-            {badge}
+            {badges_html}
           </div>
           {img_html}
           <h2><a href="{page_path}">{title}</a></h2>
@@ -322,7 +342,7 @@ class SiteBuilder:
                     "@type": "Offer",
                     "priceCurrency": "BRL",
                     "price": f"{price:.2f}",
-                    "url": deal.get("affiliate_url", canonical),
+                    "url": canonical,
                     "availability": "https://schema.org/InStock",
                     "seller": {"@type": "Organization", "name": deal.get("source", "Parceiro")},
                 },
@@ -596,6 +616,72 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             offer_url = self._write_offer_page(d, enriched, updated_at)
             sitemap_urls.append((offer_url, "daily", "0.9"))
 
+        video_deals = [d for d in enriched if d.get("featured_video")][:6]
+        video_spotlight_html = ""
+        if video_deals:
+            video_cards = "".join(self._render_card(d) for d in video_deals)
+            video_spotlight_html = (
+                '<section class="video-spotlight" aria-label="Ofertas vistas nos vídeos">'
+                '<h2 class="spotlight-title">🎬 Visto nos Vídeos — Clique Direto</h2>'
+                f'<div class="grid">{video_cards}</div>'
+                "</section>"
+            )
+
+        amazon_deals = [d for d in enriched if "amazon" in str(d.get("source") or "").lower()]
+        amazon_deals.sort(
+            key=lambda d: (
+                1 if int(d.get("discount_percent") or 0) > 0 else 0,
+                int(d.get("discount_percent") or 0),
+                1 if "mais vendido" in str(d.get("title") or "").lower() else 0,
+                -int(d.get("order_idx") or 0),
+            ),
+            reverse=True,
+        )
+        amazon_spotlight_html = ""
+        if amazon_deals:
+            amz_cards = "".join(self._render_card(d) for d in amazon_deals[:6])
+            coupons_btn = self._amazon_coupons_button_html()
+            coupons_row = f'<div style="margin-bottom:.9rem">{coupons_btn}</div>' if coupons_btn else ""
+            amazon_spotlight_html = (
+                '<section class="amazon-spotlight" aria-label="Mais vendidos da Amazon">'
+                '<h2 class="spotlight-title">⭐ Mais Vendidos da Amazon (Entrega Prime)</h2>'
+                f"{coupons_row}"
+                f'<div class="grid">{amz_cards}</div>'
+                "</section>"
+            )
+
+        gift_keywords = (
+            "patinete", "boneca", "brinquedo", "carro eletrico", "perfume", "fone",
+            "smartwatch", "relogio", "headset", "caixa de som", "copo termico",
+            "garrafa", "kit ", "escova secadora", "cafeteira", "air fryer", "airfryer",
+            "sanduicheira", "mouse", "controle", "ps5", "jogo",
+        )
+        gift_deals = [
+            d for d in enriched
+            if 40.0 <= float(d.get("price") or 0) <= 350.0
+            and any(
+                kw in unicodedata.normalize("NFKD", str(d.get("title") or "")).encode("ascii", "ignore").decode("ascii").lower()
+                for kw in gift_keywords
+            )
+        ]
+        gift_deals.sort(
+            key=lambda d: (
+                1 if 80.0 <= float(d.get("price") or 0) <= 350.0 else 0,
+                int(d.get("discount_percent") or 0),
+                -int(d.get("order_idx") or 0),
+            ),
+            reverse=True,
+        )
+        christmas_spotlight_html = ""
+        if gift_deals:
+            gift_cards = "".join(self._render_card(d) for d in gift_deals[:6])
+            christmas_spotlight_html = (
+                '<section class="christmas-spotlight" aria-label="Presentes de Natal em Oferta">'
+                '<h2 class="spotlight-title">🎄 Presentes de Natal em Oferta (R$ 40 a R$ 350)</h2>'
+                f'<div class="grid">{gift_cards}</div>'
+                "</section>"
+            )
+
         cards_html = [self._render_card(d) for d in enriched]
         schema_items = [
             {
@@ -609,7 +695,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
                         "@type": "Offer",
                         "priceCurrency": "BRL",
                         "price": f"{float(d.get('price') or 0):.2f}",
-                        "url": d.get("affiliate_url", ""),
+                        "url": f"{self.base_url}{d['page_path']}",
                         "availability": "https://schema.org/InStock",
                     },
                 },
@@ -686,6 +772,9 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     </select>
   </div>
   <main>
+    {video_spotlight_html}
+    {christmas_spotlight_html}
+    {amazon_spotlight_html}
     <div class="grid" id="grid">
       {"".join(cards_html)}
     </div>
@@ -718,6 +807,18 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         grid.appendChild(c);
       }});
     }}
+    (function initFromQuery() {{
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim();
+      const loja = (params.get('loja') || '').toLowerCase().trim();
+      if (q) document.getElementById('q').value = q;
+      if (loja) {{
+        const btn = document.querySelector('[data-store-filter="' + loja + '"]');
+        if (btn) setStoreFilter(loja, btn);
+      }} else if (q) {{
+        applyFilters();
+      }}
+    }})();
   </script>
 </body>
 </html>

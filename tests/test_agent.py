@@ -617,6 +617,57 @@ class TestAffiliateAgent(unittest.TestCase):
         self.assertTrue(Path(pack["description_path"]).exists())
         self.assertIn("CAPÍTULOS DO VÍDEO", str(pack["description"]))
 
+    def test_site_builder_video_spotlight_and_jsonld_canonical(self) -> None:
+        from site_builder import SiteBuilder
+
+        sb = SiteBuilder(self.settings)
+        deals = [
+            {
+                "title": "Echo Dot 5a Geracao",
+                "source": "Amazon",
+                "price": 249.0,
+                "original_price": 429.0,
+                "discount_percent": 42,
+                "url": "https://www.amazon.com.br/dp/B09B8VGCR8",
+                "featured_video": True,
+            },
+            {
+                "title": "Fone JBL Wave",
+                "source": "Mercado Livre",
+                "price": 179.0,
+                "original_price": 299.0,
+                "discount_percent": 40,
+                "url": "https://www.mercadolivre.com.br/fone-jbl/p/MLB999",
+                "featured_video": False,
+            },
+        ]
+        index_path = sb.build(deals)
+        home_html = index_path.read_text(encoding="utf-8")
+        self.assertIn("video-spotlight", home_html)
+        self.assertIn("Visto no Vídeo", home_html)
+        self.assertIn("URLSearchParams", home_html)
+        # JSON-LD deve apontar para a página da vitrine, não para o link de afiliado direto
+        ld_start = home_html.index('application/ld+json">') + len('application/ld+json">')
+        ld_end = home_html.index("</script>", ld_start)
+        ld_json = home_html[ld_start:ld_end]
+        self.assertNotIn("tag=meucanal-20", ld_json)
+        self.assertIn("/ofertas/echo-dot-5a-geracao/", ld_json)
+
+    def test_short_selection_includes_amazon_for_diversity(self) -> None:
+        from datetime import datetime, timezone
+
+        today = datetime.now(timezone.utc).isoformat()
+        agent = AffiliateAgent(self.settings)
+        mock_deals = [
+            Deal("ml1", "Mercado Livre", "Item ML 1", 100.0, 200.0, 50, "https://mercadolivre.com.br/p/MLB1", added_at=today),
+            Deal("ml2", "Mercado Livre", "Item ML 2", 120.0, 220.0, 45, "https://mercadolivre.com.br/p/MLB2", added_at=today),
+            Deal("amz1", "Amazon", "Item Amazon Impulso", 79.90, 129.90, 38, "https://www.amazon.com.br/dp/B09TEST001", added_at=today),
+        ]
+        agent.hunter.load_queue_deals = lambda max_age_hours=24: mock_deals  # type: ignore[method-assign]
+        picked = agent._load_unpublished_short_deals(limit=2, max_age_hours=24)
+        self.assertEqual(len(picked), 2)
+        self.assertTrue(any(d.source == "Amazon" for d in picked))
+
 
 if __name__ == "__main__":
     unittest.main()

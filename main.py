@@ -81,6 +81,22 @@ def build_parser() -> argparse.ArgumentParser:
         help="Exporta as melhores ofertas formatadas para WhatsApp em output/posts_whatsapp.txt.",
     )
     mode.add_argument(
+        "--send-whatsapp-admin",
+        type=int,
+        nargs="?",
+        const=3,
+        metavar="QTD",
+        help="Gera ofertas prontas para WhatsApp e envia no Telegram privado do admin (TELEGRAM_ADMIN_ID).",
+    )
+    mode.add_argument(
+        "--export-whatsapp-new",
+        type=int,
+        nargs="?",
+        const=8,
+        metavar="MAX",
+        help="Exporta apenas ofertas novas da vitrine ainda não enviadas ao WhatsApp (sem repetir).",
+    )
+    mode.add_argument(
         "--send-video",
         nargs="+",
         metavar="ARG",
@@ -322,15 +338,32 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.export_whatsapp is not None:
-        deals = agent.hunter.load_queue_deals() or agent.hunter.demo_deals()
-        deals.sort(key=lambda d: d.discount_percent, reverse=True)
-        blocks = []
-        for d in deals[: max(1, args.export_whatsapp)]:
-            agent.monetize_deal(d, channel="whatsapp")
-            blocks.append(agent.copywriter.build_whatsapp_post(d))
-        out_txt = settings.output_dir / "posts_whatsapp.txt"
-        out_txt.write_text("\n\n==============================\n\n".join(blocks) + "\n", encoding="utf-8")
+        out_txt, blocks, _ = agent.export_whatsapp_pack(limit=max(1, args.export_whatsapp), send_to_admin=False)
         print(f"[OK] {len(blocks)} oferta(s) formatada(s) para WhatsApp em: {out_txt}")
+        return 0
+
+    if args.send_whatsapp_admin is not None:
+        out_txt, blocks, sent = agent.export_whatsapp_pack(
+            limit=max(1, args.send_whatsapp_admin), send_to_admin=True
+        )
+        if sent:
+            print(f"[OK] {len(blocks)} oferta(s) de WhatsApp enviadas ao TELEGRAM_ADMIN_ID e salvas em: {out_txt}")
+        else:
+            print(
+                f"[AVISO] {len(blocks)} oferta(s) salvas em {out_txt}, mas TELEGRAM_ADMIN_ID não está configurado no .env."
+            )
+        return 0
+
+    if args.export_whatsapp_new is not None:
+        out_txt, blocks = agent.export_new_whatsapp_posts(max_items=max(1, args.export_whatsapp_new))
+        if not blocks:
+            print("[OK] Nenhuma oferta nova na vitrine desde a última rodada do WhatsApp.")
+            return 0
+        print(f"[OK] {len(blocks)} nova(s) oferta(s) pronta(s) para WhatsApp em: {out_txt}\n")
+        for idx, blk in enumerate(blocks, start=1):
+            print(f"--- OFERTA {idx} ---")
+            print(blk)
+            print()
         return 0
 
     if args.send_video:

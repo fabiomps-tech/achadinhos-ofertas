@@ -113,7 +113,8 @@ class Copywriter:
             [
                 "",
                 f"🛒 *Pegar oferta:* {link}",
-                "⚡ _Preço sujeito a alteração a qualquer momento._",
+                f"🌐 *Mais ofertas na vitrine:* {self.settings.site_url}",
+                "⏳ _Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link. (#publi · link de afiliado)_",
             ]
         )
         return "\n".join(lines)

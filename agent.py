@@ -540,7 +540,40 @@ class AffiliateAgent:
             d for d in candidates
             if d.deal_id not in published_ids and not self.db.is_video_published(d.deal_id, "youtube")
         ]
-        return filtered[: max(1, limit)]
+        target = max(1, limit)
+        # Garante cota de até 50% de ofertas Amazon BR (priorizando Mais Vendidos / faixa R$ 20–180)
+        if target >= 2:
+            amz_target = target // 2
+            amz_all = [d for d in filtered if "amazon" in (d.source or "").lower()]
+            other_all = [d for d in filtered if "amazon" not in (d.source or "").lower()]
+            amz_all.sort(
+                key=lambda d: (
+                    1 if "mais vendido" in (d.title or "").lower() else 0,
+                    1 if 20.0 <= float(d.price or 0.0) <= 180.0 else 0,
+                    d.discount_percent,
+                    -float(d.price or 0.0),
+                ),
+                reverse=True,
+            )
+            picked_amz = amz_all[:amz_target]
+            picked_other = other_all[: target - len(picked_amz)]
+            # Completa caso uma das lojas tenha menos itens disponíveis
+            selected = []
+            for i in range(max(len(picked_other), len(picked_amz))):
+                if i < len(picked_other):
+                    selected.append(picked_other[i])
+                if i < len(picked_amz):
+                    selected.append(picked_amz[i])
+            if len(selected) < target:
+                used = {d.deal_id for d in selected}
+                for d in filtered:
+                    if d.deal_id not in used:
+                        selected.append(d)
+                        used.add(d.deal_id)
+                        if len(selected) >= target:
+                            break
+            return selected[:target]
+        return filtered[:target]
 
     def _post_tiktok_webhook(self, payload: dict) -> str:
         """Envia POST JSON para webhook externo de integração com TikTok."""
@@ -723,10 +756,16 @@ class AffiliateAgent:
                     "#shorts #publi #linkdeafiliado"
                 )
             else:
-                yt_title = f"{deal.title[:62]} por {format_brl(deal.price)} (-{deal.discount_percent}% OFF)"
+                disc_tag = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" na {deal.source}"
+                disc_store_tag = (
+                    f" (-{deal.discount_percent}% OFF na {deal.source})"
+                    if deal.discount_percent > 0
+                    else f" na {deal.source}"
+                )
+                yt_title = f"{deal.title[:62]} por {format_brl(deal.price)}{disc_tag}"
                 yt_desc = (
                     f"🔥 {deal.title}\n"
-                    f"💰 Por {format_brl(deal.price)} (-{deal.discount_percent}% OFF na {deal.source})\n\n"
+                    f"💰 Por {format_brl(deal.price)}{disc_store_tag}\n\n"
                     f"🔗 O link com desconto está na VITRINE: toque no link do perfil do canal\n"
                     f"🌐 Vitrine: {self.settings.site_url}\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
@@ -834,8 +873,9 @@ class AffiliateAgent:
                     f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #publi"
                 )
             else:
+                tt_disc = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" na {deal.source}"
                 tiktok_caption = (
-                    f"🔥 {deal.title} por {format_brl(deal.price)} (-{deal.discount_percent}% OFF)!\n"
+                    f"🔥 {deal.title} por {format_brl(deal.price)}{tt_disc}!\n"
                     f"🔗 O link com desconto está na vitrine: link na bio!\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
@@ -923,8 +963,13 @@ class AffiliateAgent:
                     f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #reelsbrasil #publi"
                 )
             else:
+                ig_disc = (
+                    f" (-{deal.discount_percent}% OFF na {deal.source})"
+                    if deal.discount_percent > 0
+                    else f" na {deal.source}"
+                )
                 ig_caption = (
-                    f"🔥 {deal.title} por {format_brl(deal.price)} (-{deal.discount_percent}% OFF na {deal.source})!\n\n"
+                    f"🔥 {deal.title} por {format_brl(deal.price)}{ig_disc}!\n\n"
                     f"🔗 O link com desconto está na vitrine: link na bio!\n"
                     f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
@@ -1056,11 +1101,125 @@ class AffiliateAgent:
 
         return results
 
+    def _recent_video_deal_ids(self, limit: int = 6) -> list[str]:
+        """Retorna os deal_ids dos últimos vídeos publicados (mais recentes primeiro)."""
+        log = self._load_social_log()
+        timed: list[tuple[str, str]] = []
+        for did, entry in log.items():
+            if not isinstance(entry, dict):
+                continue
+            latest = ""
+            for plat in ("youtube", "instagram"):
+                info = entry.get(plat)
+                if isinstance(info, dict):
+                    ts = str(info.get("uploaded_at") or "")
+                    if ts > latest:
+                        latest = ts
+            if latest:
+                timed.append((latest, str(did)))
+        timed.sort(reverse=True)
+        return [did for _, did in timed[:limit]]
+
+    def export_whatsapp_pack(self, limit: int = 3, send_to_admin: bool = False) -> tuple[Path, list[str], bool]:
+        """Seleciona ofertas recentes (equilibrando Amazon BR e ML), salva posts_whatsapp.txt e opcionalmente envia ao admin no Telegram."""
+        queue = list(reversed(self.hunter.load_queue_deals())) or self.hunter.demo_deals()
+        target = max(1, limit)
+        amz = [d for d in queue if "amazon" in (d.source or "").lower() and 20 <= float(d.price or 0) <= 250]
+        ml = [d for d in queue if "mercado livre" in (d.source or "").lower() and 20 <= float(d.price or 0) <= 250]
+
+        picked: list[Deal] = []
+        seen: set[str] = set()
+        ai = mi = 0
+        # Alterna Amazon BR e Mercado Livre para gerar cliques nas duas lojas
+        while len(picked) < target and (ai < len(amz) or mi < len(ml)):
+            if ai < len(amz):
+                d = amz[ai]
+                ai += 1
+                if d.deal_id not in seen:
+                    seen.add(d.deal_id)
+                    picked.append(d)
+            if len(picked) >= target:
+                break
+            if mi < len(ml):
+                d = ml[mi]
+                mi += 1
+                if d.deal_id not in seen:
+                    seen.add(d.deal_id)
+                    picked.append(d)
+
+        for d in queue:
+            if len(picked) >= target:
+                break
+            if d.deal_id not in seen:
+                seen.add(d.deal_id)
+                picked.append(d)
+
+        blocks: list[str] = []
+        for d in picked[:target]:
+            self.monetize_deal(d, channel="whatsapp")
+            blocks.append(self.copywriter.build_whatsapp_post(d))
+
+        out_txt = self.settings.output_dir / "posts_whatsapp.txt"
+        out_txt.parent.mkdir(parents=True, exist_ok=True)
+        out_txt.write_text("\n\n==============================\n\n".join(blocks) + "\n", encoding="utf-8")
+
+        sent = False
+        admin_id = (self.settings.telegram_admin_id or "").strip()
+        if send_to_admin and admin_id and self.settings.telegram_bot_token and not self.settings.dry_run:
+            self.telegram.send_message(
+                admin_id,
+                f"📲 <b>{len(blocks)} ofertas prontas para o Canal do WhatsApp</b> (copie e cole cada mensagem abaixo):",
+                parse_mode="HTML",
+            )
+            for msg in blocks:
+                self.telegram.send_message(admin_id, msg, parse_mode="")
+            sent = True
+        return out_txt, blocks, sent
+
+    def export_new_whatsapp_posts(self, max_items: int = 8) -> tuple[Path, list[str]]:
+        """Exporta apenas as ofertas novas da vitrine/fila ainda não enviadas ao WhatsApp (sem repetir)."""
+        state_path = self._data_dir() / "whatsapp_exported.json"
+        first_run = not state_path.exists()
+        seen_ids: set[str] = set()
+        if state_path.exists():
+            try:
+                raw = json.loads(state_path.read_text(encoding="utf-8-sig"))
+                if isinstance(raw, list):
+                    seen_ids = {str(x) for x in raw}
+            except (json.JSONDecodeError, OSError):
+                seen_ids = set()
+
+        queue_newest = list(reversed(self.hunter.load_queue_deals()))
+        new_deals = [d for d in queue_newest if d.deal_id not in seen_ids]
+        selected = new_deals[: max(1, max_items)]
+
+        blocks: list[str] = []
+        for d in selected:
+            self.monetize_deal(d, channel="whatsapp")
+            blocks.append(self.copywriter.build_whatsapp_post(d))
+
+        if first_run:
+            # Na primeira execução, marca a fila antiga como vista para só enviar novidades reais nas próximas rodadas
+            seen_ids.update(d.deal_id for d in queue_newest)
+        else:
+            seen_ids.update(d.deal_id for d in selected)
+
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(sorted(seen_ids), ensure_ascii=False, indent=2), encoding="utf-8")
+
+        out_txt = self.settings.output_dir / "posts_whatsapp.txt"
+        out_txt.parent.mkdir(parents=True, exist_ok=True)
+        if blocks:
+            out_txt.write_text("\n\n==============================\n\n".join(blocks) + "\n", encoding="utf-8")
+        return out_txt, blocks
+
     def rebuild_site_newest_first(self) -> tuple[Path, int]:
         """Reconstrói a vitrine site/ colocando as ofertas mais recentes (final da fila) no topo."""
         queue_deals = list(reversed(self.hunter.load_queue_deals()))
+        recent_video_ids = set(self._recent_video_deal_ids(limit=6))
         deals_payload = [
             {
+                "deal_id": d.deal_id,
                 "title": d.title,
                 "source": d.source,
                 "price": d.price,
@@ -1069,6 +1228,7 @@ class AffiliateAgent:
                 "url": d.url,
                 "affiliate_url": self.converter.convert(d.url, channel="site").affiliate_url,
                 "image_url": d.image_url,
+                "featured_video": d.deal_id in recent_video_ids,
             }
             for d in queue_deals
         ]

@@ -65,13 +65,15 @@ class TelegramClient:
         button_url: str | None = None,
         extra_buttons: list[tuple[str, str]] | None = None,
         second_row_buttons: list[tuple[str, str]] | None = None,
+        parse_mode: str | None = "HTML",
     ) -> dict[str, Any]:
         payload: dict[str, Any] = {
             "chat_id": chat_id,
             "text": text,
-            "parse_mode": "HTML",
             "disable_web_page_preview": False,
         }
+        if parse_mode:
+            payload["parse_mode"] = parse_mode
         keyboard = self._build_keyboard(button_text, button_url, extra_buttons, second_row_buttons)
         if keyboard:
             payload["reply_markup"] = keyboard
