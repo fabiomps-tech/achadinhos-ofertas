@@ -232,6 +232,7 @@ def build_snapshot(now_utc: datetime) -> dict:
         "youtube": collect_youtube(),
         "telegram": collect_telegram(),
         "bluesky": collect_bluesky(),
+        "vitrine": collect_vitrine(now_utc),
     }
 
 
@@ -252,3 +253,53 @@ def tiktok_ready(repo: str, now_utc: datetime, hours: int = 24) -> list[dict]:
             base = f"https://github.com/{repo}/raw/media/output/"
             out.append({"name": rel.split("/", 1)[1], "video": base + rel, "caption": base + rel[:-4] + ".txt"})
     return out
+
+
+# ---------------------------------------------------------------- vitrine (Cloudflare Web Analytics)
+CF_GRAPHQL = "https://api.cloudflare.com/client/v4/graphql"
+_CF_QUERY = """
+query ($account: String!, $tag: String!, $since: Time!, $until: Time!) {
+  viewer { accounts(filter: {accountTag: $account}) {
+    total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {siteTag: $tag, datetime_geq: $since, datetime_lt: $until}) {
+      count sum { visits }
+    }
+    pages: rumPageloadEventsAdaptiveGroups(limit: 10, orderBy: [count_DESC], filter: {siteTag: $tag, datetime_geq: $since, datetime_lt: $until}) {
+      count dimensions { requestPath }
+    }
+    refs: rumPageloadEventsAdaptiveGroups(limit: 6, orderBy: [count_DESC], filter: {siteTag: $tag, datetime_geq: $since, datetime_lt: $until}) {
+      count dimensions { refererHost }
+    }
+  } }
+}"""
+
+
+def collect_vitrine(now_utc: datetime, token: str | None = None, account: str | None = None, site_tag: str | None = None) -> dict:
+    """Visitas e páginas mais vistas da vitrine nas últimas 24 h (Cloudflare Web Analytics, API oficial)."""
+    token = (token if token is not None else (_env("CF_ANALYTICS_TOKEN") or _env("CLOUDFLARE_API_TOKEN"))).strip()
+    account = (account if account is not None else _env("CLOUDFLARE_ACCOUNT_ID")).strip()
+    site_tag = (site_tag if site_tag is not None else _env("CF_WA_SITE_TAG")).strip()
+    if not (token and account and site_tag):
+        return {"ok": False, "error": "falta ligar o Web Analytics e salvar CF_WA_SITE_TAG nos Secrets"}
+    variables = {
+        "account": account, "tag": site_tag,
+        "since": (now_utc - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "until": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    try:
+        r = requests.post(CF_GRAPHQL, json={"query": _CF_QUERY, "variables": variables},
+                          headers={"Authorization": f"Bearer {token}"}, timeout=TIMEOUT)
+        r.raise_for_status()
+        data = r.json()
+        if data.get("errors"):
+            return {"ok": False, "error": "Cloudflare recusou a consulta (o token precisa de 'Account Analytics: Read')"}
+        acc = data["data"]["viewer"]["accounts"][0]
+        tot = (acc.get("total") or [{}])[0]
+        return {
+            "ok": True,
+            "pageviews": int(tot.get("count", 0) or 0),
+            "visits": int((tot.get("sum") or {}).get("visits", 0) or 0),
+            "top_pages": [(p["dimensions"]["requestPath"], p["count"]) for p in acc.get("pages", [])],
+            "referrers": [(p["dimensions"]["refererHost"] or "(direto/app)", p["count"]) for p in acc.get("refs", [])],
+        }
+    except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
+        return {"ok": False, "error": f"falha no Cloudflare Analytics: {type(exc).__name__}"}

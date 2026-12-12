@@ -28,6 +28,9 @@ jobs:
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
           CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_WA_SITE_TAG: ${{ secrets.CF_WA_SITE_TAG }}
         run: python -u daily_report.py
       - name: Salvar histórico de métricas
         if: always()

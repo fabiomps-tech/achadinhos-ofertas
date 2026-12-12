@@ -86,3 +86,19 @@ def test_tiktok_ready_filters_last_24h():
     with mock.patch.object(mc.requests, "get", return_value=resp):
         r = mc.tiktok_ready("o/r", now)
     assert [v["name"] for v in r] == ["a.mp4"] and r[0]["caption"].endswith("a.txt")
+
+
+def test_vitrine_parses_cloudflare_graphql():
+    payload = {"data": {"viewer": {"accounts": [{
+        "total": [{"count": 120, "sum": {"visits": 45}}],
+        "pages": [{"count": 60, "dimensions": {"requestPath": "/"}}, {"count": 9, "dimensions": {"requestPath": "/oferta/stanley/"}}],
+        "refs": [{"count": 30, "dimensions": {"refererHost": ""}}, {"count": 8, "dimensions": {"refererHost": "www.tiktok.com"}}],
+    }]}}}
+    with mock.patch.object(mc.requests, "post", return_value=_Resp(payload)):
+        v = mc.collect_vitrine(datetime(2026, 12, 12, tzinfo=timezone.utc), token="t", account="a", site_tag="s")
+    assert v["ok"] and v["visits"] == 45 and v["pageviews"] == 120
+    assert v["referrers"][0] == ("(direto/app)", 30)
+
+
+def test_vitrine_without_setup_is_reported():
+    assert mc.collect_vitrine(datetime(2026, 12, 12, tzinfo=timezone.utc), token="t", account="a", site_tag="")["ok"] is False

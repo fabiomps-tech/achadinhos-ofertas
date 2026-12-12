@@ -118,6 +118,15 @@ def _metrics_section(now_utc: datetime) -> tuple[list[str], list[str]]:
 
     lines = ["", "### Views e alcance (APIs oficiais, sem navegador)"]
     attention: list[str] = []
+    vt = snap.get("vitrine", {})
+    if vt.get("ok"):
+        lines.append(f"- Vitrine: {vt['visits']} visitas e {vt['pageviews']} páginas vistas nas últimas 24 h")
+        if vt["top_pages"]:
+            lines.append("  - Páginas mais vistas: " + "; ".join(f"{p} ({n})" for p, n in vt["top_pages"][:6]))
+        if vt["referrers"]:
+            lines.append("  - De onde vieram: " + "; ".join(f"{h} ({n})" for h, n in vt["referrers"]))
+    else:
+        lines.append(f"- Vitrine: contador indisponível — {vt.get('error')}")
     yt = snap["youtube"]
     if yt.get("ok"):
         p_yt = (prev or {}).get("youtube", {}) if prev else {}
