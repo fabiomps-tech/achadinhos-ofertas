@@ -1,7 +1,7 @@
 [
  {
   "date": "2026-12-12",
-  "collected_at": "2026-12-12T14:09:19.458781+00:00",
+  "collected_at": "2026-12-12T14:12:20.774391+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 5,
@@ -54,7 +54,7 @@
      "id": "VCFP0jylpFc",
      "title": "Boneca Bebê Reborn Silicone Realista Pode Dar Banho por R$ 76,93 (-64% OFF) #shorts",
      "published_at": "2026-12-11T12:30:32Z",
-     "views": 38,
+     "views": 37,
      "likes": 0
     },
     {
@@ -159,7 +159,7 @@
      "id": "2yfsgFzEtLM",
      "title": "Caixa de Som Sabala DR-909 Bluetooth 5.4 200W À Prova d'Água por R$ 1.119,00 (-44% OFF) #shorts",
      "published_at": "2026-12-09T16:30:13Z",
-     "views": 58,
+     "views": 57,
      "likes": 0
     },
     {
@@ -376,10 +376,64 @@
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 0,
-   "visits": 0,
-   "top_pages": [],
-   "referrers": []
+   "pageviews": 50,
+   "visits": 49,
+   "top_pages": [
+    [
+     "/ofertas/modulo-closet-cabideiro-compacto-estilo-industrial-florence/",
+     4
+    ],
+    [
+     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
+     3
+    ],
+    [
+     "/ofertas",
+     3
+    ],
+    [
+     "/ofertas/kit-9-pares-meias-puma-algodao-sapatilha-invisivel-original/",
+     3
+    ],
+    [
+     "/ofertas/cafeteira-espresso-luna-preta-tres-3-coracoes/",
+     3
+    ],
+    [
+     "/ofertas/vara-de-pesca-completa-2-varas-2-molinetes-itens/",
+     3
+    ],
+    [
+     "/ofertas/parafusadeira-e-furadeira-12v-bivolt-com-2-baterias-de-litio/",
+     3
+    ],
+    [
+     "/ofertas/tenis-asics-revelation-couro-corrida-e-caminhada/",
+     2
+    ],
+    [
+     "/",
+     2
+    ],
+    [
+     "/ofertas/tenis-vans-ultrarange-vr3-neo-preto-azul-e-branco/",
+     2
+    ]
+   ],
+   "referrers": [
+    [
+     "(direto/app)",
+     48
+    ],
+    [
+     "go.bsky.app",
+     1
+    ],
+    [
+     "achadinhos-ofertas-7316.pages.dev",
+     1
+    ]
+   ]
   }
  }
 ]
