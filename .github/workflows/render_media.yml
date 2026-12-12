@@ -50,8 +50,21 @@ jobs:
               and isinstance(v.get("youtube"), dict)
               and str(v["youtube"].get("uploaded_at") or "").startswith(today)
           )
+          now = datetime.datetime.now(datetime.timezone.utc)
+          recent = 0
+          for v in log.values():
+              yt = v.get("youtube") if isinstance(v, dict) else None
+              ts = str((yt or {}).get("uploaded_at") or "") if isinstance(yt, dict) else ""
+              try:
+                  if ts and now - datetime.datetime.fromisoformat(ts) < datetime.timedelta(hours=3):
+                      recent += 1
+              except ValueError:
+                  pass
           print(f"yt_today={yt_today}")
-          print("skip=" + ("true" if (paused or yt_today >= 6) else "false"))
+          print(f"yt_last3h={recent}")
+          # Agendamento reserva (schedule) não roda se o despertador já publicou nas últimas 3 h
+          backup_dup = "${{ github.event_name }}" == "schedule" and recent > 0
+          print("skip=" + ("true" if (paused or yt_today >= 6 or backup_dup) else "false"))
           PY
       - name: Render and publish Shorts
         if: steps.quota.outputs.skip != 'true'
