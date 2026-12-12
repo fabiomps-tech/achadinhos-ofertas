@@ -206,11 +206,22 @@ def youtube_deltas(current: dict, previous: dict | None) -> list[dict]:
     return sorted(out, key=lambda x: x["gained"], reverse=True)
 
 
+def _norm(text: str) -> str:
+    t = re.split(r"\s+por\s+R\$|\s+\|\s+|\s+-\d+%", text or "", maxsplit=1)[0]
+    return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+
+
 def store_of(title: str, store_by_title: dict[str, str]) -> str:
-    key = title.strip().lower()[:40]
+    """Loja do Short pelo título (o título do YouTube traz o produto + " por R$ ...")."""
+    key = _norm(title)
+    if not key:
+        return "?"
     for t, s in store_by_title.items():
-        if t.strip().lower()[:40] == key:
+        n = _norm(t)
+        if n and (key.startswith(n[:35]) or n.startswith(key[:35])):
             return s
+    if "amazon" in key:
+        return "Amazon"
     return "?"
 
 

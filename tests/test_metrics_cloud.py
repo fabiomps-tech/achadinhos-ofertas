@@ -71,3 +71,8 @@ def test_deltas_and_history(tmp_path):
 def test_store_lookup():
     assert mc.store_of("Stanley Copo", {"stanley copo": "Amazon"}) == "Amazon"
     assert mc.store_of("Outro", {}) == "?"
+
+
+def test_store_lookup_with_youtube_suffix():
+    db = {"Barra Fixa de Parede Pull-up Completa Uso Interno e Externo": "Mercado Livre"}
+    assert mc.store_of("Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Pr por R$ 89,90", db) == "Mercado Livre"
