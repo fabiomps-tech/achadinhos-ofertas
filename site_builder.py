@@ -8,6 +8,9 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BRT = ZoneInfo("America/Sao_Paulo")
 
 from affiliate import AffiliateConverter
 from config import Settings
@@ -510,7 +513,7 @@ class SiteBuilder:
     def write_legal_pages(self) -> list[str]:
         """Gera /termos/ e /privacidade/ (exigidas pelo TikTok for Developers). Retorna as URLs."""
         invite = html.escape(self.settings.channel_invite_link)
-        updated = datetime.now().strftime("%d/%m/%Y")
+        updated = datetime.now(BRT).strftime("%d/%m/%Y")
         pages = {
             "termos": (
                 "Termos de Uso",
@@ -593,7 +596,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     def build(self, deals: list[dict]) -> Path:
         self.site_dir.mkdir(parents=True, exist_ok=True)
         invite = html.escape(self.settings.channel_invite_link)
-        updated_at = datetime.now().strftime("%d/%m/%Y às %H:%M")
+        updated_at = datetime.now(BRT).strftime("%d/%m/%Y às %H:%M")
         iso_today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
         enriched = self._enrich_deals(deals)

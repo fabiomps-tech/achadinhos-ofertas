@@ -233,3 +233,22 @@ def build_snapshot(now_utc: datetime) -> dict:
         "telegram": collect_telegram(),
         "bluesky": collect_bluesky(),
     }
+
+
+# ---------------------------------------------------------------- vídeos prontos para o TikTok
+def tiktok_ready(repo: str, now_utc: datetime, hours: int = 24) -> list[dict]:
+    """Vídeos de output/tiktok_prontos na branch media gerados nas últimas `hours` horas."""
+    try:
+        r = requests.get(f"https://raw.githubusercontent.com/{repo}/media/output/_index.json", timeout=TIMEOUT)
+        if r.status_code != 200:
+            return []
+        idx = r.json()
+    except (requests.RequestException, ValueError):
+        return []
+    cut = (now_utc - timedelta(hours=hours)).isoformat()
+    out = []
+    for rel, ts in sorted(idx.items(), key=lambda kv: kv[1], reverse=True):
+        if rel.startswith("tiktok_prontos/") and rel.endswith(".mp4") and ts >= cut:
+            base = f"https://github.com/{repo}/raw/media/output/"
+            out.append({"name": rel.split("/", 1)[1], "video": base + rel, "caption": base + rel[:-4] + ".txt"})
+    return out

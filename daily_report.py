@@ -153,6 +153,11 @@ def _metrics_section(now_utc: datetime) -> tuple[list[str], list[str]]:
         f"- Bluesky: {bs['followers']} seguidores · {bs['posts']} posts · {bs['likes_last_100']} curtidas e {bs['reposts_last_100']} reposts nos últimos 100"
         if bs.get("ok") else f"- Bluesky: indisponível — {bs.get('error')}"
     )
+    ready = mc.tiktok_ready(REPO, now_utc)
+    if ready:
+        lines.append(f"- Prontos para postar no TikTok (últimas 24 h, baixe no celular e use a legenda do .txt): {len(ready)}")
+        for v in ready[:8]:
+            lines.append(f"  - [{v['name']}]({v['video']}) · [legenda]({v['caption']})")
     lines += [
         "- TikTok e Instagram: sem leitura automática (o token do TikTok só tem permissão de upload; Instagram precisa de permissão de insights).",
         "- Vendas e comissões (Mercado Livre, Amazon, Shopee): os programas não têm API oficial de relatório; conferir nos painéis.",

@@ -101,19 +101,40 @@ jobs:
             git commit -qm "chore: social publish log [skip ci]"
             git pull -q --rebase --autostash origin main && git push -q origin HEAD:main
           fi
-      - name: Push rendered media to orphan media branch
+      - name: Push rendered media to media branch (mantém 3 dias)
         if: steps.quota.outputs.skip != 'true'
         run: |
           if [ ! -d output ] || [ -z "$(ls -A output 2>/dev/null)" ]; then
             exit 0
           fi
-          mkdir -p /tmp/out && cp -r output/. /tmp/out/
-          git checkout -q --orphan media-tmp
-          git rm -rq --cached . && git clean -fdq -e output
-          rm -rf output && mkdir output && cp -r /tmp/out/. output/
+          rm -rf /tmp/out && mkdir -p /tmp/out && cp -r output/. /tmp/out/
+          rm -rf /tmp/media && mkdir -p /tmp/media && cd /tmp/media
+          git init -q && git remote add origin "$(git -C "$GITHUB_WORKSPACE" remote get-url origin)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -c http.extraheader="$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" fetch -q --depth=1 origin media && git checkout -q -B media FETCH_HEAD || git checkout -q --orphan media
+          mkdir -p output && cp -r /tmp/out/. output/
           find output -type f -size +90M -delete
-          git add -f output
+          python3 - <<'PY'
+          import json, datetime, pathlib
+          root = pathlib.Path("output"); idx_p = root / "_index.json"
+          idx = json.loads(idx_p.read_text()) if idx_p.exists() else {}
+          now = datetime.datetime.now(datetime.timezone.utc)
+          src = pathlib.Path("/tmp/out")
+          for f in src.rglob("*"):
+              if f.is_file():
+                  idx[str(f.relative_to(src))] = now.isoformat()
+          cut = (now - datetime.timedelta(days=3)).isoformat()
+          for rel, ts in list(idx.items()):
+              if ts < cut:
+                  (root / rel).unlink(missing_ok=True); idx.pop(rel)
+          for f in root.rglob("*"):
+              if f.is_file() and f.name != "_index.json" and str(f.relative_to(root)) not in idx:
+                  idx[str(f.relative_to(root))] = now.isoformat()
+          idx_p.write_text(json.dumps(idx, indent=1, sort_keys=True))
+          PY
+          git add -A output
           if ! git diff --cached --quiet; then
             git commit -qm "media: render $(date -u +%FT%TZ) [skip ci]"
-            git push -qf origin media-tmp:media
+            git -c http.extraheader="$(git -C "$GITHUB_WORKSPACE" config --get http.https://github.com/.extraheader)" push -q origin HEAD:media
           fi

@@ -76,3 +76,13 @@ def test_store_lookup():
 def test_store_lookup_with_youtube_suffix():
     db = {"Barra Fixa de Parede Pull-up Completa Uso Interno e Externo": "Mercado Livre"}
     assert mc.store_of("Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Pr por R$ 89,90", db) == "Mercado Livre"
+
+
+def test_tiktok_ready_filters_last_24h():
+    now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+    idx = {"tiktok_prontos/a.mp4": "2026-12-12T09:00:00+00:00", "tiktok_prontos/a.txt": "2026-12-12T09:00:00+00:00",
+           "tiktok_prontos/old.mp4": "2026-12-10T09:00:00+00:00", "shorts/x.mp4": "2026-12-12T09:00:00+00:00"}
+    resp = _Resp(idx); resp.status_code = 200
+    with mock.patch.object(mc.requests, "get", return_value=resp):
+        r = mc.tiktok_ready("o/r", now)
+    assert [v["name"] for v in r] == ["a.mp4"] and r[0]["caption"].endswith("a.txt")
