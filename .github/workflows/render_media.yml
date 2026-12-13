@@ -106,7 +106,11 @@ jobs:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
         run: |
+          python tiktok_token_vault.py abrir
+          trap 'python tiktok_token_vault.py fechar' EXIT
           LIMIT="${{ github.event.inputs.limit || '2' }}"
           EXTRA=""
           if [ "${{ github.event.inputs.publish_now }}" = "true" ]; then
@@ -118,7 +122,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/deals.db data/published.json data/social_log.json data/youtube_paused.json; do
+          for f in data/deals.db data/published.json data/social_log.json data/youtube_paused.json data/tiktok_token.enc; do
             if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
               git add -f -- "$f"
             fi
