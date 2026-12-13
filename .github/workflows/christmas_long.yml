@@ -24,7 +24,14 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Instalar ffmpeg (tenta até 3 vezes)
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core && break
+            echo "Instalação falhou (tentativa $i de 3), tentando de novo em 20s"
+            sleep 20
+          done
+          ffmpeg -version | head -1
       - run: pip install -r requirements.txt
       - name: Montar o vídeo (não publica)
         env:
