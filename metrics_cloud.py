@@ -290,8 +290,8 @@ CF_GRAPHQL = "https://api.cloudflare.com/client/v4/graphql"
 _CF_QUERY = """
 query ($account: String!, $tag: String!, $since: Time!, $until: Time!) {
   viewer { accounts(filter: {accountTag: $account}) {
-    total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: {siteTag: $tag, datetime_geq: $since, datetime_lt: $until}) {
-      count sum { visits }
+    total: rumPageloadEventsAdaptiveGroups(limit: 100, filter: {siteTag: $tag, bot: 0, datetime_geq: $since, datetime_lt: $until}) {
+      count sum { visits } dimensions { datetimeHour }
     }
     pages: rumPageloadEventsAdaptiveGroups(limit: 10, orderBy: [count_DESC], filter: {siteTag: $tag, datetime_geq: $since, datetime_lt: $until}) {
       count dimensions { requestPath }
@@ -323,11 +323,11 @@ def collect_vitrine(now_utc: datetime, token: str | None = None, account: str | 
         if data.get("errors"):
             return {"ok": False, "error": "Cloudflare recusou a consulta (o token precisa de 'Account Analytics: Read')"}
         acc = data["data"]["viewer"]["accounts"][0]
-        tot = (acc.get("total") or [{}])[0]
+        hours = acc.get("total") or []
         return {
             "ok": True,
-            "pageviews": int(tot.get("count", 0) or 0),
-            "visits": int((tot.get("sum") or {}).get("visits", 0) or 0),
+            "pageviews": sum(int(h.get("count", 0) or 0) for h in hours),
+            "visits": sum(int((h.get("sum") or {}).get("visits", 0) or 0) for h in hours),
             "top_pages": [(p["dimensions"]["requestPath"], p["count"]) for p in acc.get("pages", [])],
             "referrers": [(p["dimensions"]["refererHost"] or "(direto/app)", p["count"]) for p in acc.get("refs", [])],
         }
