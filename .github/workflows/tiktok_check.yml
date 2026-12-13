@@ -1,0 +1,21 @@
+name: Conferir autorização do TikTok (sem publicar)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q cryptography
+      - name: Abrir o cofre (não renova nem publica)
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+        run: |
+          python tiktok_token_vault.py abrir
+          python -c "import json,time;t=json.load(open('data/tiktok_token.json'));a=json.load(open('data/tiktok_app.json'));print('token ok, refresh vale ate', time.strftime('%Y-%m-%d', time.gmtime(t['refresh_expires_at'])), '| chaves do app:', bool(a.get('client_key')) and bool(a.get('client_secret')))"
+          rm -f data/tiktok_token.json data/tiktok_app.json

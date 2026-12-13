@@ -72,10 +72,17 @@ class AffiliateAgent:
         """Cliente da API oficial do TikTok, se houver chaves no .env e token autorizado."""
         from tiktok_client import TikTokUploader
 
+        key, secret = self.settings.tiktok_client_key, self.settings.tiktok_client_secret
+        app_file = self.settings.db_path.parent / "tiktok_app.json"
+        if not (key and secret) and app_file.exists():  # nuvem: chaves vêm do cofre criptografado
+            import json as _json
+
+            app = _json.loads(app_file.read_text(encoding="utf-8"))
+            key, secret = app.get("client_key", ""), app.get("client_secret", "")
         up = TikTokUploader(
             self.settings.db_path.parent,
-            self.settings.tiktok_client_key,
-            self.settings.tiktok_client_secret,
+            key,
+            secret,
             redirect_port=self.settings.tiktok_redirect_port,
         )
         return up if up.is_configured() and up.has_token() else None
