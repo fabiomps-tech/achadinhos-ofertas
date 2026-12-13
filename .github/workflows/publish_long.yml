@@ -1,0 +1,52 @@
+name: Publicar vídeo longo (YouTube)
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefixo:
+        description: "Prefixo dos arquivos em output/youtube_long na branch media (ex.: presentes_natal_2026-12-12)"
+        required: true
+      titulo:
+        description: "Título (vazio = usa o do .json)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deals-db
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Baixar os arquivos da branch media
+        run: |
+          git fetch --depth 1 origin media
+          mkdir -p /tmp/longo
+          for f in $(git ls-tree -r --name-only FETCH_HEAD output/youtube_long | grep "/${{ github.event.inputs.prefixo }}"); do
+            git show "FETCH_HEAD:$f" > "/tmp/longo/$(basename "$f")"
+          done
+          ls -la /tmp/longo
+      - name: Publicar
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+        run: python -u publish_long.py /tmp/longo "${{ github.event.inputs.prefixo }}" "${{ github.event.inputs.titulo }}"
+      - name: Guardar o registro
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/long_videos_log.json
+          git commit -m "chore: registro de vídeo longo [skip ci]" || exit 0
+          git pull --rebase origin main && git push origin HEAD:main
