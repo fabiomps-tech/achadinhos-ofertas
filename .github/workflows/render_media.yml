@@ -79,6 +79,56 @@ jobs:
           print(f"max_today={limit_today}")
           print("skip=" + ("true" if (paused or yt_today >= limit_today or backup_dup) else "false"))
           PY
+      # Garante que toda oferta que vai virar Short já esteja na vitrine (o "nº N" do vídeo
+      # precisa existir lá). Se a fila tiver ofertas recentes que ainda não passaram pelo
+      # update_deals, roda o mesmo ciclo dele aqui antes de gerar os vídeos.
+      - name: Check queue offers missing from vitrine
+        id: pending
+        if: steps.quota.outputs.skip != 'true'
+        env:
+          DB_PATH: data/deals.db
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import sqlite3
+          from pathlib import Path
+          from config import Settings
+          from scraper import DealHunter
+          settings = Settings(db_path=Path("data/deals.db"), dry_run=False)
+          queue_ids = {d.deal_id for d in DealHunter(settings).load_queue_deals(max_age_hours=72)}
+          try:
+              posted = {r[0] for r in sqlite3.connect("data/deals.db").execute("SELECT deal_id FROM posted_deals")}
+          except Exception:
+              posted = set()
+          print(f"missing={len(queue_ids - posted)}")
+          PY
+      - name: Update vitrine before Shorts (same cycle as update_deals)
+        if: steps.quota.outputs.skip != 'true' && steps.pending.outputs.missing != '0'
+        env:
+          DB_PATH: data/deals.db
+          DRY_RUN: "false"
+          RSS_FEEDS: ${{ vars.RSS_FEEDS }}
+          ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
+          AMAZON_TRACKING_IDS: ${{ secrets.AMAZON_TRACKING_IDS }}
+          ML_AFFILIATE_MATT_TOOL: ${{ secrets.ML_AFFILIATE_MATT_TOOL }}
+          ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
+          SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
+          MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
+        run: |
+          echo "Ofertas da fila fora da vitrine: ${{ steps.pending.outputs.missing }}"
+          python -u main.py --once
+          python -u cf_pages_upload.py
       - name: Render and publish Shorts
         if: steps.quota.outputs.skip != 'true'
         env:

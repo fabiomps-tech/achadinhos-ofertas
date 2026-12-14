@@ -39,3 +39,21 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Narração em `voice_script.py`: gancho com o nome curto do produto → benefício em 1 frase (por tipo de produto) → "De X por Y reais no/na loja!" (a economia aparece na tela) → "O preço pode mudar a qualquer momento." → "Procure o N na vitrine, no link do perfil!". Alvo: Short de até ~15 s.
 - Loja sempre com a preposição certa (`store_phrase`): "no Mercado Livre", "na Amazon".
 - Teste A/B de voz desde 13/12/2026: metade das ofertas com pt-BR-AntonioNeural (A), metade com pt-BR-FranciscaNeural (B), fixo por oferta. O relatório diário compara as views. `VOICE_AB=off` volta a usar só a voz A.
+
+## Atualização 14/12/2026: Magalu e redundância da fila
+
+### Fila de ofertas (`data/ofertas_fila.json`)
+- Quem abastece são duas tarefas agendadas no Claude, que rodam no PC do Fabio (Chrome dele) e fazem push direto na `main`:
+  - **Principal** "Achadinhos — abastecer fila de ofertas (sem Antigravity)": 6h07, 10h07, 14h07 e 18h07 (BRT), +4 ofertas por rodada.
+  - **Reserva** "Achadinhos — fila reserva": 8h37, 12h37, 16h37 e 20h37. Clona o repositório e olha o `added_at` mais recente da fila: com menos de 8 h, encerra em silêncio; com 8 h ou mais, faz o mesmo garimpo da principal e avisa o Fabio por push. Antes de gravar, confere de novo para não duplicar caso a principal tenha se recuperado.
+- Regras da fila: só acrescentar no FINAL (o `deal_id` e o nº do achadinho dependem da posição), preço lido na página na hora, desconto ≥ 35%, sem repetir produto, `added_at` com fuso (`-03:00`).
+
+### Magalu (Parceiro Magalu)
+- O Fabio é Parceiro Magalu. O `affiliate.py` converte sozinho links do `magazineluiza.com.br` em links da loja dele (segredo `MAGALU_STORE_SLUG`). Na fila, `source` = `"Magazine Luiza"` e a URL limpa termina em `/p/<código>/...`.
+- **Teste Magalu de 14/12 a 21/12/2026 (inclusive):** cada rodada recebe 2 ofertas do Mercado Livre + 2 do Magalu (a Amazon BR quase não gerava cliques e está bloqueada no Chrome). Depois de 21/12: volta a 2 ML + 2 Amazon (ou 4 ML se a Amazon seguir bloqueada) e comparar cliques/vendas no painel do Parceiro Magalu com o do ML.
+- Atenção: a seleção de Shorts (`_select_unpublished_short_deals`) ainda reserva até metade dos vídeos para a Amazon quando houver ofertas dela; sem Amazon na fila, isso não tem efeito.
+
+### Redundância no código
+- **Shorts com reserva de 72 h** (`agent.py`, `_load_unpublished_short_deals`): usa ofertas de até 24 h sem vídeo no YouTube; se não houver nenhuma, usa as de até 72 h sem vídeo, mais novas primeiro. Testes em `tests/test_agent.py`.
+- **Alarme de fila parada** (`daily_report.py`): o relatório diário mostra quando entrou a última oferta e cria o ponto de atenção "Fila parada" se o `added_at` mais recente tiver mais de 12 h (ou se a fila estiver vazia). Testes em `tests/test_daily_report.py`.
+- **Vitrine antes dos Shorts** (`render_media.yml`): se a fila tiver ofertas de até 72 h que ainda não estão no banco/vitrine, o workflow roda o mesmo ciclo do `update_deals` (`main.py --once` + `cf_pages_upload.py`) antes de gerar os vídeos, para o "nº N" do Short já existir na vitrine.
