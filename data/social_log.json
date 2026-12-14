@@ -366,5 +366,17 @@
       "scheduled_for": "2026-12-15T00:30:00Z",
       "uploaded_at": "2026-12-14T02:40:39+00:00"
     }
+  },
+  "queue_b8eb8d78c389_303": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/alondgfzB1s",
+      "scheduled_for": "2026-12-15T12:30:00Z",
+      "uploaded_at": "2026-12-14T06:35:13+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/Dg60vFtKQOm/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-14T06:36:43+00:00"
+    }
   }
 }
