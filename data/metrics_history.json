@@ -838,39 +838,39 @@
  },
  {
   "date": "2026-12-14",
-  "collected_at": "2026-12-14T01:24:49.116402+00:00",
+  "collected_at": "2026-12-14T10:00:37.510743+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 5,
-   "total_views": 8105,
+   "total_views": 8251,
    "video_count": 208,
    "videos": [
     {
      "id": "VL8MPcZe3Qw",
      "title": "Celular Samsung Galaxy A17 5G 128GB 4GB RAM Câmera 50MP Preto por R$ 1.034,10 (-44% OFF) #shorts",
      "published_at": "2026-12-14T00:30:34Z",
-     "views": 34,
+     "views": 40,
      "likes": 0
     },
     {
      "id": "GqZyZbjlEd4",
      "title": "Câmera de Segurança Mercusys MC510 Wi-Fi 2K 3MP Externa por R$ 135,92 (-43% OFF) #shorts",
      "published_at": "2026-12-14T00:30:23Z",
-     "views": 0,
+     "views": 16,
      "likes": 0
     },
     {
      "id": "TTzWSH3dY0E",
      "title": "Lavadora de Alta Pressão Kärcher Compacta 1500 PSI 1400W por R$ 299,00 (-45% OFF) #shorts",
      "published_at": "2026-12-13T20:30:09Z",
-     "views": 34,
+     "views": 38,
      "likes": 0
     },
     {
      "id": "mkWZc48wspY",
      "title": "Celular Samsung Galaxy A17 5G 128GB 4GB RAM Câmera 50MP Preto por R$ 1.034,10 (-44% OFF) #shorts",
      "published_at": "2026-12-13T20:30:07Z",
-     "views": 44,
+     "views": 49,
      "likes": 0
     },
     {
@@ -884,7 +884,7 @@
      "id": "wt2NWHUP83I",
      "title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts",
      "published_at": "2026-12-13T16:30:04Z",
-     "views": 28,
+     "views": 32,
      "likes": 0
     },
     {
@@ -898,14 +898,14 @@
      "id": "hX1IUPmo4sA",
      "title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts",
      "published_at": "2026-12-13T12:30:38Z",
-     "views": 13,
+     "views": 14,
      "likes": 0
     },
     {
      "id": "T7N9UmUacs0",
      "title": "Travesseiro Ortopédico Cervical Ajustável Viscoelástico GT Com por R$ 99,99 (-66% OFF) #shorts",
      "published_at": "2026-12-13T12:30:06Z",
-     "views": 34,
+     "views": 39,
      "likes": 0
     },
     {
@@ -919,7 +919,7 @@
      "id": "BUKyz9Ibwek",
      "title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts",
      "published_at": "2026-12-12T20:30:03Z",
-     "views": 64,
+     "views": 67,
      "likes": 0
     },
     {
@@ -1202,7 +1202,7 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 4,
    "posts_read": 20,
-   "views_recent_posts": 31
+   "views_recent_posts": 35
   },
   "bluesky": {
    "ok": true,
@@ -1213,19 +1213,19 @@
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 33,
-   "visits": 33,
+   "pageviews": 36,
+   "visits": 36,
    "top_pages": [
     [
      "/ofertas/purificador-de-agua-gelada-electrolux-pc01x-compressor-cinza/",
      7
     ],
     [
-     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
-     3
+     "/",
+     6
     ],
     [
-     "/",
+     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
      3
     ],
     [
@@ -1260,7 +1260,7 @@
    "referrers": [
     [
      "(direto/app)",
-     33
+     36
     ]
    ]
   }
