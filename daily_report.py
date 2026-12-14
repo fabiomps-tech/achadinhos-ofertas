@@ -38,6 +38,55 @@ def _load_json(path: Path, default):
         return default
 
 
+QUEUE_STALE_HOURS = 12
+
+
+def _parse_added_at(value) -> datetime | None:
+    """Lê um added_at ISO (com ou sem fuso; sem fuso = UTC). Inválido -> None."""
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _queue_freshness(queue, now_utc: datetime) -> tuple[datetime | None, float | None]:
+    """Devolve (added_at mais recente da fila em UTC, idade em horas)."""
+    latest: datetime | None = None
+    for item in queue if isinstance(queue, list) else []:
+        if not isinstance(item, dict):
+            continue
+        dt = _parse_added_at(item.get("added_at"))
+        if dt and (latest is None or dt > latest):
+            latest = dt
+    if latest is None:
+        return None, None
+    return latest, (now_utc - latest).total_seconds() / 3600
+
+
+def _queue_stale_attention(
+    queue, now_utc: datetime, max_hours: float = QUEUE_STALE_HOURS
+) -> str | None:
+    """Ponto de atenção quando a fila (data/ofertas_fila.json) parou de receber ofertas."""
+    latest, age_h = _queue_freshness(queue, now_utc)
+    if latest is None:
+        return (
+            "Fila parada: `data/ofertas_fila.json` não tem nenhuma oferta com `added_at` válido "
+            "(as tarefas de abastecimento não estão gravando)"
+        )
+    if age_h is not None and age_h > max_hours:
+        when = latest.astimezone(BRT_TZ).strftime("%d/%m %H:%M")
+        return (
+            f"Fila parada: a oferta mais recente de `data/ofertas_fila.json` foi adicionada em {when} BRT "
+            f"(há {age_h:.0f} h, limite {max_hours:.0f} h) — confira as tarefas de abastecimento"
+        )
+    return None
+
+
 def _workflow_stats(workflow_file: str, cutoff_utc: datetime) -> tuple[int, int, list[str]]:
     r = requests.get(f"{API}/actions/workflows/{workflow_file}/runs", headers=HEADERS, timeout=TIMEOUT, params={"per_page": 30})
     r.raise_for_status()
@@ -269,6 +318,11 @@ def main() -> int:
         attention.append("Nenhum Short enviado ao YouTube hoje pela nuvem")
     if new_deals_24h == 0:
         attention.append("Nenhuma oferta nova entrou no banco da nuvem em 24 h (a vitrine e os Shorts ficam parados)")
+    queue = _load_json(DATA_DIR / "ofertas_fila.json", [])
+    queue_latest, queue_age_h = _queue_freshness(queue, now_utc)
+    queue_alert = _queue_stale_attention(queue, now_utc)
+    if queue_alert:
+        attention.append(queue_alert)
 
     metric_lines, metric_attention = _metrics_section(now_utc)
     attention.extend(metric_attention)
@@ -292,6 +346,12 @@ def main() -> int:
         [
             f"- Reels no Instagram hoje (UTC): {len(ig_today)} / meta 3",
             f"- Ofertas no banco (`data/deals.db`): {total_deals} total · {new_deals_24h} novas nas últimas 24 h",
+            (
+                f"- Fila (`data/ofertas_fila.json`): última oferta adicionada em "
+                f"{queue_latest.astimezone(BRT_TZ):%d/%m %H:%M} BRT (há {queue_age_h:.0f} h)"
+                if queue_latest is not None
+                else "- Fila (`data/ofertas_fila.json`): sem `added_at` válido"
+            ),
             f"- Vitrine ({SITE_URL}): HTTP {site_status}",
             f"- Rede pausada: {'SIM ⚠️' if paused_info else 'Nenhuma'}",
             "",
