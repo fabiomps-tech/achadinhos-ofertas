@@ -500,8 +500,54 @@ class AffiliateAgent:
         self._save_social_log(log)
         self._mark_published_json(deal_id)
 
-    def _load_unpublished_short_deals(self, limit: int = 3, max_age_hours: int = 24) -> list[Deal]:
-        """Carrega as ofertas mais recentes (até max_age_hours) ainda sem vídeo publicado no YouTube."""
+    @staticmethod
+    def _added_at_sort_key(added_at: str) -> float:
+        """Converte added_at (ISO, com ou sem fuso) em timestamp para ordenar; inválido vai para o fim."""
+        if not added_at:
+            return 0.0
+        try:
+            dt = datetime.fromisoformat(str(added_at).replace("Z", "+00:00"))
+        except ValueError:
+            return 0.0
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+
+    def _load_unpublished_short_deals(
+        self,
+        limit: int = 3,
+        max_age_hours: int = 24,
+        fallback_max_age_hours: int = 72,
+    ) -> list[Deal]:
+        """Carrega as ofertas mais recentes (até max_age_hours) ainda sem vídeo publicado no YouTube.
+
+        Reserva: se não houver nenhuma candidata nessa janela, usa as de até
+        fallback_max_age_hours que ainda não têm vídeo no YouTube, mais novas primeiro.
+        """
+        picked = self._select_unpublished_short_deals(limit, max_age_hours, newest_first=False)
+        if picked:
+            return picked
+        if fallback_max_age_hours and fallback_max_age_hours > max_age_hours:
+            picked = self._select_unpublished_short_deals(limit, fallback_max_age_hours, newest_first=True)
+            if picked:
+                print(
+                    f"[shorts] Nenhuma oferta de até {max_age_hours} h sem vídeo; "
+                    f"usando reserva de até {fallback_max_age_hours} h ({len(picked)} oferta(s))."
+                )
+                return picked
+        if self.settings.dry_run:
+            demo = self.hunter.demo_deals()
+            published_ids = self._load_published_json_ids()
+            return [
+                d for d in demo
+                if d.deal_id not in published_ids and not self.db.is_video_published(d.deal_id, "youtube")
+            ][: max(1, limit)]
+        return []
+
+    def _select_unpublished_short_deals(
+        self, limit: int, max_age_hours: int, newest_first: bool = False
+    ) -> list[Deal]:
+        """Seleciona ofertas de até max_age_hours ainda sem vídeo publicado no YouTube."""
         candidates: list[Deal] = []
         seen_ids: set[str] = set()
 
@@ -535,14 +581,18 @@ class AffiliateAgent:
                 )
             )
 
-        if not candidates and self.settings.dry_run:
-            candidates = self.hunter.demo_deals()
-
-        # Prioriza sempre a data mais recente (YYYY-MM-DD), desempatando por maior desconto
-        candidates.sort(
-            key=lambda d: ((d.added_at[:10] if d.added_at else ""), d.discount_percent, -d.price),
-            reverse=True,
-        )
+        if newest_first:
+            # Reserva: mais novas primeiro (data e hora completas), desempatando por maior desconto
+            candidates.sort(
+                key=lambda d: (self._added_at_sort_key(d.added_at), d.discount_percent, -d.price),
+                reverse=True,
+            )
+        else:
+            # Prioriza sempre a data mais recente (YYYY-MM-DD), desempatando por maior desconto
+            candidates.sort(
+                key=lambda d: ((d.added_at[:10] if d.added_at else ""), d.discount_percent, -d.price),
+                reverse=True,
+            )
         published_ids = self._load_published_json_ids()
         filtered = [
             d for d in candidates

@@ -668,6 +668,74 @@ class TestAffiliateAgent(unittest.TestCase):
         self.assertEqual(len(picked), 2)
         self.assertTrue(any(d.source == "Amazon" for d in picked))
 
+    def test_short_selection_falls_back_to_72h_when_no_24h_candidates(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc)
+        older = Deal(
+            "ml_old", "Mercado Livre", "Item 60 h", 90.0, 180.0, 50,
+            "https://mercadolivre.com.br/p/MLB60",
+            added_at=(now - timedelta(hours=60)).isoformat(),
+        )
+        newer = Deal(
+            "ml_new", "Mercado Livre", "Item 30 h", 80.0, 160.0, 40,
+            "https://mercadolivre.com.br/p/MLB30",
+            added_at=(now - timedelta(hours=30)).isoformat(),
+        )
+        too_old = Deal(
+            "ml_too_old", "Mercado Livre", "Item 100 h", 70.0, 200.0, 65,
+            "https://mercadolivre.com.br/p/MLB100",
+            added_at=(now - timedelta(hours=100)).isoformat(),
+        )
+        queue = [too_old, older, newer]  # ordem da fila: o último adicionado fica no fim
+
+        def fake_load(max_age_hours=None):
+            if not max_age_hours:
+                return list(queue)
+            cutoff = now - timedelta(hours=max_age_hours)
+            return [d for d in queue if datetime.fromisoformat(d.added_at) >= cutoff]
+
+        self.settings.dry_run = False
+        agent = AffiliateAgent(self.settings)
+        agent.hunter.load_queue_deals = fake_load  # type: ignore[method-assign]
+
+        # Nada de até 24 h -> usa a reserva de 72 h, mais nova primeiro, sem a de 100 h
+        picked = agent._load_unpublished_short_deals(limit=3, max_age_hours=24)
+        self.assertEqual([d.deal_id for d in picked], ["ml_new", "ml_old"])
+
+        # Oferta que já tem vídeo no YouTube não entra na reserva
+        agent._load_published_json_ids = lambda: {"ml_new"}  # type: ignore[method-assign]
+        picked = agent._load_unpublished_short_deals(limit=3, max_age_hours=24)
+        self.assertEqual([d.deal_id for d in picked], ["ml_old"])
+
+    def test_short_selection_prefers_24h_over_reserve(self) -> None:
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc)
+        fresh = Deal(
+            "ml_fresh", "Mercado Livre", "Item 2 h", 50.0, 100.0, 50,
+            "https://mercadolivre.com.br/p/MLB2H",
+            added_at=(now - timedelta(hours=2)).isoformat(),
+        )
+        older = Deal(
+            "ml_old", "Mercado Livre", "Item 48 h", 90.0, 180.0, 50,
+            "https://mercadolivre.com.br/p/MLB48",
+            added_at=(now - timedelta(hours=48)).isoformat(),
+        )
+        queue = [older, fresh]
+
+        def fake_load(max_age_hours=None):
+            if not max_age_hours:
+                return list(queue)
+            cutoff = now - timedelta(hours=max_age_hours)
+            return [d for d in queue if datetime.fromisoformat(d.added_at) >= cutoff]
+
+        self.settings.dry_run = False
+        agent = AffiliateAgent(self.settings)
+        agent.hunter.load_queue_deals = fake_load  # type: ignore[method-assign]
+        picked = agent._load_unpublished_short_deals(limit=3, max_age_hours=24)
+        self.assertEqual([d.deal_id for d in picked], ["ml_fresh"])
+
 
 if __name__ == "__main__":
     unittest.main()
