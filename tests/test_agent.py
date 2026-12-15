@@ -762,6 +762,39 @@ class TestAffiliateAgent(unittest.TestCase):
         picked = agent._load_unpublished_short_deals(limit=3, max_age_hours=24)
         self.assertEqual([d.deal_id for d in picked], ["ml_fresh"])
 
+    def test_short_selection_skips_product_with_recent_video(self) -> None:
+        from datetime import datetime, timezone
+
+        now = datetime.now(timezone.utc).isoformat()
+        self.settings.dry_run = False
+        agent = AffiliateAgent(self.settings)
+        old = Deal("ml_old", "Mercado Livre", "Lavadora de Alta Pressão Kärcher Compacta 1500 PSI", 299.0, 549.0, 45,
+                   "https://www.mercadolivre.com.br/lavadora/p/MLB123456", added_at=now)
+        dup = Deal("ml_dup", "Mercado Livre", "Lavadora de Alta Pressao Karcher Compacta 1500 PSI 1400W", 289.0, 549.0, 47,
+                   "https://www.mercadolivre.com.br/outra-url/p/MLB999999", added_at=now)
+        dup_code = Deal("ml_dup2", "Mercado Livre", "Kit limpeza outro nome", 289.0, 549.0, 47,
+                        "https://www.mercadolivre.com.br/x/p/MLB123456", added_at=now)
+        other = Deal("ml_new", "Mercado Livre", "Ventilador de Coluna Arno Essential", 199.0, 399.0, 50,
+                     "https://www.mercadolivre.com.br/vent/p/MLB777777", added_at=now)
+        agent.hunter.load_queue_deals = lambda max_age_hours=24: [old, dup, dup_code, other]  # type: ignore[method-assign]
+        agent.db.mark_video_published("ml_old", "youtube", "x.mp4", "https://youtube.com/shorts/x")
+        picked = agent._load_unpublished_short_deals(limit=3, max_age_hours=24)
+        self.assertEqual([d.deal_id for d in picked], ["ml_new"])
+
+    def test_short_selection_does_not_pick_same_product_twice_in_run(self) -> None:
+        from datetime import datetime, timezone
+
+        now = datetime.now(timezone.utc).isoformat()
+        self.settings.dry_run = False
+        agent = AffiliateAgent(self.settings)
+        a = Deal("a", "Mercado Livre", "Celular Samsung Galaxy A17 5G 128GB", 1034.1, 1849.0, 44,
+                 "https://www.mercadolivre.com.br/a/p/MLB111111", added_at=now)
+        b = Deal("b", "Mercado Livre", "Celular Samsung Galaxy A17 5G 128GB Preto", 1034.1, 1849.0, 44,
+                 "https://www.mercadolivre.com.br/b/p/MLB222222", added_at=now)
+        agent.hunter.load_queue_deals = lambda max_age_hours=24: [a, b]  # type: ignore[method-assign]
+        picked = agent._load_unpublished_short_deals(limit=2, max_age_hours=24)
+        self.assertEqual(len(picked), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

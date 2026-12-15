@@ -140,8 +140,9 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
-          # 6 horários/dia (BRT) = limite diário de 6 Shorts; antes eram 4 e os vídeos atrasavam
-          YOUTUBE_PUBLISH_HOURS: "09:30,11:30,13:30,17:30,19:30,21:30"
+          # 6 horários/dia (BRT) = limite diário de 6 Shorts, entre 11h e 22h (15/12/2026:
+          # os Shorts das 9h30 e da madrugada rendiam pouco; o canal tem mais views no fim da tarde e à noite)
+          YOUTUBE_PUBLISH_HOURS: "11:30,13:30,16:30,18:30,20:00,21:30"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}

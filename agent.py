@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import json
 import shutil
 import time
@@ -525,6 +526,53 @@ class AffiliateAgent:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.timestamp()
 
+    @staticmethod
+    def _product_keys(title: str, url: str = "") -> set[str]:
+        """Chaves que identificam o mesmo produto: código da loja e começo do título normalizado."""
+        import unicodedata
+
+        keys: set[str] = set()
+        url = url or ""
+        for pat in (r"MLB-?(\d{6,})", r"/p/([A-Za-z0-9]{5,})/", r"/dp/([A-Z0-9]{10})"):
+            m = re.search(pat, url)
+            if m:
+                keys.add("code:" + m.group(1).lower())
+        norm = unicodedata.normalize("NFKD", title or "").encode("ascii", "ignore").decode().lower()
+        words = re.findall(r"[a-z0-9]+", norm)
+        if len(words) >= 3:
+            keys.add("title:" + " ".join(words[:5]))
+        return keys
+
+    def _recent_video_product_keys(self, days: int = 7) -> set[str]:
+        """Chaves de produto dos Shorts enviados ao YouTube nos últimos `days` dias."""
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        try:
+            with self.db._connect() as conn:
+                ids = {
+                    r[0] for r in conn.execute(
+                        "SELECT deal_id FROM published_videos WHERE platform = 'youtube' AND published_at >= ?",
+                        (cutoff,),
+                    )
+                }
+        except Exception:
+            return set()
+        if not ids:
+            return set()
+        keys: set[str] = set()
+        try:
+            for d in self.hunter.load_queue_deals(max_age_hours=(days + 3) * 24):
+                if d.deal_id in ids:
+                    keys |= self._product_keys(d.title, d.url)
+        except Exception:
+            pass
+        try:
+            for row in self.db.get_recent_deals(limit=300):
+                if str(row.get("deal_id", "")) in ids:
+                    keys |= self._product_keys(str(row.get("title") or ""), str(row.get("affiliate_url") or ""))
+        except Exception:
+            pass
+        return keys
+
     def _load_unpublished_short_deals(
         self,
         limit: int = 3,
@@ -610,6 +658,18 @@ class AffiliateAgent:
             d for d in candidates
             if d.deal_id not in published_ids and not self.db.is_video_published(d.deal_id, "youtube")
         ]
+        # Trava de repetição (15/12/2026): o mesmo produto não vira dois Shorts em 7 dias,
+        # mesmo que tenha entrado duas vezes na fila (outro nº / outro deal_id).
+        recent_keys = self._recent_video_product_keys(days=7)
+        deduped: list[Deal] = []
+        for d in filtered:
+            keys = self._product_keys(d.title, d.url or d.affiliate_url)
+            if keys & recent_keys:
+                print(f"[shorts] Pulando produto que já teve Short nos últimos 7 dias: {d.title[:50]}")
+                continue
+            recent_keys |= keys
+            deduped.append(d)
+        filtered = deduped
         target = max(1, limit)
         # Garante cota de até 50% para a loja prioritária: Magazine Luiza durante o teste
         # Magalu (até MAGALU_TEST_UNTIL, inclusive); depois, Amazon BR (priorizando Mais
