@@ -10,5 +10,30 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-15T09:12:40+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_9edeb7f4e36d_309",
+    "num": 310,
+    "produto": "Tênis Vans Knu Skool Navy True White",
+    "preco_video": 99.9,
+    "preco_atual": 99.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-15T13:12:03+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_2a5f641aaac4_308",
+    "num": 309,
+    "produto": "Jogo de Talheres Tramontina Búzios Inox 24 Peças",
+    "preco_video": 70.2,
+    "preco_atual": null,
+    "esgotado": true,
+    "decisao": "cancelar",
+    "motivo": "produto esgotado ou indisponível",
+    "conferido_em": "2026-12-15T13:12:13+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-15T13:14:06+00:00"
   }
 ]
