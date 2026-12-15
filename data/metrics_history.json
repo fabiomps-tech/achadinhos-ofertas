@@ -1267,7 +1267,7 @@
  },
  {
   "date": "2026-12-15",
-  "collected_at": "2026-12-15T07:07:45.530807+00:00",
+  "collected_at": "2026-12-15T10:00:29.179659+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 6,
@@ -1642,15 +1642,15 @@
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 23,
-   "visits": 23,
+   "pageviews": 21,
+   "visits": 21,
    "top_pages": [
     [
      "/",
-     10
+     8
     ],
     [
-     "/ofertas/sanduicheira-inox-multiuso-oster-preto-inox/",
+     "/ofertas/purificador-de-agua-gelada-electrolux-pc01x-compressor-cinza/",
      2
     ],
     [
@@ -1658,23 +1658,11 @@
      2
     ],
     [
-     "/ofertas/purificador-de-agua-gelada-electrolux-pc01x-compressor-cinza/",
+     "/ofertas/sanduicheira-inox-multiuso-oster-preto-inox/",
      2
     ],
     [
      "/ofertas/guarda-sol-articulado-2-40m-ventilado-com-protecao-uv-e-bolsa/",
-     1
-    ],
-    [
-     "/ofertas/calca-jeans-feminina-wide-leg-reta-cintura-alta/",
-     1
-    ],
-    [
-     "/ofertas/mascara-wella-fusion-reconstrutora-500ml/",
-     1
-    ],
-    [
-     "/ofertas/short-masculino-bermuda-2-bolsos-com-ziper-secagem-rapida/",
      1
     ],
     [
@@ -1684,12 +1672,24 @@
     [
      "/ofertas/kit-2-cameras-de-seguranca-woosh-a28b-full-hd-dupla-lente-visao/",
      1
+    ],
+    [
+     "/ofertas/mascara-wella-fusion-reconstrutora-500ml/",
+     1
+    ],
+    [
+     "/ofertas/frigideira-de-ceramica-antiaderente-24cm-fundo-triplo-vyrox/",
+     1
+    ],
+    [
+     "/ofertas/calca-jeans-feminina-wide-leg-reta-cintura-alta/",
+     1
     ]
    ],
    "referrers": [
     [
      "(direto/app)",
-     22
+     20
     ],
     [
      "www.google.com",
