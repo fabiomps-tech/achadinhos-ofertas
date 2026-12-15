@@ -28,7 +28,7 @@ PASTA = ROOT / "output" / "tiktok_prontos"
 INDEX = ROOT / "output" / "_index.json"
 BRT = timezone(timedelta(hours=-3))
 HORARIOS = ["11:30", "15:30", "18:30", "21:00"]
-MAX_IDADE_H = 48
+MAX_IDADE_H = 24  # vídeos mais velhos podem ter preço desatualizado
 LIMITE_MB = 3.7  # o Chrome controlado aceita até ~3,8 MB por envio
 
 
@@ -53,6 +53,20 @@ def _parse(ts: str) -> datetime | None:
     except (TypeError, ValueError):
         return None
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _slugs_cancelados() -> set[str]:
+    """Produtos cujo Short foi cancelado na conferência de preço (não vão para o TikTok)."""
+    try:
+        from conferir_precos import load_cancel_log
+        from site_builder import slugify
+    except Exception:
+        return set()
+    out = set()
+    for e in load_cancel_log():
+        if e.get("decisao") == "cancelar" and e.get("produto"):
+            out.add(slugify(str(e["produto"])))
+    return {s for s in out if s}
 
 
 def proximos_horarios(ocupados: set[str], qtd: int, agora: datetime | None = None) -> list[str]:
@@ -80,6 +94,7 @@ def listar(max_itens: int = 4, agora: datetime | None = None,
     agora = agora or datetime.now(timezone.utc)
     log = _load_log(log_path)
     feitos = {e.get("slug") for e in log}
+    bloqueados = _slugs_cancelados()
     ocupados = {e.get("agendado_para") for e in log if e.get("agendado_para")}
     try:
         idx = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
@@ -90,6 +105,9 @@ def listar(max_itens: int = 4, agora: datetime | None = None,
         slug = mp4.stem
         txt = mp4.with_suffix(".txt")
         if slug in feitos or not txt.exists():
+            continue
+        if any(slug.startswith(b[:40]) or b.startswith(slug[:40]) for b in bloqueados):
+            # preço subiu ou esgotou na conferência do YouTube (conferir_precos.py)
             continue
         if mp4.stat().st_size > LIMITE_MB * 1024 * 1024:
             continue

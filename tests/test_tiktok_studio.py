@@ -32,6 +32,27 @@ class TestTikTokStudio(unittest.TestCase):
             self.assertEqual([o["slug"] for o in out], ["novo"])
             self.assertEqual(out[0]["agendar_para"], "2026-12-15T15:30:00-03:00")
 
+    def test_list_skips_product_cancelled_on_youtube(self) -> None:
+        import tiktok_studio
+
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            pasta = t / "tiktok_prontos"; pasta.mkdir()
+            agora = datetime(2026, 12, 15, 9, 0, tzinfo=timezone.utc)
+            idx = {}
+            for slug in ("panela-de-pressao-tramontina-6l-vancouver-effect-antiad", "cafeteira-arno"):
+                (pasta / f"{slug}.mp4").write_bytes(b"x")
+                (pasta / f"{slug}.txt").write_text("legenda", encoding="utf-8")
+                idx[f"tiktok_prontos/{slug}.mp4"] = (agora - timedelta(hours=1)).isoformat()
+            (t / "_index.json").write_text(json.dumps(idx), encoding="utf-8")
+            original = tiktok_studio._slugs_cancelados
+            tiktok_studio._slugs_cancelados = lambda: {"panela-de-pressao-tramontina-6l-vancouver-effect-antiaderente"}
+            try:
+                out = listar(4, agora, pasta, t / "_index.json", t / "log.json")
+            finally:
+                tiktok_studio._slugs_cancelados = original
+            self.assertEqual([o["slug"] for o in out], ["cafeteira-arno"])
+
 
 if __name__ == "__main__":
     unittest.main()
