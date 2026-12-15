@@ -1,0 +1,14 @@
+[
+  {
+    "deal_id": "queue_b8eb8d78c389_303",
+    "num": 304,
+    "produto": "Patinete Infantil 3 Rodas Dobrável com LED Atentu",
+    "preco_video": 46.9,
+    "preco_atual": 46.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-15T09:12:40+00:00",
+    "status": "ok"
+  }
+]
