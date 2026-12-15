@@ -143,6 +143,8 @@ jobs:
           DRY_RUN: "false"
           MAX_YOUTUBE_PER_DAY: ${{ steps.quota.outputs.max_today }}
           MAX_INSTAGRAM_PER_DAY: "3"
+          # TikTok: agendado pelo TikTok Studio no Chrome do Fabio (tiktok_studio.py); sem rascunhos na API
+          TIKTOK_API_DRAFTS: "off"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

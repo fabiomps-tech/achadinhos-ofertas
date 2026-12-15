@@ -74,3 +74,10 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
   - `confirmar <deal_id>` (ou `--erro "..."`): marca que o vídeo foi mesmo deixado como Privado no YouTube Studio.
 - Quem confere é a tarefa principal da fila (Chrome do Fabio), no início de cada rodada (6h07, 10h07, 14h07, 18h07), olhando as próximas 4 h — cobre todos os horários de publicação. O cancelamento é feito pelo YouTube Studio no Chrome (visibilidade "Privado"), porque o token do robô (`YT_REFRESH_TOKEN`) só tem o escopo `youtube.upload` e não pode alterar vídeo agendado.
 - Short cancelado não conta no limite de 6 por dia e o horário dele volta a ficar livre (`agent.py`, `_cancelled_short_ids`; `render_media.yml`, passo da cota). Testes em `tests/test_conferir_precos.py`.
+
+## Atualização 15/12/2026: TikTok agendado pelo TikTok Studio (Chrome do Fabio)
+- Problema: os rascunhos pela API (`tiktok_client.py`, "inbox draft") ficavam parados no app até o Fabio postar à mão (postava sem legenda), e o TikTok recusa mais de 5 rascunhos pendentes (`spam_risk_too_many_pending_share`). Publicação direta pela API exige auditoria do app.
+- Agora: `render_media.yml` tem `TIKTOK_API_DRAFTS: "off"` (o robô só gera o .mp4 + .txt em `output/tiktok_prontos/`, que vão para o branch `media`). A tarefa agendada **"Achadinhos — agendar no TikTok Studio"** (Chrome do Fabio, 9h47 e 15h47) traz os vídeos do branch `media`, roda `python tiktok_studio.py listar --max 4`, envia cada um em https://www.tiktok.com/tiktokstudio/upload, cola a legenda, marca "Divulgue o conteúdo da publicação → Conteúdo de marca" e "Conteúdo gerado por IA", agenda em 11:30, 15:30, 18:30 ou 21:00 (BRT) e registra em `data/tiktok_studio_log.json` (`tiktok_studio.py registrar`).
+- O Fabio autorizou em 15/12/2026 publicar/agendar no TikTok dele pelo Studio e aceitar a Política de conteúdo de marca do TikTok (marcação de publicidade dos vídeos de afiliado).
+- Limite: o envio pelo Chrome controlado aceita até ~3,8 MB por arquivo (os vídeos têm 1,7–3,4 MB); `tiktok_studio.py` pula arquivos maiores que 3,7 MB.
+- Para voltar aos rascunhos pela API: `TIKTOK_API_DRAFTS: "on"` no workflow.

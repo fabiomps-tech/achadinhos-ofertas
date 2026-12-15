@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import json
+import os
 import shutil
 import time
 import urllib.parse
@@ -1061,7 +1062,9 @@ class AffiliateAgent:
                 )
 
             tt_publish_id = ""
-            tt_uploader = self.tiktok_uploader()
+            # Desde 15/12/2026 o TikTok é agendado pelo TikTok Studio (tiktok_studio.py, Chrome do Fabio);
+            # os rascunhos pela API só voltam com TIKTOK_API_DRAFTS=on.
+            tt_uploader = self.tiktok_uploader() if os.getenv("TIKTOK_API_DRAFTS", "on").lower() != "off" else None
             if (
                 tt_uploader
                 and not self.settings.dry_run
