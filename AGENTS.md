@@ -44,16 +44,18 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 
 ### Fila de ofertas (`data/ofertas_fila.json`)
 - Quem abastece são duas tarefas agendadas no Claude, que rodam no PC do Fabio (Chrome dele) e fazem push direto na `main`:
-  - **Principal** "Achadinhos — abastecer fila de ofertas (sem Antigravity)": 6h07, 10h07, 14h07 e 18h07 (BRT), +4 ofertas por rodada.
+  - **Principal** "Achadinhos — abastecer fila de ofertas (sem Antigravity)": 6h07, 10h07, 14h07 e 18h07 (BRT), +2 ofertas por rodada (8 por dia, desde 14/12 à noite; antes eram 4).
   - **Reserva** "Achadinhos — fila reserva": 8h37, 12h37, 16h37 e 20h37. Clona o repositório e olha o `added_at` mais recente da fila: com menos de 8 h, encerra em silêncio; com 8 h ou mais, faz o mesmo garimpo da principal e avisa o Fabio por push. Antes de gravar, confere de novo para não duplicar caso a principal tenha se recuperado.
 - Regras da fila: só acrescentar no FINAL (o `deal_id` e o nº do achadinho dependem da posição), preço lido na página na hora, desconto ≥ 35%, sem repetir produto, `added_at` com fuso (`-03:00`).
 
 ### Magalu (Parceiro Magalu)
 - O Fabio é Parceiro Magalu. O `affiliate.py` converte sozinho links do `magazineluiza.com.br` em links da loja dele (segredo `MAGALU_STORE_SLUG`). Na fila, `source` = `"Magazine Luiza"` e a URL limpa termina em `/p/<código>/...`.
-- **Teste Magalu de 14/12 a 21/12/2026 (inclusive):** cada rodada recebe 2 ofertas do Mercado Livre + 2 do Magalu (a Amazon BR quase não gerava cliques e está bloqueada no Chrome). Depois de 21/12: volta a 2 ML + 2 Amazon (ou 4 ML se a Amazon seguir bloqueada) e comparar cliques/vendas no painel do Parceiro Magalu com o do ML.
-- Atenção: a seleção de Shorts (`_select_unpublished_short_deals`) ainda reserva até metade dos vídeos para a Amazon quando houver ofertas dela; sem Amazon na fila, isso não tem efeito.
+- **Teste Magalu de 14/12 a 21/12/2026 (inclusive):** cada rodada recebe 1 oferta do Mercado Livre + 1 do Magalu (a Amazon BR quase não gerava cliques e está bloqueada no Chrome). Depois de 21/12: volta a 1 ML + 1 Amazon (ou 2 ML se a Amazon seguir bloqueada) e comparar vendas no painel do Magalu (`magazinevoce.com.br/admin/minhas-vendas/ultimas-vendas`) com o do ML (`mercadolivre.com.br/afiliados/dashboard`).
+- Magalu: só produtos **vendidos e entregues pelo próprio Magazine Luiza** (produtos de lojistas parceiros, com `seller_id` diferente de `magazineluiza`, pagam comissão bem menor).
+- Cota nos Shorts (`agent.py`, `_priority_store_key` + `MAGALU_TEST_UNTIL`): até 21/12/2026 metade dos Shorts de cada disparo vai para o **Magalu**; a partir de 22/12 a cota volta para a **Amazon** (com a prioridade de Mais Vendidos / R$ 20–180).
 
 ### Redundância no código
 - **Shorts com reserva de 72 h** (`agent.py`, `_load_unpublished_short_deals`): usa ofertas de até 24 h sem vídeo no YouTube; se não houver nenhuma, usa as de até 72 h sem vídeo, mais novas primeiro. Testes em `tests/test_agent.py`.
 - **Alarme de fila parada** (`daily_report.py`): o relatório diário mostra quando entrou a última oferta e cria o ponto de atenção "Fila parada" se o `added_at` mais recente tiver mais de 12 h (ou se a fila estiver vazia). Testes em `tests/test_daily_report.py`.
 - **Vitrine antes dos Shorts** (`render_media.yml`): se a fila tiver ofertas de até 72 h que ainda não estão no banco/vitrine, o workflow roda o mesmo ciclo do `update_deals` (`main.py --once` + `cf_pages_upload.py`) antes de gerar os vídeos, para o "nº N" do Short já existir na vitrine.
+- **6 horários de publicação no YouTube** (`render_media.yml`, `YOUTUBE_PUBLISH_HOURS` = 09:30, 11:30, 13:30, 17:30, 19:30, 21:30 BRT, fixo no workflow): igual ao limite de 6 Shorts por dia. Com só 4 horários, sobravam ~2 vídeos por dia e a publicação atrasava cada vez mais (o preço do vídeo podia já ter mudado).

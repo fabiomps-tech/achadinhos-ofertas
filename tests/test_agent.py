@@ -664,9 +664,35 @@ class TestAffiliateAgent(unittest.TestCase):
             Deal("amz1", "Amazon", "Item Amazon Impulso", 79.90, 129.90, 38, "https://www.amazon.com.br/dp/B09TEST001", added_at=today),
         ]
         agent.hunter.load_queue_deals = lambda max_age_hours=24: mock_deals  # type: ignore[method-assign]
+        agent._priority_store_key = lambda today_brt=None: "amazon"  # type: ignore[method-assign]
         picked = agent._load_unpublished_short_deals(limit=2, max_age_hours=24)
         self.assertEqual(len(picked), 2)
         self.assertTrue(any(d.source == "Amazon" for d in picked))
+
+    def test_priority_store_is_magalu_during_test_then_amazon(self) -> None:
+        from datetime import date
+
+        self.assertEqual(AffiliateAgent._priority_store_key(date(2026, 12, 14)), "magazine luiza")
+        self.assertEqual(AffiliateAgent._priority_store_key(date(2026, 12, 21)), "magazine luiza")
+        self.assertEqual(AffiliateAgent._priority_store_key(date(2026, 12, 22)), "amazon")
+
+    def test_short_selection_gives_magalu_half_during_test(self) -> None:
+        from datetime import datetime, timezone
+
+        today = datetime.now(timezone.utc).isoformat()
+        agent = AffiliateAgent(self.settings)
+        mock_deals = [
+            Deal("ml1", "Mercado Livre", "Item ML 1", 100.0, 200.0, 60, "https://mercadolivre.com.br/p/MLB1", added_at=today),
+            Deal("ml2", "Mercado Livre", "Item ML 2", 120.0, 220.0, 55, "https://mercadolivre.com.br/p/MLB2", added_at=today),
+            Deal("ml3", "Mercado Livre", "Item ML 3", 90.0, 200.0, 50, "https://mercadolivre.com.br/p/MLB3", added_at=today),
+            Deal("mg1", "Magazine Luiza", "Panela Tramontina", 250.0, 490.0, 40,
+                 "https://www.magazineluiza.com.br/panela/p/abc123/", added_at=today),
+        ]
+        agent.hunter.load_queue_deals = lambda max_age_hours=24: mock_deals  # type: ignore[method-assign]
+        agent._priority_store_key = lambda today_brt=None: "magazine luiza"  # type: ignore[method-assign]
+        picked = agent._load_unpublished_short_deals(limit=2, max_age_hours=24)
+        self.assertEqual(len(picked), 2)
+        self.assertEqual(sum(1 for d in picked if d.source == "Magazine Luiza"), 1)
 
     def test_short_selection_falls_back_to_72h_when_no_24h_candidates(self) -> None:
         from datetime import datetime, timedelta, timezone

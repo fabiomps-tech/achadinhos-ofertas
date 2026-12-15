@@ -7,7 +7,7 @@ import shutil
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from affiliate import AffiliateConverter
@@ -24,6 +24,12 @@ from telegram_client import TelegramClient
 
 BOT_SEARCH_BUTTON = ("🔎 Buscar Outro Produto", "https://t.me/agente_ofertas_br_bot")
 
+
+
+BRT_TZ_FIXED = timezone(timedelta(hours=-3))
+# Teste Magalu (decisão do Fabio): até esta data, inclusive, o Magalu tem cota de 50% nos
+# Shorts; depois a cota volta para a Amazon BR.
+MAGALU_TEST_UNTIL = date(2026, 12, 21)
 
 class AffiliateAgent:
     def __init__(self, settings: Settings) -> None:
@@ -501,6 +507,12 @@ class AffiliateAgent:
         self._mark_published_json(deal_id)
 
     @staticmethod
+    def _priority_store_key(today_brt: date | None = None) -> str:
+        """Loja com cota de 50% nos Shorts: Magalu durante o teste, Amazon depois."""
+        today_brt = today_brt or datetime.now(BRT_TZ_FIXED).date()
+        return "magazine luiza" if today_brt <= MAGALU_TEST_UNTIL else "amazon"
+
+    @staticmethod
     def _added_at_sort_key(added_at: str) -> float:
         """Converte added_at (ISO, com ou sem fuso) em timestamp para ordenar; inválido vai para o fim."""
         if not added_at:
@@ -599,20 +611,24 @@ class AffiliateAgent:
             if d.deal_id not in published_ids and not self.db.is_video_published(d.deal_id, "youtube")
         ]
         target = max(1, limit)
-        # Garante cota de até 50% de ofertas Amazon BR (priorizando Mais Vendidos / faixa R$ 20–180)
+        # Garante cota de até 50% para a loja prioritária: Magazine Luiza durante o teste
+        # Magalu (até MAGALU_TEST_UNTIL, inclusive); depois, Amazon BR (priorizando Mais
+        # Vendidos / faixa R$ 20–180).
         if target >= 2:
             amz_target = target // 2
-            amz_all = [d for d in filtered if "amazon" in (d.source or "").lower()]
-            other_all = [d for d in filtered if "amazon" not in (d.source or "").lower()]
-            amz_all.sort(
-                key=lambda d: (
-                    1 if "mais vendido" in (d.title or "").lower() else 0,
-                    1 if 20.0 <= float(d.price or 0.0) <= 180.0 else 0,
-                    d.discount_percent,
-                    -float(d.price or 0.0),
-                ),
-                reverse=True,
-            )
+            prio_key = self._priority_store_key()
+            amz_all = [d for d in filtered if prio_key in (d.source or "").lower()]
+            other_all = [d for d in filtered if prio_key not in (d.source or "").lower()]
+            if prio_key == "amazon":
+                amz_all.sort(
+                    key=lambda d: (
+                        1 if "mais vendido" in (d.title or "").lower() else 0,
+                        1 if 20.0 <= float(d.price or 0.0) <= 180.0 else 0,
+                        d.discount_percent,
+                        -float(d.price or 0.0),
+                    ),
+                    reverse=True,
+                )
             picked_amz = amz_all[:amz_target]
             picked_other = other_all[: target - len(picked_amz)]
             # Completa caso uma das lojas tenha menos itens disponíveis
