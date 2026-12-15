@@ -121,8 +121,30 @@ def _fit_font(text: str, max_w: int, size: int, bold: bool = True):
     return _load_font(size, bold=bold)
 
 
+def _resolve_local_image(url: str) -> Path | None:
+    if not url or url.startswith("http"):
+        return None
+    raw = url.strip()
+    repo_root = Path(__file__).resolve().parent
+    candidates = [Path(raw), repo_root / raw.lstrip("/\\")]
+    if raw.startswith("/img/produtos/") or raw.startswith("img/produtos/"):
+        candidates.append(repo_root / "assets" / "produtos" / Path(raw).name)
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
+
+
 def _download_image(url: str, timeout: int = 10) -> Image.Image | None:
-    if not url or not url.startswith("http"):
+    if not url:
+        return None
+    local_path = _resolve_local_image(url)
+    if local_path is not None:
+        try:
+            return Image.open(local_path).convert("RGBA")
+        except OSError:
+            return None
+    if not url.startswith("http"):
         return None
     try:
         req = urllib.request.Request(

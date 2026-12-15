@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import shutil
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -196,8 +197,41 @@ class SiteBuilder:
             f'  <meta name="google-site-verification" content="{html.escape(code)}">\n' for code in codes
         )
 
+    def _resolve_site_image(self, image_url: str) -> str:
+        raw = str(image_url or "").strip()
+        if not raw:
+            return ""
+        if raw.startswith("http"):
+            return raw
+        norm = raw.replace("\\", "/")
+        if norm.startswith("/img/produtos/"):
+            return norm
+        if norm.startswith("img/produtos/"):
+            return f"/{norm}"
+        if "assets/produtos/" in norm:
+            return f"/img/produtos/{Path(norm).name}"
+        if Path(raw).is_file():
+            return f"/img/produtos/{Path(raw).name}"
+        return ""
+
+    def _copy_product_images(self) -> None:
+        src_dir = Path(__file__).resolve().parent / "assets" / "produtos"
+        if not src_dir.is_dir():
+            return
+        dst_dir = self.site_dir / "img" / "produtos"
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for item in src_dir.iterdir():
+            if item.is_file():
+                shutil.copy2(item, dst_dir / item.name)
+
     def _social_meta(self, title: str, description: str, url: str, image_url: str = "", og_type: str = "website") -> str:
-        img = image_url.strip() if image_url and image_url.strip().startswith("http") else self.default_og_image
+        raw_img = image_url.strip() if image_url else ""
+        if raw_img.startswith("http"):
+            img = raw_img
+        elif raw_img.startswith("/"):
+            img = f"{self.base_url}{raw_img}"
+        else:
+            img = self.default_og_image
         t_safe = html.escape(title)
         d_safe = html.escape(description)
         u_safe = html.escape(url)
@@ -268,6 +302,7 @@ class SiteBuilder:
                     "cat_slug": cat_slug,
                     "cat_label": cat_label,
                     "affiliate_url": aff_url,
+                    "image_url": self._resolve_site_image(str(d.get("image_url") or "")),
                     "order_idx": idx,
                 }
             )
@@ -312,8 +347,8 @@ class SiteBuilder:
         price_html = format_brl(price) if price > 0 else "Ver preço atualizado"
         img_url = str(d.get("image_url") or "").strip()
         img_html = (
-            f'<a href="{page_path}"><img class="thumb" src="{html.escape(img_url)}" alt="{title}" loading="lazy"></a>'
-            if img_url.startswith("http")
+            f'<a href="{page_path}"><img class="thumb" src="{html.escape(img_url)}" alt="{title}" loading="lazy" referrerpolicy="no-referrer"></a>'
+            if img_url.startswith(("http", "/"))
             else ""
         )
 
@@ -393,14 +428,17 @@ class SiteBuilder:
                     "seller": {"@type": "Organization", "name": deal.get("source", "Parceiro")},
                 },
             }
-            if str(deal.get("image_url") or "").startswith("http"):
-                product_schema["image"] = deal["image_url"]
+            img_schema = str(deal.get("image_url") or "").strip()
+            if img_schema.startswith("http"):
+                product_schema["image"] = img_schema
+            elif img_schema.startswith("/"):
+                product_schema["image"] = f"{self.base_url}{img_schema}"
             schema_data.append(product_schema)
 
         img_url = str(deal.get("image_url") or "").strip()
         detail_img_html = (
-            f'<img class="detail-thumb" src="{html.escape(img_url)}" alt="{title}">'
-            if img_url.startswith("http")
+            f'<img class="detail-thumb" src="{html.escape(img_url)}" alt="{title}" referrerpolicy="no-referrer">'
+            if img_url.startswith(("http", "/"))
             else ""
         )
 
@@ -638,6 +676,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
 
     def build(self, deals: list[dict]) -> Path:
         self.site_dir.mkdir(parents=True, exist_ok=True)
+        self._copy_product_images()
         invite = html.escape(self.settings.channel_invite_link)
         updated_at = datetime.now(BRT).strftime("%d/%m/%Y às %H:%M")
         iso_today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
