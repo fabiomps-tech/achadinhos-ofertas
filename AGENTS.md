@@ -65,3 +65,12 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Motivo: em 13/12 o canal teve 4 Shorts duplicados (Galaxy A17, Lavadora Kärcher, Purificador Electrolux, Travesseiro), enviados fora do registro da nuvem (envio antigo do PC no dia da migração), e a fila já teve o mesmo produto com dois números (ex.: Lavadora nº 46 e nº 297).
 - **Horários**: 11:30, 13:30, 16:30, 18:30, 20:00 e 21:30 (BRT). Os Shorts das 9h30 e da madrugada rendiam poucas views.
 - **Produtos priorizados nas tarefas da fila**: verão/casa (ventilador, purificador, chuveiro, lavadora) e presentes de Natal de R$ 50 a R$ 300 (relógio, smartwatch, patinete, copo térmico), que foram os que mais venderam e rodaram de 8 a 14/12. Evitar celulares caros e jogos de videogame.
+
+## Atualização 15/12/2026: conferência de preço antes de o Short ir ao ar
+- Medo do Fabio: um Short agendado ir ao ar com um preço que já mudou (o preço está na imagem do vídeo).
+- `conferir_precos.py`:
+  - `listar --horas 4`: Shorts do YouTube que vão ao ar nas próximas horas, com URL do produto e preço do vídeo.
+  - `conferir <deal_id> --preco-atual X` (ou `--esgotado`): subiu mais de 5% ou esgotou → `cancelar`; igual ou mais barato → `ok`. Tudo fica registrado em `data/cancelar_shorts.json`.
+  - `confirmar <deal_id>` (ou `--erro "..."`): marca que o vídeo foi mesmo deixado como Privado no YouTube Studio.
+- Quem confere é a tarefa principal da fila (Chrome do Fabio), no início de cada rodada (6h07, 10h07, 14h07, 18h07), olhando as próximas 4 h — cobre todos os horários de publicação. O cancelamento é feito pelo YouTube Studio no Chrome (visibilidade "Privado"), porque o token do robô (`YT_REFRESH_TOKEN`) só tem o escopo `youtube.upload` e não pode alterar vídeo agendado.
+- Short cancelado não conta no limite de 6 por dia e o horário dele volta a ficar livre (`agent.py`, `_cancelled_short_ids`; `render_media.yml`, passo da cota). Testes em `tests/test_conferir_precos.py`.

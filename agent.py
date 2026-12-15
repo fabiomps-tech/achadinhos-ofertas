@@ -475,11 +475,23 @@ class AffiliateAgent:
             items.add(deal_id)
             path.write_text(json.dumps(sorted(items), ensure_ascii=False, indent=2), encoding="utf-8")
 
+    def _cancelled_short_ids(self) -> set[str]:
+        """Shorts cancelados na conferência de preço (data/cancelar_shorts.json)."""
+        try:
+            from conferir_precos import cancelled_deal_ids
+
+            return cancelled_deal_ids(self._data_dir() / "cancelar_shorts.json")
+        except Exception:
+            return set()
+
     def _count_today_uploads(self, platform: str) -> int:
         today = datetime.now(timezone.utc).date().isoformat()
         log = self._load_social_log()
+        cancelled = self._cancelled_short_ids() if platform == "youtube" else set()
         count = 0
-        for entry in log.values():
+        for deal_id, entry in log.items():
+            if deal_id in cancelled:
+                continue  # Short cancelado por mudança de preço não conta no limite diário
             if not isinstance(entry, dict):
                 continue
             plat = entry.get(platform)
@@ -750,6 +762,21 @@ class AffiliateAgent:
         bf_renderer = BlackFridayCheckVideo(gen)
         uploader = YouTubeUploader(self.settings.db_path.parent)
         existing_slots = list(self.db.get_scheduled_video_slots("youtube"))
+        # Horários de Shorts cancelados na conferência de preço voltam a ficar livres
+        cancelled = self._cancelled_short_ids()
+        if cancelled:
+            try:
+                with self.db._connect() as conn:
+                    freed = {
+                        r[0] for r in conn.execute(
+                            "SELECT scheduled_for FROM published_videos WHERE platform = 'youtube' "
+                            "AND deal_id IN (%s)" % ",".join("?" * len(cancelled)),
+                            tuple(cancelled),
+                        )
+                    }
+                existing_slots = [s for s in existing_slots if s not in freed]
+            except Exception:
+                pass
         tiktok_dir = self.settings.output_dir / "tiktok_prontos"
         tiktok_dir.mkdir(parents=True, exist_ok=True)
         instagram_dir = self.settings.output_dir / "instagram_prontos"
