@@ -1,0 +1,52 @@
+name: Fila de ofertas — Mercado Livre (sem IA)
+
+on:
+  schedule:
+    - cron: "11 9,13,17,21 * * *"   # 6h11, 10h11, 14h11 e 18h11 (BRT)
+  workflow_dispatch:
+    inputs:
+      quantidade:
+        description: "Quantas ofertas novas gravar"
+        default: "2"
+      teste:
+        description: "true = só mostra, não grava"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fila-ml
+  cancel-in-progress: false
+
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests
+      - name: Garimpar e conferir preços
+        run: |
+          N="${{ github.event.inputs.quantidade || '2' }}"
+          if [ "${{ github.event.inputs.teste }}" = "true" ]; then
+            python -u fila_ml.py --n "$N" --dry-run
+          else
+            python -u fila_ml.py --n "$N"
+          fi
+      - name: Gravar a fila
+        if: github.event.inputs.teste != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/ofertas_fila.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "chore: fila +ofertas ML (automático) [skip ci]"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
