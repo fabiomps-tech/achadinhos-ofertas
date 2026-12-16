@@ -78,7 +78,12 @@ def listar_ofertas(paginas: int = 3) -> list[dict]:
         except Exception as exc:
             print(f"Aviso: não li {url}: {exc}")
             continue
-        for card in re.split(r'<div class="poly-card', doc)[1:]:
+        partes = re.split(r'<div class="poly-card', doc)[1:]
+        if not partes:
+            titulo = re.search(r"<title>(.*?)</title>", doc, re.S)
+            print(f"Aviso: página {page} sem cartões ({len(doc)} bytes, título: {titulo.group(1).strip()[:80] if titulo else '?'}; "
+                  f"poly={doc.count('poly-')}, price={doc.count('andes-money-amount__fraction')})")
+        for card in partes:
             a = re.search(r'<a[^>]+href="([^"]+)"[^>]*class="[^"]*poly-component__title[^"]*"[^>]*>(.*?)</a>', card, re.S) \
                 or re.search(r'class="[^"]*poly-component__title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
             if not a:
