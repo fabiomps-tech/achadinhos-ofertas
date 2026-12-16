@@ -1700,11 +1700,11 @@
  },
  {
   "date": "2026-12-16",
-  "collected_at": "2026-12-16T04:34:18.704953+00:00",
+  "collected_at": "2026-12-16T10:00:34.536415+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
-   "total_views": 8694,
+   "total_views": 8824,
    "video_count": 218,
    "videos": [
     {
@@ -1718,7 +1718,7 @@
      "id": "qsa_CmmJuNU",
      "title": "Kit 2 Câmeras de Segurança Woosh A28B Full HD Dupla Lente Visã por R$ 242,40 (-52% OFF) #shorts",
      "published_at": "2026-12-15T20:30:13Z",
-     "views": 8,
+     "views": 17,
      "likes": 0
     },
     {
@@ -1732,7 +1732,7 @@
      "id": "5KtHiI7vpBw",
      "title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts",
      "published_at": "2026-12-15T16:30:40Z",
-     "views": 53,
+     "views": 63,
      "likes": 0
     },
     {
@@ -2064,7 +2064,7 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 5,
    "posts_read": 20,
-   "views_recent_posts": 27
+   "views_recent_posts": 26
   },
   "bluesky": {
    "ok": true,
@@ -2080,43 +2080,11 @@
    "top_pages": [
     [
      "/",
-     8
-    ],
-    [
-     "/ofertas/tenda-gazebo-sanfonada-luvinco-3x3m-azul-impermeavel/",
-     4
-    ],
-    [
-     "/ofertas/ventilador-de-mesa-ventisol-turbo-50cm-10-pas-silencioso/",
-     3
-    ],
-    [
-     "/ofertas/purificador-de-agua-gelada-electrolux-pc01x-compressor-cinza/",
-     3
-    ],
-    [
-     "/ofertas/boneca-bebe-reborn-silicone-realista-pode-dar-banho/",
-     2
-    ],
-    [
-     "/ofertas/patinete-infantil-3-rodas-dobravel-com-led-atentu/",
-     2
-    ],
-    [
-     "/ofertas/lego-speed-champions-ferrari-499p-329-pecas-77261/",
-     2
+     10
     ],
     [
      "/ofertas/aparador-philips-multigroom-serie-3000-8-em-1-mg3917/",
-     1
-    ],
-    [
-     "/ofertas/maleta-container-com-48-carrinhos-tapete-pista-infantil/",
-     1
-    ],
-    [
-     "/ofertas/smartwatch-samsung-galaxy-fit-3-grafite-tela-amoled-1-6/",
-     1
+     10
     ]
    ],
    "referrers": [
