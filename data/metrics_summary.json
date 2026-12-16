@@ -1,0 +1,480 @@
+{
+  "generated_at_brt": "16/12/2026 13:02 BRT",
+  "today_brt": "2026-12-16",
+  "summary": {
+    "total_deals": 302,
+    "today_deals": 0,
+    "last_7d_deals": 57,
+    "days_tracked": 22,
+    "by_store": {
+      "Magazine Luiza": 0,
+      "Mercado Livre": 237,
+      "Amazon": 55,
+      "Shopee": 10,
+      "Outras": 0
+    },
+    "by_location": {
+      "Vitrine": 302,
+      "Fila": 302,
+      "Telegram": 299,
+      "YouTube": 179,
+      "Instagram": 168,
+      "TikTok": 207
+    }
+  },
+  "magalu": {
+    "slug_configured": true,
+    "priority_rank": 1,
+    "total": 0,
+    "today": 0,
+    "last_7d": 0,
+    "monetized": 0,
+    "monetized_pct": 0,
+    "videos": 0,
+    "by_location": {
+      "Vitrine": 0,
+      "Fila": 0,
+      "Telegram": 0,
+      "YouTube": 0,
+      "Instagram": 0,
+      "TikTok": 0
+    }
+  },
+  "curation": {
+    "youtube": {
+      "updated_at_brt": "16/12/2026 13:02 BRT",
+      "source_mode": "public_watch",
+      "total_videos": 185,
+      "videos_with_views": 185,
+      "total_views": 7464,
+      "avg_views": 40.3,
+      "median_views": 29.0,
+      "top_videos": [
+        {
+          "video_id": "6LM7HCjPTbQ",
+          "deal_id": "queue_2c55301cd5bb_53",
+          "youtube_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
+          "uploaded_at": "2026-11-24T12:19:41.774835+00:00",
+          "title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 198.05,
+          "discount_percent": 33,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 264,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca por R$ 198,05 (-33% OFF) #shorts"
+        },
+        {
+          "video_id": "p31Ot0b4FVI",
+          "deal_id": "queue_7df28e57fd03_57",
+          "youtube_url": "https://youtube.com/shorts/p31Ot0b4FVI",
+          "uploaded_at": "2026-11-25T12:18:19.664714+00:00",
+          "title": "Uomini Spirit Desodorante Colônia 100ml",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 94.9,
+          "discount_percent": 54,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 263,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
+        },
+        {
+          "video_id": "eJY0JmT-9Ts",
+          "deal_id": "queue_62f2c0ac3abd_164",
+          "youtube_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
+          "uploaded_at": "2026-12-03T09:27:43.159963+00:00",
+          "title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 97.21,
+          "discount_percent": 58,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 246,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Pr por R$ 97,21 (-58% OFF) #shorts"
+        },
+        {
+          "video_id": "XsA4zgjFe_8",
+          "deal_id": "queue_07574ce669c0_169",
+          "youtube_url": "https://youtube.com/shorts/XsA4zgjFe_8",
+          "uploaded_at": "2026-12-03T15:50:02.800731+00:00",
+          "title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 103.53,
+          "discount_percent": 42,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 238,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg por R$ 103,53 (-42% OFF) #shorts"
+        },
+        {
+          "video_id": "iN10zKHn0A4",
+          "deal_id": "queue_45fbfbc96b5e_171",
+          "youtube_url": "https://youtube.com/shorts/iN10zKHn0A4",
+          "uploaded_at": "2026-12-03T17:33:15.606714+00:00",
+          "title": "Massageador Pistola Elétrica Profissional Muscular Portátil",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 29.6,
+          "discount_percent": 62,
+          "price_band": "Até R$ 50",
+          "views": 219,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Massageador Pistola Elétrica Profissional Muscular Portátil por R$ 29,60 (-62% OFF) #shorts"
+        },
+        {
+          "video_id": "-cQHWKb0GdA",
+          "deal_id": "queue_e6e1fc79e720_146",
+          "youtube_url": "https://youtube.com/shorts/-cQHWKb0GdA",
+          "uploaded_at": "2026-12-02T09:25:31.817249+00:00",
+          "title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
+          "store": "Mercado Livre",
+          "category_slug": "games",
+          "category_label": "Games e Consoles",
+          "price": 313.11,
+          "discount_percent": 54,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 162,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilh por R$ 313,11 (-54% OFF) #shorts"
+        },
+        {
+          "video_id": "alLjY5bPdiQ",
+          "deal_id": "queue_3dbfdaf97eab_29",
+          "youtube_url": "https://youtube.com/shorts/alLjY5bPdiQ",
+          "uploaded_at": "2026-11-21T16:21:17.423420+00:00",
+          "title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
+          "store": "Shopee",
+          "category_slug": "eletronicos",
+          "category_label": "Eletrônicos e Tecnologia",
+          "price": 79.99,
+          "discount_percent": 63,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 138,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
+        },
+        {
+          "video_id": "iaoNdj5Swn8",
+          "deal_id": "queue_f89c55c4cacb_147",
+          "youtube_url": "https://youtube.com/shorts/iaoNdj5Swn8",
+          "uploaded_at": "2026-12-02T09:32:46.053322+00:00",
+          "title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
+          "store": "Mercado Livre",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 179.01,
+          "discount_percent": 39,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 127,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR por R$ 179,01 (-39% OFF) #shorts"
+        },
+        {
+          "video_id": "t3wddj3OOs4",
+          "deal_id": "queue_27707769cad0_101",
+          "youtube_url": "https://youtube.com/shorts/t3wddj3OOs4",
+          "uploaded_at": "2026-12-01T11:33:07.434536+00:00",
+          "title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70",
+          "store": "Mercado Livre",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 206.91,
+          "discount_percent": 39,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 124,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70 por R$ 206,91 (-39% OFF) #shorts"
+        },
+        {
+          "video_id": "ZjuWcy0QPoQ",
+          "deal_id": "queue_b3709a148123_8",
+          "youtube_url": "https://youtube.com/shorts/ZjuWcy0QPoQ",
+          "uploaded_at": "2026-11-21T16:53:47.205951+00:00",
+          "title": "Garrafa Térmica Inox Parede Dupla Matterhorn 591ml Azul Mônaco Contigo",
+          "store": "Amazon",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 44.63,
+          "discount_percent": 59,
+          "price_band": "Até R$ 50",
+          "views": 123,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Garrafa Térmica Inox Parede Dupla Matterhorn 591ml Azul Mônaco por R$ 44,63 (-59% OFF) #shorts"
+        }
+      ],
+      "by_category": [
+        {
+          "slug": "casa",
+          "category": "Casa, Cozinha e Ferramentas",
+          "videos": 36,
+          "total_views": 1668,
+          "best_views": 127,
+          "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
+          "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
+          "avg_views": 46.3
+        },
+        {
+          "slug": "eletronicos",
+          "category": "Eletrônicos e Tecnologia",
+          "videos": 25,
+          "total_views": 1045,
+          "best_views": 138,
+          "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
+          "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
+          "avg_views": 41.8
+        },
+        {
+          "slug": "games",
+          "category": "Games e Consoles",
+          "videos": 13,
+          "total_views": 537,
+          "best_views": 162,
+          "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
+          "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
+          "avg_views": 41.3
+        },
+        {
+          "slug": "ofertas-gerais",
+          "category": "Ofertas em Destaque",
+          "videos": 111,
+          "total_views": 4214,
+          "best_views": 264,
+          "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
+          "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
+          "avg_views": 38.0
+        }
+      ],
+      "by_store": [
+        {
+          "store": "Shopee",
+          "videos": 3,
+          "total_views": 272,
+          "avg_views": 90.7
+        },
+        {
+          "store": "Mercado Livre",
+          "videos": 147,
+          "total_views": 6131,
+          "avg_views": 41.7
+        },
+        {
+          "store": "Amazon",
+          "videos": 31,
+          "total_views": 966,
+          "avg_views": 31.2
+        },
+        {
+          "store": "Outras",
+          "videos": 4,
+          "total_views": 95,
+          "avg_views": 23.8
+        }
+      ],
+      "by_price_band": [
+        {
+          "band": "Até R$ 50",
+          "videos": 22,
+          "total_views": 943,
+          "avg_views": 42.9
+        },
+        {
+          "band": "R$ 50 a R$ 150",
+          "videos": 71,
+          "total_views": 2884,
+          "avg_views": 40.6
+        },
+        {
+          "band": "R$ 150 a R$ 400",
+          "videos": 66,
+          "total_views": 2700,
+          "avg_views": 40.9
+        },
+        {
+          "band": "Acima de R$ 400",
+          "videos": 22,
+          "total_views": 842,
+          "avg_views": 38.3
+        },
+        {
+          "band": "Sem preço",
+          "videos": 4,
+          "total_views": 95,
+          "avg_views": 23.8
+        }
+      ]
+    },
+    "clicks": {
+      "updated_at_brt": "16/12/2026 13:02 BRT",
+      "source_mode": "awaiting_config",
+      "ga4_enabled": false,
+      "worker_configured": false,
+      "total_clicks": 0,
+      "last_7d_clicks": 0,
+      "unique_offers_clicked": 0,
+      "top_offers": [],
+      "by_store": [],
+      "by_category": []
+    }
+  },
+  "last_7_days": [
+    {
+      "date": "2026-12-07",
+      "label": "07/12",
+      "total": 15,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 15,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 15,
+        "Fila": 15,
+        "Telegram": 15,
+        "YouTube": 0,
+        "Instagram": 7,
+        "TikTok": 7
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "label": "08/12",
+      "total": 16,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 16,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 16,
+        "Fila": 16,
+        "Telegram": 16,
+        "YouTube": 8,
+        "Instagram": 10,
+        "TikTok": 12
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "label": "09/12",
+      "total": 16,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 16,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 16,
+        "Fila": 16,
+        "Telegram": 16,
+        "YouTube": 6,
+        "Instagram": 3,
+        "TikTok": 10
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "label": "10/12",
+      "total": 24,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 16,
+        "Amazon": 8,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 24,
+        "Fila": 24,
+        "Telegram": 24,
+        "YouTube": 8,
+        "Instagram": 3,
+        "TikTok": 11
+      }
+    },
+    {
+      "date": "2026-12-11",
+      "label": "11/12",
+      "total": 25,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 16,
+        "Amazon": 9,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 25,
+        "Fila": 25,
+        "Telegram": 24,
+        "YouTube": 6,
+        "Instagram": 3,
+        "TikTok": 9
+      }
+    },
+    {
+      "date": "2026-12-12",
+      "label": "12/12",
+      "total": 8,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 8,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 8,
+        "Fila": 8,
+        "Telegram": 6,
+        "YouTube": 6,
+        "Instagram": 4,
+        "TikTok": 6
+      }
+    },
+    {
+      "date": "2026-12-16",
+      "label": "16/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
+      }
+    }
+  ]
+}

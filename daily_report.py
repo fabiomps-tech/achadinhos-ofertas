@@ -302,6 +302,8 @@ def main() -> int:
             ig_today.append(str(ig.get("url") or ""))
 
     paused_info = _load_json(DATA_DIR / "youtube_paused.json", None)
+    yt_views = _load_json(DATA_DIR / "youtube_views.json", {})
+    vitrine_clicks = _load_json(DATA_DIR / "vitrine_clicks.json", {})
     total_deals, new_deals_24h = _db_deal_counts(cutoff_utc)
     site_status = _check_site_http(SITE_URL)
 
@@ -358,6 +360,35 @@ def main() -> int:
         ]
     )
     lines.extend(metric_lines)
+    lines.extend(["", "### 🎯 Curadoria (Views & Cliques)"])
+    if isinstance(yt_views, dict) and yt_views.get("videos_with_views"):
+        lines.append(
+            f"- YouTube Shorts: **{yt_views.get('total_views', 0)} views** em "
+            f"{yt_views.get('videos_with_views', 0)} vídeos (média: {yt_views.get('avg_views', 0)} · mediana: {yt_views.get('median_views', 0)})"
+        )
+        cats = yt_views.get("by_category") or []
+        if cats:
+            top_cat = cats[0]
+            lines.append(
+                f"- Melhor categoria (views): **{top_cat.get('category')}** "
+                f"(média {top_cat.get('avg_views', 0)} views em {top_cat.get('videos', 0)} vídeos)"
+            )
+        for v in (yt_views.get("top_videos") or [])[:3]:
+            lines.append(f"  - 🏆 {v.get('views', 0)} views — {str(v.get('title') or '')[:70]} ({v.get('youtube_url', '')})")
+    else:
+        lines.append("- YouTube Shorts: sem coleta de views ainda (`data/youtube_views.json`).")
+
+    if isinstance(vitrine_clicks, dict) and vitrine_clicks.get("total_clicks"):
+        lines.append(
+            f"- Vitrine: **{vitrine_clicks.get('total_clicks', 0)} cliques** "
+            f"(últimos 7d: {vitrine_clicks.get('last_7d_clicks', 0)} · {vitrine_clicks.get('unique_offers_clicked', 0)} ofertas)"
+        )
+        for o in (vitrine_clicks.get("top_offers") or [])[:3]:
+            lines.append(f"  - 🖱️ {o.get('clicks', 0)} cliques — {str(o.get('title') or o.get('slug') or '')[:70]}")
+    else:
+        mode = vitrine_clicks.get("source_mode", "awaiting_config") if isinstance(vitrine_clicks, dict) else "awaiting_config"
+        lines.append(f"- Vitrine (cliques): 0 cliques sincronizados (modo: `{mode}`).")
+
     lines.extend(["", "### Pontos de atenção"])
     if attention:
         lines.extend(f"- {item}" for item in attention)

@@ -197,6 +197,86 @@ class SiteBuilder:
             f'  <meta name="google-site-verification" content="{html.escape(code)}">\n' for code in codes
         )
 
+    def _analytics_head_html(self) -> str:
+        mid = (self.settings.ga4_measurement_id or "").strip()
+        if not mid:
+            return ""
+        mid_safe = html.escape(mid)
+        return (
+            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={mid_safe}"></script>\n'
+            "  <script>\n"
+            "    window.dataLayer = window.dataLayer || [];\n"
+            "    function gtag(){dataLayer.push(arguments);}\n"
+            "    gtag('js', new Date());\n"
+            f"    gtag('config', {json.dumps(mid)});\n"
+            "  </script>\n"
+        )
+
+    def _click_tracker_script(self) -> str:
+        endpoint = (self.settings.click_tracker_url or "").strip()
+        track_url = f"{endpoint}/track" if endpoint and not endpoint.endswith("/track") else endpoint
+        return (
+            "  <script>\n"
+            "  (function() {\n"
+            f"    var TRACK_URL = {json.dumps(track_url)};\n"
+            "    document.addEventListener('click', function(ev) {\n"
+            "      var el = ev.target && ev.target.closest ? ev.target.closest('[data-track-click]') : null;\n"
+            "      if (!el) return;\n"
+            "      var payload = {\n"
+            "        deal_id: el.getAttribute('data-deal-id') || '',\n"
+            "        slug: el.getAttribute('data-deal-slug') || '',\n"
+            "        title: el.getAttribute('data-deal-title') || '',\n"
+            "        store: el.getAttribute('data-deal-store') || '',\n"
+            "        category: el.getAttribute('data-deal-cat') || '',\n"
+            "        price: Number(el.getAttribute('data-deal-price') || 0),\n"
+            "        location: el.getAttribute('data-cta-loc') || 'card',\n"
+            "        page_path: window.location.pathname || '/',\n"
+            "        referrer: document.referrer || '',\n"
+            "        ts: new Date().toISOString()\n"
+            "      };\n"
+            "      if (typeof window.gtag === 'function') {\n"
+            "        try {\n"
+            "          window.gtag('event', 'deal_click', {\n"
+            "            deal_id: payload.deal_id,\n"
+            "            deal_slug: payload.slug,\n"
+            "            deal_title: payload.title,\n"
+            "            store: payload.store,\n"
+            "            category: payload.category,\n"
+            "            value: payload.price,\n"
+            "            currency: 'BRL',\n"
+            "            cta_location: payload.location\n"
+            "          });\n"
+            "        } catch (e) {}\n"
+            "      }\n"
+            "      if (TRACK_URL) {\n"
+            "        var body = JSON.stringify(payload);\n"
+            "        try {\n"
+            "          if (navigator.sendBeacon) {\n"
+            "            navigator.sendBeacon(TRACK_URL, new Blob([body], {type: 'application/json'}));\n"
+            "          } else {\n"
+            "            fetch(TRACK_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: body, keepalive: true, mode: 'cors'}).catch(function(){});\n"
+            "          }\n"
+            "        } catch (e) {}\n"
+            "      }\n"
+            "    }, {passive: true});\n"
+            "  })();\n"
+            "  </script>"
+        )
+
+    @staticmethod
+    def _track_attrs(deal: dict, cta_loc: str) -> str:
+        deal_id = html.escape(str(deal.get("deal_id") or deal.get("slug") or ""))
+        slug = html.escape(str(deal.get("slug") or ""))
+        title = html.escape(str(deal.get("title") or "")[:140])
+        store = html.escape(str(deal.get("source") or "Loja"))
+        cat = html.escape(str(deal.get("cat_label") or deal.get("cat_slug") or "Ofertas em Destaque"))
+        price = float(deal.get("price") or 0)
+        return (
+            f'data-track-click="1" data-deal-id="{deal_id}" data-deal-slug="{slug}" '
+            f'data-deal-title="{title}" data-deal-store="{store}" data-deal-cat="{cat}" '
+            f'data-deal-price="{price:.2f}" data-cta-loc="{html.escape(cta_loc)}"'
+        )
+
     def _resolve_site_image(self, image_url: str) -> str:
         raw = str(image_url or "").strip()
         if not raw:
@@ -364,7 +444,7 @@ class SiteBuilder:
             {old_price_html}
             <div class="price">{price_html}</div>
           </div>
-          <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">
+          <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {SiteBuilder._track_attrs(d, "card")}>
             🛒 {SiteBuilder._store_cta(source_raw)}
           </a>
           <a class="btn-sec" href="{page_path}">Ver detalhes do desconto</a>
@@ -481,7 +561,7 @@ class SiteBuilder:
   <title>{title} em Promoção{f' (-{discount}% OFF)' if discount > 0 else ''} — Achadinhos e Ofertas</title>
   <meta name="description" content="{desc_safe}">
   <link rel="canonical" href="{html.escape(canonical)}">
-{social_meta}{self._verification_meta()}  <script type="application/ld+json">{json.dumps(schema_data, ensure_ascii=False)}</script>
+{social_meta}{self._verification_meta()}{self._analytics_head_html()}  <script type="application/ld+json">{json.dumps(schema_data, ensure_ascii=False)}</script>
   <style>{BASE_CSS}</style>
 </head>
 <body>
@@ -509,7 +589,7 @@ class SiteBuilder:
       {old_html}
       <div class="price" style="font-size:2rem;margin:.25rem 0">{price_str}</div>
       {savings_html}
-      <a class="btn" style="font-size:1.1rem;padding:1rem" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">
+      <a class="btn" style="font-size:1.1rem;padding:1rem" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "detail")}>
         🛒 Ir para a Oferta na {source}
       </a>
       <p style="color:#94a3b8;font-size:.9rem;margin-top:1rem">
@@ -522,11 +602,12 @@ class SiteBuilder:
   </main>
   <div class="sticky-cta" aria-label="Compra rápida">
     <span class="sticky-price">{price_str}</span>
-    <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener">🛒 Comprar na {source}</a>
+    <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "sticky")}>🛒 Comprar na {source}</a>
   </div>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
+{self._click_tracker_script()}
 </body>
 </html>
 """
@@ -559,7 +640,7 @@ class SiteBuilder:
   <title>{html.escape(cat_title)}</title>
   <meta name="description" content="{html.escape(cat_desc)}">
   <link rel="canonical" href="{html.escape(canonical)}">
-{social_meta}{self._verification_meta()}  <style>{BASE_CSS}</style>
+{social_meta}{self._verification_meta()}{self._analytics_head_html()}  <style>{BASE_CSS}</style>
 </head>
 <body>
   <header>
@@ -578,6 +659,7 @@ class SiteBuilder:
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
+{self._click_tracker_script()}
 </body>
 </html>
 """
@@ -823,7 +905,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <title>{html.escape(home_title)}</title>
   <meta name="description" content="{html.escape(home_desc)}">
   <link rel="canonical" href="{html.escape(self.base_url)}/">
-{home_social}{self._verification_meta()}  <script type="application/ld+json">{json_ld}</script>
+{home_social}{self._verification_meta()}{self._analytics_head_html()}  <script type="application/ld+json">{json_ld}</script>
   <style>{BASE_CSS}</style>
 </head>
 <body>
@@ -910,6 +992,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
       }}
     }})();
   </script>
+{self._click_tracker_script()}
 </body>
 </html>
 """

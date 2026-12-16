@@ -106,11 +106,37 @@ class AffiliateAgent:
                 count += 1
         return count
 
+    def _prioritize_deals(self, deals: list[Deal]) -> list[Deal]:
+        """Filtra lojas pausadas e ordena respeitando STORE_PRIORITY (Magalu e ML sempre na frente)."""
+        paused = {s.strip().lower() for s in self.settings.paused_stores if s.strip()}
+        priority = [s.strip().lower() for s in self.settings.store_priority if s.strip()]
+
+        def _store_norm(deal: Deal) -> str:
+            low = f"{deal.source or ''} {deal.url or ''}".lower()
+            if "magalu" in low or "magazine" in low:
+                return "magazine luiza"
+            if "mercado" in low:
+                return "mercado livre"
+            if "amazon" in low or "amzn." in low:
+                return "amazon"
+            if "shopee" in low:
+                return "shopee"
+            return (deal.source or "").strip().lower()
+
+        filtered = [d for d in deals if _store_norm(d) not in paused]
+
+        def _rank(deal: Deal) -> int:
+            st = _store_norm(deal)
+            return priority.index(st) if st in priority else len(priority)
+
+        return sorted(filtered, key=_rank)
+
     def run_cycle(self, demo: bool = False) -> list[Deal]:
         """Executa um ciclo autônomo: garimpa, gera links de parceiro, publica e cria posts de atração."""
         top_queries = self.db.get_top_user_queries(limit=3)
         raw_deals = self.hunter.demo_deals() if demo else self.hunter.hunt_all(extra_keywords=top_queries)
         if not demo:
+            raw_deals = self._prioritize_deals(raw_deals)
             self.record_observed_prices(raw_deals)
 
         published: list[Deal] = []

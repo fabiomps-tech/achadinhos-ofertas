@@ -1,0 +1,9 @@
+name = "achadinhos-click-tracker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Crie o KV com: npx wrangler kv namespace create CLICKS_KV
+# e cole o ID retornado abaixo:
+# [[kv_namespaces]]
+# binding = "CLICKS_KV"
+# id = "SEU_KV_NAMESPACE_ID"

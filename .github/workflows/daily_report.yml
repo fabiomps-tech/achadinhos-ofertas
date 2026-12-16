@@ -13,13 +13,35 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -q requests
+      - name: Atualizar views do YouTube e cliques da vitrine
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CLICK_TRACKER_URL: ${{ secrets.CLICK_TRACKER_URL }}
+          CLICK_TRACKER_TOKEN: ${{ secrets.CLICK_TRACKER_TOKEN }}
+          GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          python -u youtube_analytics.py || true
+          python -u click_analytics.py || true
+          python -u metrics_dashboard.py || true
+      - name: Salvar métricas de curadoria no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/youtube_views.json data/vitrine_clicks.json data/metrics_summary.json; do
+            if [ -e "$f" ]; then git add -f -- "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update curation metrics [skip ci]"
+            git pull --rebase --autostash origin main && git push origin HEAD:main
+          fi
       - name: Gerar relatório diário
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

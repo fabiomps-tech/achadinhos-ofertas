@@ -99,13 +99,16 @@ class Settings:
     interval_minutes: int = 60
     max_feed_posts_per_day: int = 3
     store_priority: list[str] = field(
-        default_factory=lambda: ["Mercado Livre", "Amazon", "Magazine Luiza", "Shopee"]
+        default_factory=lambda: ["Magazine Luiza", "Mercado Livre", "Amazon", "Shopee"]
     )
-    paused_stores: list[str] = field(default_factory=lambda: ["Shopee"])
+    paused_stores: list[str] = field(default_factory=list)
 
     gemini_api_key: str = ""
     site_url: str = "https://achadinhos-ofertas-7316.netlify.app"
     google_site_verification: str = ""
+    ga4_measurement_id: str = ""
+    click_tracker_url: str = ""
+    click_tracker_token: str = ""
     bluesky_handle: str = ""
     bluesky_app_password: str = ""
     whatsapp_channel_link: str = ""
@@ -164,11 +167,14 @@ class Settings:
             max_posts_per_cycle=_env_int("MAX_POSTS_PER_CYCLE", 3),
             interval_minutes=_env_int("INTERVAL_MINUTES", 60),
             max_feed_posts_per_day=_env_int("MAX_FEED_POSTS_PER_DAY", 3),
-            store_priority=_env_list("STORE_PRIORITY", ["Mercado Livre", "Amazon", "Magazine Luiza", "Shopee"]),
-            paused_stores=[x for x in _env_list("PAUSED_STORES", ["Shopee"]) if x.lower() != "nenhuma"],
+            store_priority=_env_list("STORE_PRIORITY", ["Magazine Luiza", "Mercado Livre", "Amazon", "Shopee"]),
+            paused_stores=[x for x in _env_list("PAUSED_STORES", []) if x.lower() != "nenhuma"],
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             site_url=os.getenv("SITE_URL", "https://achadinhos-ofertas-7316.netlify.app").strip().rstrip("/"),
             google_site_verification=os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),
+            ga4_measurement_id="".join(os.getenv("GA4_MEASUREMENT_ID", "").split()),
+            click_tracker_url="".join(os.getenv("CLICK_TRACKER_URL", "").split()).rstrip("/"),
+            click_tracker_token="".join(os.getenv("CLICK_TRACKER_TOKEN", "").split()),
             bluesky_handle=os.getenv("BLUESKY_HANDLE", "").strip(),
             bluesky_app_password=os.getenv("BLUESKY_APP_PASSWORD", "").strip(),
             whatsapp_channel_link=os.getenv("WHATSAPP_CHANNEL_LINK", "").strip(),
