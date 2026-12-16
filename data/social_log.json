@@ -473,5 +473,24 @@
       "scheduled_for": "2026-12-16T23:00:00Z",
       "uploaded_at": "2026-12-16T05:13:33+00:00"
     }
+  },
+  "queue_9ee5f2427419_314": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/3jJ9IlPGs10",
+      "scheduled_for": "2026-12-17T00:30:00Z",
+      "uploaded_at": "2026-12-16T09:38:41+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhATSVcKnsB/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-16T09:39:49+00:00"
+    }
+  },
+  "queue_e19a0bf62edd_315": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/d_fy0dm9kh8",
+      "scheduled_for": "2026-12-17T14:30:00Z",
+      "uploaded_at": "2026-12-16T09:40:11+00:00"
+    }
   }
 }
