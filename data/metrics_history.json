@@ -1700,54 +1700,68 @@
  },
  {
   "date": "2026-12-16",
-  "collected_at": "2026-12-16T10:00:34.536415+00:00",
+  "collected_at": "2026-12-16T19:40:32.464165+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
-   "total_views": 8824,
-   "video_count": 218,
+   "total_views": 8935,
+   "video_count": 220,
    "videos": [
+    {
+     "id": "AijC91lfFtE",
+     "title": "Air Fryer Mondial Family IV 3,5L Inox Digital AF-30-DI 220V por R$ 263,12 (-60% OFF) #shorts",
+     "published_at": "2026-12-16T19:30:31Z",
+     "views": 0,
+     "likes": 0
+    },
+    {
+     "id": "BoY19xj4Qv0",
+     "title": "Aparador Philips Multigroom Série 3000 8 em 1 MG3917 por R$ 110,31 (-57% OFF) #shorts",
+     "published_at": "2026-12-16T16:30:09Z",
+     "views": 8,
+     "likes": 0
+    },
     {
      "id": "MAfYLtOC5vk",
      "title": "Smartwatch Samsung Galaxy Fit 3 Grafite Tela AMOLED 1.6\" por R$ 247,48 (-37% OFF) #shorts",
      "published_at": "2026-12-15T21:30:36Z",
-     "views": 19,
+     "views": 24,
      "likes": 0
     },
     {
      "id": "qsa_CmmJuNU",
      "title": "Kit 2 Câmeras de Segurança Woosh A28B Full HD Dupla Lente Visã por R$ 242,40 (-52% OFF) #shorts",
      "published_at": "2026-12-15T20:30:13Z",
-     "views": 17,
+     "views": 22,
      "likes": 0
     },
     {
      "id": "tlevc6dbPn8",
      "title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar por R$ 63,00 (-67% OFF) #shorts",
      "published_at": "2026-12-15T19:30:07Z",
-     "views": 70,
+     "views": 76,
      "likes": 0
     },
     {
      "id": "5KtHiI7vpBw",
      "title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts",
      "published_at": "2026-12-15T16:30:40Z",
-     "views": 63,
+     "views": 103,
      "likes": 0
     },
     {
      "id": "PVh4haaPceQ",
      "title": "Tênis Vans Knu Skool Navy True White por R$ 99,90 (-78% OFF) #shorts",
      "published_at": "2026-12-15T14:30:20Z",
-     "views": 8,
+     "views": 10,
      "likes": 0
     },
     {
      "id": "alondgfzB1s",
      "title": "Patinete Infantil 3 Rodas Dobrável com LED Atentu por R$ 46,90 (-40% OFF) #shorts",
      "published_at": "2026-12-15T12:30:02Z",
-     "views": 3,
-     "likes": 0
+     "views": 6,
+     "likes": 1
     },
     {
      "id": "zz7WYh_dRX0",
@@ -1760,7 +1774,7 @@
      "id": "PentApadA80",
      "title": "Relógio Masculino Opk Prata à Prova d'Água 6010 por R$ 76,99 (-68% OFF) #shorts",
      "published_at": "2026-12-14T20:30:39Z",
-     "views": 109,
+     "views": 110,
      "likes": 0
     },
     {
@@ -1788,7 +1802,7 @@
      "id": "GqZyZbjlEd4",
      "title": "Câmera de Segurança Mercusys MC510 Wi-Fi 2K 3MP Externa por R$ 135,92 (-43% OFF) #shorts",
      "published_at": "2026-12-14T00:30:23Z",
-     "views": 35,
+     "views": 44,
      "likes": 0
     },
     {
@@ -1872,7 +1886,7 @@
      "id": "sRW-3uO4ACQ",
      "title": "Jogo de Jantar e Chá Oxford Mendi Marfim Cerâmica 20 Peças por R$ 174,70 (-61% OFF) #shorts",
      "published_at": "2026-12-12T12:30:12Z",
-     "views": 40,
+     "views": 41,
      "likes": 0
     },
     {
@@ -1991,7 +2005,7 @@
      "id": "DH6etMNNNhY",
      "title": "Mesa de Camping Dobrável Portátil em Alumínio para Praia e Chu por R$ 69,00 (-57% OFF) #shorts",
      "published_at": "2026-12-10T01:32:50Z",
-     "views": 29,
+     "views": 31,
      "likes": 0
     },
     {
@@ -2019,7 +2033,7 @@
      "id": "2yfsgFzEtLM",
      "title": "Caixa de Som Sabala DR-909 Bluetooth 5.4 200W À Prova d'Água por R$ 1.119,00 (-44% OFF) #shorts",
      "published_at": "2026-12-09T16:30:13Z",
-     "views": 60,
+     "views": 62,
      "likes": 0
     },
     {
@@ -2040,22 +2054,8 @@
      "id": "AqQh3Wjlpak",
      "title": "Tênis de Corrida Masculino adidas Questar 4 por R$ 298,29 (-50% OFF) #shorts",
      "published_at": "2026-12-09T01:32:57Z",
-     "views": 39,
+     "views": 42,
      "likes": 1
-    },
-    {
-     "id": "CqL4WA51lrg",
-     "title": "Piscina Inflável Fun Redonda 1400L com Kit Reparo Mor por R$ 125,28 (-55% OFF) #shorts",
-     "published_at": "2026-12-09T01:30:38Z",
-     "views": 18,
-     "likes": 0
-    },
-    {
-     "id": "i6ic3fT9vec",
-     "title": "Patinete Atentu Infantil/Adulto Dobrável Preto por R$ 139,00 (-43% OFF) #shorts",
-     "published_at": "2026-12-09T00:30:34Z",
-     "views": 21,
-     "likes": 0
     }
    ]
   },
@@ -2083,14 +2083,46 @@
      10
     ],
     [
-     "/ofertas/aparador-philips-multigroom-serie-3000-8-em-1-mg3917/",
-     10
+     "/ofertas/purificador-de-agua-gelada-electrolux-pc01x-compressor-cinza/",
+     3
+    ],
+    [
+     "/ofertas/smartwatch-samsung-galaxy-fit-3-grafite-tela-amoled-1-6/",
+     2
+    ],
+    [
+     "/ofertas/patinete-infantil-3-rodas-dobravel-com-led-atentu/",
+     2
+    ],
+    [
+     "/ofertas/tenis-asics-revelation-couro-corrida-e-caminhada/",
+     2
+    ],
+    [
+     "/ofertas/ventilador-de-mesa-ventisol-turbo-50cm-10-pas-silencioso/",
+     2
+    ],
+    [
+     "/ofertas/maleta-container-com-48-carrinhos-tapete-pista-infantil/",
+     1
+    ],
+    [
+     "/ofertas/tenda-gazebo-sanfonada-luvinco-3x3m-azul-impermeavel/",
+     1
+    ],
+    [
+     "/logo_canal.jpg",
+     1
+    ],
+    [
+     "/ofertas/liquidificador-mondial-pratic-turbo-550w-l-98-b/",
+     1
     ]
    ],
    "referrers": [
     [
      "(direto/app)",
-     28
+     27
     ],
     [
      "achadinhos-ofertas-7316.pages.dev",
@@ -2098,6 +2130,10 @@
     ],
     [
      "www.google.com",
+     1
+    ],
+    [
+     "www.youtube.com",
      1
     ]
    ]
