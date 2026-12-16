@@ -82,3 +82,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Vídeos com mais de 24 h não são agendados (preço pode ter mudado), e produtos cancelados na conferência de preço do YouTube (`data/cancelar_shorts.json`) também não vão para o TikTok.
 - Limite: o envio pelo Chrome controlado aceita até ~3,8 MB por arquivo (os vídeos têm 1,7–3,4 MB); `tiktok_studio.py` pula arquivos maiores que 3,7 MB.
 - Para voltar aos rascunhos pela API: `TIKTOK_API_DRAFTS: "on"` no workflow.
+
+## Atualização 15/12/2026 (noite): sem gastar uso do Claude
+- A pedido do Fabio, as tarefas agendadas do Claude ficaram desligadas para não gastar o limite de uso. TikTok voltou aos **rascunhos pela API** (`render_media.yml`, `TIKTOK_API_DRAFTS: "on"`), no mesmo ritmo dos Shorts (até 6 por dia). O TikTok recusa mais de 5 rascunhos pendentes: quando isso acontece, o vídeo fica só em `output/tiktok_prontos/` (branch `media`) e o envio segue no próximo.
+- `fila_ml.py` + `fila_ml.yml` (só manual por enquanto): o site do Mercado Livre barra acesso vindo do GitHub (página sem os cartões). Não tentar contornar o bloqueio; a fila automática sem IA depende da API oficial (app "Achadinhos Fabio 7316" em revisão no DevCenter desde 13/12).
