@@ -1,8 +1,8 @@
 name: Fila de ofertas — Mercado Livre (sem IA)
 
+# Desligado no horário até o app do Mercado Livre ser aprovado: o site barra acesso vindo
+# de servidores (GitHub). Quando a API oficial liberar, o fila_ml.py passa a usá-la.
 on:
-  schedule:
-    - cron: "11 9,13,17,21 * * *"   # 6h11, 10h11, 14h11 e 18h11 (BRT)
   workflow_dispatch:
     inputs:
       quantidade:
