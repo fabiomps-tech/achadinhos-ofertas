@@ -111,5 +111,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-17T10:29:38+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_501a42b66b62_329",
+    "num": 330,
+    "produto": "Relógio Masculino Champion CN27670T Prateado Fundo Preto",
+    "preco_video": 169.99,
+    "preco_atual": 169.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-17T14:37:53+00:00",
+    "status": "ok"
   }
 ]
