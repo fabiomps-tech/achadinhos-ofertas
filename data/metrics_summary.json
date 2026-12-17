@@ -1,54 +1,54 @@
 {
-  "generated_at_brt": "16/12/2026 13:02 BRT",
-  "today_brt": "2026-12-16",
+  "generated_at_brt": "17/12/2026 07:00 BRT",
+  "today_brt": "2026-12-17",
   "summary": {
-    "total_deals": 302,
-    "today_deals": 0,
-    "last_7d_deals": 57,
-    "days_tracked": 22,
+    "total_deals": 328,
+    "today_deals": 3,
+    "last_7d_deals": 59,
+    "days_tracked": 25,
     "by_store": {
-      "Magazine Luiza": 0,
-      "Mercado Livre": 237,
+      "Magazine Luiza": 13,
+      "Mercado Livre": 250,
       "Amazon": 55,
       "Shopee": 10,
       "Outras": 0
     },
     "by_location": {
-      "Vitrine": 302,
-      "Fila": 302,
-      "Telegram": 299,
-      "YouTube": 179,
-      "Instagram": 168,
-      "TikTok": 207
+      "Vitrine": 0,
+      "Fila": 0,
+      "Telegram": 328,
+      "YouTube": 204,
+      "Instagram": 178,
+      "TikTok": 233
     }
   },
   "magalu": {
-    "slug_configured": true,
+    "slug_configured": false,
     "priority_rank": 1,
-    "total": 0,
-    "today": 0,
-    "last_7d": 0,
-    "monetized": 0,
-    "monetized_pct": 0,
-    "videos": 0,
+    "total": 13,
+    "today": 3,
+    "last_7d": 13,
+    "monetized": 13,
+    "monetized_pct": 100,
+    "videos": 10,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 0,
-      "YouTube": 0,
-      "Instagram": 0,
-      "TikTok": 0
+      "Telegram": 13,
+      "YouTube": 10,
+      "Instagram": 1,
+      "TikTok": 10
     }
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "16/12/2026 13:02 BRT",
+      "updated_at_brt": "17/12/2026 07:00 BRT",
       "source_mode": "public_watch",
-      "total_videos": 185,
-      "videos_with_views": 185,
-      "total_views": 7464,
-      "avg_views": 40.3,
-      "median_views": 29.0,
+      "total_videos": 208,
+      "videos_with_views": 199,
+      "total_views": 7980,
+      "avg_views": 40.1,
+      "median_views": 27.0,
       "top_videos": [
         {
           "video_id": "6LM7HCjPTbQ",
@@ -225,42 +225,42 @@
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 36,
-          "total_views": 1668,
+          "videos": 38,
+          "total_views": 1785,
           "best_views": 127,
           "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
           "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-          "avg_views": 46.3
+          "avg_views": 47.0
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 25,
-          "total_views": 1045,
+          "videos": 28,
+          "total_views": 1180,
           "best_views": 138,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 41.8
+          "avg_views": 42.1
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 13,
-          "total_views": 537,
+          "total_views": 538,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 41.3
+          "avg_views": 41.4
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 111,
-          "total_views": 4214,
+          "videos": 120,
+          "total_views": 4477,
           "best_views": 264,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 38.0
+          "avg_views": 37.3
         }
       ],
       "by_store": [
@@ -272,15 +272,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 147,
-          "total_views": 6131,
-          "avg_views": 41.7
+          "videos": 158,
+          "total_views": 6553,
+          "avg_views": 41.5
         },
         {
           "store": "Amazon",
           "videos": 31,
-          "total_views": 966,
+          "total_views": 967,
           "avg_views": 31.2
+        },
+        {
+          "store": "Magazine Luiza",
+          "videos": 3,
+          "total_views": 93,
+          "avg_views": 31.0
         },
         {
           "store": "Outras",
@@ -292,27 +298,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 22,
-          "total_views": 943,
-          "avg_views": 42.9
+          "videos": 24,
+          "total_views": 970,
+          "avg_views": 40.4
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 71,
-          "total_views": 2884,
-          "avg_views": 40.6
+          "videos": 77,
+          "total_views": 3183,
+          "avg_views": 41.3
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 66,
-          "total_views": 2700,
+          "videos": 71,
+          "total_views": 2902,
           "avg_views": 40.9
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 22,
-          "total_views": 842,
-          "avg_views": 38.3
+          "videos": 23,
+          "total_views": 830,
+          "avg_views": 36.1
         },
         {
           "band": "Sem preço",
@@ -323,7 +329,7 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "16/12/2026 13:02 BRT",
+      "updated_at_brt": "17/12/2026 07:00 BRT",
       "source_mode": "awaiting_config",
       "ga4_enabled": false,
       "worker_configured": false,
@@ -337,66 +343,6 @@
   },
   "last_7_days": [
     {
-      "date": "2026-12-07",
-      "label": "07/12",
-      "total": 15,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 15,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 15,
-        "Fila": 15,
-        "Telegram": 15,
-        "YouTube": 0,
-        "Instagram": 7,
-        "TikTok": 7
-      }
-    },
-    {
-      "date": "2026-12-08",
-      "label": "08/12",
-      "total": 16,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 16,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 16,
-        "Fila": 16,
-        "Telegram": 16,
-        "YouTube": 8,
-        "Instagram": 10,
-        "TikTok": 12
-      }
-    },
-    {
-      "date": "2026-12-09",
-      "label": "09/12",
-      "total": 16,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 16,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 16,
-        "Fila": 16,
-        "Telegram": 16,
-        "YouTube": 6,
-        "Instagram": 3,
-        "TikTok": 10
-      }
-    },
-    {
       "date": "2026-12-10",
       "label": "10/12",
       "total": 24,
@@ -408,8 +354,8 @@
         "Outras": 0
       },
       "locations": {
-        "Vitrine": 24,
-        "Fila": 24,
+        "Vitrine": 0,
+        "Fila": 0,
         "Telegram": 24,
         "YouTube": 8,
         "Instagram": 3,
@@ -419,17 +365,17 @@
     {
       "date": "2026-12-11",
       "label": "11/12",
-      "total": 25,
+      "total": 24,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 16,
+        "Mercado Livre": 15,
         "Amazon": 9,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
-        "Vitrine": 25,
-        "Fila": 25,
+        "Vitrine": 0,
+        "Fila": 0,
         "Telegram": 24,
         "YouTube": 6,
         "Instagram": 3,
@@ -439,29 +385,89 @@
     {
       "date": "2026-12-12",
       "label": "12/12",
-      "total": 8,
+      "total": 9,
       "stores": {
         "Magazine Luiza": 0,
+        "Mercado Livre": 9,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 9,
+        "YouTube": 9,
+        "Instagram": 4,
+        "TikTok": 9
+      }
+    },
+    {
+      "date": "2026-12-13",
+      "label": "13/12",
+      "total": 3,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 3,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 3,
+        "YouTube": 3,
+        "Instagram": 2,
+        "TikTok": 3
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "label": "14/12",
+      "total": 15,
+      "stores": {
+        "Magazine Luiza": 7,
         "Mercado Livre": 8,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
-        "Vitrine": 8,
-        "Fila": 8,
-        "Telegram": 6,
-        "YouTube": 6,
-        "Instagram": 4,
-        "TikTok": 6
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 15,
+        "YouTube": 14,
+        "Instagram": 6,
+        "TikTok": 15
       }
     },
     {
-      "date": "2026-12-16",
-      "label": "16/12",
-      "total": 0,
+      "date": "2026-12-15",
+      "label": "15/12",
+      "total": 5,
       "stores": {
-        "Magazine Luiza": 0,
+        "Magazine Luiza": 3,
+        "Mercado Livre": 2,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 5,
+        "YouTube": 5,
+        "Instagram": 2,
+        "TikTok": 5
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "label": "17/12",
+      "total": 3,
+      "stores": {
+        "Magazine Luiza": 3,
         "Mercado Livre": 0,
         "Amazon": 0,
         "Shopee": 0,
@@ -470,7 +476,7 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 0,
+        "Telegram": 3,
         "YouTube": 0,
         "Instagram": 0,
         "TikTok": 0
