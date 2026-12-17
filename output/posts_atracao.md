@@ -1,15 +1,23 @@
-# Roteiros de Atração de Público (2026-12-15 11:01:18)
+# Roteiros de Atração de Público (2026-12-17 11:01:04)
 
-### Roteiro de Atração — Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 42% de desconto real!"
-- **Corpo (3-12s):** "Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI saiu de R$ 239,99 por apenas R$ 139,00 na Magazine Luiza."
+### Roteiro de Atração — Relógio Masculino Champion CN27670T Prateado Fundo Preto
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 57% de desconto real!"
+- **Corpo (3-12s):** "Relógio Masculino Champion CN27670T Prateado Fundo Preto saiu de R$ 399,00 por apenas R$ 169,99 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI por R$ 139,00 (-42% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Relógio Masculino Champion CN27670T Prateado Fundo Preto por R$ 169,99 (-57% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Smartwatch Samsung Galaxy Fit 3 Grafite Tela AMOLED 1.6"
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 37% de desconto real!"
-- **Corpo (3-12s):** "Smartwatch Samsung Galaxy Fit 3 Grafite Tela AMOLED 1.6" saiu de R$ 399,00 por apenas R$ 247,48 na Mercado Livre."
+### Roteiro de Atração — Ventilador de Teto 42" com Luz LED 5 Pás e Controle Remoto
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 51% de desconto real!"
+- **Corpo (3-12s):** "Ventilador de Teto 42" com Luz LED 5 Pás e Controle Remoto saiu de R$ 499,00 por apenas R$ 242,49 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Smartwatch Samsung Galaxy Fit 3 Grafite Tela AMOLED 1.6" por R$ 247,48 (-37% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Ventilador de Teto 42" com Luz LED 5 Pás e Controle Remoto por R$ 242,49 (-51% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+
+---
+
+### Roteiro de Atração — Liquidificador Mondial Turbo Full 900W L-900 FB Preto
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 47% de desconto real!"
+- **Corpo (3-12s):** "Liquidificador Mondial Turbo Full 900W L-900 FB Preto saiu de R$ 199,90 por apenas R$ 104,35 na Mercado Livre."
+- **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
+- **Legenda pronta:** 🔥 Liquidificador Mondial Turbo Full 900W L-900 FB Preto por R$ 104,35 (-47% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
