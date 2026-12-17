@@ -142,9 +142,9 @@ jobs:
           DB_PATH: data/deals.db
           DRY_RUN: "false"
           MAX_YOUTUBE_PER_DAY: ${{ steps.quota.outputs.max_today }}
-          MAX_INSTAGRAM_PER_DAY: "3"
+          MAX_INSTAGRAM_PER_DAY: "6"
           # TikTok: agendado pelo TikTok Studio no Chrome do Fabio (tiktok_studio.py); sem rascunhos na API
-          TIKTOK_API_DRAFTS: "on"
+          TIKTOK_API_DRAFTS: "off"
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -175,7 +175,7 @@ jobs:
           if [ "${{ github.event.inputs.publish_now }}" = "true" ]; then
             EXTRA="--publish-now"
           fi
-          python -u main.py --publish-shorts "$LIMIT" --no-bf-check --max-instagram 1 $EXTRA
+          python -u main.py --publish-shorts "$LIMIT" --no-bf-check --max-instagram 2 $EXTRA
       - name: Commit publish logs to main
         if: steps.quota.outputs.skip != 'true'
         run: |

@@ -2,10 +2,11 @@
 
 A tarefa agendada "Achadinhos — agendar no TikTok Studio" (Chrome do Fabio) usa este script:
 
-    python tiktok_studio.py listar --max 4
+    python tiktok_studio.py listar --max 6
         Lista, em JSON, os vídeos do TikTok prontos (pasta output/tiktok_prontos, trazida do branch
         `media`) que ainda não foram agendados no Studio, cada um com a legenda (.txt) e um horário
-        livre sugerido (11:30, 15:30, 18:30 ou 21:00, BRT, a partir de 30 min depois de agora).
+        livre sugerido nos mesmos 6 horários do YouTube (11:30, 13:30, 16:30, 18:30, 20:00 ou 21:30,
+        BRT, espelhando o horário agendado no YouTube quando futuro e livre).
 
     python tiktok_studio.py registrar <slug> --agendado-para 2026-12-15T11:30:00-03:00
         Anota em data/tiktok_studio_log.json que o vídeo foi agendado (para nunca repetir).
@@ -27,7 +28,9 @@ LOG_PATH = ROOT / "data" / "tiktok_studio_log.json"
 PASTA = ROOT / "output" / "tiktok_prontos"
 INDEX = ROOT / "output" / "_index.json"
 BRT = timezone(timedelta(hours=-3))
-HORARIOS = ["11:30", "15:30", "18:30", "21:00"]
+HORARIOS = ["11:30", "13:30", "16:30", "18:30", "20:00", "21:30"]
+SOCIAL_LOG_PATH = ROOT / "data" / "social_log.json"
+FILA_PATH = ROOT / "data" / "ofertas_fila.json"
 MAX_IDADE_H = 24  # vídeos mais velhos podem ter preço desatualizado
 LIMITE_MB = 3.7  # o Chrome controlado aceita até ~3,8 MB por envio
 
@@ -89,13 +92,46 @@ def proximos_horarios(ocupados: set[str], qtd: int, agora: datetime | None = Non
     return out
 
 
-def listar(max_itens: int = 4, agora: datetime | None = None,
+def _horarios_youtube(
+    social_log_path: Path = SOCIAL_LOG_PATH,
+    fila_path: Path = FILA_PATH,
+) -> dict[str, datetime]:
+    """Mapa slug -> horário agendado no YouTube (em BRT), para espelhar no TikTok."""
+    if not social_log_path.exists() or not fila_path.exists():
+        return {}
+    try:
+        from site_builder import slugify
+        social = json.loads(social_log_path.read_text(encoding="utf-8-sig"))
+        fila = json.loads(fila_path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return {}
+    if not isinstance(social, dict) or not isinstance(fila, list):
+        return {}
+    out: dict[str, datetime] = {}
+    for deal_id, plats in social.items():
+        if not isinstance(plats, dict) or not isinstance(plats.get("youtube"), dict):
+            continue
+        sched = _parse(plats["youtube"].get("scheduled_for") or "")
+        if not sched or not str(deal_id).startswith("queue_"):
+            continue
+        try:
+            idx = int(str(deal_id).rsplit("_", 1)[-1])
+            title = str(fila[idx].get("title") or "")
+        except (ValueError, IndexError, AttributeError):
+            continue
+        if title:
+            out[slugify(title)] = sched.astimezone(BRT)
+    return out
+
+
+def listar(max_itens: int = 6, agora: datetime | None = None,
            pasta: Path = PASTA, index_path: Path = INDEX, log_path: Path = LOG_PATH) -> list[dict]:
     agora = agora or datetime.now(timezone.utc)
     log = _load_log(log_path)
     feitos = {e.get("slug") for e in log}
     bloqueados = _slugs_cancelados()
     ocupados = {e.get("agendado_para") for e in log if e.get("agendado_para")}
+    yt_horarios = _horarios_youtube()
     try:
         idx = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
     except (json.JSONDecodeError, OSError):
@@ -117,9 +153,28 @@ def listar(max_itens: int = 4, agora: datetime | None = None,
         candidatos.append((quando, slug, mp4, txt))
     candidatos.sort(key=lambda c: c[0], reverse=True)  # mais novos primeiro (preço mais atual)
     escolhidos = candidatos[:max_itens]
-    horarios = proximos_horarios(ocupados, len(escolhidos), agora)
+    minimo = agora + timedelta(minutes=30)
+    ocupados_run = set(ocupados)
+    horarios_escolhidos: list[str] = []
+    pendentes_idx: list[int] = []
+    for i, (_quando, slug, _mp4, _txt) in enumerate(escolhidos):
+        yt_dt = next(
+            (dt for yslug, dt in yt_horarios.items() if slug.startswith(yslug[:40]) or yslug.startswith(slug[:40])),
+            None,
+        )
+        if yt_dt and yt_dt >= minimo and yt_dt.isoformat() not in ocupados_run:
+            iso = yt_dt.isoformat()
+            ocupados_run.add(iso)
+            horarios_escolhidos.append(iso)
+        else:
+            horarios_escolhidos.append("")
+            pendentes_idx.append(i)
+    if pendentes_idx:
+        extras = proximos_horarios(ocupados_run, len(pendentes_idx), agora)
+        for i, hora in zip(pendentes_idx, extras):
+            horarios_escolhidos[i] = hora
     out = []
-    for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios):
+    for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios_escolhidos):
         legenda = txt.read_text(encoding="utf-8").strip()
         out.append(
             {
@@ -151,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s1 = sub.add_parser("listar")
-    s1.add_argument("--max", type=int, default=4)
+    s1.add_argument("--max", type=int, default=6)
     s2 = sub.add_parser("registrar")
     s2.add_argument("slug")
     s2.add_argument("--agendado-para", required=True)
