@@ -2141,18 +2141,25 @@
  },
  {
   "date": "2026-12-17",
-  "collected_at": "2026-12-17T10:00:56.961480+00:00",
+  "collected_at": "2026-12-17T16:07:04.841086+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
-   "total_views": 9061,
-   "video_count": 224,
+   "total_views": 9113,
+   "video_count": 225,
    "videos": [
+    {
+     "id": "d_fy0dm9kh8",
+     "title": "Porta-Temperos Giratório com 12 Potes de Vidro Preto OriginalG por R$ 47,70 (-47% OFF) #shorts",
+     "published_at": "2026-12-17T14:30:02Z",
+     "views": 0,
+     "likes": 0
+    },
     {
      "id": "3jJ9IlPGs10",
      "title": "Calça Jeans Feminina Wide Leg Reta Cintura Alta por R$ 49,99 (-62% OFF) #shorts",
      "published_at": "2026-12-17T00:30:35Z",
-     "views": 18,
+     "views": 15,
      "likes": 0
     },
     {
@@ -2173,7 +2180,7 @@
      "id": "EvsDPnvD75g",
      "title": "Monitor AOC 18,5\" LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts",
      "published_at": "2026-12-16T21:30:06Z",
-     "views": 4,
+     "views": 3,
      "likes": 0
     },
     {
@@ -2327,7 +2334,7 @@
      "id": "YYkErG_u00U",
      "title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts",
      "published_at": "2026-12-13T00:30:27Z",
-     "views": 73,
+     "views": 74,
      "likes": 0
     },
     {
@@ -2376,7 +2383,7 @@
      "id": "cqlAhEntQIY",
      "title": "Mouse Sem Fio Logitech M170 USB com Pilha Inclusa Preto (Mais  por R$ 49,90 na Amazon #shorts",
      "published_at": "2026-12-12T00:30:16Z",
-     "views": 30,
+     "views": 31,
      "likes": 0
     },
     {
@@ -2425,7 +2432,7 @@
      "id": "7mbTjiqAcVA",
      "title": "Sanduicheira Inox Multiuso Oster Preto/Inox por R$ 126,55 (-47% OFF) #shorts",
      "published_at": "2026-12-10T20:30:27Z",
-     "views": 20,
+     "views": 21,
      "likes": 0
     },
     {
@@ -2490,13 +2497,6 @@
      "published_at": "2026-12-10T00:30:13Z",
      "views": 39,
      "likes": 0
-    },
-    {
-     "id": "sC_ig98kD7o",
-     "title": "Kit L'Oréal Pro Longer Shampoo 300ml e Máscara 250g por R$ 208,25 (-40% OFF) #shorts",
-     "published_at": "2026-12-09T20:30:13Z",
-     "views": 17,
-     "likes": 0
     }
    ]
   },
@@ -2505,21 +2505,71 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 5,
    "posts_read": 20,
-   "views_recent_posts": 26
+   "views_recent_posts": 22
   },
   "bluesky": {
    "ok": true,
    "followers": 0,
-   "posts": 318,
+   "posts": 321,
    "likes_last_100": 0,
    "reposts_last_100": 0
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 11,
-   "visits": 11,
-   "top_pages": [],
-   "referrers": []
+   "pageviews": 14,
+   "visits": 14,
+   "top_pages": [
+    [
+     "/ofertas/relogio-masculino-champion-cn27670t-prateado-fundo-preto/",
+     3
+    ],
+    [
+     "/",
+     3
+    ],
+    [
+     "/ofertas/garrafa-termica-stanley-aerolight-flip-straw-1-1l-heat-wave-fros/",
+     2
+    ],
+    [
+     "/ofertas/parafusadeira-e-furadeira-12v-bivolt-com-2-baterias-de-litio/",
+     1
+    ],
+    [
+     "/ofertas/lego-speed-champions-ferrari-499p-329-pecas-77261/",
+     1
+    ],
+    [
+     "/ofertas/conjunto-6-pratos-fundos-oxford-ryo-maresia-22-5cm-porcelana/",
+     1
+    ],
+    [
+     "/ofertas/desumidificador-de-ar-komeco-anti-mofo-e-odor-bivolt/",
+     1
+    ],
+    [
+     "/ofertas/ventilador-de-teto-42-com-luz-led-5-pas-e-controle-remoto/",
+     1
+    ],
+    [
+     "/ofertas/liquidificador-mondial-turbo-full-900w-l-900-fb-preto/",
+     1
+    ]
+   ],
+   "referrers": [
+    [
+     "(direto/app)",
+     12
+    ],
+    [
+     "l.meta.ai",
+     1
+    ],
+    [
+     "www.google.com",
+     1
+    ]
+   ]
   }
  }
 ]
