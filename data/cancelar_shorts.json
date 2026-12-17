@@ -99,5 +99,17 @@
     "conferido_em": "2026-12-17T06:04:54+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-17T06:15:01+00:00"
+  },
+  {
+    "deal_id": "queue_e19a0bf62edd_315",
+    "num": 316,
+    "produto": "Porta-Temperos Giratório com 12 Potes de Vidro Preto OriginalGlass",
+    "preco_video": 47.7,
+    "preco_atual": 47.7,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-17T10:29:38+00:00",
+    "status": "ok"
   }
 ]
