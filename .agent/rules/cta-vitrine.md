@@ -1,6 +1,6 @@
 # Regra fixa: a chamada (CTA) de todos os vídeos e legendas é a VITRINE
 
-Desde 30/11/2026, todo vídeo e toda legenda do projeto Achadinhos e Ofertas Relâmpago mandam o público para a **vitrine** (`SITE_URL` no `.env`, hoje `https://achadinhos-ofertas-7316.pages.dev`), e não para o Telegram.
+Desde 30/11/2026, todo vídeo e toda legenda do projeto Achadinhos e Ofertas Relâmpago mandam o público para a **vitrine** (`SITE_URL` no `.env`, hoje `https://vitrineachadinhos.pages.dev`; o endereço antigo `achadinhos-ofertas-7316.pages.dev` redireciona para lá), e não para o Telegram.
 
 Motivo: nos Shorts do YouTube o link da descrição não é clicável, e o Telegram tinha cerca de 1 visualização por post. Em 28 e 29/11 houve 0 cliques nos afiliados. O único link clicável que o espectador tem é o link do perfil, que deve apontar para a vitrine.
 

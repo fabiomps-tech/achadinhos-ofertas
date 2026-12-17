@@ -104,7 +104,7 @@ class Settings:
     paused_stores: list[str] = field(default_factory=list)
 
     gemini_api_key: str = ""
-    site_url: str = "https://achadinhos-ofertas-7316.netlify.app"
+    site_url: str = "https://vitrineachadinhos.pages.dev"
     google_site_verification: str = ""
     ga4_measurement_id: str = ""
     click_tracker_url: str = ""
@@ -170,7 +170,7 @@ class Settings:
             store_priority=_env_list("STORE_PRIORITY", ["Magazine Luiza", "Mercado Livre", "Amazon", "Shopee"]),
             paused_stores=[x for x in _env_list("PAUSED_STORES", []) if x.lower() != "nenhuma"],
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
-            site_url=os.getenv("SITE_URL", "https://achadinhos-ofertas-7316.netlify.app").strip().rstrip("/"),
+            site_url=os.getenv("SITE_URL", "https://vitrineachadinhos.pages.dev").strip().rstrip("/"),
             google_site_verification=os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),
             ga4_measurement_id="".join(os.getenv("GA4_MEASUREMENT_ID", "").split()),
             click_tracker_url="".join(os.getenv("CLICK_TRACKER_URL", "").split()).rstrip("/"),

@@ -18,7 +18,7 @@ from config import Settings, load_dotenv
 
 CF_API_BASE = "https://api.cloudflare.com/client/v4"
 DEFAULT_ACCOUNT_ID = "dd1892779de5a5f352779e524423984e"
-DEFAULT_PROJECT_NAME = "achadinhos-ofertas-7316"
+DEFAULT_PROJECT_NAME = "vitrineachadinhos"
 _USER_AGENT = "AchadinhosAgent/1.0"
 
 

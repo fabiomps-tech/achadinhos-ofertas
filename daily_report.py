@@ -19,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 REPO = os.getenv("GITHUB_REPOSITORY", "fabiomps-tech/achadinhos-ofertas").strip()
 TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-SITE_URL = (os.getenv("SITE_URL") or "https://achadinhos-ofertas-7316.pages.dev").strip().rstrip("/")
+SITE_URL = (os.getenv("SITE_URL") or "https://vitrineachadinhos.pages.dev").strip().rstrip("/")
 API = f"https://api.github.com/repos/{REPO}"
 HEADERS = {
     "Accept": "application/vnd.github+json",
