@@ -35,5 +35,69 @@
     "conferido_em": "2026-12-15T13:12:13+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-15T13:14:06+00:00"
+  },
+  {
+    "deal_id": "queue_e19a0bf62edd_315",
+    "num": 316,
+    "produto": "Porta-Temperos Giratório com 12 Potes de Vidro Preto OriginalGlass",
+    "preco_video": 47.7,
+    "preco_atual": 47.7,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-17T06:04:54+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_dd72efcf4bc2_313",
+    "num": 314,
+    "produto": "Guarda-Sol Articulado 2,40m Ventilado com Proteção UV e Bolsa",
+    "preco_video": 99.9,
+    "preco_atual": 109.9,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 10% (de R$ 99.90 para R$ 109.90)",
+    "conferido_em": "2026-12-17T06:04:54+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-17T06:15:01+00:00"
+  },
+  {
+    "deal_id": "queue_3934f073d2fd_312",
+    "num": 313,
+    "produto": "Higienizador a Vapor Mondial Vapor Wash HG01",
+    "preco_video": 125.47,
+    "preco_atual": 139.9,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 12% (de R$ 125.47 para R$ 139.90)",
+    "conferido_em": "2026-12-17T06:04:54+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-17T06:15:01+00:00"
+  },
+  {
+    "deal_id": "queue_c45941898d5d_310",
+    "num": 311,
+    "produto": "Frigideira de Cerâmica Antiaderente 24cm Fundo Triplo Vyrox",
+    "preco_video": 49.99,
+    "preco_atual": 55.99,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 12% (de R$ 49.99 para R$ 55.99)",
+    "conferido_em": "2026-12-17T06:04:54+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-17T06:15:01+00:00"
+  },
+  {
+    "deal_id": "queue_4d0efc238fba_311",
+    "num": 312,
+    "produto": "Pipoqueira Elétrica Mondial Popflix PP03 1200W Vermelha",
+    "preco_video": 143.92,
+    "preco_atual": 169.15,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 18% (de R$ 143.92 para R$ 169.15)",
+    "conferido_em": "2026-12-17T06:04:54+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-17T06:15:01+00:00"
   }
 ]
