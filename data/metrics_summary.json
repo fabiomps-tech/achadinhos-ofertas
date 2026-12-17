@@ -1,14 +1,14 @@
 {
-  "generated_at_brt": "17/12/2026 07:00 BRT",
+  "generated_at_brt": "17/12/2026 13:07 BRT",
   "today_brt": "2026-12-17",
   "summary": {
-    "total_deals": 328,
-    "today_deals": 3,
-    "last_7d_deals": 59,
+    "total_deals": 331,
+    "today_deals": 6,
+    "last_7d_deals": 62,
     "days_tracked": 25,
     "by_store": {
       "Magazine Luiza": 13,
-      "Mercado Livre": 250,
+      "Mercado Livre": 253,
       "Amazon": 55,
       "Shopee": 10,
       "Outras": 0
@@ -16,10 +16,10 @@
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 328,
-      "YouTube": 204,
-      "Instagram": 178,
-      "TikTok": 233
+      "Telegram": 331,
+      "YouTube": 208,
+      "Instagram": 182,
+      "TikTok": 237
     }
   },
   "magalu": {
@@ -30,25 +30,25 @@
     "last_7d": 13,
     "monetized": 13,
     "monetized_pct": 100,
-    "videos": 10,
+    "videos": 12,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
       "Telegram": 13,
-      "YouTube": 10,
-      "Instagram": 1,
-      "TikTok": 10
+      "YouTube": 12,
+      "Instagram": 3,
+      "TikTok": 12
     }
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "17/12/2026 07:00 BRT",
+      "updated_at_brt": "17/12/2026 13:07 BRT",
       "source_mode": "public_watch",
-      "total_videos": 208,
-      "videos_with_views": 199,
-      "total_views": 7980,
-      "avg_views": 40.1,
-      "median_views": 27.0,
+      "total_videos": 212,
+      "videos_with_views": 200,
+      "total_views": 7986,
+      "avg_views": 39.9,
+      "median_views": 26.5,
       "top_videos": [
         {
           "video_id": "6LM7HCjPTbQ",
@@ -225,22 +225,22 @@
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 38,
-          "total_views": 1785,
+          "videos": 39,
+          "total_views": 1786,
           "best_views": 127,
           "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
           "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-          "avg_views": 47.0
+          "avg_views": 45.8
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 28,
-          "total_views": 1180,
+          "total_views": 1181,
           "best_views": 138,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 42.1
+          "avg_views": 42.2
         },
         {
           "slug": "games",
@@ -256,7 +256,7 @@
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
           "videos": 120,
-          "total_views": 4477,
+          "total_views": 4481,
           "best_views": 264,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
@@ -273,52 +273,52 @@
         {
           "store": "Mercado Livre",
           "videos": 158,
-          "total_views": 6553,
+          "total_views": 6557,
           "avg_views": 41.5
         },
         {
           "store": "Amazon",
           "videos": 31,
-          "total_views": 967,
-          "avg_views": 31.2
-        },
-        {
-          "store": "Magazine Luiza",
-          "videos": 3,
-          "total_views": 93,
-          "avg_views": 31.0
+          "total_views": 969,
+          "avg_views": 31.3
         },
         {
           "store": "Outras",
           "videos": 4,
           "total_views": 95,
           "avg_views": 23.8
+        },
+        {
+          "store": "Magazine Luiza",
+          "videos": 4,
+          "total_views": 93,
+          "avg_views": 23.2
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 24,
-          "total_views": 970,
-          "avg_views": 40.4
+          "videos": 25,
+          "total_views": 968,
+          "avg_views": 38.7
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 77,
-          "total_views": 3183,
-          "avg_views": 41.3
+          "total_views": 3186,
+          "avg_views": 41.4
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 71,
-          "total_views": 2902,
+          "total_views": 2903,
           "avg_views": 40.9
         },
         {
           "band": "Acima de R$ 400",
           "videos": 23,
-          "total_views": 830,
-          "avg_views": 36.1
+          "total_views": 834,
+          "avg_views": 36.3
         },
         {
           "band": "Sem preço",
@@ -329,7 +329,7 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "17/12/2026 07:00 BRT",
+      "updated_at_brt": "17/12/2026 13:07 BRT",
       "source_mode": "awaiting_config",
       "ga4_enabled": false,
       "worker_configured": false,
@@ -465,10 +465,10 @@
     {
       "date": "2026-12-17",
       "label": "17/12",
-      "total": 3,
+      "total": 6,
       "stores": {
         "Magazine Luiza": 3,
-        "Mercado Livre": 0,
+        "Mercado Livre": 3,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -476,10 +476,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 3,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 6,
+        "YouTube": 4,
+        "Instagram": 4,
+        "TikTok": 4
       }
     }
   ]

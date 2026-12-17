@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "17/12/2026 07:00 BRT",
-  "updated_at_iso": "2026-12-17T07:00:55.125209-03:00",
+  "updated_at_brt": "17/12/2026 13:07 BRT",
+  "updated_at_iso": "2026-12-17T13:07:02.697053-03:00",
   "source_mode": "public_watch",
-  "total_videos": 208,
-  "videos_with_views": 199,
-  "total_views": 7980,
-  "avg_views": 40.1,
-  "median_views": 27.0,
+  "total_videos": 212,
+  "videos_with_views": 200,
+  "total_views": 7986,
+  "avg_views": 39.9,
+  "median_views": 26.5,
   "top_videos": [
     {
       "video_id": "6LM7HCjPTbQ",
@@ -227,7 +227,7 @@
       "views": 106,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
     },
     {
       "video_id": "2IC9dcKnwQY",
@@ -315,6 +315,23 @@
       "yt_title": "Fechadura Digital de Sobrepor Intelbras FR 101 por R$ 179,91 (-54% OFF) #shorts"
     },
     {
+      "video_id": "MHhUra_WrT4",
+      "deal_id": "queue_db00b5464e50_33",
+      "youtube_url": "https://youtube.com/shorts/MHhUra_WrT4",
+      "uploaded_at": "2026-11-23T12:21:10.990240+00:00",
+      "title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 245.96,
+      "discount_percent": 50,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 86,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
+    },
+    {
       "video_id": "Cy5T1BINZSU",
       "deal_id": "queue_db0c92e1a669_148",
       "youtube_url": "https://youtube.com/shorts/Cy5T1BINZSU",
@@ -330,23 +347,6 @@
       "likes": null,
       "comments": null,
       "yt_title": "Calça Cargo Feminina Wide Leg Cintura Alta Jeans Stillger por R$ 65,77 (-41% OFF) #shorts"
-    },
-    {
-      "video_id": "MHhUra_WrT4",
-      "deal_id": "queue_db00b5464e50_33",
-      "youtube_url": "https://youtube.com/shorts/MHhUra_WrT4",
-      "uploaded_at": "2026-11-23T12:21:10.990240+00:00",
-      "title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A",
-      "store": "Mercado Livre",
-      "category_slug": "casa",
-      "category_label": "Casa, Cozinha e Ferramentas",
-      "price": 245.96,
-      "discount_percent": 50,
-      "price_band": "R$ 150 a R$ 400",
-      "views": 85,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
     },
     {
       "video_id": "m0Rqsdx9gko",
@@ -417,43 +417,43 @@
       "yt_title": "Fone de Ouvido Bluetooth 5.3 TWS A520 Sem Fio Esportivo por R$ 45,98 (-63% OFF) #shorts"
     },
     {
-      "video_id": "Xp8A1N9IarE",
-      "deal_id": "queue_69d14db24b11_119",
-      "youtube_url": "https://youtube.com/shorts/Xp8A1N9IarE",
-      "uploaded_at": "2026-11-30T09:25:03.742573+00:00",
-      "title": "Smartphone Motorola Moto G17 128GB 4GB RAM Câmera 50MP Roxo",
-      "store": "Mercado Livre",
-      "category_slug": "eletronicos",
-      "category_label": "Eletrônicos e Tecnologia",
-      "price": 799.0,
-      "discount_percent": 50,
-      "price_band": "Acima de R$ 400",
+      "video_id": "YYkErG_u00U",
+      "deal_id": "queue_9581c87481ec_278",
+      "youtube_url": "https://youtube.com/shorts/YYkErG_u00U",
+      "uploaded_at": "2026-12-12T09:32:04+00:00",
+      "title": "Stanley Copo Térmico 473ml Matte Black Original",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 80.47,
+      "discount_percent": 51,
+      "price_band": "R$ 50 a R$ 150",
       "views": 74,
       "likes": null,
       "comments": null,
-      "yt_title": "Black Friday REAL ou FALSA? Smartphone Motorola Moto G17 128GB 4GB RAM Câmera 50MP Roxo ❌ #shorts"
+      "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
     }
   ],
   "by_category": [
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
-      "videos": 38,
-      "total_views": 1785,
+      "videos": 39,
+      "total_views": 1786,
       "best_views": 127,
       "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
       "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-      "avg_views": 47.0
+      "avg_views": 45.8
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 28,
-      "total_views": 1180,
+      "total_views": 1181,
       "best_views": 138,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 42.1
+      "avg_views": 42.2
     },
     {
       "slug": "games",
@@ -469,7 +469,7 @@
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
       "videos": 120,
-      "total_views": 4477,
+      "total_views": 4481,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
@@ -486,52 +486,52 @@
     {
       "store": "Mercado Livre",
       "videos": 158,
-      "total_views": 6553,
+      "total_views": 6557,
       "avg_views": 41.5
     },
     {
       "store": "Amazon",
       "videos": 31,
-      "total_views": 967,
-      "avg_views": 31.2
-    },
-    {
-      "store": "Magazine Luiza",
-      "videos": 3,
-      "total_views": 93,
-      "avg_views": 31.0
+      "total_views": 969,
+      "avg_views": 31.3
     },
     {
       "store": "Outras",
       "videos": 4,
       "total_views": 95,
       "avg_views": 23.8
+    },
+    {
+      "store": "Magazine Luiza",
+      "videos": 4,
+      "total_views": 93,
+      "avg_views": 23.2
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
-      "videos": 24,
-      "total_views": 970,
-      "avg_views": 40.4
+      "videos": 25,
+      "total_views": 968,
+      "avg_views": 38.7
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 77,
-      "total_views": 3183,
-      "avg_views": 41.3
+      "total_views": 3186,
+      "avg_views": 41.4
     },
     {
       "band": "R$ 150 a R$ 400",
       "videos": 71,
-      "total_views": 2902,
+      "total_views": 2903,
       "avg_views": 40.9
     },
     {
       "band": "Acima de R$ 400",
       "videos": 23,
-      "total_views": 830,
-      "avg_views": 36.1
+      "total_views": 834,
+      "avg_views": 36.3
     },
     {
       "band": "Sem preço",
@@ -876,7 +876,7 @@
       "price": 245.96,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 85,
+      "views": 86,
       "likes": null,
       "comments": null,
       "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
@@ -2338,7 +2338,7 @@
       "price": 109.99,
       "discount_percent": 60,
       "price_band": "R$ 50 a R$ 150",
-      "views": 22,
+      "views": 23,
       "likes": null,
       "comments": null,
       "yt_title": "Kit Relógio Condor Masculino Prata CO2115MYT/K4K por R$ 109,99 (-60% OFF) #shorts"
@@ -2899,7 +2899,7 @@
       "price": 549.9,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 46,
+      "views": 50,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 20 Infantil Feminina XGT Mariinha com Cesta por R$ 549,90 (-38% OFF) #shorts"
@@ -3358,7 +3358,7 @@
       "price": 126.55,
       "discount_percent": 47,
       "price_band": "R$ 50 a R$ 150",
-      "views": 20,
+      "views": 21,
       "likes": null,
       "comments": null,
       "yt_title": "Sanduicheira Inox Multiuso Oster Preto/Inox por R$ 126,55 (-47% OFF) #shorts"
@@ -3477,7 +3477,7 @@
       "price": 49.9,
       "discount_percent": 0,
       "price_band": "Até R$ 50",
-      "views": 30,
+      "views": 31,
       "likes": null,
       "comments": null,
       "yt_title": "Mouse Sem Fio Logitech M170 USB com Pilha Inclusa Preto (Mais  por R$ 49,90 na Amazon #shorts"
@@ -3579,7 +3579,7 @@
       "price": 80.47,
       "discount_percent": 51,
       "price_band": "R$ 50 a R$ 150",
-      "views": 73,
+      "views": 74,
       "likes": null,
       "comments": null,
       "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
@@ -3701,7 +3701,7 @@
       "views": 57,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Chuveiro Eletrônico Fame Intense Black 7800W Preto/Cromado por R$ 284,58 (-37% OFF) #shorts"
     },
     "PentApadA80": {
       "video_id": "PentApadA80",
@@ -3888,7 +3888,7 @@
       "views": 106,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
     },
     "uXV8xsBZUmw": {
       "video_id": "uXV8xsBZUmw",
@@ -3939,7 +3939,7 @@
       "views": 8,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Air Fryer Mondial Family IV 3,5L Inox Digital AF-30-DI 220V por R$ 263,12 (-60% OFF) #shorts"
     },
     "uTw4ViQKR68": {
       "video_id": "uTw4ViQKR68",
@@ -3973,7 +3973,7 @@
       "views": 9,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Micro-ondas Philco 28L PMO30EP Preto Porta Espelhada 1400W por R$ 629,99 (-37% OFF) #shorts"
     },
     "3jJ9IlPGs10": {
       "video_id": "3jJ9IlPGs10",
@@ -3987,7 +3987,7 @@
       "price": 49.99,
       "discount_percent": 62,
       "price_band": "Até R$ 50",
-      "views": 18,
+      "views": 15,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4004,7 +4004,7 @@
       "price": 47.7,
       "discount_percent": 47,
       "price_band": "Até R$ 50",
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4072,6 +4072,74 @@
       "price": 143.92,
       "discount_percent": 40,
       "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "Ca2kByjZ3vs": {
+      "video_id": "Ca2kByjZ3vs",
+      "deal_id": "queue_501a42b66b62_329",
+      "youtube_url": "https://youtube.com/shorts/Ca2kByjZ3vs",
+      "uploaded_at": "2026-12-17T11:01:53+00:00",
+      "title": "Relógio Masculino Champion CN27670T Prateado Fundo Preto",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 169.99,
+      "discount_percent": 57,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "Y276OW_sVdk": {
+      "video_id": "Y276OW_sVdk",
+      "deal_id": "queue_9b53635350b5_330",
+      "youtube_url": "https://youtube.com/shorts/Y276OW_sVdk",
+      "uploaded_at": "2026-12-17T11:03:18+00:00",
+      "title": "Caixa de Som Bluetooth Philco Extreme PBS55BT 50W",
+      "store": "Magazine Luiza",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 238.36,
+      "discount_percent": 65,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "x7pUwPvMWL0": {
+      "video_id": "x7pUwPvMWL0",
+      "deal_id": "queue_b51893ac7c68_325",
+      "youtube_url": "https://youtube.com/shorts/x7pUwPvMWL0",
+      "uploaded_at": "2026-12-17T16:01:51+00:00",
+      "title": "Ventilador de Teto 42\" com Luz LED 5 Pás e Controle Remoto",
+      "store": "Mercado Livre",
+      "category_slug": "games",
+      "category_label": "Games e Consoles",
+      "price": 242.49,
+      "discount_percent": 51,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "zZjGS-w68fQ": {
+      "video_id": "zZjGS-w68fQ",
+      "deal_id": "queue_76257bf13b68_326",
+      "youtube_url": "https://youtube.com/shorts/zZjGS-w68fQ",
+      "uploaded_at": "2026-12-17T16:03:26+00:00",
+      "title": "Ventilador de Mesa Arno Air Force VA46 40cm 6 Pás",
+      "store": "Magazine Luiza",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 229.0,
+      "discount_percent": 61,
+      "price_band": "R$ 150 a R$ 400",
       "views": null,
       "likes": null,
       "comments": null,
