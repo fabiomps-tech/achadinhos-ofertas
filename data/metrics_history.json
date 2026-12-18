@@ -2574,13 +2574,20 @@
  },
  {
   "date": "2026-12-18",
-  "collected_at": "2026-12-18T10:01:04.773171+00:00",
+  "collected_at": "2026-12-18T15:58:16.525692+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
-   "total_views": 9183,
-   "video_count": 233,
+   "total_views": 9236,
+   "video_count": 234,
    "videos": [
+    {
+     "id": "kIma8Ww97s8",
+     "title": "Liquidificador Mondial Turbo Full 900W L-900 FB Preto por R$ 104,35 (-47% OFF) #shorts",
+     "published_at": "2026-12-18T14:30:25Z",
+     "views": 1,
+     "likes": 0
+    },
     {
      "id": "erkqmdJrynw",
      "title": "Fone de Ouvido Bluetooth Samsung Buds Core Branco por R$ 203,40 (-47% OFF) #shorts",
@@ -2606,7 +2613,7 @@
      "id": "UH3vJiBSdr0",
      "title": "Liquidificador Mondial Turbo Full 900W L-900 FB Preto por R$ 104,35 (-47% OFF) #shorts",
      "published_at": "2026-12-17T21:30:16Z",
-     "views": 2,
+     "views": 3,
      "likes": 0
     },
     {
@@ -2627,7 +2634,7 @@
      "id": "x7pUwPvMWL0",
      "title": "Ventilador de Teto 42\" com Luz LED 5 Pás e Controle Remoto por R$ 242,49 (-51% OFF) #shorts",
      "published_at": "2026-12-17T16:30:20Z",
-     "views": 34,
+     "views": 36,
      "likes": 0
     },
     {
@@ -2641,7 +2648,7 @@
      "id": "d_fy0dm9kh8",
      "title": "Porta-Temperos Giratório com 12 Potes de Vidro Preto OriginalG por R$ 47,70 (-47% OFF) #shorts",
      "published_at": "2026-12-17T14:30:02Z",
-     "views": 7,
+     "views": 5,
      "likes": 0
     },
     {
@@ -2683,7 +2690,7 @@
      "id": "BoY19xj4Qv0",
      "title": "Aparador Philips Multigroom Série 3000 8 em 1 MG3917 por R$ 110,31 (-57% OFF) #shorts",
      "published_at": "2026-12-16T16:30:09Z",
-     "views": 26,
+     "views": 27,
      "likes": 0
     },
     {
@@ -2711,7 +2718,7 @@
      "id": "5KtHiI7vpBw",
      "title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts",
      "published_at": "2026-12-15T16:30:40Z",
-     "views": 110,
+     "views": 111,
      "likes": 0
     },
     {
@@ -2923,13 +2930,6 @@
      "published_at": "2026-12-10T20:30:27Z",
      "views": 21,
      "likes": 0
-    },
-    {
-     "id": "ajsMjaI9SBI",
-     "title": "Lustre LED Moderno 60W 3 Arcos Pendente para Sala por R$ 130,48 (-57% OFF) #shorts",
-     "published_at": "2026-12-10T16:30:14Z",
-     "views": 13,
-     "likes": 0
     }
    ]
   },
@@ -2938,57 +2938,33 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 5,
    "posts_read": 20,
-   "views_recent_posts": 32
+   "views_recent_posts": 36
   },
   "bluesky": {
    "ok": true,
    "followers": 0,
-   "posts": 321,
+   "posts": 327,
    "likes_last_100": 0,
    "reposts_last_100": 0
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 15,
-   "visits": 15,
+   "pageviews": 5,
+   "visits": 5,
    "top_pages": [
     [
      "/",
-     6
+     4
     ],
     [
      "/ofertas/relogio-masculino-champion-cn27670t-prateado-fundo-preto/",
-     5
-    ],
-    [
-     "/ofertas/parafusadeira-e-furadeira-12v-bivolt-com-2-baterias-de-litio/",
-     1
-    ],
-    [
-     "/ofertas/lego-speed-champions-ferrari-499p-329-pecas-77261/",
-     1
-    ],
-    [
-     "/ofertas/desumidificador-de-ar-komeco-anti-mofo-e-odor-bivolt/",
-     1
-    ],
-    [
-     "/ofertas/ventilador-de-teto-42-com-luz-led-5-pas-e-controle-remoto/",
-     1
-    ],
-    [
-     "/ofertas/liquidificador-mondial-turbo-full-900w-l-900-fb-preto/",
-     1
+     2
     ]
    ],
    "referrers": [
     [
      "(direto/app)",
-     15
-    ],
-    [
-     "l.meta.ai",
-     1
+     6
     ]
    ]
   }
