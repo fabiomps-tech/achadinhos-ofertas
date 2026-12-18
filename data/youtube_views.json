@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "17/12/2026 13:07 BRT",
-  "updated_at_iso": "2026-12-17T13:07:02.697053-03:00",
+  "updated_at_brt": "18/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-18T07:01:02.635580-03:00",
   "source_mode": "public_watch",
-  "total_videos": 212,
-  "videos_with_views": 200,
-  "total_views": 7986,
-  "avg_views": 39.9,
-  "median_views": 26.5,
+  "total_videos": 214,
+  "videos_with_views": 204,
+  "total_views": 8092,
+  "avg_views": 39.7,
+  "median_views": 26.0,
   "top_videos": [
     {
       "video_id": "6LM7HCjPTbQ",
@@ -179,6 +179,23 @@
       "yt_title": "Garrafa Térmica Inox Parede Dupla Matterhorn 591ml Azul Mônaco por R$ 44,63 (-59% OFF) #shorts"
     },
     {
+      "video_id": "PentApadA80",
+      "deal_id": "queue_c7c4dc042ff0_302",
+      "youtube_url": "https://youtube.com/shorts/PentApadA80",
+      "uploaded_at": "2026-12-14T02:39:07+00:00",
+      "title": "Relógio Masculino Opk Prata à Prova d'Água 6010",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 76.99,
+      "discount_percent": 68,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 113,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "OGVkQ9-1ilk",
       "deal_id": "queue_35c3834517d1_173",
       "youtube_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
@@ -196,23 +213,6 @@
       "yt_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W por R$ 288,00 (-52% OFF) #shorts"
     },
     {
-      "video_id": "PentApadA80",
-      "deal_id": "queue_c7c4dc042ff0_302",
-      "youtube_url": "https://youtube.com/shorts/PentApadA80",
-      "uploaded_at": "2026-12-14T02:39:07+00:00",
-      "title": "Relógio Masculino Opk Prata à Prova d'Água 6010",
-      "store": "Mercado Livre",
-      "category_slug": "eletronicos",
-      "category_label": "Eletrônicos e Tecnologia",
-      "price": 76.99,
-      "discount_percent": 68,
-      "price_band": "R$ 50 a R$ 150",
-      "views": 111,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
-    },
-    {
       "video_id": "5KtHiI7vpBw",
       "deal_id": "queue_421cdc56dc76_323",
       "youtube_url": "https://youtube.com/shorts/5KtHiI7vpBw",
@@ -224,7 +224,7 @@
       "price": 165.92,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 106,
+      "views": 110,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
@@ -298,6 +298,23 @@
       "yt_title": "Kit 10 Potes de Vidro Marmita Hermético 640ml Freezer Fitness  por R$ 88,27 (-55% OFF) #shorts"
     },
     {
+      "video_id": "MHhUra_WrT4",
+      "deal_id": "queue_db00b5464e50_33",
+      "youtube_url": "https://youtube.com/shorts/MHhUra_WrT4",
+      "uploaded_at": "2026-11-23T12:21:10.990240+00:00",
+      "title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 245.96,
+      "discount_percent": 50,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 87,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
+    },
+    {
       "video_id": "cqOZZrL2AOA",
       "deal_id": "queue_4b60057fbb63_50",
       "youtube_url": "https://youtube.com/shorts/cqOZZrL2AOA",
@@ -313,23 +330,6 @@
       "likes": null,
       "comments": null,
       "yt_title": "Fechadura Digital de Sobrepor Intelbras FR 101 por R$ 179,91 (-54% OFF) #shorts"
-    },
-    {
-      "video_id": "MHhUra_WrT4",
-      "deal_id": "queue_db00b5464e50_33",
-      "youtube_url": "https://youtube.com/shorts/MHhUra_WrT4",
-      "uploaded_at": "2026-11-23T12:21:10.990240+00:00",
-      "title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A",
-      "store": "Mercado Livre",
-      "category_slug": "casa",
-      "category_label": "Casa, Cozinha e Ferramentas",
-      "price": 245.96,
-      "discount_percent": 50,
-      "price_band": "R$ 150 a R$ 400",
-      "views": 86,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
     },
     {
       "video_id": "Cy5T1BINZSU",
@@ -360,7 +360,7 @@
       "price": 599.9,
       "discount_percent": 75,
       "price_band": "Acima de R$ 400",
-      "views": 78,
+      "views": 79,
       "likes": null,
       "comments": null,
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
@@ -438,42 +438,42 @@
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
-      "videos": 39,
-      "total_views": 1786,
+      "videos": 40,
+      "total_views": 1817,
       "best_views": 127,
       "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
       "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-      "avg_views": 45.8
-    },
-    {
-      "slug": "eletronicos",
-      "category": "Eletrônicos e Tecnologia",
-      "videos": 28,
-      "total_views": 1181,
-      "best_views": 138,
-      "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
-      "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 42.2
+      "avg_views": 45.4
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
-      "videos": 13,
-      "total_views": 538,
+      "videos": 14,
+      "total_views": 574,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 41.4
+      "avg_views": 41.0
+    },
+    {
+      "slug": "eletronicos",
+      "category": "Eletrônicos e Tecnologia",
+      "videos": 30,
+      "total_views": 1209,
+      "best_views": 138,
+      "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
+      "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
+      "avg_views": 40.3
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
       "videos": 120,
-      "total_views": 4481,
+      "total_views": 4492,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 37.3
+      "avg_views": 37.4
     }
   ],
   "by_store": [
@@ -485,14 +485,14 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 158,
-      "total_views": 6557,
-      "avg_views": 41.5
+      "videos": 160,
+      "total_views": 6618,
+      "avg_views": 41.4
     },
     {
       "store": "Amazon",
       "videos": 31,
-      "total_views": 969,
+      "total_views": 970,
       "avg_views": 31.3
     },
     {
@@ -503,35 +503,35 @@
     },
     {
       "store": "Magazine Luiza",
-      "videos": 4,
-      "total_views": 93,
-      "avg_views": 23.2
+      "videos": 6,
+      "total_views": 137,
+      "avg_views": 22.8
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
       "videos": 25,
-      "total_views": 968,
-      "avg_views": 38.7
+      "total_views": 976,
+      "avg_views": 39.0
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 77,
-      "total_views": 3186,
-      "avg_views": 41.4
+      "total_views": 3193,
+      "avg_views": 41.5
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 71,
-      "total_views": 2903,
-      "avg_views": 40.9
+      "videos": 75,
+      "total_views": 2988,
+      "avg_views": 39.8
     },
     {
       "band": "Acima de R$ 400",
       "videos": 23,
-      "total_views": 834,
-      "avg_views": 36.3
+      "total_views": 840,
+      "avg_views": 36.5
     },
     {
       "band": "Sem preço",
@@ -876,7 +876,7 @@
       "price": 245.96,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 86,
+      "views": 87,
       "likes": null,
       "comments": null,
       "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
@@ -2984,7 +2984,7 @@
       "price": 599.9,
       "discount_percent": 75,
       "price_band": "Acima de R$ 400",
-      "views": 78,
+      "views": 79,
       "likes": null,
       "comments": null,
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
@@ -3188,7 +3188,7 @@
       "price": 125.28,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 19,
+      "views": 20,
       "likes": null,
       "comments": null,
       "yt_title": "Piscina Inflável Fun Redonda 1400L com Kit Reparo Mor por R$ 125,28 (-55% OFF) #shorts"
@@ -3273,7 +3273,7 @@
       "price": 549.82,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 39,
+      "views": 40,
       "likes": null,
       "comments": null,
       "yt_title": "Carro Elétrico Infantil 6V Controle Remoto Bluetooth Urban Max por R$ 549,82 (-38% OFF) #shorts"
@@ -3341,7 +3341,7 @@
       "price": 130.48,
       "discount_percent": 57,
       "price_band": "R$ 50 a R$ 150",
-      "views": 11,
+      "views": 13,
       "likes": null,
       "comments": null,
       "yt_title": "Lustre LED Moderno 60W 3 Arcos Pendente para Sala por R$ 130,48 (-57% OFF) #shorts"
@@ -3409,7 +3409,7 @@
       "price": 34.9,
       "discount_percent": 0,
       "price_band": "Até R$ 50",
-      "views": 25,
+      "views": 26,
       "likes": null,
       "comments": null,
       "yt_title": "L&#39;Oréal Paris Elseve Óleo Extraordinário Capilar 100ml (Mais V por R$ 34,90 na Amazon #shorts"
@@ -3528,7 +3528,7 @@
       "price": 174.7,
       "discount_percent": 61,
       "price_band": "R$ 150 a R$ 400",
-      "views": 41,
+      "views": 42,
       "likes": null,
       "comments": null,
       "yt_title": "Jogo de Jantar e Chá Oxford Mendi Marfim Cerâmica 20 Peças por R$ 174,70 (-61% OFF) #shorts"
@@ -3562,7 +3562,7 @@
       "price": 229.08,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 69,
+      "views": 72,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts"
@@ -3613,7 +3613,7 @@
       "price": 513.81,
       "discount_percent": 54,
       "price_band": "Acima de R$ 400",
-      "views": 25,
+      "views": 26,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3650,7 +3650,7 @@
       "views": 53,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Celular Samsung Galaxy A17 5G 128GB 4GB RAM Câmera 50MP Preto por R$ 1.034,10 (-44% OFF) #shorts"
     },
     "GqZyZbjlEd4": {
       "video_id": "GqZyZbjlEd4",
@@ -3664,7 +3664,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 42,
+      "views": 43,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3715,7 +3715,7 @@
       "price": 76.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 111,
+      "views": 113,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3786,7 +3786,7 @@
       "views": 26,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Kit 2 Câmeras de Segurança Woosh A28B Full HD Dupla Lente Visã por R$ 242,40 (-52% OFF) #shorts"
     },
     "j0vALBcdN_8": {
       "video_id": "j0vALBcdN_8",
@@ -3851,7 +3851,7 @@
       "price": 247.48,
       "discount_percent": 37,
       "price_band": "R$ 150 a R$ 400",
-      "views": 28,
+      "views": 26,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3885,7 +3885,7 @@
       "price": 165.92,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 106,
+      "views": 110,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
@@ -3919,7 +3919,7 @@
       "price": 110.31,
       "discount_percent": 57,
       "price_band": "R$ 50 a R$ 150",
-      "views": 25,
+      "views": 26,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3953,7 +3953,7 @@
       "price": 299.0,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 2,
+      "views": 9,
       "likes": null,
       "comments": null,
       "yt_title": "Monitor AOC 18,5&quot; LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts"
@@ -3970,7 +3970,7 @@
       "price": 629.99,
       "discount_percent": 37,
       "price_band": "Acima de R$ 400",
-      "views": 9,
+      "views": 12,
       "likes": null,
       "comments": null,
       "yt_title": "Micro-ondas Philco 28L PMO30EP Preto Porta Espelhada 1400W por R$ 629,99 (-37% OFF) #shorts"
@@ -4004,7 +4004,7 @@
       "price": 47.7,
       "discount_percent": 47,
       "price_band": "Até R$ 50",
-      "views": 0,
+      "views": 7,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4089,7 +4089,7 @@
       "price": 169.99,
       "discount_percent": 57,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4106,7 +4106,7 @@
       "price": 238.36,
       "discount_percent": 65,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4123,7 +4123,7 @@
       "price": 242.49,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 34,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4139,6 +4139,40 @@
       "category_label": "Casa, Cozinha e Ferramentas",
       "price": 229.0,
       "discount_percent": 61,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 16,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "kIma8Ww97s8": {
+      "video_id": "kIma8Ww97s8",
+      "deal_id": "queue_a60eaa24ae39_327",
+      "youtube_url": "https://youtube.com/shorts/kIma8Ww97s8",
+      "uploaded_at": "2026-12-18T00:59:28+00:00",
+      "title": "Liquidificador Mondial Turbo Full 900W L-900 FB Preto",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 104.35,
+      "discount_percent": 47,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "xCM_QrboFB8": {
+      "video_id": "xCM_QrboFB8",
+      "deal_id": "queue_b91c3b32260f_328",
+      "youtube_url": "https://youtube.com/shorts/xCM_QrboFB8",
+      "uploaded_at": "2026-12-18T01:01:11+00:00",
+      "title": "Fone de Ouvido Bluetooth Samsung Buds Core Branco",
+      "store": "Magazine Luiza",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 203.4,
+      "discount_percent": 47,
       "price_band": "R$ 150 a R$ 400",
       "views": null,
       "likes": null,
