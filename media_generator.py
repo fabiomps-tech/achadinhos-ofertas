@@ -851,8 +851,8 @@ class MediaGenerator:
 
         sfx_map = generate_sfx_wavs(self.shorts_dir / "_sfx")
         sfx_events = [
-            (sfx_map["whoosh"], 2300, 0.55),
-            (sfx_map["pop_ding"], 3400, 0.65),
+            (sfx_map["whoosh"], 80, 0.45),
+            (sfx_map["pop_ding"], 550, 0.65),
             (sfx_map["chime"], 6800, 0.50),
         ]
 
@@ -860,13 +860,15 @@ class MediaGenerator:
         top_rgb, bot_rgb, accent_rgb, _ = get_store_palette(deal.source)
         product_img = _download_image(deal.image_url) if fetch_remote_image else None
         if product_img:
-            product_img.thumbnail((680, 560), Image.Resampling.LANCZOS)
+            product_img.thumbnail((780, 540), Image.Resampling.LANCZOS)
 
-        # Pré-carrega frames do Ato 1 (opcional: clipes de IA do gatinho desativados por padrão para evitar filtro do TikTok)
-        act1_dur = 2.3
+        # Pré-carrega frames do Ato 1 apenas se houver clipe de vídeo de IA real.
+        # Sem clipe, abre DIRETO no frame 0 com card grande do produto + preço + faixa da vitrine
+        # (antes exibia 2,3s de cartaz azul parado com disco pequeno, causando ~89% de rejeição).
         act2_end = 6.8
         hook_clip = self._pick_hook_clip(clip_index) if use_ai_hook_clip else None
-        hook_frames = self._load_clip_frames(hook_clip, act1_dur, fps) if hook_clip else []
+        hook_frames = self._load_clip_frames(hook_clip, 2.3, fps) if hook_clip else []
+        act1_dur = 2.3 if hook_frames else 0.0
 
         # Pré-computa gradiente 1D base do Ato 2/3 e partículas bokeh
         y_lin = np.linspace(0.0, 1.0, HEIGHT, dtype=np.float32)[:, None, None]
@@ -919,6 +921,25 @@ class MediaGenerator:
             stroke_fill=(0, 0, 0, 255),
         )
 
+        # Selo compacto de desconto no topo direito (usado no layout direto a partir do frame 0)
+        badge_font = _load_font(44, bold=True)
+        badge_txt = f"-{deal.discount_percent}% OFF" if deal.discount_percent > 0 else "OFERTA"
+        badge_ov = Image.new("RGBA", (320, 92), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(badge_ov)
+        bbb = bd.textbbox((0, 0), badge_txt, font=badge_font, stroke_width=3)
+        btw, bth = bbb[2] - bbb[0], bbb[3] - bbb[1]
+        bw = btw + 56
+        bx_r = 310
+        bd.rounded_rectangle((bx_r - bw, 8, bx_r, 82), radius=30, fill=(220, 38, 38, 250))
+        bd.text(
+            (bx_r - bw + 28, 18),
+            badge_txt,
+            font=badge_font,
+            fill=(255, 255, 255, 255),
+            stroke_width=3,
+            stroke_fill=(0, 0, 0, 230),
+        )
+
         header_ov = Image.new("RGBA", (WIDTH, 110), (0, 0, 0, 0))
         hd = ImageDraw.Draw(header_ov)
         if avatar:
@@ -926,7 +947,7 @@ class MediaGenerator:
         hd.text((184, 28), f"OFERTA {deal.source.upper()}", font=header_font, fill=(255, 255, 255, 240))
 
         # Card do produto (pré-renderizado com sombra + imagem)
-        card_w, card_h = WIDTH - 220, 550
+        card_w, card_h = WIDTH - 180, 580
         card_ov = Image.new("RGBA", (card_w + 24, card_h + 26), (0, 0, 0, 0))
         cd_card = ImageDraw.Draw(card_ov)
         cd_card.rounded_rectangle((14, 18, card_w + 14, card_h + 18), radius=36, fill=(0, 0, 0, 110))
@@ -1068,53 +1089,51 @@ class MediaGenerator:
                         cv2.circle(bokeh_layer, (cx, cy), br, acc_bgr, -1)
                     cv2.addWeighted(bokeh_layer, 0.14, frame, 0.86, 0, dst=frame)
 
-                    # Header discreto da loja
-                    _blend_rgba_roi(frame, header_ov, 0, 80)
+                    # Header discreto da loja + selo de desconto imediatamente visível no frame 0
+                    _blend_rgba_roi(frame, header_ov, 0, 66)
+                    _blend_rgba_roi(frame, badge_ov, WIDTH - 390, 70)
 
-                    # Produto com slide-in + flutuação vertical contínua + sombra
+                    # Produto GRANDE e centralizado já no frame 0 (com leve zoom/flutuação contínua)
                     act2_t = t_sec - act1_dur
-                    slide_p = min(1.0, act2_t / 0.45)
-                    slide_ease = 1.0 - (1.0 - slide_p) ** 3
-                    offset_x = int((1.0 - slide_ease) * 420)
-                    float_y = int(12.0 * math.sin(act2_t * 3.4))
-                    _blend_rgba_roi(frame, card_ov, 110 + offset_x, 210 + float_y)
+                    float_y = int(10.0 * math.sin(act2_t * 3.0))
+                    card_x = (WIDTH - card_w) // 2
+                    _blend_rgba_roi(frame, card_ov, card_x, 165 + float_y)
 
-                    # Título curto
-                    _blend_rgba_roi(frame, title_ov, 0, 784)
+                    # Título curto logo abaixo do card
+                    _blend_rgba_roi(frame, title_ov, 0, 768)
 
-                    # Queda de preço animada + risco diagonal progressivo
-                    if old_price_ov is not None and t_sec >= 2.5:
-                        _blend_rgba_roi(frame, old_price_ov, 0, 902)
-                        if t_sec >= 3.0:
-                            strike_p = min(1.0, (t_sec - 3.0) / 0.35)
+                    # Queda de preço visível já no frame 0 + risco diagonal rápido (0.35s -> 0.70s)
+                    if old_price_ov is not None:
+                        _blend_rgba_roi(frame, old_price_ov, 0, 890)
+                        strike_start = act1_dur + 0.35
+                        if t_sec >= strike_start:
+                            strike_p = min(1.0, (t_sec - strike_start) / 0.35)
                             x_end = int(old_ox - 10 + (old_ow + 20) * strike_p)
-                            y_end = int(910 + old_oh - (old_oh * strike_p))
-                            cv2.line(frame, (old_ox - 10, 910 + old_oh), (x_end, y_end), (68, 68, 239), 8, cv2.LINE_AA)
+                            y_end = int(898 + old_oh - (old_oh * strike_p))
+                            cv2.line(frame, (old_ox - 10, 898 + old_oh), (x_end, y_end), (68, 68, 239), 8, cv2.LINE_AA)
 
-                    # Preço promocional entra com bounce em 3.4s
-                    if t_sec >= 3.4:
-                        b_scale = _ease_pop_in((t_sec - 3.4) / 0.4, start_scale=0.55, peak=1.12)
-                        if abs(b_scale - 1.0) > 0.01:
-                            sw, sh = max(10, int(WIDTH * b_scale)), max(10, int(160 * b_scale))
-                            p_scaled = price_ov.resize((sw, sh), Image.Resampling.BILINEAR)
-                            _blend_rgba_roi(frame, p_scaled, (WIDTH - sw) // 2, 955 + (160 - sh) // 2)
-                        else:
-                            _blend_rgba_roi(frame, price_ov, 0, 955)
+                    # Preço promocional GRANDE e legível já no frame 0 (com pop-in suave)
+                    b_scale = _ease_pop_in(act2_t / 0.35, start_scale=0.90, peak=1.08)
+                    if abs(b_scale - 1.0) > 0.01:
+                        sw, sh = max(10, int(WIDTH * b_scale)), max(10, int(160 * b_scale))
+                        p_scaled = price_ov.resize((sw, sh), Image.Resampling.BILINEAR)
+                        _blend_rgba_roi(frame, p_scaled, (WIDTH - sw) // 2, 942 + (160 - sh) // 2)
+                    else:
+                        _blend_rgba_roi(frame, price_ov, 0, 942)
 
-                    # Selo pulsante "ECONOMIZE R$ XX" (Ato 2) ou CTA pulsante em zona segura (Ato 3)
+                    # Selo "ECONOMIZE R$ XX" + faixa "Nº X • LINK NO PERFIL" já no frame 0; CTA pulsante no ato final
                     if f_idx >= act2_end_frame:
                         pulse_cta = 1.0 + 0.06 * math.sin((t_sec - act2_end) * 9.0)
                         cw, ch = int(WIDTH * pulse_cta), int(cta_h * pulse_cta)
                         cta_scaled = cta_ov.resize((cw, ch), Image.Resampling.BILINEAR)
                         _blend_rgba_roi(frame, cta_scaled, (WIDTH - cw) // 2, VIRAL_PILL_Y + (cta_h - ch) // 2)
                     else:
-                        if t_sec >= 3.7 and eco_ov is not None:
+                        if eco_ov is not None:
                             _blend_rgba_roi(frame, eco_ov, 0, VIRAL_PILL_Y + 6)
-                        if t_sec >= 2.6:
-                            _blend_rgba_roi(frame, link_strip, 0, VIRAL_PILL_Y + 140)
+                        _blend_rgba_roi(frame, link_strip, 0, VIRAL_PILL_Y + 140)
 
-                # Transição flash branco rápida (4 frames) entre Ato 1 e Ato 2
-                if act1_frames - 2 <= f_idx <= act1_frames + 1:
+                # Transição flash branco rápida apenas quando há Ato 1 de vídeo real
+                if act1_frames > 0 and act1_frames - 2 <= f_idx <= act1_frames + 1:
                     alpha_flash = 0.78 if f_idx in (act1_frames - 1, act1_frames) else 0.35
                     cv2.addWeighted(np.full_like(frame, 255), alpha_flash, frame, 1.0 - alpha_flash, 0, dst=frame)
 

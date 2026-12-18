@@ -179,7 +179,7 @@ jobs:
           fi
           python -u main.py --publish-shorts "$LIMIT" --no-bf-check --max-instagram 2 $EXTRA
       - name: Commit publish logs to main
-        if: steps.quota.outputs.skip != 'true'
+        if: always() && steps.quota.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -190,7 +190,16 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git commit -qm "chore: social publish log [skip ci]"
-            git pull -q --rebase --autostash origin main && git push -q origin HEAD:main
+            for i in 1 2 3 4; do
+              if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then
+                exit 0
+              fi
+              echo "Tentativa $i/4 de sync com origin/main falhou; abortando rebase e tentando de novo..."
+              git rebase --abort >/dev/null 2>&1 || true
+              sleep $((i * 4))
+            done
+            echo "ERRO: falha ao enviar logs de publicação para origin/main após 4 tentativas."
+            exit 1
           fi
       - name: Push rendered media to media branch (mantém 3 dias)
         if: steps.quota.outputs.skip != 'true'

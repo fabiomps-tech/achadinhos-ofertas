@@ -84,5 +84,14 @@ jobs:
           if [ -e data/deals.db ]; then git add -f -- data/deals.db; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update deals [skip ci]"
-            git pull --rebase --autostash origin main && git push origin HEAD:main
+            for i in 1 2 3 4; do
+              if git pull -q --rebase --autostash origin main && git push -q origin HEAD:main; then
+                exit 0
+              fi
+              echo "Tentativa $i/4 de sync com origin/main falhou; abortando rebase e tentando de novo..."
+              git rebase --abort >/dev/null 2>&1 || true
+              sleep $((i * 4))
+            done
+            echo "ERRO: falha ao enviar data/deals.db para origin/main após 4 tentativas."
+            exit 1
           fi
