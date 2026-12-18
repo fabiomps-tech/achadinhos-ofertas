@@ -44,6 +44,7 @@ STORE_PALETTES: dict[str, tuple[tuple[int, int, int], tuple[int, int, int], tupl
     "mercado livre": ((12, 24, 68), (28, 56, 132), (255, 230, 0), "#eab308"),
     "amazon": ((15, 23, 42), (34, 48, 72), (255, 153, 0), "#f59e0b"),
     "magazine luiza": ((0, 62, 166), (0, 134, 255), (255, 214, 10), "#0086ff"),
+    "netshoes": ((61, 0, 122), (148, 0, 255), (218, 255, 64), "#9400ff"),
     "default": ((15, 23, 42), (30, 41, 59), (34, 197, 94), "#22c55e"),
 }
 
@@ -67,6 +68,8 @@ def get_store_palette(
         return STORE_PALETTES["amazon"]
     if "magalu" in low or "magazine" in low:
         return STORE_PALETTES["magazine luiza"]
+    if "netshoes" in low:
+        return STORE_PALETTES["netshoes"]
     return STORE_PALETTES["default"]
 
 

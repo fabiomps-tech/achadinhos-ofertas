@@ -124,6 +124,7 @@ jobs:
           ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
           SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
           MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          RAKUTEN_PUBLISHER_ID: ${{ secrets.RAKUTEN_PUBLISHER_ID || 'Z7lbsXjPEnM' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SITE_URL: ${{ secrets.SITE_URL }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
@@ -161,6 +162,7 @@ jobs:
           ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
           SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
           MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          RAKUTEN_PUBLISHER_ID: ${{ secrets.RAKUTEN_PUBLISHER_ID || 'Z7lbsXjPEnM' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SITE_URL: ${{ secrets.SITE_URL }}
           INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}

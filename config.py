@@ -80,6 +80,7 @@ class Settings:
     ml_access_token: str = ""
     shopee_affiliate_id: str = ""
     magalu_store_slug: str = ""
+    rakuten_publisher_id: str = ""
 
     watch_keywords: list[str] = field(
         default_factory=lambda: [
@@ -99,7 +100,7 @@ class Settings:
     interval_minutes: int = 60
     max_feed_posts_per_day: int = 3
     store_priority: list[str] = field(
-        default_factory=lambda: ["Magazine Luiza", "Mercado Livre", "Amazon", "Shopee"]
+        default_factory=lambda: ["Magazine Luiza", "Mercado Livre", "Netshoes", "Amazon", "Shopee"]
     )
     paused_stores: list[str] = field(default_factory=list)
 
@@ -149,6 +150,7 @@ class Settings:
             ml_access_token=os.getenv("ML_ACCESS_TOKEN", "").strip(),
             shopee_affiliate_id=os.getenv("SHOPEE_AFFILIATE_ID", "").strip(),
             magalu_store_slug=os.getenv("MAGALU_STORE_SLUG", "").strip(),
+            rakuten_publisher_id=os.getenv("RAKUTEN_PUBLISHER_ID", "").strip(),
             watch_keywords=_env_list(
                 "WATCH_KEYWORDS",
                 [
@@ -167,7 +169,7 @@ class Settings:
             max_posts_per_cycle=_env_int("MAX_POSTS_PER_CYCLE", 3),
             interval_minutes=_env_int("INTERVAL_MINUTES", 60),
             max_feed_posts_per_day=_env_int("MAX_FEED_POSTS_PER_DAY", 3),
-            store_priority=_env_list("STORE_PRIORITY", ["Magazine Luiza", "Mercado Livre", "Amazon", "Shopee"]),
+            store_priority=_env_list("STORE_PRIORITY", ["Magazine Luiza", "Mercado Livre", "Netshoes", "Amazon", "Shopee"]),
             paused_stores=[x for x in _env_list("PAUSED_STORES", []) if x.lower() != "nenhuma"],
             gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
             site_url=os.getenv("SITE_URL", "https://vitrineachadinhos.pages.dev").strip().rstrip("/"),

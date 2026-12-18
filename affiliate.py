@@ -40,6 +40,8 @@ class AffiliateConverter:
             return self._convert_shopee(url, parsed, safe_channel)
         if "magazineluiza.com" in host or "magazinevoce.com" in host:
             return self._convert_magalu(url, parsed, safe_channel)
+        if "netshoes.com" in host:
+            return self._convert_netshoes(url, parsed, safe_channel)
 
         return AffiliateLinkResult(
             original_url=url,
@@ -111,5 +113,31 @@ class AffiliateConverter:
 
         clean_path = f"/{slug}/{path}" if path else f"/{slug}/"
         affiliate_url = f"https://www.magazinevoce.com.br{clean_path}"
+        if channel:
+            utm = urlencode(
+                {
+                    "utm_source": "achadinhos",
+                    "utm_medium": channel,
+                    "utm_campaign": "magalu",
+                }
+            )
+            affiliate_url = f"{affiliate_url}?{utm}"
         return AffiliateLinkResult(url, affiliate_url, "Magazine Luiza", True)
+
+    def _convert_netshoes(self, url: str, parsed, channel: str = "") -> AffiliateLinkResult:
+        pub_id = (self.settings.rakuten_publisher_id or "").strip()
+        if not pub_id:
+            return AffiliateLinkResult(url, url, "Netshoes", False)
+
+        # Limpa parâmetros de rastreio antigos antes de montar o Deep Link oficial da Rakuten (MID 43984)
+        clean_target = urlunparse(parsed._replace(query="", fragment=""))
+        params: dict[str, str] = {
+            "id": pub_id,
+            "mid": "43984",
+            "murl": clean_target,
+        }
+        if channel:
+            params["u1"] = channel
+        affiliate_url = f"https://click.linksynergy.com/deeplink?{urlencode(params)}"
+        return AffiliateLinkResult(url, affiliate_url, "Netshoes", True)
 

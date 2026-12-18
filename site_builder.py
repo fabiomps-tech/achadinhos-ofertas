@@ -399,6 +399,8 @@ class SiteBuilder:
             return "Ver na Shopee"
         if "magazine" in s or "magalu" in s:
             return "Ver na Magalu"
+        if "netshoes" in s:
+            return "Ver na Netshoes"
         return "Ver oferta na loja"
 
     @staticmethod
@@ -925,6 +927,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     <button type="button" class="cat-pill" data-store-filter="amazon" onclick="setStoreFilter('amazon', this)">Amazon</button>
     <button type="button" class="cat-pill" data-store-filter="mercado livre" onclick="setStoreFilter('mercado livre', this)">Mercado Livre</button>
     <button type="button" class="cat-pill" data-store-filter="magazine luiza" onclick="setStoreFilter('magazine luiza', this)">Magalu</button>
+    <button type="button" class="cat-pill" data-store-filter="netshoes" onclick="setStoreFilter('netshoes', this)">Netshoes</button>
     <button type="button" class="cat-pill" data-store-filter="shopee" onclick="setStoreFilter('shopee', this)">Shopee</button>
     <select id="sortSelect" aria-label="Ordenar ofertas" onchange="applyFilters()">
       <option value="recent">Mais Recentes</option>

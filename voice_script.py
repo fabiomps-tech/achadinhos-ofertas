@@ -96,6 +96,8 @@ def store_phrase(source: str) -> str:
         return "na Shopee"
     if "magazine" in low or "magalu" in low:
         return "na Magalu"
+    if "netshoes" in low:
+        return "na Netshoes"
     return f"na loja {s}" if s else "na loja"
 
 
