@@ -788,22 +788,24 @@ class AffiliateAgent:
         gen = MediaGenerator(self.settings)
         bf_renderer = BlackFridayCheckVideo(gen)
         uploader = YouTubeUploader(self.settings.db_path.parent)
-        existing_slots = list(self.db.get_scheduled_video_slots("youtube"))
-        # Horários de Shorts cancelados na conferência de preço voltam a ficar livres
+        # Horários de Shorts cancelados na conferência de preço voltam a ficar livres,
+        # MAS só se nenhum outro Short ativo (não cancelado) já tiver reocupado o mesmo horário.
         cancelled = self._cancelled_short_ids()
         if cancelled:
             try:
                 with self.db._connect() as conn:
-                    freed = {
+                    existing_slots = [
                         r[0] for r in conn.execute(
-                            "SELECT scheduled_for FROM published_videos WHERE platform = 'youtube' "
-                            "AND deal_id IN (%s)" % ",".join("?" * len(cancelled)),
+                            "SELECT scheduled_for FROM published_videos "
+                            "WHERE platform = 'youtube' AND scheduled_for IS NOT NULL AND scheduled_for != '' "
+                            "AND deal_id NOT IN (%s)" % ",".join("?" * len(cancelled)),
                             tuple(cancelled),
                         )
-                    }
-                existing_slots = [s for s in existing_slots if s not in freed]
+                    ]
             except Exception:
-                pass
+                existing_slots = list(self.db.get_scheduled_video_slots("youtube"))
+        else:
+            existing_slots = list(self.db.get_scheduled_video_slots("youtube"))
         tiktok_dir = self.settings.output_dir / "tiktok_prontos"
         tiktok_dir.mkdir(parents=True, exist_ok=True)
         instagram_dir = self.settings.output_dir / "instagram_prontos"
