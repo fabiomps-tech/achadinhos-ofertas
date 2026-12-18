@@ -123,5 +123,41 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-17T14:37:53+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_3add9dbb5b7c_334",
+    "num": 335,
+    "produto": "Jogo de Panelas Brinox Revestimento Cerâmico Preto 5 Peças Carbon Ceramic Life",
+    "preco_video": 446.49,
+    "preco_atual": 446.49,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-18T21:07:15+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_bd01aeaf12e1_332",
+    "num": 333,
+    "produto": "Kit 10 Cueca Boxer Lupo Algodão Masculina Original Box Macia",
+    "preco_video": 178.92,
+    "preco_atual": 178.92,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-18T21:07:23+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_fe2475e961e6_333",
+    "num": 334,
+    "produto": "Panela De Pressão Elétrica Digital 6l, Fmaxx, Inox 1000w",
+    "preco_video": 260.1,
+    "preco_atual": 260.1,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-18T21:07:31+00:00",
+    "status": "ok"
   }
 ]
