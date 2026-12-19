@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "19/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-19T07:01:04.494698-03:00",
+  "updated_at_brt": "19/12/2026 12:13 BRT",
+  "updated_at_iso": "2026-12-19T12:13:31.991399-03:00",
   "source_mode": "public_watch",
-  "total_videos": 220,
-  "videos_with_views": 210,
-  "total_views": 8346,
-  "avg_views": 39.7,
-  "median_views": 26.5,
+  "total_videos": 222,
+  "videos_with_views": 211,
+  "total_views": 8358,
+  "avg_views": 39.6,
+  "median_views": 26.0,
   "top_videos": [
     {
       "video_id": "6LM7HCjPTbQ",
@@ -366,6 +366,23 @@
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
     },
     {
+      "video_id": "YYkErG_u00U",
+      "deal_id": "queue_9581c87481ec_278",
+      "youtube_url": "https://youtube.com/shorts/YYkErG_u00U",
+      "uploaded_at": "2026-12-12T09:32:04+00:00",
+      "title": "Stanley Copo Térmico 473ml Matte Black Original",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 80.47,
+      "discount_percent": 51,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 75,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
+    },
+    {
       "video_id": "-mMOMQ2aDpA",
       "deal_id": "queue_d4aaa96bcb4f_127",
       "youtube_url": "https://youtube.com/shorts/-mMOMQ2aDpA",
@@ -415,23 +432,6 @@
       "likes": null,
       "comments": null,
       "yt_title": ""
-    },
-    {
-      "video_id": "YYkErG_u00U",
-      "deal_id": "queue_9581c87481ec_278",
-      "youtube_url": "https://youtube.com/shorts/YYkErG_u00U",
-      "uploaded_at": "2026-12-12T09:32:04+00:00",
-      "title": "Stanley Copo Térmico 473ml Matte Black Original",
-      "store": "Amazon",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 80.47,
-      "discount_percent": 51,
-      "price_band": "R$ 50 a R$ 150",
-      "views": 74,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
     }
   ],
   "by_category": [
@@ -439,41 +439,41 @@
       "slug": "games",
       "category": "Games e Consoles",
       "videos": 15,
-      "total_views": 675,
+      "total_views": 679,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 45.0
+      "avg_views": 45.3
     },
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
       "videos": 42,
-      "total_views": 1881,
+      "total_views": 1884,
       "best_views": 127,
       "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
       "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-      "avg_views": 44.8
+      "avg_views": 44.9
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
-      "videos": 31,
-      "total_views": 1223,
+      "videos": 32,
+      "total_views": 1226,
       "best_views": 138,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 39.5
+      "avg_views": 38.3
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
       "videos": 122,
-      "total_views": 4567,
+      "total_views": 4569,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 37.4
+      "avg_views": 37.5
     }
   ],
   "by_store": [
@@ -485,14 +485,14 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 164,
-      "total_views": 6798,
-      "avg_views": 41.5
+      "videos": 165,
+      "total_views": 6809,
+      "avg_views": 41.3
     },
     {
       "store": "Amazon",
       "videos": 31,
-      "total_views": 970,
+      "total_views": 971,
       "avg_views": 31.3
     },
     {
@@ -518,14 +518,14 @@
     {
       "band": "R$ 50 a R$ 150",
       "videos": 79,
-      "total_views": 3245,
-      "avg_views": 41.1
+      "total_views": 3251,
+      "avg_views": 41.2
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 78,
-      "total_views": 3122,
-      "avg_views": 40.0
+      "videos": 79,
+      "total_views": 3128,
+      "avg_views": 39.6
     },
     {
       "band": "Acima de R$ 400",
@@ -2338,7 +2338,7 @@
       "price": 109.99,
       "discount_percent": 60,
       "price_band": "R$ 50 a R$ 150",
-      "views": 23,
+      "views": 24,
       "likes": null,
       "comments": null,
       "yt_title": "Kit Relógio Condor Masculino Prata CO2115MYT/K4K por R$ 109,99 (-60% OFF) #shorts"
@@ -3392,7 +3392,7 @@
       "price": 79.95,
       "discount_percent": 80,
       "price_band": "R$ 50 a R$ 150",
-      "views": 17,
+      "views": 20,
       "likes": null,
       "comments": null,
       "yt_title": "Parafusadeira e Furadeira 12V Bivolt com 2 Baterias de Lítio por R$ 79,95 (-80% OFF) #shorts"
@@ -3579,7 +3579,7 @@
       "price": 80.47,
       "discount_percent": 51,
       "price_band": "R$ 50 a R$ 150",
-      "views": 74,
+      "views": 75,
       "likes": null,
       "comments": null,
       "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
@@ -3664,7 +3664,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 44,
+      "views": 45,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3820,7 +3820,7 @@
       "views": 10,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Tênis Vans Knu Skool Navy True White por R$ 99,90 (-78% OFF) #shorts"
     },
     "tlevc6dbPn8": {
       "video_id": "tlevc6dbPn8",
@@ -3953,7 +3953,7 @@
       "price": 299.0,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 10,
+      "views": 12,
       "likes": null,
       "comments": null,
       "yt_title": "Monitor AOC 18,5&quot; LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts"
@@ -4123,7 +4123,7 @@
       "price": 242.49,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": 67,
+      "views": 71,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4143,7 +4143,7 @@
       "views": 18,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Arno Air Force VA46 40cm 6 Pás por R$ 229,00 (-61% OFF) #shorts"
     },
     "kIma8Ww97s8": {
       "video_id": "kIma8Ww97s8",
@@ -4245,7 +4245,7 @@
       "views": 58,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Panela De Pressão Elétrica Digital 6l, Fmaxx, Inox 1000w por R$ 260,10 (-63% OFF) #shorts"
     },
     "PQzvb9IsbQQ": {
       "video_id": "PQzvb9IsbQQ",
@@ -4259,7 +4259,7 @@
       "price": 290.5,
       "discount_percent": 69,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4275,6 +4275,40 @@
       "category_label": "Games e Consoles",
       "price": 248.31,
       "discount_percent": 64,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "vt9w9QSv7UY": {
+      "video_id": "vt9w9QSv7UY",
+      "deal_id": "queue_5405fdfbb59e_338",
+      "youtube_url": "https://youtube.com/shorts/vt9w9QSv7UY",
+      "uploaded_at": "2026-12-19T11:01:44+00:00",
+      "title": "Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 119.99,
+      "discount_percent": 60,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "HfBRw0Ydzt4": {
+      "video_id": "HfBRw0Ydzt4",
+      "deal_id": "queue_07b82a565853_336",
+      "youtube_url": "https://youtube.com/shorts/HfBRw0Ydzt4",
+      "uploaded_at": "2026-12-19T11:03:25+00:00",
+      "title": "Tênis Puma Turino II - Branco",
+      "store": "Netshoes",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 179.99,
+      "discount_percent": 55,
       "price_band": "R$ 150 a R$ 400",
       "views": null,
       "likes": null,
