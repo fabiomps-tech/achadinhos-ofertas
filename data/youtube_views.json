@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "18/12/2026 12:58 BRT",
-  "updated_at_iso": "2026-12-18T12:58:14.342510-03:00",
+  "updated_at_brt": "19/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-19T07:01:04.494698-03:00",
   "source_mode": "public_watch",
-  "total_videos": 214,
-  "videos_with_views": 205,
-  "total_views": 8095,
-  "avg_views": 39.5,
-  "median_views": 26.0,
+  "total_videos": 220,
+  "videos_with_views": 210,
+  "total_views": 8346,
+  "avg_views": 39.7,
+  "median_views": 26.5,
   "top_videos": [
     {
       "video_id": "6LM7HCjPTbQ",
@@ -156,7 +156,7 @@
       "price": 206.91,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 124,
+      "views": 126,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70 por R$ 206,91 (-39% OFF) #shorts"
@@ -190,7 +190,7 @@
       "price": 76.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 113,
+      "views": 114,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio Masculino Opk Prata à Prova d&#39;Água 6010 por R$ 76,99 (-68% OFF) #shorts"
@@ -366,23 +366,6 @@
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
     },
     {
-      "video_id": "tlevc6dbPn8",
-      "deal_id": "queue_d3e3c88c27ca_316",
-      "youtube_url": "https://youtube.com/shorts/tlevc6dbPn8",
-      "uploaded_at": "2026-12-15T08:56:38+00:00",
-      "title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar",
-      "store": "Magazine Luiza",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 63.0,
-      "discount_percent": 67,
-      "price_band": "R$ 50 a R$ 150",
-      "views": 76,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
-    },
-    {
       "video_id": "-mMOMQ2aDpA",
       "deal_id": "queue_d4aaa96bcb4f_127",
       "youtube_url": "https://youtube.com/shorts/-mMOMQ2aDpA",
@@ -417,6 +400,23 @@
       "yt_title": "Fone de Ouvido Bluetooth 5.3 TWS A520 Sem Fio Esportivo por R$ 45,98 (-63% OFF) #shorts"
     },
     {
+      "video_id": "tlevc6dbPn8",
+      "deal_id": "queue_d3e3c88c27ca_316",
+      "youtube_url": "https://youtube.com/shorts/tlevc6dbPn8",
+      "uploaded_at": "2026-12-15T08:56:38+00:00",
+      "title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar",
+      "store": "Magazine Luiza",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 63.0,
+      "discount_percent": 67,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 74,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "YYkErG_u00U",
       "deal_id": "queue_9581c87481ec_278",
       "youtube_url": "https://youtube.com/shorts/YYkErG_u00U",
@@ -436,40 +436,40 @@
   ],
   "by_category": [
     {
-      "slug": "casa",
-      "category": "Casa, Cozinha e Ferramentas",
-      "videos": 41,
-      "total_views": 1817,
-      "best_views": 127,
-      "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
-      "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-      "avg_views": 44.3
-    },
-    {
       "slug": "games",
       "category": "Games e Consoles",
-      "videos": 14,
-      "total_views": 576,
+      "videos": 15,
+      "total_views": 675,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 41.1
+      "avg_views": 45.0
+    },
+    {
+      "slug": "casa",
+      "category": "Casa, Cozinha e Ferramentas",
+      "videos": 42,
+      "total_views": 1881,
+      "best_views": 127,
+      "best_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
+      "best_url": "https://youtube.com/shorts/iaoNdj5Swn8",
+      "avg_views": 44.8
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
-      "videos": 30,
-      "total_views": 1209,
+      "videos": 31,
+      "total_views": 1223,
       "best_views": 138,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 40.3
+      "avg_views": 39.5
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 120,
-      "total_views": 4493,
+      "videos": 122,
+      "total_views": 4567,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
@@ -485,9 +485,9 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 161,
-      "total_views": 6623,
-      "avg_views": 41.1
+      "videos": 164,
+      "total_views": 6798,
+      "avg_views": 41.5
     },
     {
       "store": "Amazon",
@@ -496,16 +496,16 @@
       "avg_views": 31.3
     },
     {
+      "store": "Magazine Luiza",
+      "videos": 8,
+      "total_views": 211,
+      "avg_views": 26.4
+    },
+    {
       "store": "Outras",
       "videos": 4,
       "total_views": 95,
       "avg_views": 23.8
-    },
-    {
-      "store": "Magazine Luiza",
-      "videos": 6,
-      "total_views": 135,
-      "avg_views": 22.5
     }
   ],
   "by_price_band": [
@@ -517,21 +517,21 @@
     },
     {
       "band": "R$ 50 a R$ 150",
-      "videos": 78,
-      "total_views": 3195,
-      "avg_views": 41.0
+      "videos": 79,
+      "total_views": 3245,
+      "avg_views": 41.1
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 75,
-      "total_views": 2991,
-      "avg_views": 39.9
+      "videos": 78,
+      "total_views": 3122,
+      "avg_views": 40.0
     },
     {
       "band": "Acima de R$ 400",
-      "videos": 23,
-      "total_views": 840,
-      "avg_views": 36.5
+      "videos": 24,
+      "total_views": 910,
+      "avg_views": 37.9
     },
     {
       "band": "Sem preço",
@@ -2066,7 +2066,7 @@
       "price": 206.91,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 124,
+      "views": 126,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70 por R$ 206,91 (-39% OFF) #shorts"
@@ -2899,7 +2899,7 @@
       "price": 549.9,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 50,
+      "views": 53,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 20 Infantil Feminina XGT Mariinha com Cesta por R$ 549,90 (-38% OFF) #shorts"
@@ -3273,7 +3273,7 @@
       "price": 549.82,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 40,
+      "views": 43,
       "likes": null,
       "comments": null,
       "yt_title": "Carro Elétrico Infantil 6V Controle Remoto Bluetooth Urban Max por R$ 549,82 (-38% OFF) #shorts"
@@ -3528,7 +3528,7 @@
       "price": 174.7,
       "discount_percent": 61,
       "price_band": "R$ 150 a R$ 400",
-      "views": 42,
+      "views": 43,
       "likes": null,
       "comments": null,
       "yt_title": "Jogo de Jantar e Chá Oxford Mendi Marfim Cerâmica 20 Peças por R$ 174,70 (-61% OFF) #shorts"
@@ -3616,7 +3616,7 @@
       "views": 26,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts"
     },
     "FNzDLDrjt8A": {
       "video_id": "FNzDLDrjt8A",
@@ -3664,7 +3664,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 43,
+      "views": 44,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3715,7 +3715,7 @@
       "price": 76.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 113,
+      "views": 114,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio Masculino Opk Prata à Prova d&#39;Água 6010 por R$ 76,99 (-68% OFF) #shorts"
@@ -3834,7 +3834,7 @@
       "price": 63.0,
       "discount_percent": 67,
       "price_band": "R$ 50 a R$ 150",
-      "views": 76,
+      "views": 74,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3854,7 +3854,7 @@
       "views": 26,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Smartwatch Samsung Galaxy Fit 3 Grafite Tela AMOLED 1.6&quot; por R$ 247,48 (-37% OFF) #shorts"
     },
     "Yu8Uf_jTmgg": {
       "video_id": "Yu8Uf_jTmgg",
@@ -3953,7 +3953,7 @@
       "price": 299.0,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 9,
+      "views": 10,
       "likes": null,
       "comments": null,
       "yt_title": "Monitor AOC 18,5&quot; LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts"
@@ -4106,7 +4106,7 @@
       "price": 238.36,
       "discount_percent": 65,
       "price_band": "R$ 150 a R$ 400",
-      "views": 18,
+      "views": 29,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth Philco Extreme PBS55BT 50W por R$ 238,36 (-65% OFF) #shorts"
@@ -4123,7 +4123,7 @@
       "price": 242.49,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": 36,
+      "views": 67,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4140,7 +4140,7 @@
       "price": 229.0,
       "discount_percent": 61,
       "price_band": "R$ 150 a R$ 400",
-      "views": 16,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4157,7 +4157,7 @@
       "price": 104.35,
       "discount_percent": 47,
       "price_band": "R$ 50 a R$ 150",
-      "views": 1,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4173,6 +4173,108 @@
       "category_label": "Eletrônicos e Tecnologia",
       "price": 203.4,
       "discount_percent": 47,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 1,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "jB7P6goLU8c": {
+      "video_id": "jB7P6goLU8c",
+      "deal_id": "queue_2f55950b0761_331",
+      "youtube_url": "https://youtube.com/shorts/jB7P6goLU8c",
+      "uploaded_at": "2026-12-18T16:02:19+00:00",
+      "title": "Casinha De Boneca Castelo Da Princesa 283 Pcs Rosa Com Quatro Bonecas",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 128.99,
+      "discount_percent": 68,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 48,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Casinha De Boneca Castelo Da Princesa 283 Pcs Rosa Com Quatro  por R$ 128,99 (-68% OFF) #shorts"
+    },
+    "isoLiV3Giis": {
+      "video_id": "isoLiV3Giis",
+      "deal_id": "queue_3add9dbb5b7c_334",
+      "youtube_url": "https://youtube.com/shorts/isoLiV3Giis",
+      "uploaded_at": "2026-12-18T16:04:13+00:00",
+      "title": "Jogo de Panelas Brinox Revestimento Cerâmico Preto 5 Peças Carbon Ceramic Life",
+      "store": "Magazine Luiza",
+      "category_slug": "games",
+      "category_label": "Games e Consoles",
+      "price": 446.49,
+      "discount_percent": 36,
+      "price_band": "Acima de R$ 400",
+      "views": 64,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Jogo de Panelas Brinox Revestimento Cerâmico Preto 5 Peças Car por R$ 446,49 (-36% OFF) #shorts"
+    },
+    "TGQIjTjizFQ": {
+      "video_id": "TGQIjTjizFQ",
+      "deal_id": "queue_bd01aeaf12e1_332",
+      "youtube_url": "https://youtube.com/shorts/TGQIjTjizFQ",
+      "uploaded_at": "2026-12-18T20:40:03+00:00",
+      "title": "Kit 10 Cueca Boxer Lupo Algodão Masculina Original Box Macia",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 178.92,
+      "discount_percent": 64,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 24,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Kit 10 Cueca Boxer Lupo Algodão Masculina Original Box Macia por R$ 178,92 (-64% OFF) #shorts"
+    },
+    "nUAenE1HN1k": {
+      "video_id": "nUAenE1HN1k",
+      "deal_id": "queue_fe2475e961e6_333",
+      "youtube_url": "https://youtube.com/shorts/nUAenE1HN1k",
+      "uploaded_at": "2026-12-18T20:41:48+00:00",
+      "title": "Panela De Pressão Elétrica Digital 6l, Fmaxx, Inox 1000w",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 260.1,
+      "discount_percent": 63,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 58,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "PQzvb9IsbQQ": {
+      "video_id": "PQzvb9IsbQQ",
+      "deal_id": "queue_59f827a029ae_341",
+      "youtube_url": "https://youtube.com/shorts/PQzvb9IsbQQ",
+      "uploaded_at": "2026-12-19T00:53:42+00:00",
+      "title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano Wi-Fi Alexa Google - 600Pa - Bateria 2600mAh até 70 Min - Sensores Antiqueda e Anticolisão - Volta à Base - Ideal para Pets - Bivolt Preto",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 290.5,
+      "discount_percent": 69,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "ZOCdxwJcUCE": {
+      "video_id": "ZOCdxwJcUCE",
+      "deal_id": "queue_6789c8a6c54a_342",
+      "youtube_url": "https://youtube.com/shorts/ZOCdxwJcUCE",
+      "uploaded_at": "2026-12-19T00:55:43+00:00",
+      "title": "Jogo De Panelas Cerâmico Triplo Indução Vitrex Ecoglid 5 Peças Cor Baunilha",
+      "store": "Mercado Livre",
+      "category_slug": "games",
+      "category_label": "Games e Consoles",
+      "price": 248.31,
+      "discount_percent": 64,
       "price_band": "R$ 150 a R$ 400",
       "views": null,
       "likes": null,
