@@ -159,5 +159,29 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-18T21:07:31+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_59f827a029ae_341",
+    "num": 342,
+    "produto": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano Wi-Fi Alexa Google - 600Pa - Bateria 2600mAh até 70 Min - Sensores Antiqueda e Anticolisão - Volta à Base - Ideal para Pets - Bivolt Preto",
+    "preco_video": 290.5,
+    "preco_atual": 281.3,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 281.30 (vídeo mostra R$ 290.50)",
+    "conferido_em": "2026-12-19T13:07:12+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_6789c8a6c54a_342",
+    "num": 343,
+    "produto": "Jogo De Panelas Cerâmico Triplo Indução Vitrex Ecoglid 5 Peças Cor Baunilha",
+    "preco_video": 248.31,
+    "preco_atual": 248.31,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-19T13:07:20+00:00",
+    "status": "ok"
   }
 ]
