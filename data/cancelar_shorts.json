@@ -183,5 +183,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-19T13:07:20+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_5405fdfbb59e_338",
+    "num": 339,
+    "produto": "Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica",
+    "preco_video": 119.99,
+    "preco_atual": 119.99,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "moda genérica de baixa conversão/comissão — cancelado na virada para estratégia de alta comissão (19/12/2026)",
+    "conferido_em": "2026-12-19T15:30:00+00:00",
+    "status": "pendente"
   }
 ]

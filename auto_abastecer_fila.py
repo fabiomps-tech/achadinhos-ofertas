@@ -1,0 +1,741 @@
+"""Abastece data/ofertas_fila.json automaticamente usando Playwright local (zero IA).
+
+Segue todas as regras do projeto (AGENTS.md):
+- Só acrescenta no FINAL de data/ofertas_fila.json (nunca altera posições existentes).
+- Lê o preço real na página de cada produto na hora; exige desconto >= 30% (25% para alta comissão).
+- Prioriza alta comissão e ticket R$ 130 a R$ 680 (patinete, relógio, ventilador, purificador, tech/casa).
+- No Magalu, aceita APENAS produtos vendidos e entregues pelo próprio Magazine Luiza
+  e salva a foto em assets/produtos/magalu-<codigo>.jpg.
+- Nunca repete produto já existente na fila (código ML/Magalu ou 5 primeiras palavras do título).
+
+Exemplos:
+    python auto_abastecer_fila.py --ml 1 --magalu 1 --dry-run
+    python auto_abastecer_fila.py --ml 2 --magalu 2 --push
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from playwright.sync_api import BrowserContext, Page
+
+import fila_ml
+from auto_conferir_precos import _extract_jsonld_price, _parse_brl_number
+from browser_local import is_captcha_or_challenge, open_browser_context
+
+ROOT = Path(__file__).resolve().parent
+FILA_PATH = ROOT / "data" / "ofertas_fila.json"
+ASSETS_DIR = ROOT / "assets" / "produtos"
+BRT = timezone(timedelta(hours=-3))
+
+MIN_DISCOUNT_PCT = fila_ml.MIN_DISCOUNT_PCT
+MIN_PRICE = fila_ml.MIN_PRICE
+MAX_PRICE = fila_ml.MAX_PRICE
+
+ML_OFFERS_URLS = [
+    "https://www.mercadolivre.com.br/ofertas",
+    "https://www.mercadolivre.com.br/ofertas?page=2",
+    "https://www.mercadolivre.com.br/ofertas?page=3",
+    "https://lista.mercadolivre.com.br/ventilador-arno_Desconto_25-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/patinete_Desconto_25-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/relogio-masculino-champion_Desconto_25-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/purificador-de-agua_Desconto_25-100_NoIndex_True",
+]
+
+MAGALU_OFFERS_URLS = [
+    "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
+    "https://www.magazineluiza.com.br/busca/ventilador+climatizador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+ferramentas/?filters=entity---magazineluiza",
+]
+
+NETSHOES_OFFERS_URLS = [
+    "https://www.netshoes.com.br/lst/ofertas",
+    "https://www.netshoes.com.br/busca?nsCat=Natural&q=tenis+corrida&sort=highest-discount",
+    "https://www.netshoes.com.br/busca?nsCat=Natural&q=mochila+academia&sort=highest-discount",
+]
+
+
+def _netshoes_code(url: str) -> str:
+    m = re.search(r"/p/[^?#]*-([A-Z0-9]{3}-\d{4}-\d{3})", url or "", re.I)
+    if m:
+        return m.group(1).upper()
+    m2 = re.search(r"-([A-Z0-9]{3}-\d{4}-\d{3})(?:[/?#]|$)", url or "", re.I)
+    return m2.group(1).upper() if m2 else ""
+
+
+def _magalu_code(url: str) -> str:
+    m = re.search(r"/p/(\d+)", url or "")
+    return m.group(1) if m else ""
+
+
+def _title_key(title: str) -> str:
+    words = fila_ml.norm(title).split()
+    return " ".join(words[:5])
+
+
+def _load_existing_keys(fila: list[dict]) -> set[str]:
+    keys: set[str] = set()
+    for item in fila:
+        url = str(item.get("url") or "")
+        mid = fila_ml.mlb_id(url)
+        if mid:
+            keys.add(f"ml:{mid}")
+        mcode = _magalu_code(url)
+        if mcode:
+            keys.add(f"magalu:{mcode}")
+        ncode = _netshoes_code(url)
+        if ncode:
+            keys.add(f"netshoes:{ncode}")
+        tkey = _title_key(str(item.get("title") or ""))
+        if tkey:
+            keys.add(f"t:{tkey}")
+    return keys
+
+
+def _is_avoided(title: str) -> bool:
+    nt = fila_ml.norm(title)
+    return any(bad in nt for bad in fila_ml.EVITAR)
+
+
+def _score_candidate(title: str, price: float, discount_pct: int) -> int:
+    """Pontua priorizando comissão estimada em R$ (patinete/relógio/ventilador/casa/tech)."""
+    comissao_est = fila_ml.estimar_comissao_brl(title, price)
+    score = int(comissao_est * 3) + discount_pct
+    if fila_ml.is_alta_comissao(title):
+        score += 65
+    elif fila_ml.is_prioridade(title):
+        score += 35
+    else:
+        score -= 15
+    if 150.0 <= price <= 480.0:
+        score += 20
+    return score
+
+
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 7) -> list[dict]:
+    """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
+    candidates: list[dict] = []
+    seen_urls: set[str] = set()
+    for url in ML_OFFERS_URLS[:max_pages]:
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(3000)
+            if is_captcha_or_challenge(page):
+                print(f"[ML] Aviso: CAPTCHA em {url} — pulando.")
+                break
+            # Extrai cartões via JS na página real do navegador
+            items = page.evaluate("""() => {
+                const out = [];
+                const cards = document.querySelectorAll('.poly-card, .promotion-item');
+                for (const c of cards) {
+                    const a = c.querySelector('a.poly-component__title, a.promotion-item__link-container, a[href*="/p/MLB"]');
+                    if (!a || !a.href) continue;
+                    const title = (a.innerText || a.getAttribute('title') || '').trim();
+                    const curEl = c.querySelector('.poly-price__current .andes-money-amount__fraction, .andes-money-amount:not(.andes-money-amount--previous) .andes-money-amount__fraction');
+                    const oldEl = c.querySelector('s .andes-money-amount__fraction, .andes-money-amount--previous .andes-money-amount__fraction');
+                    const discEl = c.querySelector('.andes-money-amount__discount, .promotion-item__discount-text');
+                    out.push({
+                        title,
+                        url: a.href.split('#')[0].split('?')[0],
+                        cur: curEl ? curEl.innerText : '',
+                        old: oldEl ? oldEl.innerText : '',
+                        disc: discEl ? discEl.innerText : '',
+                    });
+                }
+                return out;
+            }""")
+            for it in items:
+                link = str(it.get("url") or "")
+                title = str(it.get("title") or "").strip()
+                if not link or not title or "click1.mercadolivre" in link:
+                    continue
+                if link in seen_urls or _is_avoided(title):
+                    continue
+                mid = fila_ml.mlb_id(link)
+                tkey = _title_key(title)
+                if (mid and f"ml:{mid}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                cur = _parse_brl_number(it.get("cur")) or 0.0
+                old = _parse_brl_number(it.get("old")) or 0.0
+                disc_m = re.search(r"(\d+)\s*%", str(it.get("disc") or ""))
+                disc = int(disc_m.group(1)) if disc_m else (round((1 - cur / old) * 100) if old > cur > 0 else 0)
+                if disc < fila_ml.min_desconto_para(title):
+                    continue
+                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
+                    continue
+                seen_urls.add(link)
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "score": _score_candidate(title, cur or 150.0, disc),
+                })
+        except Exception as exc:
+            print(f"[ML] Aviso ao ler {url}: {exc}")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    return candidates
+
+
+def _verify_ml_product(ctx: BrowserContext, url: str) -> dict | None:
+    """Abre a página do produto no ML e lê título, preço atual, preço original e imagem."""
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(3000)
+        if is_captcha_or_challenge(page):
+            return None
+        data = page.evaluate("""() => {
+            const h1 = document.querySelector('h1.ui-pdp-title, h1');
+            const title = h1 ? h1.innerText.trim() : '';
+            const bodyTxt = (document.body.innerText || '').slice(0, 3500).toLowerCase();
+            if (bodyTxt.includes('publicação pausada') || bodyTxt.includes('anúncio pausado') || bodyTxt.includes('sem estoque')) {
+                return { unavailable: true };
+            }
+            const curMeta = document.querySelector('meta[itemprop="price"]');
+            const curFrac = document.querySelector('.ui-pdp-price__second-line .andes-money-amount__fraction, .ui-pdp-price__main-container .andes-money-amount:not(.andes-money-amount--previous) .andes-money-amount__fraction');
+            const curCents = document.querySelector('.ui-pdp-price__second-line .andes-money-amount__cents, .ui-pdp-price__main-container .andes-money-amount:not(.andes-money-amount--previous) .andes-money-amount__cents');
+            const oldWrap = document.querySelector('.ui-pdp-price__original-value, s.andes-money-amount--previous');
+            const oldFrac = oldWrap ? oldWrap.querySelector('.andes-money-amount__fraction') : null;
+            const oldCents = oldWrap ? oldWrap.querySelector('.andes-money-amount__cents') : null;
+            const ogImg = document.querySelector('meta[property="og:image"]');
+            const galImg = document.querySelector('.ui-pdp-gallery__figure img');
+            return {
+                unavailable: false,
+                title,
+                curMeta: curMeta ? curMeta.getAttribute('content') : '',
+                curTxt: curFrac ? (curFrac.innerText.trim() + ',' + (curCents ? curCents.innerText.trim() : '00')) : '',
+                oldTxt: oldFrac ? (oldFrac.innerText.trim() + ',' + (oldCents ? oldCents.innerText.trim() : '00')) : '',
+                imageUrl: (ogImg && ogImg.getAttribute('content')) || (galImg && galImg.getAttribute('src')) || '',
+            };
+        }""")
+        if not data or data.get("unavailable"):
+            return None
+        title = str(data.get("title") or "").strip()
+        price = _parse_brl_number(data.get("curTxt")) or _parse_brl_number(data.get("curMeta"))
+        original = _parse_brl_number(data.get("oldTxt"))
+        image_url = str(data.get("imageUrl") or "").strip()
+        if not (title and price and original and image_url):
+            return None
+        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
+            return None
+        discount_pct = round((1.0 - price / original) * 100)
+        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+            return None
+        clean_url = page.url.split("#")[0].split("?")[0]
+        return {
+            "title": title,
+            "source": "Mercado Livre",
+            "price": round(price, 2),
+            "original_price": round(original, 2),
+            "discount_percent": discount_pct,
+            "url": clean_url,
+            "image_url": image_url,
+            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"[ML] Aviso ao verificar {url}: {exc}")
+        return None
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+
+
+def _collect_magalu_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
+    """Coleta links candidatos nas páginas de ofertas do Magazine Luiza."""
+    candidates: list[dict] = []
+    seen_codes: set[str] = set()
+    for url in MAGALU_OFFERS_URLS:
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(3500)
+            if is_captcha_or_challenge(page):
+                print(f"[Magalu] Aviso: CAPTCHA em {url} — pulando.")
+                break
+            items = page.evaluate("""() => {
+                const out = [];
+                const links = document.querySelectorAll('a[href*="/p/"]');
+                for (const a of links) {
+                    const href = a.href || '';
+                    if (!/\\/p\\/\\d+/.test(href)) continue;
+                    const titleEl = a.querySelector('[data-testid="product-title"], h2, h3');
+                    const title = (titleEl ? titleEl.innerText : a.innerText || '').trim().split('\\n')[0];
+                    const curEl = a.querySelector('[data-testid="price-value"]');
+                    const oldEl = a.querySelector('[data-testid="price-original"]');
+                    out.push({
+                        title,
+                        url: href.split('#')[0].split('?')[0],
+                        cur: curEl ? curEl.innerText : '',
+                        old: oldEl ? oldEl.innerText : '',
+                    });
+                }
+                return out;
+            }""")
+            for it in items:
+                link = str(it.get("url") or "")
+                title = str(it.get("title") or "").strip()
+                code = _magalu_code(link)
+                if not (link and title and code) or code in seen_codes or _is_avoided(title):
+                    continue
+                tkey = _title_key(title)
+                if f"magalu:{code}" in existing or (tkey and f"t:{tkey}" in existing):
+                    continue
+                cur = _parse_brl_number(it.get("cur")) or 0.0
+                old = _parse_brl_number(it.get("old")) or 0.0
+                disc = round((1 - cur / old) * 100) if old > cur > 0 else 0
+                if old > 0 and disc < fila_ml.min_desconto_para(title) - 5:
+                    continue
+                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
+                    continue
+                seen_codes.add(code)
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "score": _score_candidate(title, cur or 150.0, disc or 40),
+                })
+        except Exception as exc:
+            print(f"[Magalu] Aviso ao ler {url}: {exc}")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    return candidates
+
+
+def _is_valid_image_bytes(raw: bytes) -> bool:
+    if not raw or len(raw) < 4000:
+        return False
+    # Rejeita respostas HTML de bloqueio/403 do CDN
+    head = raw[:64].lstrip().lower()
+    if head.startswith((b"<html", b"<!doctype", b"<svg", b"{")):
+        return False
+    try:
+        import io
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw))
+        return im.width >= 120 and im.height >= 120
+    except Exception:
+        return True
+
+
+def _download_product_image(page: Page, image_url: str, prefix: str, code: str) -> str:
+    """Baixa a foto do produto para assets/produtos/<prefix>-<codigo>.jpg (evita bloqueio de CDN)."""
+    if not (image_url and code):
+        return image_url
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    safe_code = re.sub(r"[^a-zA-Z0-9_-]", "", code).lower()
+    dest = ASSETS_DIR / f"{prefix}-{safe_code}.jpg"
+    headers = {
+        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        "Referer": page.url or "https://www.magazineluiza.com.br/",
+    }
+    try:
+        resp = page.request.get(image_url, headers=headers, timeout=20000)
+        body = resp.body() if resp.ok else b""
+        if _is_valid_image_bytes(body):
+            dest.write_bytes(body)
+            return f"assets/produtos/{prefix}-{safe_code}.jpg"
+    except Exception:
+        pass
+    # Fallback: captura a foto diretamente do elemento visível já carregado na página
+    try:
+        img_el = page.locator(
+            'img[data-testid="image-selected"], [data-testid="image-selected-thumbnail"] img, img[src*="mlcdn.com.br"], img[src*="static.netshoes.com.br"]'
+        ).first
+        if img_el.count() > 0:
+            shot = img_el.screenshot(type="jpeg", quality=92, timeout=8000)
+            if _is_valid_image_bytes(shot):
+                dest.write_bytes(shot)
+                return f"assets/produtos/{prefix}-{safe_code}.jpg"
+    except Exception:
+        pass
+    return image_url
+
+
+def _collect_netshoes_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
+    """Coleta links candidatos nas páginas de ofertas/busca da Netshoes."""
+    candidates: list[dict] = []
+    seen_codes: set[str] = set()
+    for url in NETSHOES_OFFERS_URLS:
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(3500)
+            if is_captcha_or_challenge(page):
+                print(f"[Netshoes] Aviso: CAPTCHA em {url} — pulando.")
+                break
+            items = page.evaluate("""() => {
+                const out = [];
+                const links = document.querySelectorAll('a[href*="/p/"]');
+                for (const a of links) {
+                    const href = a.href || '';
+                    if (!href.includes('netshoes.com.br/p/')) continue;
+                    const card = a.closest('article, [class*="card"], [class*="item"], li') || a;
+                    const titleEl = card.querySelector('h2, h3, [class*="title"], [class*="name"]');
+                    const title = (titleEl ? titleEl.innerText : a.getAttribute('title') || a.innerText || '').trim().split('\\n')[0];
+                    const txt = (card.innerText || '');
+                    const prices = txt.match(/R\\$\\s*[\\d.]+,\\d{2}/g) || [];
+                    const discM = txt.match(/(\\d+)%\\s*OFF/i);
+                    out.push({
+                        title,
+                        url: href.split('#')[0].split('?')[0],
+                        prices,
+                        disc: discM ? discM[1] : '',
+                    });
+                }
+                return out;
+            }""")
+            for it in items:
+                link = str(it.get("url") or "")
+                title = str(it.get("title") or "").strip()
+                code = _netshoes_code(link) or link.rstrip("/").split("/")[-1]
+                if not (link and title and code) or code in seen_codes or _is_avoided(title):
+                    continue
+                tkey = _title_key(title)
+                if f"netshoes:{code}" in existing or (tkey and f"t:{tkey}" in existing):
+                    continue
+                nums = [v for v in (_parse_brl_number(p) for p in (it.get("prices") or [])) if v]
+                cur = min(nums) if nums else 0.0
+                old = max(nums) if len(nums) >= 2 else 0.0
+                disc = int(it["disc"]) if str(it.get("disc") or "").isdigit() else (
+                    round((1 - cur / old) * 100) if old > cur > 0 else 0
+                )
+                if disc and disc < fila_ml.min_desconto_para(title) - 5:
+                    continue
+                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
+                    continue
+                seen_codes.add(code)
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "score": _score_candidate(title, cur or 180.0, disc or 40),
+                })
+        except Exception as exc:
+            print(f"[Netshoes] Aviso ao ler {url}: {exc}")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    return candidates
+
+
+def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool) -> dict | None:
+    """Abre a página do produto na Netshoes e lê título, preço atual, preço original e imagem."""
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(3500)
+        if is_captcha_or_challenge(page):
+            return None
+        data = page.evaluate("""() => {
+            const bodyTxt = (document.body.innerText || '');
+            const low = bodyTxt.toLowerCase();
+            if (low.includes('produto indisponível') || low.includes('produto esgotado') || low.includes('ops! produto')) {
+                return { unavailable: true };
+            }
+            const h1 = document.querySelector('h1');
+            const oldEl = document.querySelector('del, s, [class*="list-price"], [class*="old-price"], [class*="reduce"]');
+            const curEl = document.querySelector('[data-testid="price-value"], .default-price strong, .saleInCents-value, [class*="sale-price"]');
+            const ogImg = document.querySelector('meta[property="og:image"]');
+            const mainImg = document.querySelector('img[src*="static.netshoes.com.br"]');
+            // Fallback: busca preços no bloco principal
+            const priceBox = document.querySelector('[class*="price-box"], [class*="price__"], main');
+            const boxPrices = priceBox ? (priceBox.innerText.match(/R\\$\\s*[\\d.]+,\\d{2}/g) || []).slice(0, 6) : [];
+            return {
+                unavailable: false,
+                title: h1 ? h1.innerText.trim() : '',
+                curTxt: curEl ? curEl.innerText.trim() : '',
+                oldTxt: oldEl ? oldEl.innerText.trim() : '',
+                boxPrices,
+                imageUrl: (ogImg && ogImg.getAttribute('content')) || (mainImg && mainImg.getAttribute('src')) || '',
+            };
+        }""")
+        if not data or data.get("unavailable"):
+            return None
+        title = str(data.get("title") or "").strip()
+        price = _parse_brl_number(data.get("curTxt"))
+        if price is None:
+            price, oos = _extract_jsonld_price(page)
+            if oos:
+                return None
+        original = _parse_brl_number(data.get("oldTxt"))
+        if not (price and original):
+            nums = sorted({v for v in (_parse_brl_number(p) for p in (data.get("boxPrices") or [])) if v})
+            if len(nums) >= 2:
+                price = price or nums[0]
+                original = original or nums[-1]
+        image_url = str(data.get("imageUrl") or "").strip()
+        if not (title and price and original and image_url):
+            return None
+        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
+            return None
+        discount_pct = round((1.0 - price / original) * 100)
+        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+            return None
+        clean_url = page.url.split("#")[0].split("?")[0]
+        code = _netshoes_code(clean_url) or clean_url.rstrip("/").split("/")[-1][:16]
+        final_img = image_url if dry_run else _download_product_image(page, image_url, "netshoes", code)
+        # Netshoes também bloqueia CDN em datacenter: exige foto local salva em assets/produtos/
+        if not dry_run and not str(final_img).startswith("assets/produtos/"):
+            print(f"[Netshoes] Pulando {title[:45]} — foto não pôde ser salva localmente.")
+            return None
+        return {
+            "title": title,
+            "source": "Netshoes",
+            "price": round(price, 2),
+            "original_price": round(original, 2),
+            "discount_percent": discount_pct,
+            "url": clean_url,
+            "image_url": final_img,
+            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"[Netshoes] Aviso ao verificar {url}: {exc}")
+        return None
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+
+
+def _download_magalu_image(page: Page, image_url: str, code: str) -> str:
+    return _download_product_image(page, image_url, "magalu", code)
+
+
+def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool) -> dict | None:
+    """Abre a página do produto no Magalu e exige vendido e entregue pelo próprio Magazine Luiza."""
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(3500)
+        if is_captcha_or_challenge(page):
+            return None
+        data = page.evaluate("""() => {
+            const unavail = document.querySelector('[data-testid="product-unavailable"]');
+            if (unavail) return { unavailable: true };
+            const bodyTxt = (document.body.innerText || '');
+            const low = bodyTxt.toLowerCase();
+            if (low.includes('produto indisponível') || low.includes('este produto não está disponível')) {
+                return { unavailable: true };
+            }
+            const h1 = document.querySelector('[data-testid="heading-product-title"], h1');
+            const curEl = document.querySelector('[data-testid="price-value"]');
+            const oldEl = document.querySelector('[data-testid="price-original"]');
+            const ogImg = document.querySelector('meta[property="og:image"]');
+            const mainImg = document.querySelector('[data-testid="image-selected-thumbnail"] img, img[data-testid="image-selected"]');
+            // Verifica se é vendido e entregue pelo próprio Magazine Luiza
+            const soldByMagalu = /vendido\\s+e\\s+entregue\\s+por\\s+magalu|vendido\\s+e\\s+entregue\\s+por\\s+magazine\\s+luiza/i.test(bodyTxt);
+            let jsonSellerMagalu = false;
+            const nextData = document.querySelector('#__NEXT_DATA__');
+            if (nextData && nextData.textContent) {
+                if (/"seller_id"\\s*:\\s*"magazineluiza"/i.test(nextData.textContent) ||
+                    /"seller"\\s*:\\s*\\{[^}]*"id"\\s*:\\s*"magazineluiza"/i.test(nextData.textContent)) {
+                    jsonSellerMagalu = true;
+                }
+            }
+            return {
+                unavailable: false,
+                title: h1 ? h1.innerText.trim() : '',
+                curTxt: curEl ? curEl.innerText.trim() : '',
+                oldTxt: oldEl ? oldEl.innerText.trim() : '',
+                imageUrl: (ogImg && ogImg.getAttribute('content')) || (mainImg && mainImg.getAttribute('src')) || '',
+                isOwnSeller: soldByMagalu || jsonSellerMagalu,
+            };
+        }""")
+        if not data or data.get("unavailable") or not data.get("isOwnSeller"):
+            return None
+        title = str(data.get("title") or "").strip()
+        price = _parse_brl_number(data.get("curTxt"))
+        if price is None:
+            price, oos = _extract_jsonld_price(page)
+            if oos:
+                return None
+        original = _parse_brl_number(data.get("oldTxt"))
+        image_url = str(data.get("imageUrl") or "").strip()
+        if not (title and price and original and image_url):
+            return None
+        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
+            return None
+        discount_pct = round((1.0 - price / original) * 100)
+        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+            return None
+        clean_url = page.url.split("#")[0].split("?")[0]
+        code = _magalu_code(clean_url)
+        final_img = image_url if dry_run else _download_magalu_image(page, image_url, code)
+        # Magalu bloqueia CDN externo em datacenter: exige foto local salva em assets/produtos/
+        if not dry_run and not str(final_img).startswith("assets/produtos/"):
+            print(f"[Magalu] Pulando {title[:45]} — foto não pôde ser salva localmente.")
+            return None
+        return {
+            "title": title,
+            "source": "Magazine Luiza",
+            "price": round(price, 2),
+            "original_price": round(original, 2),
+            "discount_percent": discount_pct,
+            "url": clean_url,
+            "image_url": final_img,
+            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"[Magalu] Aviso ao verificar {url}: {exc}")
+        return None
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+
+
+def _git_push_fila(added: list[dict]) -> None:
+    git_dir = ROOT / ".git"
+    if (git_dir / "rebase-merge" / "head-name").exists() or (git_dir / "rebase-apply" / "head-name").exists():
+        print("[AVISO] Repositório local em rebase — pulando git push automático.")
+        return
+    files = ["data/ofertas_fila.json"]
+    for item in added:
+        img = str(item.get("image_url") or "")
+        if img.startswith("assets/produtos/") and (ROOT / img).exists():
+            files.append(img)
+    subprocess.run(["git", "add", "-f", "--", *files], cwd=ROOT, check=False)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", *files], cwd=ROOT)
+    if diff.returncode == 0:
+        return
+    subprocess.run(
+        ["git", "commit", "-m", f"chore: abastecer fila (+{len(added)} ofertas)", "--", *files],
+        cwd=ROOT,
+        check=False,
+    )
+    subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=False)
+
+
+def run(n_ml: int, n_magalu: int, n_netshoes: int, dry_run: bool, headless: bool, push: bool) -> int:
+    fila = json.loads(FILA_PATH.read_text(encoding="utf-8-sig")) if FILA_PATH.exists() else []
+    existing = _load_existing_keys(fila)
+    added: list[dict] = []
+
+    with open_browser_context(headless=headless) as ctx:
+        # 1. Netshoes (via Rakuten Advertising MID 43984)
+        netshoes_picked: list[dict] = []
+        if n_netshoes > 0:
+            print(f"Buscando até {n_netshoes} oferta(s) da Netshoes (>= {MIN_DISCOUNT_PCT}% OFF)...")
+            n_cands = _collect_netshoes_candidates(ctx, existing)
+            print(f"  -> {len(n_cands)} candidato(s) nas ofertas da Netshoes.")
+            for cand in n_cands[:15]:
+                if len(netshoes_picked) >= n_netshoes:
+                    break
+                prod = _verify_netshoes_product(ctx, cand["url"], dry_run=dry_run)
+                if not prod:
+                    continue
+                ncode = _netshoes_code(prod["url"])
+                tkey = _title_key(prod["title"])
+                if (ncode and f"netshoes:{ncode}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if ncode:
+                    existing.add(f"netshoes:{ncode}")
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                netshoes_picked.append(prod)
+                print(f"  + [Netshoes] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
+
+        # 2. Magalu (vendido e entregue pelo próprio Magazine Luiza)
+        magalu_picked: list[dict] = []
+        if n_magalu > 0:
+            print(f"Buscando até {n_magalu} oferta(s) do Magazine Luiza (vendido por Magalu, >= {MIN_DISCOUNT_PCT}% OFF)...")
+            m_cands = _collect_magalu_candidates(ctx, existing)
+            print(f"  -> {len(m_cands)} candidato(s) na vitrine do Magalu.")
+            for cand in m_cands[:15]:
+                if len(magalu_picked) >= n_magalu:
+                    break
+                prod = _verify_magalu_product(ctx, cand["url"], dry_run=dry_run)
+                if not prod:
+                    continue
+                code = _magalu_code(prod["url"])
+                tkey = _title_key(prod["title"])
+                if (code and f"magalu:{code}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if code:
+                    existing.add(f"magalu:{code}")
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                magalu_picked.append(prod)
+                print(f"  + [Magalu] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
+
+        # 2. Mercado Livre (se Magalu não atingiu a meta, completa com ML)
+        ml_target = n_ml + max(0, n_magalu - len(magalu_picked))
+        ml_picked: list[dict] = []
+        if ml_target > 0:
+            print(f"Buscando até {ml_target} oferta(s) do Mercado Livre (>= {MIN_DISCOUNT_PCT}% OFF)...")
+            ml_cands = _collect_ml_candidates(ctx, existing)
+            print(f"  -> {len(ml_cands)} candidato(s) nas ofertas do ML.")
+            for cand in ml_cands[:18]:
+                if len(ml_picked) >= ml_target:
+                    break
+                prod = _verify_ml_product(ctx, cand["url"])
+                if not prod:
+                    continue
+                mid = fila_ml.mlb_id(prod["url"])
+                tkey = _title_key(prod["title"])
+                if (mid and f"ml:{mid}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if mid:
+                    existing.add(f"ml:{mid}")
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                ml_picked.append(prod)
+                print(f"  + [ML] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
+
+        added = netshoes_picked + ml_picked + magalu_picked
+
+    if not added:
+        print("Nenhuma oferta nova qualificada encontrada nesta rodada.")
+        return 0
+
+    if dry_run:
+        print(f"\n[DRY-RUN] {len(added)} oferta(s) encontrada(s) (não gravado em ofertas_fila.json):")
+        print(json.dumps(added, ensure_ascii=False, indent=2))
+        return 0
+
+    # Re-lê a fila na hora de gravar para nunca sobrescrever adições concorrentes
+    fila_atual = json.loads(FILA_PATH.read_text(encoding="utf-8-sig")) if FILA_PATH.exists() else []
+    fila_atual.extend(added)
+    FILA_PATH.write_text(json.dumps(fila_atual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"\nGravadas +{len(added)} oferta(s) no FINAL de data/ofertas_fila.json (total: {len(fila_atual)}).")
+
+    if push:
+        _git_push_fila(added)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--ml", type=int, default=1, help="Quantidade de ofertas do Mercado Livre (padrão: 1)")
+    p.add_argument("--magalu", type=int, default=1, help="Quantidade de ofertas do Magalu (padrão: 1)")
+    p.add_argument("--netshoes", type=int, default=1, help="Quantidade de ofertas da Netshoes (padrão: 1)")
+    p.add_argument("--dry-run", action="store_true", help="Apenas mostra o que encontraria, sem gravar")
+    p.add_argument("--headless", action="store_true", help="Roda navegador sem janela visível")
+    p.add_argument("--push", action="store_true", help="Faz commit e push de ofertas_fila.json e imagens ao final")
+    args = p.parse_args(argv)
+    return run(args.ml, args.magalu, args.netshoes, args.dry_run, args.headless, args.push)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
