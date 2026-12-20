@@ -3354,18 +3354,46 @@
  },
  {
   "date": "2026-12-20",
-  "collected_at": "2026-12-20T10:01:18.480153+00:00",
+  "collected_at": "2026-12-20T15:27:44.976757+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
    "total_views": 9596,
-   "video_count": 247,
+   "video_count": 251,
    "videos": [
+    {
+     "id": "-noiFhwrNbY",
+     "title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI por R$ 127,16 (-52% OFF) #shorts",
+     "published_at": "2026-12-20T14:30:30Z",
+     "views": 1,
+     "likes": 0
+    },
+    {
+     "id": "nhc0w4gg4Q8",
+     "title": "Chuveiro Eletrônico Fame Intense Black 7800W Preto/Cromado por R$ 284,58 (-37% OFF) #shorts",
+     "published_at": "2026-12-20T13:32:11Z",
+     "views": 0,
+     "likes": 0
+    },
+    {
+     "id": "qNclyK3DiPs",
+     "title": "Conjunto 6 Pratos Fundos Oxford Ryo Maresia 22,5cm Porcelana por R$ 105,35 (-42% OFF) #shorts",
+     "published_at": "2026-12-20T11:37:32Z",
+     "views": 12,
+     "likes": 0
+    },
+    {
+     "id": "tO0LgywfMMI",
+     "title": "Câmera de Segurança Mercusys MC510 Wi-Fi 2K 3MP Externa por R$ 135,92 (-43% OFF) #shorts",
+     "published_at": "2026-12-20T11:33:12Z",
+     "views": 40,
+     "likes": 0
+    },
     {
      "id": "nPm_FiyAwxU",
      "title": "Kit Relógio Colar e Brincos Ponto De Luz Dourado e Prateado Fe por R$ 128,08 (-60% OFF) #shorts",
      "published_at": "2026-12-20T00:30:33Z",
-     "views": 19,
+     "views": 20,
      "likes": 0
     },
     {
@@ -3400,7 +3428,7 @@
      "id": "vt9w9QSv7UY",
      "title": "Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica por R$ 119,99 (-60% OFF) #shorts",
      "published_at": "2026-12-19T19:30:26Z",
-     "views": 16,
+     "views": 18,
      "likes": 1
     },
     {
@@ -3421,7 +3449,7 @@
      "id": "nUAenE1HN1k",
      "title": "Panela De Pressão Elétrica Digital 6l, Fmaxx, Inox 1000w por R$ 260,10 (-63% OFF) #shorts",
      "published_at": "2026-12-19T00:30:13Z",
-     "views": 57,
+     "views": 59,
      "likes": 0
     },
     {
@@ -3682,34 +3710,6 @@
      "published_at": "2026-12-13T12:53:27Z",
      "views": 1,
      "likes": 0
-    },
-    {
-     "id": "hX1IUPmo4sA",
-     "title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts",
-     "published_at": "2026-12-13T12:30:38Z",
-     "views": 27,
-     "likes": 0
-    },
-    {
-     "id": "T7N9UmUacs0",
-     "title": "Travesseiro Ortopédico Cervical Ajustável Viscoelástico GT Com por R$ 99,99 (-66% OFF) #shorts",
-     "published_at": "2026-12-13T12:30:06Z",
-     "views": 39,
-     "likes": 0
-    },
-    {
-     "id": "YYkErG_u00U",
-     "title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts",
-     "published_at": "2026-12-13T00:30:27Z",
-     "views": 75,
-     "likes": 0
-    },
-    {
-     "id": "BUKyz9Ibwek",
-     "title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts",
-     "published_at": "2026-12-12T20:30:03Z",
-     "views": 73,
-     "likes": 0
     }
    ]
   },
@@ -3718,12 +3718,12 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 5,
    "posts_read": 20,
-   "views_recent_posts": 40
+   "views_recent_posts": 30
   },
   "bluesky": {
    "ok": true,
    "followers": 0,
-   "posts": 351,
+   "posts": 358,
    "likes_last_100": 1,
    "reposts_last_100": 0
   },
