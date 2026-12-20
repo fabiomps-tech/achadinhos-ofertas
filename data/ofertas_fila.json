@@ -3424,5 +3424,35 @@
     "url": "https://www.mercadolivre.com.br/liquidificador-turbo-mondial-1100w-l-1100-bi/p/MLB17006479",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_850185-MLA99906426377_112025-O.webp",
     "added_at": "2026-12-19T10:02:55-03:00"
+  },
+  {
+    "title": "Bota Couro Timberland Mt. Maddsen Masculina - Caramelo",
+    "source": "Netshoes",
+    "price": 589.99,
+    "original_price": 899.99,
+    "discount_percent": 34,
+    "url": "https://www.netshoes.com.br/p/bota-couro-timberland-mt-maddsen-masculina-D15-2183-219",
+    "image_url": "assets/produtos/netshoes-d15-2183-219.jpg",
+    "added_at": "2026-12-19T18:01:04-03:00"
+  },
+  {
+    "title": "HONEYWHALE E2 Patinete Elétrico Infantil, 138W-15KM/H-8KM, Motor-Velocidade-Autonomia, Adequado para Meninos e Meninas dos 6 aos 12 anos, com Luzes LED Multicoloridas, Pneus Sólidos de 6,3 Inch Verde",
+    "source": "Mercado Livre",
+    "price": 634.79,
+    "original_price": 2165.0,
+    "discount_percent": 71,
+    "url": "https://www.mercadolivre.com.br/honeywhale-e2-patinete-eletrico-infantil-138w-15kmh-8km-motor-velocidade-autonomia-adequado-para-meninos-e-meninas-dos-6-aos-12-anos-com-luzes-led-multicoloridas-pneus-solidos-de-63-inch-verde/p/MLB54097843",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_630764-MLA120523750959_102026-O.webp",
+    "added_at": "2026-12-19T18:02:43-03:00"
+  },
+  {
+    "title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violeta",
+    "source": "Mercado Livre",
+    "price": 650.86,
+    "original_price": 945.0,
+    "discount_percent": 31,
+    "url": "https://www.mercadolivre.com.br/hoverboard-com-musica-bluetooth-e-rodas-iluminadas-cor-violeta/p/MLB62533637",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_641107-MLA113372088186_072026-O.webp",
+    "added_at": "2026-12-19T18:02:49-03:00"
   }
 ]
