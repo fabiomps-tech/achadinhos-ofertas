@@ -1,23 +1,15 @@
-# Roteiros de Atração de Público (2026-12-19 16:01:12)
+# Roteiros de Atração de Público (2026-12-20 11:01:07)
 
-### Roteiro de Atração — Liquidificador Turbo, Mondial, 1100W - L-1100 BI
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 52% de desconto real!"
-- **Corpo (3-12s):** "Liquidificador Turbo, Mondial, 1100W - L-1100 BI saiu de R$ 266,90 por apenas R$ 127,16 na Mercado Livre."
-- **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Liquidificador Turbo, Mondial, 1100W - L-1100 BI por R$ 127,16 (-52% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
-
----
-
-### Roteiro de Atração — Tênis Olympikus Dynamic Masculino - Marinho+Dourado
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 48% de desconto real!"
-- **Corpo (3-12s):** "Tênis Olympikus Dynamic Masculino - Marinho+Dourado saiu de R$ 399,99 por apenas R$ 208,99 na Netshoes."
-- **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Tênis Olympikus Dynamic Masculino - Marinho+Dourado por R$ 208,99 (-48% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
-
----
-
-### Roteiro de Atração — Camiseta Nike Sportwear Icon Futura Masculina - Preto+Branco
+### Roteiro de Atração — Skate Elétrico Hoverboard Polegadas 6.5 Rosa Camuflado Brinovar
 - **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 46% de desconto real!"
-- **Corpo (3-12s):** "Camiseta Nike Sportwear Icon Futura Masculina - Preto+Branco saiu de R$ 129,99 por apenas R$ 69,99 na Netshoes."
+- **Corpo (3-12s):** "Skate Elétrico Hoverboard Polegadas 6.5 Rosa Camuflado Brinovar saiu de R$ 998,00 por apenas R$ 539,11 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Camiseta Nike Sportwear Icon Futura Masculina - Preto+Branco por R$ 69,99 (-46% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Skate Elétrico Hoverboard Polegadas 6.5 Rosa Camuflado Brinovar por R$ 539,11 (-46% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+
+---
+
+### Roteiro de Atração — Foston Patinete Bateria 10,4ah Xiaomi Freego Tcb
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 31% de desconto real!"
+- **Corpo (3-12s):** "Foston Patinete Bateria 10,4ah Xiaomi Freego Tcb saiu de R$ 950,00 por apenas R$ 652,52 na Mercado Livre."
+- **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
+- **Legenda pronta:** 🔥 Foston Patinete Bateria 10,4ah Xiaomi Freego Tcb por R$ 652,52 (-31% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
