@@ -219,5 +219,42 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-20T13:07:21+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_87d51860c46c_351",
+    "num": 352,
+    "produto": "Bicicleta Ergométrica Bike Spinning 6kg Sensação Inércia Fitness Preto E Vermelho Sevenfit Para Cardio",
+    "preco_video": 449.99,
+    "preco_atual": 449.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-20T21:07:13+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_07a747de8c5c_352",
+    "num": 353,
+    "produto": "Ventiladore De Teto Arno Ultimate Bivolt Branco",
+    "preco_video": 656.1,
+    "preco_atual": 656.1,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-20T21:07:19+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_103e1341f99f_347",
+    "num": 348,
+    "produto": "HONEYWHALE E2 Patinete Elétrico Infantil, 138W-15KM/H-8KM, Motor-Velocidade-Autonomia, Adequado para Meninos e Meninas dos 6 aos 12 anos, com Luzes LED Multicoloridas, Pneus Sólidos de 6,3 Inch Verde",
+    "preco_video": 634.79,
+    "preco_atual": 909.35,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 43% (de R$ 634.79 para R$ 909.35)",
+    "conferido_em": "2026-12-20T21:07:25+00:00",
+    "status": "erro",
+    "erro": "erro ao mudar para Privado no Studio (Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"tp-yt-paper-radio-button[name=\\\"PRIVATE\\\"], #private-radio-button, tp-yt-paper-radio-button:has-text(\\\"Privado\\\"), tp-yt-paper-radio-button:has-text(\\\"Private\\\")\").first to be visible\n); screenshot: yt_cancel_xnaVY3RxO-s.png"
   }
 ]
