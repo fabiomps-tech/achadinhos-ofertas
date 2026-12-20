@@ -195,5 +195,29 @@
     "motivo": "moda genérica de baixa conversão/comissão — cancelado na virada para estratégia de alta comissão (19/12/2026)",
     "conferido_em": "2026-12-19T15:30:00+00:00",
     "status": "pendente"
+  },
+  {
+    "deal_id": "queue_204819b76f85_345",
+    "num": 346,
+    "produto": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
+    "preco_video": 127.16,
+    "preco_atual": 127.16,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-20T13:07:15+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_068ce5c1c353_350",
+    "num": 351,
+    "produto": "Skate Elétrico Hoverboard Polegadas 6.5 Rosa Camuflado Brinovar",
+    "preco_video": 539.11,
+    "preco_atual": 539.11,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-20T13:07:21+00:00",
+    "status": "ok"
   }
 ]
