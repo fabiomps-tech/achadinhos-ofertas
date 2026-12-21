@@ -292,5 +292,29 @@
     "motivo": "preço caiu para R$ 478.00 (vídeo mostra R$ 478.11)",
     "conferido_em": "2026-12-21T17:07:39+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_ee1471ac8abf_348",
+    "num": 349,
+    "produto": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violeta",
+    "preco_video": 650.86,
+    "preco_atual": 650.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 650.00 (vídeo mostra R$ 650.86)",
+    "conferido_em": "2026-12-21T21:07:19+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_db9888935bdc_357",
+    "num": 358,
+    "produto": "Patinete Infantil Triciclo Dobrável Scooter 3 Rodas Led 70kg",
+    "preco_video": 335.83,
+    "preco_atual": 335.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 335.00 (vídeo mostra R$ 335.83)",
+    "conferido_em": "2026-12-21T21:07:27+00:00",
+    "status": "ok"
   }
 ]
