@@ -859,6 +859,10 @@ class MediaGenerator:
         # Paleta por loja e imagem do produto
         top_rgb, bot_rgb, accent_rgb, _ = get_store_palette(deal.source)
         product_img = _download_image(deal.image_url) if fetch_remote_image else None
+        if fetch_remote_image and product_img is None:
+            raise RuntimeError(
+                f"Imagem do produto indisponível para '{deal.title}' ({deal.image_url or 'sem URL'}) — renderização cancelada para evitar card em branco."
+            )
         if product_img:
             product_img.thumbnail((780, 540), Image.Resampling.LANCZOS)
 

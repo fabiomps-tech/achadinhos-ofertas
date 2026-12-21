@@ -919,13 +919,17 @@ class AffiliateAgent:
                 )
             else:
                 print(f"[Shorts] ({idx + 1}/{len(deals)}) Renderizando vídeo 3 atos: {deal.title}", flush=True)
-                video_path = gen.save_dynamic_short_video(
-                    deal,
-                    fps=fps,
-                    clip_index=idx,
-                    fetch_remote_image=fetch_remote_image,
-                    with_voiceover=with_voiceover,
-                )
+                try:
+                    video_path = gen.save_dynamic_short_video(
+                        deal,
+                        fps=fps,
+                        clip_index=idx,
+                        fetch_remote_image=fetch_remote_image,
+                        with_voiceover=with_voiceover,
+                    )
+                except RuntimeError as exc:
+                    print(f"[Shorts] Pulando ({deal.title[:45]}): {exc}", flush=True)
+                    continue
 
             if publish_now:
                 publish_at_iso = None

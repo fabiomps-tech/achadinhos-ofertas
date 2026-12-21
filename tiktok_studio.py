@@ -124,12 +124,33 @@ def _horarios_youtube(
     return out
 
 
+def _slugs_ativos_fila(fila_path: Path = FILA_PATH) -> set[str] | None:
+    """Slugs atualmente presentes em ofertas_fila.json (evita subir vídeo de item removido)."""
+    if not fila_path.exists():
+        return None
+    try:
+        from site_builder import slugify
+        fila = json.loads(fila_path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return None
+    if not isinstance(fila, list):
+        return None
+    return {slugify(str(item.get("title") or "")) for item in fila if isinstance(item, dict) and item.get("title")}
+
+
+def _extrair_num_vitrine(legenda: str) -> str | None:
+    import re
+    m = re.search(r"\bn[ºo°]\s*(\d+)\b", legenda, flags=re.IGNORECASE)
+    return m.group(1) if m else None
+
+
 def listar(max_itens: int = 6, agora: datetime | None = None,
            pasta: Path = PASTA, index_path: Path = INDEX, log_path: Path = LOG_PATH) -> list[dict]:
     agora = agora or datetime.now(timezone.utc)
     log = _load_log(log_path)
     feitos = {e.get("slug") for e in log}
     bloqueados = _slugs_cancelados()
+    ativos_fila = _slugs_ativos_fila() if pasta == PASTA else None
     ocupados = {e.get("agendado_para") for e in log if e.get("agendado_para")}
     yt_horarios = _horarios_youtube()
     try:
@@ -145,14 +166,30 @@ def listar(max_itens: int = 6, agora: datetime | None = None,
         if any(slug.startswith(b[:40]) or b.startswith(slug[:40]) for b in bloqueados):
             # preço subiu ou esgotou na conferência do YouTube (conferir_precos.py)
             continue
+        if ativos_fila is not None and not any(slug.startswith(a[:40]) or a.startswith(slug[:40]) for a in ativos_fila):
+            # item foi removido de ofertas_fila.json após renderização
+            continue
+        legenda_raw = txt.read_text(encoding="utf-8").strip()
+        if "linksynergy" in legenda_raw.lower():
+            continue
         if mp4.stat().st_size > LIMITE_MB * 1024 * 1024:
             continue
         quando = _parse(idx.get(f"tiktok_prontos/{mp4.name}", ""))
         if not quando or agora - quando > timedelta(hours=MAX_IDADE_H):
             continue
-        candidatos.append((quando, slug, mp4, txt))
+        candidatos.append((quando, slug, mp4, txt, legenda_raw))
     candidatos.sort(key=lambda c: c[0], reverse=True)  # mais novos primeiro (preço mais atual)
-    escolhidos = candidatos[:max_itens]
+    escolhidos = []
+    nums_vistos: set[str] = set()
+    for item in candidatos:
+        num = _extrair_num_vitrine(item[4])
+        if num and num in nums_vistos:
+            continue
+        if num:
+            nums_vistos.add(num)
+        escolhidos.append(item[:4])
+        if len(escolhidos) >= max_itens:
+            break
     minimo = agora + timedelta(minutes=30)
     ocupados_run = set(ocupados)
     horarios_escolhidos: list[str] = []

@@ -42,6 +42,15 @@ class AffiliateConverter:
             return self._convert_magalu(url, parsed, safe_channel)
         if "netshoes.com" in host:
             return self._convert_netshoes(url, parsed, safe_channel)
+        if "linksynergy.com" in host:
+            params = dict(parse_qsl(parsed.query, keep_blank_values=False))
+            murl = (params.get("murl") or "").strip()
+            if "netshoes.com" in murl.lower() or params.get("mid") == "43984":
+                return AffiliateLinkResult(url, url, "Netshoes", True)
+            if murl:
+                mhost = urlparse(murl).netloc.lower().removeprefix("www.")
+                return AffiliateLinkResult(url, url, mhost or "loja", True)
+            return AffiliateLinkResult(url, url, "Netshoes", True)
 
         return AffiliateLinkResult(
             original_url=url,
