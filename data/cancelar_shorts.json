@@ -256,5 +256,29 @@
     "conferido_em": "2026-12-20T21:07:25+00:00",
     "status": "erro",
     "erro": "erro ao mudar para Privado no Studio (Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"tp-yt-paper-radio-button[name=\\\"PRIVATE\\\"], #private-radio-button, tp-yt-paper-radio-button:has-text(\\\"Privado\\\"), tp-yt-paper-radio-button:has-text(\\\"Private\\\")\").first to be visible\n); screenshot: yt_cancel_xnaVY3RxO-s.png"
+  },
+  {
+    "deal_id": "queue_f3b2569ef851_346",
+    "num": 347,
+    "produto": "Bota Couro Timberland Mt. Maddsen Masculina - Caramelo",
+    "preco_video": 589.99,
+    "preco_atual": 589.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-21T13:07:16+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_c58b7a82176c_353",
+    "num": 354,
+    "produto": "Relógio De Pulso Champion Ca21875h Ca21875u Com Corria De Cerâmica Cor Preto - Fondo Preto2",
+    "preco_video": 474.32,
+    "preco_atual": 474.32,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-21T13:07:24+00:00",
+    "status": "ok"
   }
 ]
