@@ -1,14 +1,14 @@
 {
-  "generated_at_brt": "21/12/2026 07:01 BRT",
+  "generated_at_brt": "21/12/2026 16:31 BRT",
   "today_brt": "2026-12-21",
   "summary": {
-    "total_deals": 361,
-    "today_deals": 0,
-    "last_7d_deals": 41,
+    "total_deals": 367,
+    "today_deals": 6,
+    "last_7d_deals": 47,
     "days_tracked": 29,
     "by_store": {
       "Magazine Luiza": 14,
-      "Mercado Livre": 275,
+      "Mercado Livre": 281,
       "Amazon": 55,
       "Shopee": 10,
       "Outras": 7
@@ -16,10 +16,10 @@
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 361,
-      "YouTube": 229,
-      "Instagram": 202,
-      "TikTok": 259
+      "Telegram": 367,
+      "YouTube": 233,
+      "Instagram": 206,
+      "TikTok": 263
     }
   },
   "magalu": {
@@ -42,9 +42,9 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "21/12/2026 07:01 BRT",
+      "updated_at_brt": "21/12/2026 16:31 BRT",
       "source_mode": "public_watch",
-      "total_videos": 233,
+      "total_videos": 237,
       "videos_with_views": 222,
       "total_views": 8787,
       "avg_views": 39.6,
@@ -335,7 +335,7 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "21/12/2026 07:01 BRT",
+      "updated_at_brt": "21/12/2026 16:31 BRT",
       "source_mode": "awaiting_config",
       "ga4_enabled": false,
       "worker_configured": false,
@@ -443,9 +443,9 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 9,
-        "YouTube": 3,
-        "Instagram": 3,
-        "TikTok": 4
+        "YouTube": 4,
+        "Instagram": 4,
+        "TikTok": 5
       }
     },
     {
@@ -463,18 +463,18 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 9,
-        "YouTube": 8,
-        "Instagram": 8,
-        "TikTok": 8
+        "YouTube": 9,
+        "Instagram": 9,
+        "TikTok": 9
       }
     },
     {
       "date": "2026-12-21",
       "label": "21/12",
-      "total": 0,
+      "total": 6,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 0,
+        "Mercado Livre": 6,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -482,10 +482,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 0,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 6,
+        "YouTube": 2,
+        "Instagram": 2,
+        "TikTok": 2
       }
     }
   ]
