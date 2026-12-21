@@ -280,5 +280,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-21T13:07:24+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_da9209b64e38_354",
+    "num": 355,
+    "produto": "Relógio Champion de Pulso Cerâmica com Fundo Branco",
+    "preco_video": 478.11,
+    "preco_atual": 478.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 478.00 (vídeo mostra R$ 478.11)",
+    "conferido_em": "2026-12-21T17:07:39+00:00",
+    "status": "ok"
   }
 ]
