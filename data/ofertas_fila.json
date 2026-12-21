@@ -3574,5 +3574,35 @@
     "url": "https://www.mercadolivre.com.br/patinete-infantil-abre-e-fecha-3-rodas-com-led-dobravel/up/MLBU6377734486",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_780301-MLB123924537275_122026-O-patinete-infantil-abre-e-fecha-3-rodas-com-led-dobravel.webp",
     "added_at": "2026-12-21T14:06:29-03:00"
+  },
+  {
+    "title": "Tênis Fila Kr7 Pro Speed Tech Masculino - Vermelho+Verde",
+    "source": "Netshoes",
+    "price": 369.99,
+    "original_price": 699.99,
+    "discount_percent": 47,
+    "url": "https://www.netshoes.com.br/p/tenis-fila-kr7-pro-speed-tech-masculino-SFK-06DV-787",
+    "image_url": "assets/produtos/netshoes-tenis-fila-kr7-p.jpg",
+    "added_at": "2026-12-21T18:01:44-03:00"
+  },
+  {
+    "title": "Ventilador de Teto Arno Ultimate Bivolt Branco 3 Pás com Controle VX13",
+    "source": "Mercado Livre",
+    "price": 669.9,
+    "original_price": 1399.0,
+    "discount_percent": 52,
+    "url": "https://www.mercadolivre.com.br/ventilador-de-teto-arno-ultimate-bivolt-branco-3-pas-com-controle-vx13/p/MLB41349069",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_988669-MLA95637478534_102025-O.webp",
+    "added_at": "2026-12-21T18:02:54-03:00"
+  },
+  {
+    "title": "Ventilador De Parede X-treme 9 Ve9p 40cm Arno 127v",
+    "source": "Mercado Livre",
+    "price": 393.45,
+    "original_price": 540.0,
+    "discount_percent": 27,
+    "url": "https://www.mercadolivre.com.br/ventilador-de-parede-xtreme-9-ve9p-40cm-arno-127v/up/MLBU5754650592",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_975380-MLA99539356670_122025-O-ventilador-de-parede-xtreme-9-ve9p-40cm-arno-127v.webp",
+    "added_at": "2026-12-21T18:03:02-03:00"
   }
 ]
