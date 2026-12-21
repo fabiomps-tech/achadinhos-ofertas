@@ -801,5 +801,29 @@
       "scheduled_for": "",
       "uploaded_at": "2026-12-20T20:15:26+00:00"
     }
+  },
+  "queue_c58b7a82176c_353": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/j6kxFEOi2qo",
+      "scheduled_for": "2026-12-21T16:30:00Z",
+      "uploaded_at": "2026-12-21T00:43:31+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhMOBHbIIOG/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-21T00:44:39+00:00"
+    }
+  },
+  "queue_da9209b64e38_354": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/lC4MYyI6LxE",
+      "scheduled_for": "2026-12-21T19:30:00Z",
+      "uploaded_at": "2026-12-21T00:45:04+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhMOLnZoKxr/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-21T00:46:04+00:00"
+    }
   }
 }
