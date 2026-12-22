@@ -411,7 +411,7 @@ def _render_viral_overlay(
             )
             cur_y += th + 34
 
-    pill_text = "LINK NA VITRINE: LINK DO PERFIL!" if show_comment_cta else subline
+    pill_text = "LINK NA BIO!" if show_comment_cta else subline
     if pill_text:
         sb = odraw.textbbox((0, 0), pill_text, font=sub_font)
         stw = sb[2] - sb[0]
@@ -433,10 +433,10 @@ def _render_viral_overlay(
         radius=30,
         fill=(34, 158, 217, 235),
     )
-    cb1 = odraw.textbbox((0, 0), "LINK CLICÁVEL NA VITRINE (PERFIL)", font=cta_font)
+    cb1 = odraw.textbbox((0, 0), "LINK CLICÁVEL NA BIO", font=cta_font)
     odraw.text(
         ((WIDTH - (cb1[2] - cb1[0])) // 2, VIRAL_TG_BAR_TOP + 22),
-        "LINK CLICÁVEL NA VITRINE (PERFIL)",
+        "LINK CLICÁVEL NA BIO",
         font=cta_font,
         fill=(255, 255, 255, 255),
     )
@@ -616,7 +616,7 @@ class MediaGenerator:
         draw.rounded_rectangle((70, cta_y0, WIDTH - 70, cta_y1), radius=32, fill="#229ed9")
         cta_title_font = _load_font(44, bold=True)
         cta_sub_font = _load_font(36, bold=False)
-        _draw_centered_text(draw, "LINK NA VITRINE DO PERFIL", cta_y0 + 34, cta_title_font, "#ffffff")
+        _draw_centered_text(draw, "LINK NA BIO", cta_y0 + 34, cta_title_font, "#ffffff")
         short_link = self.settings.site_url.replace("https://", "").rstrip("/")
         _draw_centered_text(draw, short_link, cta_y0 + 102, cta_sub_font, "#e0f2fe")
 
@@ -1015,16 +1015,16 @@ class MediaGenerator:
         cta_x0, cta_x1 = VIRAL_SIDE_MARGIN - 40, WIDTH - VIRAL_SIDE_MARGIN + 40
         cd.rounded_rectangle((cta_x0 - 6, 4, cta_x1 + 6, 156), radius=40, fill=(255, 255, 255, 255))
         cd.rounded_rectangle((cta_x0, 10, cta_x1, 150), radius=36, fill=(234, 88, 12, 255))
-        _draw_centered_text(cd, f"Nº {_num} NA VITRINE!" if _num else "LINK NA VITRINE!", 34, _load_font(68, bold=True), "#ffffff")
+        _draw_centered_text(cd, f"Nº {_num} NO LINK NA BIO!" if _num else "LINK NA BIO!", 34, _load_font(62 if _num else 68, bold=True), "#ffffff")
         cd.rounded_rectangle((cta_x0 + 30, 172, cta_x1 - 30, 268), radius=30, fill=(250, 204, 21, 255))
-        _draw_centered_text(cd, "TOQUE NO LINK DO PERFIL", 192, _load_font(46, bold=True), "#0f172a")
+        _draw_centered_text(cd, "TOQUE NO LINK NA BIO", 192, _load_font(46, bold=True), "#0f172a")
         if site_txt:
             _draw_centered_text(cd, site_txt, 292, _fit_font(site_txt, WIDTH - 2 * VIRAL_SIDE_MARGIN + 60, 44), "#ffffff")
         # Faixa fixa durante o vídeo: o espectador já sabe onde achar o produto antes do fim
         link_strip = Image.new("RGBA", (WIDTH, 150 if site_txt else 96), (0, 0, 0, 0))
         ls = ImageDraw.Draw(link_strip)
         ls.rounded_rectangle((VIRAL_SIDE_MARGIN - 20, 6, WIDTH - VIRAL_SIDE_MARGIN + 20, 144 if site_txt else 90), radius=28, fill=(15, 23, 42, 235), outline=(250, 204, 21, 255), width=4)
-        _draw_centered_text(ls, (f"Nº {_num} • LINK NO PERFIL" if _num else "LINK NA VITRINE DO PERFIL"), 20, _load_font(40, bold=True), "#facc15")
+        _draw_centered_text(ls, (f"Nº {_num} • LINK NA BIO" if _num else "LINK NA BIO"), 20, _load_font(40, bold=True), "#facc15")
         if site_txt:
             _draw_centered_text(ls, site_txt, 84, _fit_font(site_txt, WIDTH - 2 * VIRAL_SIDE_MARGIN, 36), "#ffffff")
 
@@ -1398,7 +1398,7 @@ class MediaGenerator:
         clips.append(
             (
                 product_clip_path,
-                [short_title.upper(), f"POR {price_str.upper()}!", "LINK NA VITRINE!"],
+                [short_title.upper(), f"POR {price_str.upper()}!", "LINK NA BIO!"],
                 sub_deal,
                 5.8,
             )
@@ -1409,12 +1409,12 @@ class MediaGenerator:
             old_int = int(round(original_price))
             narration = (
                 f"Olha esse achadinho funcionando! {short_title}, de {old_int} por apenas {price_int} reais "
-                f"na {store}! O link com desconto está na vitrine, no link do perfil!"
+                f"na {store}! O link com desconto está na bio!"
             )
         else:
             narration = (
                 f"Olha esse achadinho funcionando! {short_title} por apenas {price_int} reais na {store}! "
-                f"O link com desconto está na vitrine, no link do perfil!"
+                f"O link com desconto está na bio!"
             )
 
         out_name = f"hibrido_{slugify(title, max_len=40)}.mp4"

@@ -111,7 +111,7 @@ def test_voice_script_and_ab():
              price=299.0, original_price=550.0, discount_percent=45, url="u")
     txt = vs.build_script(d)
     assert "De 550 por 299 reais no Mercado Livre!" in txt
-    assert "Procure o 297 na vitrine, no link do perfil" in txt and "Lava carro" in txt
+    assert "Procure o 297 no link na bio" in txt and "Lava carro" in txt
     assert vs.spoken_name("Stanley Copo Quencher Rose Quartz 1,18L Original") == "Stanley Copo Quencher Rose Quartz"
     assert vs.store_phrase("Amazon") == "na Amazon"
     assert vs.voice_for("queue_abc_296") in vs.VOICES.values()

@@ -71,7 +71,7 @@ def build_narration(deal: Deal, verdict: Verdict) -> str:
             body = f"Menor preço {verdict.period_text}, o normal é {typical}. Desconto real!"
         else:
             body = f"O normal é {typical}. Desconto real!"
-        cta = "Link na vitrine, no perfil."
+        cta = "Link na bio."
     elif verdict.kind == "falsa":
         if deal.original_price and verdict.highest_before and deal.original_price > verdict.highest_before * 1.1:
             body = f"O de {int(round(deal.original_price))} nunca existiu. Black Fraude!"
@@ -80,10 +80,10 @@ def build_narration(deal: Deal, verdict: Verdict) -> str:
                 body = f"Está mais caro que o normal, que é uns {typical}. Black Fraude!"
             else:
                 body = f"É o preço de sempre, uns {typical}. Não é promoção!"
-        cta = "Oferta de verdade na vitrine do perfil."
+        cta = "Oferta de verdade no link na bio."
     else:
         body = f"Caiu, mas já esteve por {int(round(verdict.lowest_before or 0))}. Meia-verdade!"
-        cta = "Mais ofertas na vitrine do perfil."
+        cta = "Mais ofertas no link na bio."
     return f"{hook} {body} {cta}"
 
 
@@ -218,9 +218,9 @@ class BlackFridayCheckVideo:
             _draw_centered_text(d, line, y, f_reason, "#f1f5f9")
             y += 66
         cta = {
-            "real": "LINK NA VITRINE DO PERFIL",
-            "meia": "MAIS OFERTAS NA VITRINE",
-            "falsa": "SÓ OFERTA REAL NA VITRINE",
+            "real": "LINK NA BIO",
+            "meia": "MAIS OFERTAS NO LINK NA BIO",
+            "falsa": "SÓ OFERTA REAL NO LINK NA BIO",
         }[verdict.kind]
         d.rounded_rectangle((70, 1560, WIDTH - 70, 1745), radius=32, fill="#229ed9")
         _draw_centered_text(d, cta, 1594, _load_font(46, bold=True), "#ffffff")

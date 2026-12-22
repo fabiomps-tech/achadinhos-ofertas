@@ -106,7 +106,7 @@ def _render_item_slide(
         _draw_centered_text(draw, "PREÇO VERIFICADO HOJE", 1350, _load_font(36, bold=True), accent_rgb)
         _draw_centered_text(draw, format_brl(deal.price), 1418, _load_font(88, bold=True), (74, 222, 128))
 
-    _draw_centered_text(draw, "LINK NA VITRINE DO PERFIL  •  #publi", H - 220, _load_font(36, bold=True), (226, 232, 240))
+    _draw_centered_text(draw, "LINK NA BIO  •  #publi", H - 220, _load_font(36, bold=True), (226, 232, 240))
     return img
 
 
@@ -114,10 +114,10 @@ def _render_cta_slide(site_url: str, accent_rgb: tuple[int, int, int], top_rgb: 
     img = _gradient_bg(top_rgb, bot_rgb)
     draw = ImageDraw.Draw(img)
     _draw_centered_text(draw, "TODOS OS 3 LINKS", 460, _load_font(78, bold=True), (255, 255, 255))
-    _draw_centered_text(draw, "ESTÃO NA VITRINE!", 565, _load_font(78, bold=True), accent_rgb)
+    _draw_centered_text(draw, "ESTÃO NO LINK NA BIO!", 565, _load_font(74, bold=True), accent_rgb)
 
     _draw_rounded(draw, (80, 760, W - 80, 1020), 44, fill=accent_rgb)
-    _draw_centered_text(draw, "TOQUE NO LINK DO PERFIL", 815, _load_font(56, bold=True), (15, 23, 42))
+    _draw_centered_text(draw, "TOQUE NO LINK NA BIO", 815, _load_font(56, bold=True), (15, 23, 42))
     short_site = site_url.replace("https://", "").replace("http://", "").rstrip("/")
     _draw_centered_text(draw, short_site, 908, _load_font(38, bold=True), (15, 23, 42))
 

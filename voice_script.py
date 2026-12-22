@@ -1,7 +1,7 @@
 """Roteiro de narração dos Shorts (técnicas de marketing de voz) e teste A/B de voz.
 
 Estrutura (≈ 9–12 s): gancho com o produto → benefício em 1 frase → âncora de preço em reais
-→ aviso honesto de preço → chamada única ("procure o número N na vitrine, no link do perfil").
+→ aviso honesto de preço → chamada única ("procure o número N no link na bio").
 Sem IA paga: o benefício sai de frases prontas por tipo de produto.
 """
 
@@ -150,7 +150,7 @@ def build_script(deal) -> str:
     parts.append("O preço pode mudar a qualquer momento.")
     num = achadinho_num(deal.deal_id)
     if num:
-        parts.append(f"Procure o {num} na vitrine, no link do perfil!")
+        parts.append(f"Procure o {num} no link na bio!")
     else:
-        parts.append("O link está na vitrine, no link do perfil!")
+        parts.append("O link está na bio!")
     return " ".join(parts)

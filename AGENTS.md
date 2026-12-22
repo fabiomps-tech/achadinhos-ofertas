@@ -86,3 +86,6 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 ## Atualização 15/12/2026 (noite): sem gastar uso do Claude
 - A pedido do Fabio, as tarefas agendadas do Claude ficaram desligadas para não gastar o limite de uso. TikTok voltou aos **rascunhos pela API** (`render_media.yml`, `TIKTOK_API_DRAFTS: "on"`), no mesmo ritmo dos Shorts (até 6 por dia). O TikTok recusa mais de 5 rascunhos pendentes: quando isso acontece, o vídeo fica só em `output/tiktok_prontos/` (branch `media`) e o envio segue no próximo.
 - `fila_ml.py` + `fila_ml.yml` (só manual por enquanto): o site do Mercado Livre barra acesso vindo do GitHub (página sem os cartões). Não tentar contornar o bloqueio; a fila automática sem IA depende da API oficial (app "Achadinhos Fabio 7316" em revisão no DevCenter desde 13/12).
+
+## Atualização 22/12/2026 (decisão do Fabio): "link na bio" nos vídeos
+- Nos próximos vídeos (narração em `voice_script.py`, `media_generator.py`, `bf_video.py`, e textos na tela em `media_generator.py`, `bf_video.py`, `top3_short.py`), trocar "link na vitrine" / "link do perfil" por **"link na bio"** (ex.: "Procure o {n} no link na bio!", "O link está na bio!", "Nº {n} NO LINK NA BIO!", "TOQUE NO LINK NA BIO"). O link da bio continua apontando para a vitrine (`settings.site_url`).
