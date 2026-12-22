@@ -328,5 +328,41 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-22T17:07:18+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_088fb3f25de3_361",
+    "num": 362,
+    "produto": "Tênis Fila Kr7 Pro Speed Tech Masculino - Vermelho+Verde",
+    "preco_video": 369.99,
+    "preco_atual": 326.35,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 326.35 (vídeo mostra R$ 369.99)",
+    "conferido_em": "2026-12-22T21:07:31+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_c91c0a3c7c04_355",
+    "num": 356,
+    "produto": "Patinete Skatenet Max com Led Ajustável Pink Bandeirante infantil",
+    "preco_video": 389.99,
+    "preco_atual": 354.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 354.99 (vídeo mostra R$ 389.99)",
+    "conferido_em": "2026-12-22T21:07:39+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_7d6741e8e358_366",
+    "num": 367,
+    "produto": "Patinete Juvenil Reforçado Radical Com Guidão Regulável",
+    "preco_video": 206.9,
+    "preco_atual": 206.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-22T21:07:45+00:00",
+    "status": "ok"
   }
 ]
