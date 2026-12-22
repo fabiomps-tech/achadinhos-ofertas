@@ -16,8 +16,8 @@ from scraper import achadinho_num
 
 # Vozes do teste A/B (edge-tts, gratuitas). A escolha é fixa por oferta, para o relatório comparar.
 VOICES = {
-    "A": "pt-BR-AntonioNeural",
-    "B": "pt-BR-FranciscaNeural",
+    "A": "pt-BR-ThalitaMultilingualNeural",
+    "B": "en-US-AndrewMultilingualNeural",
 }
 
 HOOKS = (

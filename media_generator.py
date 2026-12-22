@@ -714,7 +714,7 @@ class MediaGenerator:
 
             if has_voice:
                 inputs.extend(["-i", str(mp3_path)])
-                filter_parts.append(f"[{idx}:a]volume=1.0[v0]")
+                filter_parts.append(f"[{idx}:a]highpass=f=85,equalizer=f=180:t=q:w=1.2:g=2.5,equalizer=f=4200:t=q:w=1.5:g=-2.0,acompressor=threshold=-18dB:ratio=2.5:attack=15:release=120,loudnorm=I=-15:TP=-1.5:LRA=9[v0]")
                 mix_labels.append("[v0]")
                 idx += 1
 
@@ -839,7 +839,7 @@ class MediaGenerator:
 
         voice_script = self.build_voiceover_script(deal)
         has_voice, timings = (
-            self._generate_voiceover_mp3(voice_script, mp3_path, rate="+12%", voice=voice_for(deal.deal_id, deal.title))
+            self._generate_voiceover_mp3(voice_script, mp3_path, rate="+5%", voice=voice_for(deal.deal_id, deal.title))
             if with_voiceover
             else (False, [])
         )
