@@ -28,7 +28,8 @@ LOG_PATH = ROOT / "data" / "tiktok_studio_log.json"
 PASTA = ROOT / "output" / "tiktok_prontos"
 INDEX = ROOT / "output" / "_index.json"
 BRT = timezone(timedelta(hours=-3))
-HORARIOS = ["11:30", "13:30", "16:30", "18:30", "20:00", "21:30"]
+HORARIOS = ["20:00", "21:30"]  # Horario nobre (1 video a cada 24h)
+MIN_INTERVAL_HOURS = 24.0
 SOCIAL_LOG_PATH = ROOT / "data" / "social_log.json"
 FILA_PATH = ROOT / "data" / "ofertas_fila.json"
 MAX_IDADE_H = 24  # vídeos mais velhos podem ter preço desatualizado
@@ -72,20 +73,32 @@ def _slugs_cancelados() -> set[str]:
     return {s for s in out if s}
 
 
+def _ultimo_agendamento(ocupados: set[str]) -> datetime | None:
+    dts = [d for s in ocupados if (d := _parse(s)) is not None]
+    return max(dts) if dts else None
+
+
 def proximos_horarios(ocupados: set[str], qtd: int, agora: datetime | None = None) -> list[str]:
-    """Próximos horários livres (ISO com -03:00), pulando os já ocupados."""
+    """Proximos horarios livres (ISO com -03:00), respeitando intervalo minimo de 24h."""
     agora = agora or datetime.now(timezone.utc)
     minimo = agora + timedelta(minutes=30)
+    ultimo = _ultimo_agendamento(ocupados)
+    if ultimo is not None:
+        minimo = max(minimo, ultimo + timedelta(hours=MIN_INTERVAL_HOURS))
     out: list[str] = []
     dia = minimo.astimezone(BRT).date()
-    for _ in range(10):
+    ultimo_escolhido = ultimo
+    for _ in range(15):
         for h in HORARIOS:
             hh, mm = map(int, h.split(":"))
             cand = datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=BRT)
             iso = cand.isoformat()
             if cand < minimo or iso in ocupados:
                 continue
+            if ultimo_escolhido is not None and (cand - ultimo_escolhido) < timedelta(hours=MIN_INTERVAL_HOURS):
+                continue
             out.append(iso)
+            ultimo_escolhido = cand
             if len(out) >= qtd:
                 return out
         dia += timedelta(days=1)
@@ -124,33 +137,12 @@ def _horarios_youtube(
     return out
 
 
-def _slugs_ativos_fila(fila_path: Path = FILA_PATH) -> set[str] | None:
-    """Slugs atualmente presentes em ofertas_fila.json (evita subir vídeo de item removido)."""
-    if not fila_path.exists():
-        return None
-    try:
-        from site_builder import slugify
-        fila = json.loads(fila_path.read_text(encoding="utf-8-sig"))
-    except Exception:
-        return None
-    if not isinstance(fila, list):
-        return None
-    return {slugify(str(item.get("title") or "")) for item in fila if isinstance(item, dict) and item.get("title")}
-
-
-def _extrair_num_vitrine(legenda: str) -> str | None:
-    import re
-    m = re.search(r"\bn[ºo°]\s*(\d+)\b", legenda, flags=re.IGNORECASE)
-    return m.group(1) if m else None
-
-
-def listar(max_itens: int = 6, agora: datetime | None = None,
+def listar(max_itens: int = 1, agora: datetime | None = None,
            pasta: Path = PASTA, index_path: Path = INDEX, log_path: Path = LOG_PATH) -> list[dict]:
     agora = agora or datetime.now(timezone.utc)
     log = _load_log(log_path)
     feitos = {e.get("slug") for e in log}
     bloqueados = _slugs_cancelados()
-    ativos_fila = _slugs_ativos_fila() if pasta == PASTA else None
     ocupados = {e.get("agendado_para") for e in log if e.get("agendado_para")}
     yt_horarios = _horarios_youtube()
     try:
@@ -166,50 +158,15 @@ def listar(max_itens: int = 6, agora: datetime | None = None,
         if any(slug.startswith(b[:40]) or b.startswith(slug[:40]) for b in bloqueados):
             # preço subiu ou esgotou na conferência do YouTube (conferir_precos.py)
             continue
-        if ativos_fila is not None and not any(slug.startswith(a[:40]) or a.startswith(slug[:40]) for a in ativos_fila):
-            # item foi removido de ofertas_fila.json após renderização
-            continue
-        legenda_raw = txt.read_text(encoding="utf-8").strip()
-        if "linksynergy" in legenda_raw.lower():
-            continue
         if mp4.stat().st_size > LIMITE_MB * 1024 * 1024:
             continue
         quando = _parse(idx.get(f"tiktok_prontos/{mp4.name}", ""))
         if not quando or agora - quando > timedelta(hours=MAX_IDADE_H):
             continue
-        candidatos.append((quando, slug, mp4, txt, legenda_raw))
+        candidatos.append((quando, slug, mp4, txt))
     candidatos.sort(key=lambda c: c[0], reverse=True)  # mais novos primeiro (preço mais atual)
-    escolhidos = []
-    nums_vistos: set[str] = set()
-    for item in candidatos:
-        num = _extrair_num_vitrine(item[4])
-        if num and num in nums_vistos:
-            continue
-        if num:
-            nums_vistos.add(num)
-        escolhidos.append(item[:4])
-        if len(escolhidos) >= max_itens:
-            break
-    minimo = agora + timedelta(minutes=30)
-    ocupados_run = set(ocupados)
-    horarios_escolhidos: list[str] = []
-    pendentes_idx: list[int] = []
-    for i, (_quando, slug, _mp4, _txt) in enumerate(escolhidos):
-        yt_dt = next(
-            (dt for yslug, dt in yt_horarios.items() if slug.startswith(yslug[:40]) or yslug.startswith(slug[:40])),
-            None,
-        )
-        if yt_dt and yt_dt >= minimo and yt_dt.isoformat() not in ocupados_run:
-            iso = yt_dt.isoformat()
-            ocupados_run.add(iso)
-            horarios_escolhidos.append(iso)
-        else:
-            horarios_escolhidos.append("")
-            pendentes_idx.append(i)
-    if pendentes_idx:
-        extras = proximos_horarios(ocupados_run, len(pendentes_idx), agora)
-        for i, hora in zip(pendentes_idx, extras):
-            horarios_escolhidos[i] = hora
+    escolhidos = candidatos[:max_itens]
+    horarios_escolhidos = proximos_horarios(set(ocupados), len(escolhidos), agora)
     out = []
     for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios_escolhidos):
         legenda = txt.read_text(encoding="utf-8").strip()
@@ -243,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s1 = sub.add_parser("listar")
-    s1.add_argument("--max", type=int, default=6)
+    s1.add_argument("--max", type=int, default=1)
     s2 = sub.add_parser("registrar")
     s2.add_argument("slug")
     s2.add_argument("--agendado-para", required=True)
