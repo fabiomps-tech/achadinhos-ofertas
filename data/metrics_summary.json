@@ -1,14 +1,14 @@
 {
-  "generated_at_brt": "22/12/2026 07:01 BRT",
+  "generated_at_brt": "22/12/2026 14:17 BRT",
   "today_brt": "2026-12-22",
   "summary": {
-    "total_deals": 370,
-    "today_deals": 0,
-    "last_7d_deals": 45,
+    "total_deals": 374,
+    "today_deals": 4,
+    "last_7d_deals": 49,
     "days_tracked": 30,
     "by_store": {
       "Magazine Luiza": 14,
-      "Mercado Livre": 283,
+      "Mercado Livre": 287,
       "Amazon": 55,
       "Shopee": 10,
       "Outras": 8
@@ -16,10 +16,10 @@
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 370,
-      "YouTube": 235,
-      "Instagram": 208,
-      "TikTok": 265
+      "Telegram": 374,
+      "YouTube": 239,
+      "Instagram": 212,
+      "TikTok": 269
     }
   },
   "magalu": {
@@ -42,9 +42,9 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "22/12/2026 07:01 BRT",
+      "updated_at_brt": "22/12/2026 14:17 BRT",
       "source_mode": "public_watch",
-      "total_videos": 239,
+      "total_videos": 243,
       "videos_with_views": 228,
       "total_views": 9139,
       "avg_views": 40.1,
@@ -335,7 +335,7 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "22/12/2026 07:01 BRT",
+      "updated_at_brt": "22/12/2026 14:17 BRT",
       "source_mode": "awaiting_config",
       "ga4_enabled": false,
       "worker_configured": false,
@@ -463,18 +463,18 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 9,
-        "YouTube": 4,
-        "Instagram": 4,
-        "TikTok": 4
+        "YouTube": 6,
+        "Instagram": 6,
+        "TikTok": 6
       }
     },
     {
       "date": "2026-12-22",
       "label": "22/12",
-      "total": 0,
+      "total": 4,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 0,
+        "Mercado Livre": 4,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -482,10 +482,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 0,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 4,
+        "YouTube": 2,
+        "Instagram": 2,
+        "TikTok": 2
       }
     }
   ]
