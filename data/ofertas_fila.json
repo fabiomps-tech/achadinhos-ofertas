@@ -3644,5 +3644,35 @@
     "url": "https://www.mercadolivre.com.br/ventilador-de-mesa-50cm-arno-xtreme-maxx-6-pas-160w-ve50/up/MLBU6009066813",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_855922-MLB122489673757_112026-O-ventilador-de-mesa-50cm-arno-xtreme-maxx-6-pas-160w-ve50.webp",
     "added_at": "2026-12-22T10:08:01-03:00"
+  },
+  {
+    "title": "Tênis Olympikus Dynamic Masculino - Marinho+Dourado",
+    "source": "Netshoes",
+    "price": 208.99,
+    "original_price": 299.99,
+    "discount_percent": 30,
+    "url": "https://www.netshoes.com.br/p/tenis-olympikus-dynamic-masculino-D22-0697-090",
+    "image_url": "assets/produtos/netshoes-d22-0697-090.jpg",
+    "added_at": "2026-12-22T14:01:25-03:00"
+  },
+  {
+    "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+    "source": "Mercado Livre",
+    "price": 623.48,
+    "original_price": 1199.0,
+    "discount_percent": 48,
+    "url": "https://produto.mercadolivre.com.br/MLB-5926225874-bicicleta-aro-26-freeride-x-rew-freios-a-disco-coroa-unica-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_986361-MLB97519769032_112025-O-bicicleta-aro-26-freeride-x-rew-freios-a-disco-coroa-unica.webp",
+    "added_at": "2026-12-22T14:03:43-03:00"
+  },
+  {
+    "title": "Patinete Skatenet Max Led Black Bandeirante",
+    "source": "Mercado Livre",
+    "price": 371.99,
+    "original_price": 524.02,
+    "discount_percent": 29,
+    "url": "https://www.mercadolivre.com.br/patinete-skatenet-max-led-black-bandeirante/p/MLB26036958",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_710592-MLA99518379640_112025-O.webp",
+    "added_at": "2026-12-22T14:04:39-03:00"
   }
 ]
