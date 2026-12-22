@@ -354,6 +354,25 @@ class SiteBuilder:
             )
         return "\n      ".join(btns)
 
+    def _top_community_buttons_html(self) -> str:
+        """Renderiza os 2 botões principais no topo da vitrine: Grupo do WhatsApp e Telegram."""
+        btns: list[str] = []
+        wa_link = (self.settings.whatsapp_group_link or self.settings.whatsapp_channel_link or "").strip()
+        if wa_link:
+            btns.append(
+                f'<a class="tg-btn" style="background:#16a34a" href="{html.escape(wa_link)}" target="_blank" rel="noopener">'
+                "👥 Entrar no Grupo do WhatsApp</a>"
+            )
+        tg_link = (self.settings.channel_invite_link or "").strip()
+        if tg_link:
+            btns.append(
+                f'<a class="tg-btn" href="{html.escape(tg_link)}" target="_blank" rel="noopener">'
+                "📢 Entrar no Telegram</a>"
+            )
+        if not btns:
+            return ""
+        return '<div class="cta-bar" aria-label="Entrar nas comunidades">\n      ' + "\n      ".join(btns) + "\n    </div>"
+
     def _enrich_deals(self, deals: list[dict]) -> list[dict]:
         enriched: list[dict] = []
         used_slugs: set[str] = set()
@@ -914,6 +933,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <header class="home-head">
     <h1>🔥 Achadinhos e Ofertas Relâmpago</h1>
     <p class="head-note">Links de afiliado (#publi) • Promoção por tempo limitado — o preço pode mudar a qualquer momento • Atualizado {updated_at}</p>
+    {self._top_community_buttons_html()}
     <div class="search-box">
       <input id="q" type="search" placeholder="🔎 Nº do vídeo ou nome do produto" oninput="applyFilters()">
     </div>

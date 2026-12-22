@@ -112,8 +112,10 @@ class Settings:
     click_tracker_token: str = ""
     bluesky_handle: str = ""
     bluesky_app_password: str = ""
-    whatsapp_channel_link: str = ""
-    whatsapp_group_link: str = ""
+    whatsapp_channel_link: str = "https://whatsapp.com/channel/0029Vb9ltGXKQuJLGHRsC03H"
+    whatsapp_group_link: str = "https://chat.whatsapp.com/BOwH39MKMG02AVGPok0KDi"
+    whatsapp_channel_name: str = "Achadinhos e Ofertas Relâmpago"
+    whatsapp_group_name: str = "Achadinhos e Ofertas Relâmpago"
     auto_upload_youtube: bool = False
     yt_channel_id: str = ""
     max_youtube_per_day: int = 6
@@ -179,8 +181,22 @@ class Settings:
             click_tracker_token="".join(os.getenv("CLICK_TRACKER_TOKEN", "").split()),
             bluesky_handle=os.getenv("BLUESKY_HANDLE", "").strip(),
             bluesky_app_password=os.getenv("BLUESKY_APP_PASSWORD", "").strip(),
-            whatsapp_channel_link=os.getenv("WHATSAPP_CHANNEL_LINK", "").strip(),
-            whatsapp_group_link=os.getenv("WHATSAPP_GROUP_LINK", "").strip(),
+            whatsapp_channel_link=(
+                os.getenv("WHATSAPP_CHANNEL_LINK", "https://whatsapp.com/channel/0029Vb9ltGXKQuJLGHRsC03H").strip()
+                or "https://whatsapp.com/channel/0029Vb9ltGXKQuJLGHRsC03H"
+            ),
+            whatsapp_group_link=(
+                os.getenv("WHATSAPP_GROUP_LINK", "https://chat.whatsapp.com/BOwH39MKMG02AVGPok0KDi").strip()
+                or "https://chat.whatsapp.com/BOwH39MKMG02AVGPok0KDi"
+            ),
+            whatsapp_channel_name=(
+                os.getenv("WHATSAPP_CHANNEL_NAME", "Achadinhos e Ofertas Relâmpago").strip()
+                or "Achadinhos e Ofertas Relâmpago"
+            ),
+            whatsapp_group_name=(
+                os.getenv("WHATSAPP_GROUP_NAME", "Achadinhos e Ofertas Relâmpago").strip()
+                or "Achadinhos e Ofertas Relâmpago"
+            ),
             auto_upload_youtube=_env_bool("AUTO_UPLOAD_YOUTUBE", False),
             yt_channel_id=os.getenv("YT_CHANNEL_ID", "").strip(),
             max_youtube_per_day=_env_int("MAX_YOUTUBE_PER_DAY", 6),
