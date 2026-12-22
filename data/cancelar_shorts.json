@@ -316,5 +316,17 @@
     "motivo": "preço caiu para R$ 335.00 (vídeo mostra R$ 335.83)",
     "conferido_em": "2026-12-21T21:07:27+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_b0bdf980f478_362",
+    "num": 363,
+    "produto": "Ventilador de Teto Arno Ultimate Bivolt Branco 3 Pás com Controle VX13",
+    "preco_video": 669.9,
+    "preco_atual": 669.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-22T17:07:18+00:00",
+    "status": "ok"
   }
 ]
