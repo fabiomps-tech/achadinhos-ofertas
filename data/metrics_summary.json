@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "21/12/2026 16:31 BRT",
-  "today_brt": "2026-12-21",
+  "generated_at_brt": "22/12/2026 07:01 BRT",
+  "today_brt": "2026-12-22",
   "summary": {
-    "total_deals": 367,
-    "today_deals": 6,
-    "last_7d_deals": 47,
-    "days_tracked": 29,
+    "total_deals": 370,
+    "today_deals": 0,
+    "last_7d_deals": 45,
+    "days_tracked": 30,
     "by_store": {
       "Magazine Luiza": 14,
-      "Mercado Livre": 281,
+      "Mercado Livre": 283,
       "Amazon": 55,
       "Shopee": 10,
-      "Outras": 7
+      "Outras": 8
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 367,
-      "YouTube": 233,
-      "Instagram": 206,
-      "TikTok": 263
+      "Telegram": 370,
+      "YouTube": 235,
+      "Instagram": 208,
+      "TikTok": 265
     }
   },
   "magalu": {
@@ -27,7 +27,7 @@
     "priority_rank": 1,
     "total": 14,
     "today": 0,
-    "last_7d": 7,
+    "last_7d": 4,
     "monetized": 14,
     "monetized_pct": 100,
     "videos": 14,
@@ -42,12 +42,12 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "21/12/2026 16:31 BRT",
+      "updated_at_brt": "22/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 237,
-      "videos_with_views": 222,
-      "total_views": 8787,
-      "avg_views": 39.6,
+      "total_videos": 239,
+      "videos_with_views": 228,
+      "total_views": 9139,
+      "avg_views": 40.1,
       "median_views": 27.0,
       "top_videos": [
         {
@@ -136,6 +136,23 @@
           "yt_title": "Massageador Pistola Elétrica Profissional Muscular Portátil por R$ 29,60 (-62% OFF) #shorts"
         },
         {
+          "video_id": "-noiFhwrNbY",
+          "deal_id": "queue_204819b76f85_345",
+          "youtube_url": "https://youtube.com/shorts/-noiFhwrNbY",
+          "uploaded_at": "2026-12-19T19:54:45+00:00",
+          "title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
+          "store": "Mercado Livre",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 127.16,
+          "discount_percent": 52,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 195,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
+        {
           "video_id": "-cQHWKb0GdA",
           "deal_id": "queue_e6e1fc79e720_146",
           "youtube_url": "https://youtube.com/shorts/-cQHWKb0GdA",
@@ -164,27 +181,10 @@
           "price": 79.99,
           "discount_percent": 63,
           "price_band": "R$ 50 a R$ 150",
-          "views": 140,
+          "views": 141,
           "likes": null,
           "comments": null,
           "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
-        },
-        {
-          "video_id": "-noiFhwrNbY",
-          "deal_id": "queue_204819b76f85_345",
-          "youtube_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "uploaded_at": "2026-12-19T19:54:45+00:00",
-          "title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
-          "store": "Mercado Livre",
-          "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
-          "price": 127.16,
-          "discount_percent": 52,
-          "price_band": "R$ 50 a R$ 150",
-          "views": 139,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
         },
         {
           "video_id": "iaoNdj5Swn8",
@@ -223,70 +223,70 @@
       ],
       "by_category": [
         {
-          "slug": "games",
-          "category": "Games e Consoles",
-          "videos": 16,
-          "total_views": 765,
-          "best_views": 162,
-          "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
-          "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 47.8
-        },
-        {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
           "videos": 44,
-          "total_views": 2054,
-          "best_views": 139,
+          "total_views": 2212,
+          "best_views": 195,
           "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
           "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "avg_views": 46.7
+          "avg_views": 50.3
+        },
+        {
+          "slug": "games",
+          "category": "Games e Consoles",
+          "videos": 16,
+          "total_views": 767,
+          "best_views": 162,
+          "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
+          "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
+          "avg_views": 47.9
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 33,
-          "total_views": 1282,
-          "best_views": 140,
+          "videos": 36,
+          "total_views": 1380,
+          "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 38.8
+          "avg_views": 38.3
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 129,
-          "total_views": 4686,
+          "videos": 132,
+          "total_views": 4780,
           "best_views": 264,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 36.3
+          "avg_views": 36.2
         }
       ],
       "by_store": [
         {
           "store": "Shopee",
           "videos": 3,
-          "total_views": 274,
-          "avg_views": 91.3
+          "total_views": 275,
+          "avg_views": 91.7
         },
         {
           "store": "Mercado Livre",
-          "videos": 175,
-          "total_views": 7226,
-          "avg_views": 41.3
+          "videos": 179,
+          "total_views": 7513,
+          "avg_views": 42.0
         },
         {
           "store": "Amazon",
           "videos": 31,
-          "total_views": 973,
-          "avg_views": 31.4
+          "total_views": 977,
+          "avg_views": 31.5
         },
         {
           "store": "Magazine Luiza",
           "videos": 8,
-          "total_views": 217,
-          "avg_views": 27.1
+          "total_views": 222,
+          "avg_views": 27.8
         },
         {
           "store": "Outras",
@@ -296,35 +296,35 @@
         },
         {
           "store": "Netshoes",
-          "videos": 1,
-          "total_views": 1,
-          "avg_views": 1.0
+          "videos": 3,
+          "total_views": 56,
+          "avg_views": 18.7
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
           "videos": 25,
-          "total_views": 978,
-          "avg_views": 39.1
+          "total_views": 982,
+          "avg_views": 39.3
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 83,
-          "total_views": 3454,
-          "avg_views": 41.6
+          "videos": 84,
+          "total_views": 3519,
+          "avg_views": 41.9
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 81,
-          "total_views": 3281,
-          "avg_views": 40.5
+          "videos": 82,
+          "total_views": 3306,
+          "avg_views": 40.3
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 29,
-          "total_views": 978,
-          "avg_views": 33.7
+          "videos": 33,
+          "total_views": 1236,
+          "avg_views": 37.5
         },
         {
           "band": "Sem preço",
@@ -335,7 +335,7 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "21/12/2026 16:31 BRT",
+      "updated_at_brt": "22/12/2026 07:01 BRT",
       "source_mode": "awaiting_config",
       "ga4_enabled": false,
       "worker_configured": false,
@@ -348,26 +348,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-14",
-      "label": "14/12",
-      "total": 15,
-      "stores": {
-        "Magazine Luiza": 7,
-        "Mercado Livre": 8,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 15,
-        "YouTube": 14,
-        "Instagram": 6,
-        "TikTok": 15
-      }
-    },
     {
       "date": "2026-12-15",
       "label": "15/12",
@@ -471,10 +451,30 @@
     {
       "date": "2026-12-21",
       "label": "21/12",
-      "total": 6,
+      "total": 9,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 6,
+        "Mercado Livre": 8,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 1
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 9,
+        "YouTube": 4,
+        "Instagram": 4,
+        "TikTok": 4
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "label": "22/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -482,10 +482,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 6,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
