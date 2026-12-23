@@ -48,6 +48,7 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
+  <section><h2>Suas próprias visitas</h2><p class="s" style="margin:0 0 12px">Toque uma vez em cada celular, computador ou navegador que você usa. Ele deixa de contar visitas e cliques.</p><div class="li" style="flex-wrap:wrap;justify-content:flex-start;align-items:center"><button class="p" id="nc">Não contar este aparelho</button><a id="vc" target="_blank" rel="noopener" href="https://vitrineachadinhos.pages.dev/?eu=contar">Voltar a contar</a></div></section>
   <p class="s">Cada pessoa que abre a vitrine conta 1 visita por aba, mesmo que veja várias páginas. As visitas são contadas desde 23/12/2026. Clique mostra quem foi para a loja. Vendas aparecem só no painel de cada loja.</p>
 </div>
 </main>
@@ -68,6 +69,7 @@ $("f").onsubmit=async ev=>{ev.preventDefault();$("err").textContent="";
  try{const r=await fetch("/api/"+(cod?"criar-senha":"entrar"),{method:"POST",body:JSON.stringify({chave:await chave($("s1").value),codigo:cod})}),j=await r.json();
   if(j.ok){if(cod){location.replace("/");return}$("s1").value="";carregar(true)}else $("err").textContent=j.erro||"Não deu certo. Tente de novo."}
  catch{$("err").textContent="Sem conexão. Tente de novo."}finally{$("ok").disabled=false}};
+$("nc").onclick=()=>window.open(VIT+"/?eu=nao-contar","_blank","noopener");
 $("sair").onclick=async()=>{await fetch("/api/sair",{method:"POST",body:"{}"});login()};
 document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;$("falha").textContent="";
  if(d){dias=d;faixa=null;$("datas").hidden=true;carregar()}

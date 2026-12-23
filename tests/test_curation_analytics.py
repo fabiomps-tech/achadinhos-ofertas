@@ -89,6 +89,7 @@ def test_vitrine_click_tracking_markup_and_scripts(tmp_path: Path):
     assert "G-TEST123456" in index_html
     assert "https://tracker.example.workers.dev/track" in index_html
     assert "tipo: 'visita'" in index_html
+    assert "nao_contar" in index_html
     for nome in ("wa", "zap"):
         entrada = (tmp_path / "site" / f"{nome}.html").read_text(encoding="utf-8")
         assert "capa_vitrine.jpg" in entrada and len(entrada) < 5000

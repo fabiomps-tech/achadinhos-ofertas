@@ -105,6 +105,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - A vitrine envia os cliques para o painel por padrão (`DEFAULT_CLICK_TRACKER_URL` em `config.py`), com a rede de origem (`/tk`, `/tg`, `/wa` ou o site anterior).
 - O relatório diário lê os totais em `/stats`, com uma chave calculada do `CLOUDFLARE_API_TOKEN`. Se esse token for trocado, rodar "Publicar painel de cliques" de novo.
 - O painel também conta as **visitas à vitrine** (tabela `visitas`, `tipo: "visita"` no `/track`): 1 por aba, com a rede de origem, e mostra os cliques a cada 100 visitas. Pedido do Fabio em 23/12/2026.
+- Visitas do próprio Fabio: `/?eu=nao-contar` (botão no painel) grava `nao_contar` no navegador e a vitrine para de enviar visitas e cliques dali; `/?eu=contar` desfaz.
 - Não gravar IP, navegador ou outro dado pessoal nos cliques nem nas visitas. `workers/click-tracker/` é a versão antiga e não é usada.
 - Esqueceu a senha: gravar um novo `codigo_hash` (SHA-256 de um código aleatório) na tabela `config` e abrir `/#criar=<código>`.
 
