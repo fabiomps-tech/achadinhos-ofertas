@@ -38,16 +38,17 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
   <p class="erro" id="err" role="alert"></p><button class="p" id="ok">Entrar</button></form>
 </div>
 <div id="painel" hidden>
-  <div class="topo"><div><h1>Cliques nas ofertas</h1><div class="s" id="at" aria-live="off"></div></div><button id="sair">Sair</button></div>
+  <div class="topo"><div><h1>Visitas e cliques da vitrine</h1><div class="s" id="at" aria-live="off"></div></div><button id="sair">Sair</button></div>
   <div class="per" role="group" aria-label="Período"><button data-d="1">Hoje</button><button data-d="7">7 dias</button><button data-d="30">30 dias</button><button data-d="0" aria-expanded="false" aria-controls="datas">Escolher datas</button></div>
   <form id="datas" hidden><label><span class="s">De</span><input id="de" type="date" required></label><label><span class="s">Até</span><input id="ate" type="date" required></label><button class="p">Ver período</button></form>
   <p class="erro" id="falha" role="alert"></p>
-  <section class="num"><div><b id="n1">0</b><span class="s">cliques</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
+  <section class="num"><div><b id="n0">0</b><span class="s">visitas à vitrine</span></div><div><b id="n1">0</b><span class="s">cliques em ofertas</span></div><div><b id="n4">–</b><span class="s">cliques a cada 100 visitas</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
+  <div class="duas"><section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section></div>
   <section><h2>Produtos mais clicados</h2><ol id="prod"></ol></section>
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
-  <p class="s">Clique mostra quem foi para a loja. Vendas aparecem só no painel de cada loja.</p>
+  <p class="s">Cada pessoa que abre a vitrine conta 1 visita por aba, mesmo que veja várias páginas. As visitas são contadas desde 23/12/2026. Clique mostra quem foi para a loja. Vendas aparecem só no painel de cada loja.</p>
 </div>
 </main>
 <script>
@@ -81,19 +82,24 @@ const simples=m=>r=>{const l=el("li"),d=el("div","li");d.append(el("span","",r.n
 const link=r=>{const a=el("a","",r.titulo);a.href=VIT+"/ofertas/"+encodeURIComponent(r.slug)+"/";a.target="_blank";a.rel="noopener";return a};
 const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const dm=d=>d.slice(8)+"/"+d.slice(5,7);
+function grafico(id,x,serie,titulo,oque,j){const m=Math.max(...serie.map(d=>d.n));
+ $(id).replaceChildren(...serie.map(d=>{const i=el("i");i.style.height=(m?100*d.n/m:0)+"%";i.title=dm(d.dia)+": "+d.n;return i}));
+ $(id).setAttribute("aria-label",oque+" por dia. Maior dia: "+m);$(id).style.gap=serie.length>60?"0":"2px";
+ $(x+"0").textContent=dm(serie[0].dia);$(x+"m").textContent="maior dia: "+m;$(x+"1").textContent=j.ate===j.hoje?"hoje":dm(j.ate);
+ $(titulo).textContent=oque+(faixa?" por dia, "+dm(j.de)+" a "+dm(j.ate):" por dia, últimos 30 dias")}
 async function carregar(ini){
  document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===dias));
  const ped=faixa?"de="+faixa.de+"&ate="+faixa.ate:"dias="+dias,atual=()=>faixa?"de="+faixa.de+"&ate="+faixa.ate:"dias="+dias;let r;try{r=await fetch("/api/dados?"+ped,{cache:"no-store"})}catch{$("falha").textContent="Sem conexão. Os números podem estar atrasados.";return}
  if(r.status===401)return login();if(r.status===400){$("falha").textContent=(await r.json()).erro;return}if(!r.ok){$("falha").textContent="Não consegui atualizar agora. Tento de novo em 30 segundos.";return}
  const j=await r.json();if(ped!==atual())return;$("falha").textContent="";$("login").hidden=true;$("painel").hidden=false;
  $("at").textContent="Atualizado às "+new Date(j.agora).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo"})+", a cada 30 segundos";
- $("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
+ $("n0").textContent=j.visitas;$("n4").textContent=j.visitas?(100*j.cliquesComVisita/j.visitas).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–";$("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
  const v="Nenhum clique neste período ainda.",mp=Math.max(1,...j.produtos.map(p=>p.n));
  lista("prod",j.produtos,p=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(link(p),el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));d.append(e,el("b","",p.n));l.append(d,barra(p.n,mp));return l},v);
+ lista("vorig",j.visOrigens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.visOrigens.map(o=>o.n))),"Nenhuma visita neste período ainda.");
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
- const m=Math.max(...j.serie.map(d=>d.n));$("graf").replaceChildren(...j.serie.map(d=>{const i=el("i");i.style.height=(m?100*d.n/m:0)+"%";i.title=dm(d.dia)+": "+d.n;return i}));
- $("graf").setAttribute("aria-label","Cliques por dia. Maior dia: "+m);$("g0").textContent=dm(j.serie[0].dia);$("gm").textContent="maior dia: "+m;$("graf").style.gap=j.serie.length>60?"0":"2px";$("g1").textContent=j.ate===j.hoje?"hoje":dm(j.ate);$("gt").textContent=faixa?"Cliques por dia, "+dm(j.de)+" a "+dm(j.ate):"Cliques por dia, últimos 30 dias";
+ grafico("graf","g",j.serie,"gt","Cliques",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
  lista("ult",j.ultimos,u=>{const l=el("li");l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)));return l},"Nenhum clique ainda.");
  if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
 document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());

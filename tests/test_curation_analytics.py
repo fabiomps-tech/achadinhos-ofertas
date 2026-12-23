@@ -88,6 +88,7 @@ def test_vitrine_click_tracking_markup_and_scripts(tmp_path: Path):
     assert 'data-deal-slug="echo-dot-5a-geracao-alexa"' in index_html
     assert "G-TEST123456" in index_html
     assert "https://tracker.example.workers.dev/track" in index_html
+    assert "tipo: 'visita'" in index_html
     assert "tag=teste-20" in index_html
 
     offer_html = (tmp_path / "site" / "ofertas" / "echo-dot-5a-geracao-alexa" / "index.html").read_text(

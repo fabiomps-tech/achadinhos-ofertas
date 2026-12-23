@@ -1,6 +1,6 @@
 /**
  * Painel de cliques da vitrine (Cloudflare Pages + D1, plano gratuito).
- *   POST /track      clique em oferta (sem dado pessoal: nem IP, nem navegador são gravados)
+ *   POST /track      clique em oferta ou visita à vitrine (sem dado pessoal: nem IP, nem navegador são gravados)
  *   GET  /stats      total por produto, para o relatório diário (Bearer STATS_TOKEN)
  *   /api/*           login e números do painel (cookie de sessão)
  * A senha é transformada no navegador (PBKDF2) e nunca chega aqui em texto puro.
@@ -33,6 +33,12 @@ async function registrar(req, env) {
   if (bruto.length > 4000) return json({ ok: false }, 413, cors);
   let d;
   try { d = JSON.parse(bruto); } catch { return json({ ok: false }, 400, cors); }
+  if (d?.tipo === "visita") {
+    const t = Date.now();
+    await env.DB.prepare("INSERT INTO visitas (ts,dia,site,pagina,origem) VALUES (?,?,?,?,?)")
+      .bind(t, dia(t), site, txt(d.page_path, 160) || "/", txt(d.origem, 40).toLowerCase() || "direto").run();
+    return json({ ok: true }, 200, cors);
+  }
   const slug = txt(d?.slug || d?.deal_id, 120);
   if (!/^[\w.:-]+$/.test(slug)) return json({ ok: false }, 400, cors);
   const agora = Date.now();
@@ -129,7 +135,7 @@ async function api(req, env, url) {
     de = serieDe = pDe; ate = pAte;
   }
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [produtos, origens, lojas, porDia, ultimos, tot, grupo] = await env.DB.batch([
+  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita] = await env.DB.batch([
     q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
     q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
@@ -137,14 +143,21 @@ async function api(req, env, url) {
     q("SELECT ts, slug, titulo, loja, origem FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
     q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT COUNT(*) n FROM cliques WHERE loja='WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
+    q("SELECT COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ?", de, ate),
+    q("SELECT origem nome, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
+    q("SELECT dia, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
+    // Para a taxa, só valem cliques feitos depois que as visitas começaram a ser contadas.
+    q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
   ]);
   const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
-  const serie = [];
+  const mapaVis = Object.fromEntries(visPorDia.results.map((r) => [r.dia, r.n]));
+  const serie = [], serieVis = [];
   for (let t = Date.parse(serieDe + "T00:00:00Z"); t <= Date.parse(ate + "T00:00:00Z"); t += DIA_MS) {
     const d = new Date(t).toISOString().slice(0, 10);
     serie.push({ dia: d, n: mapa[d] || 0 });
+    serieVis.push({ dia: d, n: mapaVis[d] || 0 });
   }
-  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
+  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
 }
 
 export default {
