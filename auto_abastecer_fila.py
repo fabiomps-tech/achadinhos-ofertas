@@ -42,10 +42,13 @@ ML_OFFERS_URLS = [
     "https://www.mercadolivre.com.br/ofertas",
     "https://www.mercadolivre.com.br/ofertas?page=2",
     "https://www.mercadolivre.com.br/ofertas?page=3",
+    "https://lista.mercadolivre.com.br/garrafa-termica-stanley_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/fone-bluetooth-qcy_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/parafusadeira-furadeira_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/liquidificador-mondial_Desconto_30-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/ventilador-arno_Desconto_25-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/patinete_Desconto_25-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/relogio-masculino-champion_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/purificador-de-agua_Desconto_25-100_NoIndex_True",
 ]
 
 MAGALU_OFFERS_URLS = [
@@ -105,21 +108,25 @@ def _is_avoided(title: str) -> bool:
 
 
 def _score_candidate(title: str, price: float, discount_pct: int) -> int:
-    """Pontua priorizando comissão estimada em R$ (patinete/relógio/ventilador/casa/tech)."""
+    """Pontua priorizando cliques na faixa R$ 50–150 e boa comissão sem deixar itens caros dominarem."""
     comissao_est = fila_ml.estimar_comissao_brl(title, price)
-    score = int(comissao_est * 3) + discount_pct
+    score = min(int(comissao_est * 1.5), 25) + discount_pct
     if fila_ml.is_alta_comissao(title):
-        score += 65
+        score += 35
     elif fila_ml.is_prioridade(title):
         score += 35
     else:
-        score -= 15
-    if 150.0 <= price <= 480.0:
+        score -= 10
+    if 50.0 <= price <= 150.0:
+        score += 55
+    elif 150.0 < price <= 280.0:
         score += 20
+    elif price > 350.0:
+        score -= 25
     return score
 
 
-def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 7) -> list[dict]:
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 10) -> list[dict]:
     """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
     candidates: list[dict] = []
     seen_urls: set[str] = set()

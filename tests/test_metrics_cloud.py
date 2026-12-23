@@ -104,6 +104,26 @@ def test_vitrine_without_setup_is_reported():
     assert mc.collect_vitrine(datetime(2026, 12, 12, tzinfo=timezone.utc), token="t", account="a", site_tag="")["ok"] is False
 
 
+def test_vitrine_falls_back_to_request_host_when_site_tag_returns_zero():
+    empty = _Resp({"data": {"viewer": {"accounts": [{"total": [], "pages": [], "refs": []}]}}})
+    empty.status_code = 200
+    by_host = _Resp({"data": {"viewer": {"accounts": [{
+        "total": [{"count": 25, "sum": {"visits": 18}}],
+        "pages": [{"count": 15, "dimensions": {"requestPath": "/"}}],
+        "refs": [{"count": 10, "dimensions": {"refererHost": ""}}],
+    }]}}})
+    by_host.status_code = 200
+    with mock.patch.object(mc.requests, "post", side_effect=[empty, by_host]):
+        v = mc.collect_vitrine(
+            datetime(2026, 12, 22, tzinfo=timezone.utc),
+            token="t",
+            account="a",
+            site_tag="old_tag",
+            site_host="https://vitrineachadinhos.pages.dev",
+        )
+    assert v["ok"] and v["visits"] == 18 and v["pageviews"] == 25
+
+
 def test_voice_script_and_ab():
     import voice_script as vs
     from scraper import Deal

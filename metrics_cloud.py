@@ -303,18 +303,49 @@ query ($account: String!, $tag: String!, $since: Time!, $until: Time!) {
 }"""
 
 
-def collect_vitrine(now_utc: datetime, token: str | None = None, account: str | None = None, site_tag: str | None = None) -> dict:
+_CF_QUERY_BY_HOST = """
+query ($account: String!, $host: String!, $since: Time!, $until: Time!) {
+  viewer { accounts(filter: {accountTag: $account}) {
+    total: rumPageloadEventsAdaptiveGroups(limit: 100, filter: {requestHost: $host, bot: 0, datetime_geq: $since, datetime_lt: $until}) {
+      count sum { visits } dimensions { datetimeHour }
+    }
+    pages: rumPageloadEventsAdaptiveGroups(limit: 10, orderBy: [count_DESC], filter: {requestHost: $host, datetime_geq: $since, datetime_lt: $until}) {
+      count dimensions { requestPath }
+    }
+    refs: rumPageloadEventsAdaptiveGroups(limit: 6, orderBy: [count_DESC], filter: {requestHost: $host, datetime_geq: $since, datetime_lt: $until}) {
+      count dimensions { refererHost }
+    }
+  } }
+}"""
+
+
+def _parse_cf_acc(acc: dict) -> dict:
+    hours = acc.get("total") or []
+    return {
+        "ok": True,
+        "pageviews": sum(int(h.get("count", 0) or 0) for h in hours),
+        "visits": sum(int((h.get("sum") or {}).get("visits", 0) or 0) for h in hours),
+        "top_pages": [(p["dimensions"]["requestPath"], p["count"]) for p in acc.get("pages", [])],
+        "referrers": [(p["dimensions"]["refererHost"] or "(direto/app)", p["count"]) for p in acc.get("refs", [])],
+    }
+
+
+def collect_vitrine(
+    now_utc: datetime,
+    token: str | None = None,
+    account: str | None = None,
+    site_tag: str | None = None,
+    site_host: str | None = None,
+) -> dict:
     """Visitas e páginas mais vistas da vitrine nas últimas 24 h (Cloudflare Web Analytics, API oficial)."""
     token = (token if token is not None else (_env("CF_ANALYTICS_TOKEN") or _env("CLOUDFLARE_API_TOKEN"))).strip()
     account = (account if account is not None else _env("CLOUDFLARE_ACCOUNT_ID")).strip()
     site_tag = (site_tag if site_tag is not None else _env("CF_WA_SITE_TAG")).strip()
     if not (token and account and site_tag):
         return {"ok": False, "error": "falta ligar o Web Analytics e salvar CF_WA_SITE_TAG nos Secrets"}
-    variables = {
-        "account": account, "tag": site_tag,
-        "since": (now_utc - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "until": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
+    since = (now_utc - timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    until = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+    variables = {"account": account, "tag": site_tag, "since": since, "until": until}
     try:
         r = requests.post(CF_GRAPHQL, json={"query": _CF_QUERY, "variables": variables},
                           headers={"Authorization": f"Bearer {token}"}, timeout=TIMEOUT)
@@ -322,14 +353,22 @@ def collect_vitrine(now_utc: datetime, token: str | None = None, account: str | 
         data = r.json()
         if data.get("errors"):
             return {"ok": False, "error": "Cloudflare recusou a consulta (o token precisa de 'Account Analytics: Read')"}
-        acc = data["data"]["viewer"]["accounts"][0]
-        hours = acc.get("total") or []
-        return {
-            "ok": True,
-            "pageviews": sum(int(h.get("count", 0) or 0) for h in hours),
-            "visits": sum(int((h.get("sum") or {}).get("visits", 0) or 0) for h in hours),
-            "top_pages": [(p["dimensions"]["requestPath"], p["count"]) for p in acc.get("pages", [])],
-            "referrers": [(p["dimensions"]["refererHost"] or "(direto/app)", p["count"]) for p in acc.get("refs", [])],
-        }
+        result = _parse_cf_acc(data["data"]["viewer"]["accounts"][0])
+        if result["pageviews"] == 0 and result["visits"] == 0 and not result["top_pages"]:
+            host = (site_host if site_host is not None else _env("SITE_URL")).strip()
+            host = re.sub(r"^https?://", "", host).split("/", 1)[0] or "vitrineachadinhos.pages.dev"
+            r2 = requests.post(
+                CF_GRAPHQL,
+                json={"query": _CF_QUERY_BY_HOST, "variables": {"account": account, "host": host, "since": since, "until": until}},
+                headers={"Authorization": f"Bearer {token}"},
+                timeout=TIMEOUT,
+            )
+            if r2.status_code == 200:
+                d2 = r2.json()
+                if not d2.get("errors"):
+                    fb = _parse_cf_acc(d2["data"]["viewer"]["accounts"][0])
+                    if fb["pageviews"] > 0 or fb["visits"] > 0 or fb["top_pages"]:
+                        return fb
+        return result
     except (requests.RequestException, ValueError, KeyError, IndexError) as exc:
         return {"ok": False, "error": f"falha no Cloudflare Analytics: {type(exc).__name__}"}

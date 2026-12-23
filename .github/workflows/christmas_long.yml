@@ -38,7 +38,7 @@ jobs:
           DB_PATH: data/deals.db
           CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
           AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
-          AMAZON_TRACKING_IDS: ${{ secrets.AMAZON_TRACKING_IDS }}
+          AMAZON_TRACKING_IDS: ""
           ML_AFFILIATE_MATT_TOOL: ${{ secrets.ML_AFFILIATE_MATT_TOOL }}
           ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
           SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}

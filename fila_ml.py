@@ -30,11 +30,13 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 HEADERS = {"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"}
 
-# Estratégia de ROI (19/12/2026 — baseada nas vendas reais de afiliado ML e views do canal):
-# 88% das comissões vieram de 5 vendas diretas entre R$ 170 e R$ 600 (patinete 26%, ventilador 15%,
-# relógio 16%, purificador 5%) e vídeos de verão/casa + tech/gadgets puxam as maiores views.
-MIN_PRICE = 130.0
-MAX_PRICE = 680.0
+# Estratégia de cliques + ROI (22/12/2026):
+# Faixa R$ 50–150 gera muito mais cliques impulsivos; teto R$ 450 mantém ventiladores/casa
+# sem inundar a fila com itens de R$ 500–680 de baixa taxa de clique.
+MIN_PRICE = 45.0
+MAX_PRICE = 450.0
+IDEAL_PRICE_MIN = 50.0
+IDEAL_PRICE_MAX = 150.0
 MIN_DISCOUNT_PCT = 30
 MIN_DISCOUNT_ALTA_COMISSAO = 25
 
@@ -55,12 +57,14 @@ PRIORIDADE = [
     "air fryer", "fritadeira eletrica", "fritadeira sem oleo",
     "robo aspirador", "aspirador vertical", "aspirador de po",
     "jogo de panelas", "panela de pressao eletrica", "panela eletrica", "micro-ondas", "microondas",
+    "liquidificador", "sanduicheira", "grill", "mixer", "batedeira", "chuveiro",
     "cafeteira expresso", "nespresso", "dolce gusto", "churrasqueira eletrica",
     "maleta de ferramentas", "kit ferramentas", "parafusadeira", "furadeira",
     "camera wi-fi", "camera wifi", "intelbras", "fechadura digital",
     "pistola massageadora", "massageador", "colchao inflavel", "barra fixa",
-    "caixa de som", "jbl", "boombox", "fone bluetooth", "qcy", "headset",
-    "garrafa termica", "stanley", "contigo",
+    "caixa de som", "jbl", "boombox", "fone bluetooth", "fone de ouvido", "qcy", "headset",
+    "mouse sem fio", "teclado", "lampada inteligente",
+    "garrafa termica", "copo termico", "stanley", "contigo",
     "tenis nike", "tenis adidas", "tenis puma", "tenis asics", "tenis mizuno",
     "tenis olympikus", "tenis new balance", "tenis fila", "mochila", "mala de viagem",
 ]
@@ -88,16 +92,19 @@ EVITAR = [
     "cabide", "escorredor",
 ]
 
-# Buscas direcionadas do ML além da vitrine /ofertas (foco nos campeões de comissão)
+# Buscas direcionadas do ML além da vitrine /ofertas (equilíbrio entre cliques R$ 50-150 e alta comissão)
 ML_BUSCAS_ALVO = [
     "https://www.mercadolivre.com.br/ofertas",
     "https://www.mercadolivre.com.br/ofertas?page=2",
     "https://www.mercadolivre.com.br/ofertas?page=3",
+    "https://lista.mercadolivre.com.br/garrafa-termica-stanley_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/fone-bluetooth-qcy_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/parafusadeira-furadeira_Desconto_30-100_NoIndex_True",
+    "https://lista.mercadolivre.com.br/liquidificador-mondial_Desconto_30-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/ventilador-arno_Desconto_25-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/patinete_Desconto_25-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/relogio-masculino-champion_Desconto_25-100_NoIndex_True",
     "https://lista.mercadolivre.com.br/purificador-de-agua_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/lavadora-alta-pressao_Desconto_25-100_NoIndex_True",
 ]
 
 
@@ -247,11 +254,13 @@ def escolher(cands: list[dict], fila: list[dict], n: int) -> list[dict]:
         return disc >= min_disc and MIN_PRICE <= c["price_card"] <= MAX_PRICE
 
     def nota(c: dict) -> tuple:
+        ideal_band = IDEAL_PRICE_MIN <= c["price_card"] <= IDEAL_PRICE_MAX
+        mid_band = IDEAL_PRICE_MAX < c["price_card"] <= 280.0
         alta = is_alta_comissao(c["title"])
         prio = is_prioridade(c["title"])
-        comissao = estimar_comissao_brl(c["title"], c["price_card"])
+        comissao = min(estimar_comissao_brl(c["title"], c["price_card"]), 30.0)
         disc = 1 - c["price_card"] / c["old_card"]
-        return (alta, prio, comissao, disc)
+        return (ideal_band, prio or alta, mid_band, disc, comissao)
 
     vistos, escolhidos = set(), []
     for c in sorted(filter(ok, cands), key=nota, reverse=True):
