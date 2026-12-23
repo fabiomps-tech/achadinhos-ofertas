@@ -130,3 +130,4 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Posts do Telegram e do WhatsApp usam `vitrineachadinhos.pages.dev/o/<nº>/<tg|wa>` (`link_curto.py`): `workers/vitrine/_worker.js` anota o clique no painel (origem `post-telegram` / `post-whatsapp`) e redireciona (302) direto para a loja. Os destinos vêm de `o.json`, gerado por `site_builder.py`.
 - Amazon continua com link direto. No WhatsApp, se a oferta ainda não estiver na vitrine publicada, vai o link de afiliado normal.
 - Cliques de post não entram na conta de "cliques a cada 100 visitas".
+- Shopee também fica com link direto. Enviar `data/ofertas_fila.json` para a `main` publica a vitrine; o post do WhatsApp espera até 5 min por ela.

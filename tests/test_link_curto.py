@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 import cf_pages_upload
+import link_curto
 from config import Settings
 from link_curto import link_do_post
 from scraper import Deal
@@ -24,13 +25,25 @@ def test_link_do_post():
     assert link_do_post(_deal(), "whatsapp", SITE, conferir=lambda u: True) == f"{SITE}/o/10/wa"
 
 
-@pytest.mark.parametrize("deal", [_deal("Amazon"), _deal(deal_id="rss_1"), _deal(monetized=False)])
+@pytest.mark.parametrize("deal", [_deal("Amazon"), _deal("Shopee"), _deal(deal_id="rss_1"), _deal(monetized=False)])
 def test_sem_link_curto_usa_o_direto(deal):
     assert link_do_post(deal, "telegram", SITE) == deal.affiliate_url
 
 
 def test_whatsapp_fora_da_vitrine_usa_o_direto():
     assert link_do_post(_deal(), "whatsapp", SITE, conferir=lambda u: False) == _deal().affiliate_url
+
+
+def test_formato_do_programa_do_whatsapp():
+    assert link_do_post(_deal(deal_id="queue_376"), "whatsapp", SITE, conferir=lambda u: True) == f"{SITE}/o/376/wa"
+
+
+def test_espera_a_vitrine_e_desiste(monkeypatch):
+    respostas = iter([False, False, True])
+    monkeypatch.setattr(link_curto, "_prazo", None)
+    assert link_curto._esperar_no_ar("u", checar=lambda u: next(respostas), dormir=lambda s: None)
+    monkeypatch.setattr(link_curto, "_prazo", 0.0)
+    assert not link_curto._esperar_no_ar("u", checar=lambda u: False, dormir=lambda s: None)
 
 
 def test_mapa_de_destinos(tmp_path: Path):

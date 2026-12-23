@@ -2,6 +2,9 @@ name: Publicar só a vitrine (sem postar ofertas)
 
 on:
   workflow_dispatch:
+  push: # ofertas novas na fila: a vitrine sai logo, para os links dos posts já funcionarem
+    branches: [main]
+    paths: ["data/ofertas_fila.json"]
 
 permissions:
   contents: read
