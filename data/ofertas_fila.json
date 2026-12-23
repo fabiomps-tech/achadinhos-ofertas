@@ -3725,5 +3725,36 @@
     "url": "https://www.magazineluiza.com.br/jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas-haus-concept-lotus/p/238303600/ud/tcsb/",
     "image_url": "assets/produtos/magalu-238303600.jpg",
     "added_at": "2026-12-23T06:02:13-03:00"
+  },
+  {
+    "title": "Camiseta Dri-FIT Nike Park Masculina - Preto+Branco",
+    "source": "Netshoes",
+    "price": 94.99,
+    "original_price": 399.99,
+    "discount_percent": 76,
+    "url": "https://www.netshoes.com.br/p/camiseta-drifit-nike-park-masculina-SGL-05IU-026",
+    "image_url": "assets/produtos/netshoes-camiseta-drifit-.jpg",
+    "added_at": "2026-12-23T18:01:02-03:00"
+  },
+  {
+    "title": "Bebê Reborn Bonecas Realista De Silicone Menina 48 Cm",
+    "source": "Mercado Livre",
+    "price": 139.9,
+    "original_price": 359.8,
+    "discount_percent": 61,
+    "url": "https://www.mercadolivre.com.br/bebe-reborn-bonecas-realista-de-silicone-menina-48-cm/p/MLB65579852",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_794094-MLA106544309108_022026-O.webp",
+    "added_at": "2026-12-23T18:03:00-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Ventilador de Mesa Mondial Turbo NVT-40-8P-B 40cm 8 Pás 3 Velocidades Preto e Prata",
+    "source": "Magazine Luiza",
+    "price": 189.9,
+    "original_price": 286.0,
+    "discount_percent": 34,
+    "url": "https://www.magazineluiza.com.br/ventilador-de-mesa-mondial-turbo-nvt-40-8p-b-40cm-8-pas-3-velocidades-preto-e-prata/p/238534300/ar/arvm/",
+    "image_url": "assets/produtos/magalu-238534300.jpg",
+    "added_at": "2026-12-23T18:01:44-03:00"
   }
 ]
