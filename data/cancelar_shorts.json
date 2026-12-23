@@ -390,5 +390,41 @@
     "status": "cancelado",
     "erro": "erro ao mudar para Privado no Studio (Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"tp-yt-paper-radio-button[name=\\\"PRIVATE\\\"], #private-radio-button, tp-yt-paper-radio-button:has-text(\\\"Privado\\\"), tp-yt-paper-radio-button:has-text(\\\"Private\\\")\").first to be visible\n); screenshot: yt_cancel_qU-tWlvrGJc.png",
     "cancelado_em": "2026-12-23T15:09:38+00:00"
+  },
+  {
+    "deal_id": "queue_0a09b961d9ae_369",
+    "num": 370,
+    "produto": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+    "preco_video": 623.48,
+    "preco_atual": 623.48,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-23T21:07:16+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_cc8a17d3c8f0_365",
+    "num": 366,
+    "produto": "Patinete Infantil Simula Turbo Nitro 3 Rodas LED Fumaça Bluetooth Dobrável Luz e Música",
+    "preco_video": 249.99,
+    "preco_atual": 243.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 243.99 (vídeo mostra R$ 249.99)",
+    "conferido_em": "2026-12-23T21:07:22+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_defda2c7a116_374",
+    "num": 375,
+    "produto": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto",
+    "preco_video": 1329.67,
+    "preco_atual": 1329.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 1329.00 (vídeo mostra R$ 1329.67)",
+    "conferido_em": "2026-12-23T21:07:28+00:00",
+    "status": "ok"
   }
 ]
