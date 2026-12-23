@@ -19,7 +19,7 @@ class TestLinksPorRede(unittest.TestCase):
             home = index.read_text(encoding="utf-8")
             sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn('<link rel="canonical" href="https://exemplo.pages.dev/">', home)
-            for rede in ("tk", "tg", "yt"):
+            for rede in ("tk", "tg", "yt", "ig"):
                 self.assertEqual((Path(tmp) / rede / "index.html").read_text(encoding="utf-8"), home)
                 self.assertNotIn(f"/{rede}/", sitemap)
 

@@ -8,6 +8,7 @@ import urllib.error
 import urllib.request
 
 from config import Settings
+from link_curto import link_do_post
 from scraper import Deal
 
 
@@ -23,7 +24,7 @@ class Copywriter:
     def build_telegram_post(self, deal: Deal) -> str:
         """Gera a mensagem formatada em HTML para publicação no canal do Telegram."""
         title = html.escape(deal.title)
-        link = html.escape(deal.affiliate_url or deal.url)
+        link = html.escape(link_do_post(deal, "telegram", self.settings.site_url))
         store = html.escape(deal.source)
 
         hook = self._generate_ai_hook(deal) or self._default_hook(deal)
@@ -82,7 +83,7 @@ class Copywriter:
         for idx, deal in enumerate(deals[:5]):
             medal = medals[idx] if idx < len(medals) else f"{idx + 1}."
             title = html.escape(deal.title[:68] + ("..." if len(deal.title) > 68 else ""))
-            link = html.escape(deal.affiliate_url or deal.url)
+            link = html.escape(link_do_post(deal, "telegram", self.settings.site_url))
             price_str = format_brl(deal.price) if deal.price > 0 else "Ver oferta"
             disc_str = f" (<b>-{deal.discount_percent}% OFF</b>)" if deal.discount_percent > 0 else ""
             lines.append(f'{medal} <a href="{link}"><b>{title}</b></a>')
@@ -99,7 +100,7 @@ class Copywriter:
 
     def build_whatsapp_post(self, deal: Deal) -> str:
         """Formata oferta no padrão nativo do WhatsApp (*negrito*, ~riscado~) pronta para copiar e colar."""
-        link = deal.affiliate_url or deal.url
+        link = link_do_post(deal, "whatsapp", self.settings.site_url)
         lines = [f"🔥 *OFERTA RELÂMPAGO ({deal.source})*", "", f"📦 *{deal.title}*"]
         if deal.original_price and deal.original_price > deal.price > 0:
             savings = deal.original_price - deal.price
@@ -113,7 +114,7 @@ class Copywriter:
             [
                 "",
                 f"🛒 *Pegar oferta:* {link}",
-                f"🌐 *Mais ofertas na vitrine:* {self.settings.site_url}",
+                f"🌐 *Mais ofertas na vitrine:* {self.settings.site_url}/wa",
                 "⏳ _Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link. (#publi · link de afiliado)_",
             ]
         )

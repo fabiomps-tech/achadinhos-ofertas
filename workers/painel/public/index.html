@@ -54,7 +54,7 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
 </main>
 <script>
 const $=i=>document.getElementById(i),VIT="https://vitrineachadinhos.pages.dev";
-const NOMES={tiktok:"TikTok",telegram:"Telegram",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",instagram:"Instagram",facebook:"Facebook",direto:"Direto ou sem origem"};
+const NOMES={tiktok:"TikTok",telegram:"Telegram",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",instagram:"Instagram",facebook:"Facebook",direto:"Direto ou sem origem","post-whatsapp":"Post do WhatsApp (direto na loja)","post-telegram":"Post do Telegram (direto na loja)"};
 const nome=o=>NOMES[o]||o,cod=new URLSearchParams(location.hash.slice(1)).get("criar");
 let dias=1,faixa=null,timer;const hojeBR=()=>new Date(Date.now()-108e5).toISOString().slice(0,10);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};

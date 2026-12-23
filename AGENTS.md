@@ -124,3 +124,9 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Capa do link: `assets/capa_vitrine.jpg` (1200x630, sem produtos) é a imagem do cartão ao colar o link da home, `/tk`, `/tg` ou `/wa` no WhatsApp. Produtos continuam com a própria foto.
 - `/wa` e `/zap` são páginas mínimas (`_entrada_whatsapp_html`) com a capa e envio imediato para a home, marcando a origem WhatsApp. Não voltar a copiar a home nelas: com mais de 800 KB o WhatsApp não mostrou o cartão do link.
 - `/yt` = canal do YouTube (link do perfil e descrição do canal), cópia da home como `/tk` e `/tg`. Pedido do Fabio em 23/12/2026.
+- `/ig` = perfil do Instagram, cópia da home como `/yt`.
+
+## Atualização 23/12/2026: cliques dos posts no painel (aprovado pelo Fabio)
+- Posts do Telegram e do WhatsApp usam `vitrineachadinhos.pages.dev/o/<nº>/<tg|wa>` (`link_curto.py`): `workers/vitrine/_worker.js` anota o clique no painel (origem `post-telegram` / `post-whatsapp`) e redireciona (302) direto para a loja. Os destinos vêm de `o.json`, gerado por `site_builder.py`.
+- Amazon continua com link direto. No WhatsApp, se a oferta ainda não estiver na vitrine publicada, vai o link de afiliado normal.
+- Cliques de post não entram na conta de "cliques a cada 100 visitas".

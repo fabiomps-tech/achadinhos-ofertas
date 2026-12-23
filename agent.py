@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import html
 import json
 import os
 import shutil
@@ -18,6 +19,7 @@ from config import Settings
 from copywriter import Copywriter, format_brl
 from database import DealDatabase
 from instagram_client import InstagramClient
+from link_curto import link_do_post
 from scraper import Deal, DealHunter, achadinho_num
 from voice_script import store_phrase
 from site_builder import SiteBuilder, slugify
@@ -172,7 +174,7 @@ class AffiliateAgent:
                         deal.image_url,
                         post_html,
                         button_text=cta_label,
-                        button_url=deal.affiliate_url,
+                        button_url=link_do_post(deal, "telegram", self.settings.site_url),
                         extra_buttons=[self._share_button(deal)],
                         second_row_buttons=[BOT_SEARCH_BUTTON],
                     )
@@ -181,7 +183,7 @@ class AffiliateAgent:
                         self.settings.telegram_channel_id,
                         post_html,
                         button_text=cta_label,
-                        button_url=deal.affiliate_url,
+                        button_url=link_do_post(deal, "telegram", self.settings.site_url),
                         extra_buttons=[self._share_button(deal)],
                         second_row_buttons=[BOT_SEARCH_BUTTON],
                     )
@@ -281,7 +283,7 @@ class AffiliateAgent:
                 deal.image_url,
                 post_html,
                 button_text=cta_label,
-                button_url=deal.affiliate_url,
+                button_url=link_do_post(deal, "telegram", self.settings.site_url),
                 extra_buttons=[self._share_button(deal)],
                 second_row_buttons=[BOT_SEARCH_BUTTON],
             )
@@ -290,7 +292,7 @@ class AffiliateAgent:
                 self.settings.telegram_channel_id,
                 post_html,
                 button_text=cta_label,
-                button_url=deal.affiliate_url,
+                button_url=link_do_post(deal, "telegram", self.settings.site_url),
                 extra_buttons=[self._share_button(deal)],
                 second_row_buttons=[BOT_SEARCH_BUTTON],
             )
@@ -460,7 +462,7 @@ class AffiliateAgent:
                         chat_id,
                         post_html,
                         button_text=self._deal_cta_label(deal),
-                        button_url=deal.affiliate_url,
+                        button_url=link_do_post(deal, "telegram", self.settings.site_url),
                     )
             handled += 1
 
@@ -1034,7 +1036,7 @@ class AffiliateAgent:
                         f"🔥 <b>{deal.title}</b>\n\n"
                         f"{price_line}\n"
                         f"🏬 Loja: {deal.source}\n"
-                        f'🛒 <a href="{deal.affiliate_url}"><b>PEGAR OFERTA AGORA</b></a>\n\n'
+                        f'🛒 <a href="{html.escape(link_do_post(deal, "telegram", self.settings.site_url))}"><b>PEGAR OFERTA AGORA</b></a>\n\n'
                         "⚡ <i>Preço sujeito a alteração a qualquer momento. #publi · link de afiliado</i>"
                     )
                     self.telegram.send_video(
@@ -1042,7 +1044,7 @@ class AffiliateAgent:
                         video_path,
                         tg_caption,
                         button_text=self._deal_cta_label(deal),
-                        button_url=deal.affiliate_url,
+                        button_url=link_do_post(deal, "telegram", self.settings.site_url),
                         extra_buttons=[self._share_button(deal)],
                         second_row_buttons=[BOT_SEARCH_BUTTON],
                     )

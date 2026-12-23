@@ -229,7 +229,7 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
 
 class SiteBuilder:
     # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram, /wa = grupo do WhatsApp.
-    ORIGIN_PATHS = ("tk", "tg", "yt")
+    ORIGIN_PATHS = ("tk", "tg", "yt", "ig")
     # Entradas leves: o WhatsApp não monta o cartão do link com a home inteira (mais de 800 KB).
     WHATSAPP_PATHS = ("wa", "zap")
 
@@ -271,8 +271,8 @@ class SiteBuilder:
             f"    var TRACK_URL = {json.dumps(track_url)};\n"
             "    // Rede de origem da visita, lembrada só enquanto a aba está aberta.\n"
             "    function origemVisita() {\n"
-            "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', wa: 'whatsapp'};\n"
-            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|wa)\\/?$/);\n"
+            "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', ig: 'instagram', wa: 'whatsapp'};\n"
+            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|ig|wa)\\/?$/);\n"
             "      var o = m ? redes[m[1]] : '';\n"
             "      try { if (!o) o = sessionStorage.getItem('origem') || ''; } catch (e) {}\n"
             "      if (!o && document.referrer) {\n"
@@ -296,6 +296,8 @@ class SiteBuilder:
             "        if (m && m[1] === 'nao-contar') localStorage.setItem('nao_contar', '1');\n"
             "        if (m && m[1] === 'contar') localStorage.removeItem('nao_contar');\n"
             "        IGNORAR = localStorage.getItem('nao_contar') === '1';\n"
+            "        // O cookie leva a mesma escolha para os links dos posts (/o/...), que rodam no servidor.\n"
+            "        if (IGNORAR || m) document.cookie = 'nao_contar=1; path=/; max-age=' + (IGNORAR ? 31536000 : 0) + '; SameSite=Lax; Secure';\n"
             "      } catch (e) { ok = false; }\n"
             "      if (!m) return;\n"
             "      history.replaceState(null, '', window.location.pathname);\n"
@@ -443,6 +445,26 @@ class SiteBuilder:
             f'  <meta name="twitter:description" content="{d_safe}">\n'
             f'  <meta name="twitter:image" content="{i_safe}">\n'
         )
+
+    def _links_curtos_json(self, deals: list[dict]) -> str:
+        """Destino de cada /o/<nº>/<canal>, lido por workers/vitrine/_worker.js."""
+        mapa: dict[str, dict] = {}
+        for d in deals:
+            num = achadinho_num(str(d.get("deal_id") or ""))
+            url = str(d.get("url") or "")
+            if not num or not url.startswith("http"):
+                continue
+            links = {}
+            for sigla, canal in (("tg", "telegram"), ("wa", "whatsapp")):
+                conv = self.converter.convert(url, channel=canal)
+                if conv.monetized and "amazon" not in conv.store.lower():
+                    links[sigla] = conv.affiliate_url
+            if links:
+                mapa[str(num)] = {
+                    **links, "id": d["deal_id"], "slug": d["slug"], "titulo": d["title"][:140],
+                    "loja": str(d.get("source") or "Outras"), "cat": d["cat_label"], "preco": float(d.get("price") or 0),
+                }
+        return json.dumps(mapa, ensure_ascii=False, separators=(",", ":"))
 
     def _entrada_whatsapp_html(self, nome: str) -> str:
         """Página mínima com a capa do link; quem toca cai na home com a origem WhatsApp."""
@@ -1198,6 +1220,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             origem_dir = self.site_dir / origem
             origem_dir.mkdir(parents=True, exist_ok=True)
             (origem_dir / "index.html").write_text(page_html, encoding="utf-8")
+        (self.site_dir / "o.json").write_text(self._links_curtos_json(enriched), encoding="utf-8")
         for nome in self.WHATSAPP_PATHS:
             (self.site_dir / nome / "index.html").unlink(missing_ok=True)
             # Arquivo na raiz (wa.html): o Cloudflare abre /wa direto, sem redirecionar para /wa/.

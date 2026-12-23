@@ -110,13 +110,33 @@ def fetch_upload_token(api_token: str, account_id: str, project_name: str) -> st
     return jwt
 
 
-def _build_multipart_form(fields: dict[str, str]) -> tuple[bytes, str]:
+WORKER_DIR = Path(__file__).resolve().parent / "workers" / "vitrine"
+
+
+def _worker_files() -> dict[str, tuple[bytes, str]]:
+    """Código dos links curtos (/o/*), publicado junto com os arquivos da vitrine."""
+    tipos = {"_worker.js": "application/javascript+module", "_routes.json": "application/json"}
+    if not all((WORKER_DIR / n).is_file() for n in tipos):
+        return {}
+    return {n: ((WORKER_DIR / n).read_bytes(), t) for n, t in tipos.items()}
+
+
+def _build_multipart_form(
+    fields: dict[str, str], files: dict[str, tuple[bytes, str]] | None = None
+) -> tuple[bytes, str]:
     boundary = f"----CFPagesBoundary{uuid.uuid4().hex}"
     chunks: list[bytes] = []
     for name, value in fields.items():
         chunks.append(f"--{boundary}\r\n".encode("utf-8"))
         chunks.append(f'Content-Disposition: form-data; name="{name}"\r\n\r\n'.encode("utf-8"))
         chunks.append(value.encode("utf-8"))
+        chunks.append(b"\r\n")
+    for name, (content, ctype) in (files or {}).items():
+        chunks.append(f"--{boundary}\r\n".encode("utf-8"))
+        chunks.append(
+            f'Content-Disposition: form-data; name="{name}"; filename="{name}"\r\nContent-Type: {ctype}\r\n\r\n'.encode("utf-8")
+        )
+        chunks.append(content)
         chunks.append(b"\r\n")
     chunks.append(f"--{boundary}--\r\n".encode("utf-8"))
     return b"".join(chunks), f"multipart/form-data; boundary={boundary}"
@@ -134,7 +154,8 @@ def create_pages_deployment(
         {
             "manifest": json.dumps(manifest, ensure_ascii=False),
             "branch": branch,
-        }
+        },
+        _worker_files(),
     )
     url = f"{CF_API_BASE}/accounts/{account_id}/pages/projects/{project_name}/deployments"
     req = urllib.request.Request(

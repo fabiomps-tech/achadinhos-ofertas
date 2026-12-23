@@ -6,7 +6,7 @@
  * A senha é transformada no navegador (PBKDF2) e nunca chega aqui em texto puro.
  */
 const SITES = { "https://vitrineachadinhos.pages.dev": "vitrineachadinhos" };
-const ROBO = /bot|crawl|spider|slurp|headless|preview|lighthouse|facebookexternalhit|python|curl/i;
+const ROBO = /^WhatsApp\/|bot|crawl|spider|slurp|headless|preview|lighthouse|facebookexternalhit|python|curl/i;
 const DIA_MS = 86400000;
 const SESSAO_MS = 90 * DIA_MS;
 
@@ -146,8 +146,8 @@ async function api(req, env, url) {
     q("SELECT COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ?", de, ate),
     q("SELECT origem nome, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT dia, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
-    // Para a taxa, só valem cliques feitos depois que as visitas começaram a ser contadas.
-    q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
+    // Para a taxa, só valem cliques dentro da vitrine (posts vão direto para a loja), feitos depois que as visitas começaram a ser contadas.
+    q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(local,'')<>'post' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
   ]);
   const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
   const mapaVis = Object.fromEntries(visPorDia.results.map((r) => [r.dia, r.n]));
