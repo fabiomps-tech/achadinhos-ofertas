@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "22/12/2026 14:17 BRT",
-  "today_brt": "2026-12-22",
+  "generated_at_brt": "23/12/2026 07:01 BRT",
+  "today_brt": "2026-12-23",
   "summary": {
-    "total_deals": 374,
-    "today_deals": 4,
-    "last_7d_deals": 49,
-    "days_tracked": 30,
+    "total_deals": 379,
+    "today_deals": 0,
+    "last_7d_deals": 54,
+    "days_tracked": 31,
     "by_store": {
       "Magazine Luiza": 14,
-      "Mercado Livre": 287,
+      "Mercado Livre": 291,
       "Amazon": 55,
       "Shopee": 10,
-      "Outras": 8
+      "Outras": 9
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 374,
-      "YouTube": 239,
-      "Instagram": 212,
-      "TikTok": 269
+      "Telegram": 379,
+      "YouTube": 241,
+      "Instagram": 214,
+      "TikTok": 271
     }
   },
   "magalu": {
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "22/12/2026 14:17 BRT",
+      "updated_at_brt": "23/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 243,
-      "videos_with_views": 228,
-      "total_views": 9139,
-      "avg_views": 40.1,
-      "median_views": 27.0,
+      "total_videos": 245,
+      "videos_with_views": 234,
+      "total_views": 9464,
+      "avg_views": 40.4,
+      "median_views": 28.0,
       "top_videos": [
         {
           "video_id": "6LM7HCjPTbQ",
@@ -147,7 +147,7 @@
           "price": 127.16,
           "discount_percent": 52,
           "price_band": "R$ 50 a R$ 150",
-          "views": 195,
+          "views": 199,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -168,6 +168,23 @@
           "likes": null,
           "comments": null,
           "yt_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilh por R$ 313,11 (-54% OFF) #shorts"
+        },
+        {
+          "video_id": "yE9-pLwZmdk",
+          "deal_id": "queue_07a747de8c5c_352",
+          "youtube_url": "https://youtube.com/shorts/yE9-pLwZmdk",
+          "uploaded_at": "2026-12-20T16:03:50+00:00",
+          "title": "Ventiladore De Teto Arno Ultimate Bivolt Branco",
+          "store": "Mercado Livre",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 656.1,
+          "discount_percent": 53,
+          "price_band": "Acima de R$ 400",
+          "views": 157,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
         },
         {
           "video_id": "alLjY5bPdiQ",
@@ -202,65 +219,48 @@
           "likes": null,
           "comments": null,
           "yt_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR por R$ 179,01 (-39% OFF) #shorts"
-        },
-        {
-          "video_id": "t3wddj3OOs4",
-          "deal_id": "queue_27707769cad0_101",
-          "youtube_url": "https://youtube.com/shorts/t3wddj3OOs4",
-          "uploaded_at": "2026-12-01T11:33:07.434536+00:00",
-          "title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70",
-          "store": "Mercado Livre",
-          "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
-          "price": 206.91,
-          "discount_percent": 39,
-          "price_band": "R$ 150 a R$ 400",
-          "views": 126,
-          "likes": null,
-          "comments": null,
-          "yt_title": "Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70 por R$ 206,91 (-39% OFF) #shorts"
         }
       ],
       "by_category": [
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 44,
-          "total_views": 2212,
-          "best_views": 195,
+          "videos": 45,
+          "total_views": 2313,
+          "best_views": 199,
           "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
           "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "avg_views": 50.3
+          "avg_views": 51.4
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
-          "videos": 16,
-          "total_views": 767,
+          "videos": 17,
+          "total_views": 819,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 47.9
+          "avg_views": 48.2
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 36,
-          "total_views": 1380,
+          "total_views": 1491,
           "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 38.3
+          "avg_views": 41.4
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 132,
-          "total_views": 4780,
+          "videos": 136,
+          "total_views": 4841,
           "best_views": 264,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 36.2
+          "avg_views": 35.6
         }
       ],
       "by_store": [
@@ -272,9 +272,9 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 179,
-          "total_views": 7513,
-          "avg_views": 42.0
+          "videos": 184,
+          "total_views": 7820,
+          "avg_views": 42.5
         },
         {
           "store": "Amazon",
@@ -285,8 +285,8 @@
         {
           "store": "Magazine Luiza",
           "videos": 8,
-          "total_views": 222,
-          "avg_views": 27.8
+          "total_views": 227,
+          "avg_views": 28.4
         },
         {
           "store": "Outras",
@@ -296,35 +296,35 @@
         },
         {
           "store": "Netshoes",
-          "videos": 3,
-          "total_views": 56,
-          "avg_views": 18.7
+          "videos": 4,
+          "total_views": 69,
+          "avg_views": 17.2
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
           "videos": 25,
-          "total_views": 982,
+          "total_views": 983,
           "avg_views": 39.3
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 84,
-          "total_views": 3519,
-          "avg_views": 41.9
+          "total_views": 3539,
+          "avg_views": 42.1
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 82,
-          "total_views": 3306,
-          "avg_views": 40.3
+          "videos": 86,
+          "total_views": 3366,
+          "avg_views": 39.1
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 33,
-          "total_views": 1236,
-          "avg_views": 37.5
+          "videos": 35,
+          "total_views": 1480,
+          "avg_views": 42.3
         },
         {
           "band": "Sem preço",
@@ -335,10 +335,10 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "22/12/2026 14:17 BRT",
-      "source_mode": "awaiting_config",
+      "updated_at_brt": "23/12/2026 07:01 BRT",
+      "source_mode": "worker",
       "ga4_enabled": false,
-      "worker_configured": false,
+      "worker_configured": true,
       "total_clicks": 0,
       "last_7d_clicks": 0,
       "unique_offers_clicked": 0,
@@ -348,26 +348,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-15",
-      "label": "15/12",
-      "total": 5,
-      "stores": {
-        "Magazine Luiza": 3,
-        "Mercado Livre": 2,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 5,
-        "YouTube": 5,
-        "Instagram": 2,
-        "TikTok": 5
-      }
-    },
     {
       "date": "2026-12-17",
       "label": "17/12",
@@ -471,10 +451,30 @@
     {
       "date": "2026-12-22",
       "label": "22/12",
-      "total": 4,
+      "total": 9,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 4,
+        "Mercado Livre": 8,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 1
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 9,
+        "YouTube": 4,
+        "Instagram": 4,
+        "TikTok": 4
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "label": "23/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -482,10 +482,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 4,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]

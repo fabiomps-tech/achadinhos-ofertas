@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "22/12/2026 14:17 BRT",
-  "updated_at_iso": "2026-12-22T14:17:08.492450-03:00",
+  "updated_at_brt": "23/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-23T07:01:04.510163-03:00",
   "source_mode": "public_watch",
-  "total_videos": 243,
-  "videos_with_views": 228,
-  "total_views": 9139,
-  "avg_views": 40.1,
-  "median_views": 27.0,
+  "total_videos": 245,
+  "videos_with_views": 234,
+  "total_views": 9464,
+  "avg_views": 40.4,
+  "median_views": 28.0,
   "top_videos": [
     {
       "video_id": "6LM7HCjPTbQ",
@@ -105,7 +105,7 @@
       "price": 127.16,
       "discount_percent": 52,
       "price_band": "R$ 50 a R$ 150",
-      "views": 195,
+      "views": 199,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -126,6 +126,23 @@
       "likes": null,
       "comments": null,
       "yt_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilh por R$ 313,11 (-54% OFF) #shorts"
+    },
+    {
+      "video_id": "yE9-pLwZmdk",
+      "deal_id": "queue_07a747de8c5c_352",
+      "youtube_url": "https://youtube.com/shorts/yE9-pLwZmdk",
+      "uploaded_at": "2026-12-20T16:03:50+00:00",
+      "title": "Ventiladore De Teto Arno Ultimate Bivolt Branco",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 656.1,
+      "discount_percent": 53,
+      "price_band": "Acima de R$ 400",
+      "views": 157,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
     },
     {
       "video_id": "alLjY5bPdiQ",
@@ -194,23 +211,6 @@
       "likes": null,
       "comments": null,
       "yt_title": "Garrafa Térmica Inox Parede Dupla Matterhorn 591ml Azul Mônaco por R$ 44,63 (-59% OFF) #shorts"
-    },
-    {
-      "video_id": "yE9-pLwZmdk",
-      "deal_id": "queue_07a747de8c5c_352",
-      "youtube_url": "https://youtube.com/shorts/yE9-pLwZmdk",
-      "uploaded_at": "2026-12-20T16:03:50+00:00",
-      "title": "Ventiladore De Teto Arno Ultimate Bivolt Branco",
-      "store": "Mercado Livre",
-      "category_slug": "casa",
-      "category_label": "Casa, Cozinha e Ferramentas",
-      "price": 656.1,
-      "discount_percent": 53,
-      "price_band": "Acima de R$ 400",
-      "views": 122,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
     },
     {
       "video_id": "PentApadA80",
@@ -292,7 +292,7 @@
       "price": 39.99,
       "discount_percent": 56,
       "price_band": "Até R$ 50",
-      "views": 94,
+      "views": 95,
       "likes": null,
       "comments": null,
       "yt_title": "Carregador de Bateria 12V 6A Bivolt Inteligente Carro e Moto por R$ 39,99 (-56% OFF) #shorts"
@@ -417,63 +417,63 @@
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
     },
     {
-      "video_id": "YYkErG_u00U",
-      "deal_id": "queue_9581c87481ec_278",
-      "youtube_url": "https://youtube.com/shorts/YYkErG_u00U",
-      "uploaded_at": "2026-12-12T09:32:04+00:00",
-      "title": "Stanley Copo Térmico 473ml Matte Black Original",
-      "store": "Amazon",
+      "video_id": "tlevc6dbPn8",
+      "deal_id": "queue_d3e3c88c27ca_316",
+      "youtube_url": "https://youtube.com/shorts/tlevc6dbPn8",
+      "uploaded_at": "2026-12-15T08:56:38+00:00",
+      "title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar",
+      "store": "Magazine Luiza",
       "category_slug": "ofertas-gerais",
       "category_label": "Ofertas em Destaque",
-      "price": 80.47,
-      "discount_percent": 51,
+      "price": 63.0,
+      "discount_percent": 67,
       "price_band": "R$ 50 a R$ 150",
       "views": 77,
       "likes": null,
       "comments": null,
-      "yt_title": "Stanley Copo Térmico 473ml Matte Black Original por R$ 80,47 (-51% OFF) #shorts"
+      "yt_title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar por R$ 63,00 (-67% OFF) #shorts"
     }
   ],
   "by_category": [
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
-      "videos": 44,
-      "total_views": 2212,
-      "best_views": 195,
+      "videos": 45,
+      "total_views": 2313,
+      "best_views": 199,
       "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
       "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-      "avg_views": 50.3
+      "avg_views": 51.4
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
-      "videos": 16,
-      "total_views": 767,
+      "videos": 17,
+      "total_views": 819,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 47.9
+      "avg_views": 48.2
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 36,
-      "total_views": 1380,
+      "total_views": 1491,
       "best_views": 141,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 38.3
+      "avg_views": 41.4
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 132,
-      "total_views": 4780,
+      "videos": 136,
+      "total_views": 4841,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 36.2
+      "avg_views": 35.6
     }
   ],
   "by_store": [
@@ -485,9 +485,9 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 179,
-      "total_views": 7513,
-      "avg_views": 42.0
+      "videos": 184,
+      "total_views": 7820,
+      "avg_views": 42.5
     },
     {
       "store": "Amazon",
@@ -498,8 +498,8 @@
     {
       "store": "Magazine Luiza",
       "videos": 8,
-      "total_views": 222,
-      "avg_views": 27.8
+      "total_views": 227,
+      "avg_views": 28.4
     },
     {
       "store": "Outras",
@@ -509,35 +509,35 @@
     },
     {
       "store": "Netshoes",
-      "videos": 3,
-      "total_views": 56,
-      "avg_views": 18.7
+      "videos": 4,
+      "total_views": 69,
+      "avg_views": 17.2
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
       "videos": 25,
-      "total_views": 982,
+      "total_views": 983,
       "avg_views": 39.3
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 84,
-      "total_views": 3519,
-      "avg_views": 41.9
+      "total_views": 3539,
+      "avg_views": 42.1
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 82,
-      "total_views": 3306,
-      "avg_views": 40.3
+      "videos": 86,
+      "total_views": 3366,
+      "avg_views": 39.1
     },
     {
       "band": "Acima de R$ 400",
-      "videos": 33,
-      "total_views": 1236,
-      "avg_views": 37.5
+      "videos": 35,
+      "total_views": 1480,
+      "avg_views": 42.3
     },
     {
       "band": "Sem preço",
@@ -780,7 +780,7 @@
       "price": 160.65,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 67,
+      "views": 68,
       "likes": null,
       "comments": null,
       "yt_title": "Parafusadeira e Furadeira de Impacto 3/8 WAP K21 ID02 2000 mAh por R$ 160,65 (-38% OFF) #shorts"
@@ -1919,7 +1919,7 @@
       "price": 94.0,
       "discount_percent": 57,
       "price_band": "R$ 50 a R$ 150",
-      "views": 75,
+      "views": 76,
       "likes": null,
       "comments": null,
       "yt_title": "Chinelo Kenner Rakkar Summer Original Masculino por R$ 94,00 (-57% OFF) #shorts"
@@ -2344,7 +2344,7 @@
       "price": 109.99,
       "discount_percent": 60,
       "price_band": "R$ 50 a R$ 150",
-      "views": 27,
+      "views": 28,
       "likes": null,
       "comments": null,
       "yt_title": "Kit Relógio Condor Masculino Prata CO2115MYT/K4K por R$ 109,99 (-60% OFF) #shorts"
@@ -2871,7 +2871,7 @@
       "price": 816.9,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 35,
+      "views": 36,
       "likes": null,
       "comments": null,
       "yt_title": "Smart TV 24&quot; Philco Roku TV PTV24G5YR2CP LED por R$ 816,90 (-48% OFF) #shorts"
@@ -3126,7 +3126,7 @@
       "price": 39.99,
       "discount_percent": 56,
       "price_band": "Até R$ 50",
-      "views": 94,
+      "views": 95,
       "likes": null,
       "comments": null,
       "yt_title": "Carregador de Bateria 12V 6A Bivolt Inteligente Carro e Moto por R$ 39,99 (-56% OFF) #shorts"
@@ -3194,7 +3194,7 @@
       "price": 125.28,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 20,
+      "views": 21,
       "likes": null,
       "comments": null,
       "yt_title": "Piscina Inflável Fun Redonda 1400L com Kit Reparo Mor por R$ 125,28 (-55% OFF) #shorts"
@@ -3347,7 +3347,7 @@
       "price": 130.48,
       "discount_percent": 57,
       "price_band": "R$ 50 a R$ 150",
-      "views": 13,
+      "views": 14,
       "likes": null,
       "comments": null,
       "yt_title": "Lustre LED Moderno 60W 3 Arcos Pendente para Sala por R$ 130,48 (-57% OFF) #shorts"
@@ -3364,7 +3364,7 @@
       "price": 126.55,
       "discount_percent": 47,
       "price_band": "R$ 50 a R$ 150",
-      "views": 21,
+      "views": 22,
       "likes": null,
       "comments": null,
       "yt_title": "Sanduicheira Inox Multiuso Oster Preto/Inox por R$ 126,55 (-47% OFF) #shorts"
@@ -3568,7 +3568,7 @@
       "price": 229.08,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 73,
+      "views": 74,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts"
@@ -3619,7 +3619,7 @@
       "price": 513.81,
       "discount_percent": 54,
       "price_band": "Acima de R$ 400",
-      "views": 27,
+      "views": 30,
       "likes": null,
       "comments": null,
       "yt_title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts"
@@ -3670,7 +3670,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 50,
+      "views": 52,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -3840,7 +3840,7 @@
       "price": 63.0,
       "discount_percent": 67,
       "price_band": "R$ 50 a R$ 150",
-      "views": 75,
+      "views": 77,
       "likes": null,
       "comments": null,
       "yt_title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar por R$ 63,00 (-67% OFF) #shorts"
@@ -3959,7 +3959,7 @@
       "price": 299.0,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 15,
+      "views": 17,
       "likes": null,
       "comments": null,
       "yt_title": "Monitor AOC 18,5&quot; LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts"
@@ -3976,7 +3976,7 @@
       "price": 629.99,
       "discount_percent": 37,
       "price_band": "Acima de R$ 400",
-      "views": 14,
+      "views": 15,
       "likes": null,
       "comments": null,
       "yt_title": "Micro-ondas Philco 28L PMO30EP Preto Porta Espelhada 1400W por R$ 629,99 (-37% OFF) #shorts"
@@ -4013,7 +4013,7 @@
       "views": 6,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Porta-Temperos Giratório com 12 Potes de Vidro Preto OriginalG por R$ 47,70 (-47% OFF) #shorts"
     },
     "xNPKEZPWZEw": {
       "video_id": "xNPKEZPWZEw",
@@ -4095,7 +4095,7 @@
       "price": 169.99,
       "discount_percent": 57,
       "price_band": "R$ 150 a R$ 400",
-      "views": 5,
+      "views": 9,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4112,7 +4112,7 @@
       "price": 238.36,
       "discount_percent": 65,
       "price_band": "R$ 150 a R$ 400",
-      "views": 34,
+      "views": 36,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth Philco Extreme PBS55BT 50W por R$ 238,36 (-65% OFF) #shorts"
@@ -4265,10 +4265,10 @@
       "price": 290.5,
       "discount_percent": 69,
       "price_band": "R$ 150 a R$ 400",
-      "views": 46,
+      "views": 63,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano W por R$ 290,50 (-69% OFF) #shorts"
     },
     "ZOCdxwJcUCE": {
       "video_id": "ZOCdxwJcUCE",
@@ -4299,7 +4299,7 @@
       "price": 119.99,
       "discount_percent": 60,
       "price_band": "R$ 50 a R$ 150",
-      "views": 39,
+      "views": 40,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4333,7 +4333,7 @@
       "price": 67.49,
       "discount_percent": 78,
       "price_band": "R$ 50 a R$ 150",
-      "views": 1,
+      "views": 2,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4367,7 +4367,7 @@
       "price": 127.16,
       "discount_percent": 52,
       "price_band": "R$ 50 a R$ 150",
-      "views": 195,
+      "views": 199,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4418,7 +4418,7 @@
       "price": 449.99,
       "discount_percent": 59,
       "price_band": "Acima de R$ 400",
-      "views": 15,
+      "views": 16,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Ergométrica Bike Spinning 6kg Sensação Inércia Fitne por R$ 449,99 (-59% OFF) #shorts"
@@ -4435,7 +4435,7 @@
       "price": 656.1,
       "discount_percent": 53,
       "price_band": "Acima de R$ 400",
-      "views": 122,
+      "views": 157,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4452,7 +4452,7 @@
       "price": 634.79,
       "discount_percent": 71,
       "price_band": "Acima de R$ 400",
-      "views": 16,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4469,7 +4469,7 @@
       "price": 589.99,
       "discount_percent": 34,
       "price_band": "Acima de R$ 400",
-      "views": 50,
+      "views": 56,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4486,7 +4486,7 @@
       "price": 474.32,
       "discount_percent": 44,
       "price_band": "Acima de R$ 400",
-      "views": 24,
+      "views": 35,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4503,7 +4503,7 @@
       "price": 478.11,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 38,
+      "views": 47,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4520,7 +4520,7 @@
       "price": 650.86,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 13,
+      "views": 76,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4537,7 +4537,7 @@
       "price": 69.99,
       "discount_percent": 46,
       "price_band": "R$ 50 a R$ 150",
-      "views": 3,
+      "views": 8,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4554,7 +4554,7 @@
       "price": 335.83,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 2,
+      "views": 15,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4571,7 +4571,7 @@
       "price": 367.99,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 4,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4588,10 +4588,10 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": null,
+      "views": 60,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
     },
     "zPla1wA25Ec": {
       "video_id": "zPla1wA25Ec",
@@ -4605,7 +4605,7 @@
       "price": 669.9,
       "discount_percent": 52,
       "price_band": "Acima de R$ 400",
-      "views": null,
+      "views": 52,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4622,7 +4622,7 @@
       "price": 369.99,
       "discount_percent": 47,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 2,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4639,7 +4639,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 8,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4656,7 +4656,7 @@
       "price": 206.9,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 6,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4672,6 +4672,40 @@
       "category_label": "Ofertas em Destaque",
       "price": 393.3,
       "discount_percent": 44,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "qU-tWlvrGJc": {
+      "video_id": "qU-tWlvrGJc",
+      "deal_id": "queue_f0f28a8cc638_371",
+      "youtube_url": "https://youtube.com/shorts/qU-tWlvrGJc",
+      "uploaded_at": "2026-12-23T01:44:03+00:00",
+      "title": "Bicicleta Infantil Com Rodinhas Aro 16 Branco E Azul",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 382.2,
+      "discount_percent": 62,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "C3Xlw4c-hns": {
+      "video_id": "C3Xlw4c-hns",
+      "deal_id": "queue_3f2899a93cc7_372",
+      "youtube_url": "https://youtube.com/shorts/C3Xlw4c-hns",
+      "uploaded_at": "2026-12-23T01:45:31+00:00",
+      "title": "Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 299.83,
+      "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
       "views": null,
       "likes": null,
