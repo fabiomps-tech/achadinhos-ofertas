@@ -1425,6 +1425,7 @@ class AffiliateAgent:
                 "affiliate_url": self.converter.convert(d.url, channel="site").affiliate_url,
                 "image_url": d.image_url,
                 "featured_video": d.deal_id in recent_video_ids,
+                "added_at": str(getattr(d, "added_at", "") or ""),
             }
             for d in queue_deals
         ]

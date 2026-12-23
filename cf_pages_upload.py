@@ -42,6 +42,10 @@ def upload_site_assets(jwt: str, site_dir: Path | None = None) -> dict[str, str]
         ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
         if f.suffix.lower() == ".html":
             ctype = "text/html; charset=utf-8"
+        elif f.suffix.lower() == ".woff2":
+            ctype = "font/woff2"
+        elif f.suffix.lower() == ".webp":
+            ctype = "image/webp"
         elif f.suffix.lower() == ".xml":
             ctype = "application/xml; charset=utf-8"
         elif f.suffix.lower() == ".txt":
@@ -188,4 +192,5 @@ if __name__ == "__main__":
     if len(sys.argv) >= 2:
         upload_site_assets(sys.argv[1].strip())
     else:
-        deploy_from_env()
+        # CLOUDFLARE_PAGES_BRANCH diferente de "main" publica só uma prévia (previa.<projeto>.pages.dev).
+        deploy_from_env(branch=os.getenv("CLOUDFLARE_PAGES_BRANCH", "").strip() or "main")

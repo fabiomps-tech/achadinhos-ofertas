@@ -23,6 +23,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Build and deploy vitrine to Cloudflare Pages
         env:
+          CLOUDFLARE_PAGES_BRANCH: ${{ github.ref_name == 'main' && 'main' || 'previa' }}
           DB_PATH: data/deals.db
           SITE_URL: ${{ secrets.SITE_URL }}
           CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}

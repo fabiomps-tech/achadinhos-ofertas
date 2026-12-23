@@ -100,84 +100,112 @@ def classify_category(title: str) -> tuple[str, str]:
 
 
 BASE_CSS = """
-:root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#22c55e; --tg:#229ed9; --border:#334155; }
+@font-face { font-family:Barlow; font-weight:400; font-display:swap; src:url(/fontes/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family:Barlow; font-weight:600; font-display:swap; src:url(/fontes/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family:Barlow; font-weight:700; font-display:swap; src:url(/fontes/barlow-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family:"Barlow Condensed"; font-weight:700; font-display:swap; src:url(/fontes/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+:root { --marinho:#0a1733; --verde:#19d27c; --verde-esc:#08703f; --laranja:#ff8a2b; --fundo:#f2f5fa; --papel:#fff; --texto:#0a1733; --suave:#55607a; --linha:#dbe2ec; }
 * { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+[hidden] { display:none !important; }
+body { font:400 1rem/1.5 Barlow,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--fundo); color:var(--texto); }
 a { color:inherit; }
-header { text-align:center; padding:2.2rem 1rem 1.25rem; max-width:1040px; margin:0 auto; }
-header h1, .brand-title { font-size:2rem; font-weight:800; margin-bottom:.45rem; }
-header p { color:var(--muted); margin-bottom:1.1rem; }
-.cta-bar { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.25rem; }
-.tg-btn { background:var(--tg); color:#fff; text-decoration:none; padding:.75rem 1.3rem; border-radius:999px; font-weight:700; display:inline-block; }
-.nav-cats { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin:0 auto 1.25rem; max-width:960px; padding:0 1rem; }
-.cat-pill { background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; padding:.45rem .9rem; border-radius:999px; font-size:.9rem; font-weight:600; cursor:pointer; }
-.cat-pill:hover, .cat-pill.active { border-color:var(--accent); color:var(--accent); }
-.cat-banner { max-width:960px; margin:0 auto 1.25rem; background:linear-gradient(90deg,#1e293b,#0f172a); border:1px solid #22c55e; border-radius:14px; padding:.85rem 1.1rem; text-align:center; font-size:.95rem; }
-.cat-banner a { color:#38bdf8; font-weight:700; text-decoration:none; }
-.cat-banner a:hover { text-decoration:underline; }
-.search-box { max-width:520px; margin:0 auto 1rem; }
-.search-box input { width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid var(--border); background:#0b1220; color:#fff; font-size:1rem; }
-.controls-bar { max-width:960px; margin:0 auto 1.25rem; padding:0 1rem; display:flex; gap:.6rem; justify-content:center; align-items:center; flex-wrap:wrap; }
-.controls-bar select { background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:.45rem .95rem; font-size:.9rem; font-weight:600; }
-main { max-width:1080px; margin:1.5rem auto 4.5rem; padding:0 1rem; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:1rem; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.25rem; display:flex; flex-direction:column; gap:.75rem; }
-.card-top { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; }
-.thumb { width:100%; height:180px; object-fit:contain; background:#fff; border-radius:10px; padding:.5rem; }
-.detail-thumb { width:100%; max-height:300px; object-fit:contain; background:#fff; border-radius:12px; padding:.75rem; margin-bottom:1rem; }
-.store { color:var(--muted); font-weight:600; }
-.badge { background:#dc2626; color:#fff; padding:.2rem .55rem; border-radius:999px; font-weight:700; font-size:.78rem; }
-.badge-video { background:#7c3aed; }
-.num { background:#facc15; color:#0f172a; font-weight:800; border-radius:6px; padding:.05rem .35rem; margin-right:.35rem; }
-.badges { display:flex; gap:.35rem; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
-.video-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(124,58,237,.16),rgba(34,197,94,.08)); border:1px solid #7c3aed; }
-.video-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#f8fafc; }
-.amazon-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(15,23,42,.4)); border:1px solid #f59e0b; }
-.amazon-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#fde68a; }
-.christmas-spotlight { margin-bottom:2rem; padding:1.15rem; border-radius:18px; background:linear-gradient(135deg,rgba(220,38,38,.16),rgba(22,163,74,.14)); border:1px solid #ef4444; }
-.christmas-spotlight h2.spotlight-title { font-size:1.2rem; margin-bottom:.85rem; color:#fecaca; }
-.card h2 { font-size:1.05rem; flex:1; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--laranja); outline-offset:2px; }
+.faixa-zap { display:flex; justify-content:center; align-items:center; gap:.4rem; min-height:44px; padding:.4rem 1rem; background:var(--verde); color:var(--marinho); font-weight:600; text-align:center; text-decoration:none; }
+.faixa-zap b { text-decoration:underline; text-underline-offset:3px; }
+.topo { background:var(--marinho); color:#fff; }
+.topo-in { max-width:1120px; margin:0 auto; padding:.75rem 1rem 1rem; display:grid; grid-template-columns:auto 1fr; gap:.75rem 1.5rem; align-items:center; }
+.marca { display:flex; align-items:center; gap:.6rem; text-decoration:none; }
+.marca img { width:48px; height:48px; display:block; }
+.marca h1, .brand-title { font-size:1.15rem; line-height:1.15; font-weight:700; max-width:11rem; }
+.busca { display:flex; background:#fff; border-radius:10px; overflow:hidden; border:2px solid #fff; }
+.busca:focus-within { border-color:var(--laranja); }
+.busca input { flex:1; min-width:0; border:0; padding:.7rem .9rem; font:inherit; font-size:1.05rem; color:var(--texto); background:none; outline:0; }
+.busca input::placeholder { color:var(--suave); }
+.busca button { border:0; background:var(--laranja); color:var(--marinho); font:inherit; font-weight:700; padding:0 1.1rem; cursor:pointer; }
+.corpo { max-width:1120px; margin:0 auto; padding:0 1rem 3rem; }
+.head-note { font-size:.85rem; color:var(--suave); padding:.7rem 0 .2rem; }
+.titulo-pag { font-size:1.6rem; line-height:1.2; margin:1rem 0 .25rem; }
+.colunas { display:grid; grid-template-columns:minmax(0,1fr) 270px; gap:1.5rem; align-items:start; }
+.spotlight { margin:1rem 0 1.5rem; }
+.spotlight-title, .section-title { font-size:1.2rem; line-height:1.25; margin:0 0 .6rem; }
+.section-title { margin-top:2rem; }
+.nav-cats, .controls-bar { display:flex; gap:.5rem; overflow-x:auto; scrollbar-width:none; }
+.nav-cats { padding:.25rem 0 .75rem; }
+.cat-pill { flex:0 0 auto; display:inline-flex; align-items:center; min-height:40px; background:var(--papel); border:1px solid var(--linha); color:var(--texto); text-decoration:none; padding:.35rem .95rem; border-radius:999px; font:inherit; font-size:.95rem; font-weight:600; cursor:pointer; }
+.cat-pill:hover { border-color:var(--marinho); }
+.cat-pill.active { background:var(--marinho); border-color:var(--marinho); color:#fff; }
+.abas { display:flex; gap:1.4rem; border-bottom:1px solid var(--linha); margin:.9rem 0 .8rem; overflow-x:auto; scrollbar-width:none; }
+.aba { flex:0 0 auto; background:none; border:0; border-bottom:3px solid transparent; font:inherit; color:var(--suave); min-height:44px; cursor:pointer; }
+.aba.active { color:var(--texto); font-weight:700; border-color:var(--laranja); }
+.grid { display:grid; gap:.7rem; }
+.card { position:relative; display:grid; grid-template-columns:148px minmax(0,1fr) auto; column-gap:1.1rem; align-items:center; background:var(--papel); border:1px solid var(--linha); border-radius:12px; padding:.8rem; }
+.card > .foto { grid-row:1 / span 3; display:block; }
+.thumb { width:100%; height:132px; object-fit:contain; display:block; }
+.sem-foto { height:132px; border-radius:8px; background:var(--fundo); }
+.card-top { grid-column:2 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .7rem; font-size:.9rem; color:var(--suave); }
+.card .quando { margin-left:auto; }
+.num { display:inline-flex; align-items:center; background:var(--laranja); color:var(--marinho); font-weight:700; font-size:.9rem; line-height:1; padding:.32rem .55rem .32rem 1.15rem; clip-path:polygon(.6rem 0,100% 0,100% 100%,.6rem 100%,0 50%); position:relative; white-space:nowrap; }
+.num::before { content:""; position:absolute; left:.55rem; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:var(--papel); }
+.badge-video { color:var(--texto); font-weight:600; }
+.card h2 { grid-column:2 / -1; font-size:1.08rem; line-height:1.3; font-weight:600; }
 .card h2 a { text-decoration:none; }
 .card h2 a:hover { text-decoration:underline; }
-.old-price { color:var(--muted); text-decoration:line-through; font-size:.9rem; display:block; }
-.price { color:var(--accent); font-size:1.4rem; font-weight:800; }
-.btn { background:var(--accent); color:#052e16; text-align:center; text-decoration:none; padding:.75rem 1rem; border-radius:10px; font-weight:800; display:block; }
-.btn-sec { background:#334155; color:#fff; text-align:center; text-decoration:none; padding:.6rem .9rem; border-radius:10px; font-weight:600; font-size:.9rem; display:block; }
-.detail-box { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:1.75rem; max-width:760px; margin:0 auto 2rem; }
-.detail-box h1 { font-size:1.55rem; margin-bottom:1rem; line-height:1.3; }
-.breadcrumb { font-size:.88rem; color:var(--muted); margin-bottom:1rem; }
-.breadcrumb a { color:var(--muted); text-decoration:none; }
-.breadcrumb a:hover { text-decoration:underline; }
-.section-title { font-size:1.25rem; margin:2rem 0 1rem; }
-.empty { text-align:center; padding:2rem; background:var(--card); border-radius:16px; }
-footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem 1rem 5.5rem; border-top:1px solid #1e293b; }
-.sticky-cta { position:fixed; left:0; right:0; bottom:0; background:rgba(15,23,42,.96); border-top:1px solid var(--border); padding:.7rem 1rem; display:none; align-items:center; justify-content:space-between; gap:.75rem; z-index:99; backdrop-filter:blur(8px); }
-.sticky-cta .sticky-price { color:var(--accent); font-weight:800; font-size:1.15rem; white-space:nowrap; }
-.sticky-cta .btn { flex:1; padding:.7rem 1rem; }
-@media (max-width: 768px) { .sticky-cta { display:flex; } }
-.head-note { font-size:.8rem; }
-.main-top { margin-top:0; margin-bottom:0; }
-.follow-box { max-width:960px; margin:0 auto 2rem; padding:0 1rem; text-align:center; }
-@media (max-width: 600px) {
-  header.home-head { padding:1rem .8rem .4rem; }
-  header.home-head h1 { font-size:1.3rem; margin-bottom:.2rem; }
-  .head-note { margin-bottom:.6rem; font-size:.72rem; }
-  .search-box { margin-bottom:.4rem; }
-  .nav-cats, .controls-bar { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .nav-cats .cat-pill, .controls-bar .cat-pill, .controls-bar select { flex:0 0 auto; }
-  main { padding:0 .6rem; margin-top:.8rem; }
-  .video-spotlight, .amazon-spotlight, .christmas-spotlight { padding:.7rem; margin-bottom:1.2rem; }
-  .grid { grid-template-columns:1fr 1fr; gap:.55rem; }
-  .card { padding:.55rem; gap:.35rem; border-radius:12px; }
-  .card-top { font-size:.68rem; flex-wrap:wrap; gap:.2rem; }
-  .badge { font-size:.66rem; padding:.12rem .4rem; }
-  .badge-video { display:none; }
-  .thumb { height:120px; padding:.25rem; }
-  .card h2 { font-size:.82rem; line-height:1.25; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
-  .old-price { font-size:.72rem; }
-  .price { font-size:1.08rem; }
-  .btn { padding:.5rem .3rem; font-size:.8rem; border-radius:8px; }
-  .btn-sec { display:none; }
+.pricing { grid-column:2; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .6rem; }
+.price { font-family:"Barlow Condensed",Barlow,sans-serif; font-size:1.95rem; line-height:1.1; font-weight:700; }
+.old-price { color:var(--suave); text-decoration:line-through; font-size:.95rem; }
+.badge { color:var(--verde-esc); font-weight:700; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; background:var(--verde); color:var(--marinho); text-align:center; text-decoration:none; padding:.5rem 1.2rem; border-radius:10px; font-weight:700; border:0; font-family:inherit; font-size:1rem; cursor:pointer; }
+.btn:hover { background:#0fbf6d; }
+.mais { display:flex; margin:1rem auto 0; background:var(--marinho); color:#fff; }
+.mais:hover { background:#17284f; }
+.tira { display:flex; gap:.7rem; overflow-x:auto; padding-bottom:.5rem; scroll-snap-type:x proximity; }
+.tira .card { flex:0 0 196px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:stretch; gap:.35rem; }
+.tira .card-top { order:-1; }
+.tira .quando, .tira .badge-video { display:none; }
+.tira .card h2 { font-size:.95rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.6em; }
+.tira .pricing { margin-top:auto; }
+.tira .price { font-size:1.6rem; }
+.tira .btn { padding:.4rem .5rem; font-size:.92rem; }
+.lado { position:sticky; top:1rem; background:var(--marinho); color:#fff; border-radius:12px; padding:1.1rem; display:grid; gap:.6rem; margin-top:1rem; }
+.lado h2 { font-size:1.1rem; line-height:1.25; }
+.lado p { font-size:.95rem; color:#c8d2e6; }
+.tg-btn { display:flex; align-items:center; justify-content:center; min-height:44px; padding:.45rem 1rem; border-radius:10px; font-weight:600; text-decoration:none; text-align:center; color:#fff; border:1px solid #4a5c86; }
+.tg-btn:hover { background:#17284f; }
+.tg-btn.zap { background:var(--verde); border-color:var(--verde); color:var(--marinho); }
+.cupons { display:inline-flex; margin:0 0 .7rem; color:var(--texto); border-color:var(--marinho); background:var(--papel); }
+.cupons:hover { color:#fff; }
+.breadcrumb { font-size:.92rem; color:var(--suave); margin:1rem 0 .75rem; }
+.detail-box { background:var(--papel); border:1px solid var(--linha); border-radius:12px; padding:1.5rem; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:1.75rem; align-items:center; }
+.detail-box h1 { font-size:1.55rem; line-height:1.25; margin:.5rem 0 .75rem; }
+.detail-box .price { font-size:3rem; }
+.detail-box .btn { width:100%; font-size:1.1rem; min-height:52px; margin:1rem 0; }
+.detail-box .card-top { grid-column:auto; }
+.detail-box p { color:var(--suave); }
+.detail-thumb { width:100%; max-height:360px; object-fit:contain; display:block; }
+.empty { text-align:center; padding:2rem 1rem; background:var(--papel); border:1px solid var(--linha); border-radius:12px; }
+footer { background:var(--papel); border-top:1px solid var(--linha); text-align:center; color:var(--suave); font-size:.9rem; padding:1.5rem 1rem 6rem; }
+.sticky-cta { position:fixed; inset:auto 0 0; background:var(--papel); border-top:1px solid var(--linha); padding:.6rem 1rem; display:none; align-items:center; gap:.9rem; z-index:9; }
+.sticky-price { font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:1.5rem; white-space:nowrap; }
+.sticky-cta .btn { flex:1; }
+@media (max-width:860px) { .colunas { grid-template-columns:minmax(0,1fr); } .lado { position:static; } }
+@media (max-width:640px) {
+  .sticky-cta { display:flex; }
+  .topo-in { grid-template-columns:1fr; padding:.6rem .8rem .8rem; }
+  .marca img { width:40px; height:40px; }
+  .marca h1, .brand-title { max-width:none; font-size:1.1rem; }
+  .corpo { padding:0 .8rem 2rem; }
+  .faixa-zap { font-size:.92rem; }
+  .card { grid-template-columns:104px minmax(0,1fr); column-gap:.8rem; padding:.7rem; row-gap:.3rem; }
+  .card > .foto { grid-row:1 / span 4; }
+  .thumb, .sem-foto { height:112px; }
+  .card > .btn { grid-column:2; }
+  .card h2 { font-size:1rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .price { font-size:1.7rem; }
+  .tira .card { flex-basis:164px; }
+  .tira .btn { font-size:.84rem; padding:.4rem .2rem; }
+  .grid .badge-video { display:none; }
+  .detail-box { grid-template-columns:minmax(0,1fr); padding:1rem; gap:1rem; }
+  .detail-thumb { max-height:240px; }
 }
 """
 
@@ -316,6 +344,16 @@ class SiteBuilder:
             return f"/img/produtos/{Path(raw).name}"
         return ""
 
+    def _copy_visual_files(self) -> None:
+        """Logo do topo e fontes (hospedadas no próprio site)."""
+        assets = Path(__file__).resolve().parent / "assets"
+        destino = self.site_dir / "fontes"
+        destino.mkdir(parents=True, exist_ok=True)
+        for fonte in (assets / "fontes").glob("*"):
+            shutil.copy2(fonte, destino / fonte.name)
+        if (assets / "logo_topo.webp").is_file():
+            shutil.copy2(assets / "logo_topo.webp", self.site_dir / "logo_topo.webp")
+
     def _copy_product_images(self) -> None:
         src_dir = Path(__file__).resolve().parent / "assets" / "produtos"
         if not src_dir.is_dir():
@@ -356,44 +394,57 @@ class SiteBuilder:
             return ""
         url = html.escape(conv.affiliate_url)
         return (
-            f'<a class="tg-btn" style="background:#f59e0b;color:#0f172a" href="{url}" '
-            'target="_blank" rel="nofollow sponsored noopener">🎟️ Cupons Ativos na Amazon</a>'
+            f'<a class="tg-btn cupons" href="{url}" '
+            'target="_blank" rel="nofollow sponsored noopener">Ver cupons ativos na Amazon</a>'
         )
 
     def _whatsapp_buttons_html(self) -> str:
         btns: list[str] = []
-        if self.settings.whatsapp_channel_link:
-            wa_ch = html.escape(self.settings.whatsapp_channel_link)
-            btns.append(
-                f'<a class="tg-btn" style="background:#16a34a" href="{wa_ch}" target="_blank" rel="noopener">'
-                "💬 Canal no WhatsApp</a>"
-            )
-        if self.settings.whatsapp_group_link:
-            wa_gr = html.escape(self.settings.whatsapp_group_link)
-            btns.append(
-                f'<a class="tg-btn" style="background:#15803d" href="{wa_gr}" target="_blank" rel="noopener">'
-                "👥 Grupo no WhatsApp</a>"
-            )
+        for link, texto, extra in (
+            (self.settings.whatsapp_group_link, "Entrar no grupo do WhatsApp", " zap"),
+            (self.settings.whatsapp_channel_link, "Seguir o canal do WhatsApp", ""),
+        ):
+            if link:
+                btns.append(f'<a class="tg-btn{extra}" href="{html.escape(link)}" target="_blank" rel="noopener">{texto}</a>')
         return "\n      ".join(btns)
 
-    def _top_community_buttons_html(self) -> str:
-        """Renderiza os 2 botões principais no topo da vitrine: Grupo do WhatsApp e Telegram."""
-        btns: list[str] = []
+    def _topo_html(self, titulo_tag: str = "p", busca_viva: bool = False) -> str:
+        """Faixa do WhatsApp + cabeçalho com a busca pelo número do vídeo (igual em todas as páginas)."""
         wa_link = (self.settings.whatsapp_group_link or self.settings.whatsapp_channel_link or "").strip()
-        if wa_link:
-            btns.append(
-                f'<a class="tg-btn" style="background:#16a34a" href="{html.escape(wa_link)}" target="_blank" rel="noopener">'
-                "👥 Entrar no Grupo do WhatsApp</a>"
-            )
-        tg_link = (self.settings.channel_invite_link or "").strip()
-        if tg_link:
-            btns.append(
-                f'<a class="tg-btn" href="{html.escape(tg_link)}" target="_blank" rel="noopener">'
-                "📢 Entrar no Telegram</a>"
-            )
-        if not btns:
-            return ""
-        return '<div class="cta-bar" aria-label="Entrar nas comunidades">\n      ' + "\n      ".join(btns) + "\n    </div>"
+        faixa = (
+            f'<a class="faixa-zap" href="{html.escape(wa_link)}" target="_blank" rel="noopener">'
+            "<span>Ofertas no WhatsApp: <b>entre no grupo</b></span></a>\n  "
+            if wa_link
+            else ""
+        )
+        classe = ' class="brand-title"' if titulo_tag == "p" else ""
+        viva = ' oninput="applyFilters()"' if busca_viva else ""
+        envio = ' onsubmit="event.preventDefault();applyFilters();document.getElementById(\'lista\').scrollIntoView()"' if busca_viva else ""
+        return f"""{faixa}<header class="topo"><div class="topo-in">
+    <a class="marca" href="/"><img src="/logo_topo.webp" width="48" height="48" alt=""><{titulo_tag}{classe}>Achadinhos e Ofertas Relâmpago</{titulo_tag}></a>
+    <form class="busca" action="/" role="search"{envio}>
+      <input id="q" name="q" type="search" enterkeyhint="search" aria-label="Número do vídeo ou nome do produto" placeholder="Nº do vídeo ou produto"{viva}>
+      <button>Buscar</button>
+    </form>
+  </div></header>"""
+
+    def _lado_html(self) -> str:
+        invite = html.escape(self.settings.channel_invite_link)
+        return f"""<aside class="lado">
+      <h2>Não perca a próxima oferta</h2>
+      <p>Avisamos assim que entra um achadinho novo. É grátis.</p>
+      {self._whatsapp_buttons_html()}
+      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">Entrar no Telegram</a>
+      <a class="tg-btn" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">Pedir um produto ao robô</a>
+    </aside>"""
+
+    # Mostra "há 3 h" / "há 2 dias" a partir da hora em que a oferta entrou.
+    TEMPO_SCRIPT = """  <script>
+    document.querySelectorAll('[data-ts]').forEach(function (e) {
+      var h = Math.floor((Date.now() - Date.parse(e.dataset.ts)) / 36e5);
+      if (h >= 0) e.textContent = h < 1 ? 'agora há pouco' : h < 24 ? 'há ' + h + ' h' : h < 48 ? 'há 1 dia' : 'há ' + Math.floor(h / 24) + ' dias';
+    });
+  </script>"""
 
     def _enrich_deals(self, deals: list[dict]) -> list[dict]:
         enriched: list[dict] = []
@@ -456,12 +507,13 @@ class SiteBuilder:
         discount = int(d.get("discount_percent") or 0)
         order_idx = int(d.get("order_idx") or 0)
 
-        badge = f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ""
+        badge = f'<span class="badge">{discount}% OFF</span>' if discount > 0 else ""
         num = achadinho_num(str(d.get("deal_id") or ""))
         num_html = f'<span class="num">nº {num}</span>' if num else ""
         search_key = f"{title.lower()} nº {num} n{num} #{num} {num}" if num else title.lower()
-        video_badge = '<span class="badge badge-video">🎬 Visto no Vídeo</span>' if d.get("featured_video") else ""
-        badges_html = f'<div class="badges">{video_badge}{badge}</div>' if (video_badge or badge) else ""
+        video_badge = '<span class="badge-video">Visto no Vídeo</span>' if d.get("featured_video") else ""
+        ts = str(d.get("added_at") or "").strip()
+        quando = f'<span class="quando" data-ts="{html.escape(ts)}"></span>' if ts else ""
         old_price_html = (
             f'<span class="old-price">{format_brl(float(orig))}</span>'
             if orig and float(orig) > price > 0
@@ -470,35 +522,30 @@ class SiteBuilder:
         price_html = format_brl(price) if price > 0 else "Ver preço atualizado"
         img_url = str(d.get("image_url") or "").strip()
         img_html = (
-            f'<a href="{page_path}"><img class="thumb" src="{html.escape(img_url)}" alt="{title}" loading="lazy" referrerpolicy="no-referrer"></a>'
+            f'<a class="foto" href="{page_path}"><img class="thumb" src="{html.escape(img_url)}" alt="{title}" loading="lazy" referrerpolicy="no-referrer"></a>'
             if img_url.startswith(("http", "/"))
-            else ""
+            else '<span class="foto"><span class="sem-foto" style="display:block"></span></span>'
         )
 
         return f"""
         <article class="card" data-title="{search_key}" data-store="{html.escape(source_raw.lower())}" data-discount="{discount}" data-price="{price:.2f}" data-order="{order_idx}">
-          <div class="card-top">
-            <span class="store">{num_html}{source}</span>
-            {badges_html}
-          </div>
           {img_html}
+          <div class="card-top">{num_html}<span class="store">{source}</span>{video_badge}{quando}</div>
           <h2><a href="{page_path}">{title}</a></h2>
           <div class="pricing">
+            <span class="price">{price_html}</span>
             {old_price_html}
-            <div class="price">{price_html}</div>
+            {badge}
           </div>
-          <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {SiteBuilder._track_attrs(d, "card")}>
-            🛒 {SiteBuilder._store_cta(source_raw)}
-          </a>
-          <a class="btn-sec" href="{page_path}">Ver detalhes do desconto</a>
+          <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {SiteBuilder._track_attrs(d, "card")}>{SiteBuilder._store_cta(source_raw)}</a>
         </article>
         """
 
-    def _render_category_nav(self, categories: dict[str, tuple[str, list[dict]]]) -> str:
-        pills = ['<a class="cat-pill" href="/">🔥 Todas as Ofertas</a>']
+    def _render_category_nav(self, categories: dict[str, tuple[str, list[dict]]], atual: str = "") -> str:
+        pills = ['<a class="cat-pill" href="/">Todas as ofertas</a>']
         for slug, (label, items) in categories.items():
             pills.append(
-                f'<a class="cat-pill" href="/categoria/{slug}/">{html.escape(label)} ({len(items)})</a>'
+                f'<a class="cat-pill{" active" if slug == atual else ""}" href="/categoria/{slug}/">{html.escape(label)} ({len(items)})</a>'
             )
         return '<nav class="nav-cats" aria-label="Categorias">' + "".join(pills) + "</nav>"
 
@@ -570,7 +617,7 @@ class SiteBuilder:
         other_cat = [d for d in all_deals if d["slug"] != deal["slug"] and d["cat_slug"] != deal["cat_slug"]]
         related = (same_cat + other_cat)[:3]
         related_html = (
-            '<h2 class="section-title">Outras ofertas em alta hoje</h2><div class="grid">'
+            '<h2 class="section-title">Veja também</h2><div class="grid">'
             + "".join(self._render_card(r) for r in related)
             + "</div>"
             if related
@@ -578,12 +625,14 @@ class SiteBuilder:
         )
 
         old_html = (
-            f'<span class="old-price">De: {format_brl(float(orig))}</span>'
+            f'<span class="old-price">{format_brl(float(orig))}</span>'
             if orig and float(orig) > price > 0
             else ""
         )
+        num = achadinho_num(str(deal.get("deal_id") or ""))
+        num_html = f'<span class="num">nº {num}</span>' if num else ""
         savings_html = (
-            f"<p style='color:#94a3b8;margin:.4rem 0 1rem'>Economia estimada de <strong>{format_brl(float(orig) - price)}</strong> (-{discount}% OFF).</p>"
+            f"<p>Você economiza <strong>{format_brl(float(orig) - price)}</strong>.</p>"
             if orig and float(orig) > price > 0
             else ""
         )
@@ -608,48 +657,34 @@ class SiteBuilder:
   <style>{BASE_CSS}</style>
 </head>
 <body>
-  <header>
-    <p class="brand-title">🔥 Achadinhos e Ofertas Relâmpago</p>
-    <div class="cta-bar">
-      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal no Telegram</a>
-      {self._whatsapp_buttons_html()}
-      <a class="tg-btn" style="background:#334155" href="/">⬅ Ver Todas as Ofertas</a>
-    </div>
-  </header>
-  <main>
+  {self._topo_html()}
+  <main class="corpo">
+    <nav class="breadcrumb" aria-label="Você está em"><a href="/">Início</a> › <a href="/categoria/{deal['cat_slug']}/">{html.escape(deal['cat_label'])}</a></nav>
+    <div class="colunas"><div>
     <article class="detail-box">
-      <div class="breadcrumb">
-        <a href="/">Início</a> ›
-        <a href="/categoria/{deal['cat_slug']}/">{html.escape(deal['cat_label'])}</a> ›
-        <span>{title}</span>
-      </div>
-      <div class="card-top" style="margin-bottom:.75rem">
-        <span class="store">🏬 Loja: {source}</span>
-        {f'<span class="badge">-{discount}% OFF</span>' if discount > 0 else ''}
-      </div>
-      <h1>{title}</h1>
       {detail_img_html}
-      {old_html}
-      <div class="price" style="font-size:2rem;margin:.25rem 0">{price_str}</div>
-      {savings_html}
-      <a class="btn" style="font-size:1.1rem;padding:1rem" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "detail")}>
-        🛒 Ir para a Oferta na {source}
-      </a>
-      <p style="color:#94a3b8;font-size:.9rem;margin-top:1rem">
-        ⚡ Oferta monitorada em {updated_at}. Preços e estoques podem mudar a qualquer momento na loja parceira.
-        Quer receber alertas parecidos assim que o preço cair?
-        <a href="{invite}" style="color:#38bdf8;font-weight:700" target="_blank" rel="noopener">Entre grátis no nosso canal do Telegram</a>.
-      </p>
+      <div>
+        <div class="card-top">{num_html}<span class="store">{source}</span></div>
+        <h1>{title}</h1>
+        <div class="pricing"><span class="price">{price_str}</span>{old_html}{f'<span class="badge">{discount}% OFF</span>' if discount > 0 else ''}</div>
+        {savings_html}
+        <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "detail")}>{self._store_cta(str(deal.get("source", "")))}</a>
+        <p>Promoção por tempo limitado. O preço e o estoque são da loja e podem mudar a qualquer momento. Atualizado em {updated_at}.</p>
+      </div>
     </article>
     {related_html}
+    </div>
+    {self._lado_html()}
+    </div>
   </main>
   <div class="sticky-cta" aria-label="Compra rápida">
     <span class="sticky-price">{price_str}</span>
-    <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "sticky")}>🛒 Comprar na {source}</a>
+    <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "sticky")}>{self._store_cta(str(deal.get("source", "")))}</a>
   </div>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
+{self.TEMPO_SCRIPT}
 {self._click_tracker_script()}
 </body>
 </html>
@@ -686,22 +721,18 @@ class SiteBuilder:
 {social_meta}{self._verification_meta()}{self._analytics_head_html()}  <style>{BASE_CSS}</style>
 </head>
 <body>
-  <header>
-    <h1>🔥 Ofertas de {label_safe}</h1>
-    <p>Descontos verificados na Amazon, Mercado Livre e Shopee • Atualizado em {updated_at}</p>
-    <div class="cta-bar">
-      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Receber no Telegram (Grátis)</a>
-      {self._whatsapp_buttons_html()}
-      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
-    </div>
-  </header>
-  {self._render_category_nav(categories)}
-  <main>
-    <div class="grid">{cards}</div>
+  {self._topo_html()}
+  <main class="corpo">
+    <h1 class="titulo-pag">Ofertas de {label_safe}</h1>
+    <p class="head-note">Amazon, Mercado Livre e Shopee. Links de afiliado (#publi). Promoção por tempo limitado: o preço pode mudar a qualquer momento. Atualizado {updated_at}.</p>
+    {self._render_category_nav(categories, cat_slug)}
+    <div class="colunas"><div class="grid">{cards}</div>
+    {self._lado_html()}</div>
   </main>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
+{self.TEMPO_SCRIPT}
 {self._click_tracker_script()}
 </body>
 </html>
@@ -781,13 +812,11 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <style>{BASE_CSS}
   .legal {{ max-width:760px; margin:0 auto; padding:1rem 1.25rem 2rem; line-height:1.6; }}
   .legal h2 {{ font-size:1.1rem; margin-top:1.5rem; }}
-  .legal a {{ color:#38bdf8; }}</style>
+  .legal a {{ color:#1550c0; }}</style>
 </head>
 <body>
-  <header>
-    <h1>{title}</h1>
-    <p><a href="/" style="color:inherit">← Voltar para as ofertas</a></p>
-  </header>
+  {self._topo_html()}
+  <div class="legal" style="padding-bottom:0"><h1 class="titulo-pag">{title}</h1></div>
   <main class="legal">{body}</main>
   <footer>
     Achadinhos e Ofertas Relâmpago{self.LEGAL_FOOTER}
@@ -804,6 +833,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     def build(self, deals: list[dict]) -> Path:
         self.site_dir.mkdir(parents=True, exist_ok=True)
         self._copy_product_images()
+        self._copy_visual_files()
         invite = html.escape(self.settings.channel_invite_link)
         updated_at = datetime.now(BRT).strftime("%d/%m/%Y às %H:%M")
         iso_today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -833,9 +863,9 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         if video_deals:
             video_cards = "".join(self._render_card(d) for d in video_deals)
             video_spotlight_html = (
-                '<section class="video-spotlight" aria-label="Ofertas vistas nos vídeos">'
-                '<h2 class="spotlight-title">🎬 Dos vídeos de hoje — toque e confira</h2>'
-                f'<div class="grid">{video_cards}</div>'
+                '<section class="spotlight video-spotlight" aria-label="Ofertas vistas nos vídeos">'
+                '<h2 class="spotlight-title">Dos vídeos de hoje</h2>'
+                f'<div class="tira">{video_cards}</div>'
                 "</section>"
             )
 
@@ -853,12 +883,12 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         if amazon_deals:
             amz_cards = "".join(self._render_card(d) for d in amazon_deals[:6])
             coupons_btn = self._amazon_coupons_button_html()
-            coupons_row = f'<div style="margin-bottom:.9rem">{coupons_btn}</div>' if coupons_btn else ""
+            coupons_row = f'<div>{coupons_btn}</div>' if coupons_btn else ""
             amazon_spotlight_html = (
-                '<section class="amazon-spotlight" aria-label="Mais vendidos da Amazon">'
-                '<h2 class="spotlight-title">⭐ Mais Vendidos da Amazon (Entrega Prime)</h2>'
+                '<section class="spotlight amazon-spotlight" aria-label="Mais vendidos da Amazon">'
+                '<h2 class="spotlight-title">Mais vendidos da Amazon</h2>'
                 f"{coupons_row}"
-                f'<div class="grid">{amz_cards}</div>'
+                f'<div class="tira">{amz_cards}</div>'
                 "</section>"
             )
 
@@ -888,9 +918,9 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         if gift_deals:
             gift_cards = "".join(self._render_card(d) for d in gift_deals[:6])
             christmas_spotlight_html = (
-                '<section class="christmas-spotlight" aria-label="Presentes de Natal em Oferta">'
-                '<h2 class="spotlight-title">🎄 Presentes de Natal em Oferta (R$ 40 a R$ 350)</h2>'
-                f'<div class="grid">{gift_cards}</div>'
+                '<section class="spotlight christmas-spotlight" aria-label="Presentes de Natal em Oferta">'
+                '<h2 class="spotlight-title">Presentes de Natal até R$ 350</h2>'
+                f'<div class="tira">{gift_cards}</div>'
                 "</section>"
             )
 
@@ -954,77 +984,72 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <style>{BASE_CSS}</style>
 </head>
 <body>
-  <header class="home-head">
-    <h1>🔥 Achadinhos e Ofertas Relâmpago</h1>
-    <p class="head-note">Links de afiliado (#publi) • Promoção por tempo limitado — o preço pode mudar a qualquer momento • Atualizado {updated_at}</p>
-    {self._top_community_buttons_html()}
-    <div class="search-box">
-      <input id="q" type="search" placeholder="🔎 Nº do vídeo ou nome do produto" oninput="applyFilters()">
-    </div>
-  </header>
-  <main class="main-top">
+  {self._topo_html("h1", busca_viva=True)}
+  <main class="corpo">
+    <p class="head-note">Links de afiliado (#publi). Promoção por tempo limitado: o preço pode mudar a qualquer momento. Atualizado {updated_at}.</p>
     {video_spotlight_html}
-  </main>
-  {self._render_category_nav(categories)}
-  <div class="controls-bar" aria-label="Filtros e ordenação">
-    <button type="button" class="cat-pill active" data-store-filter="all" onclick="setStoreFilter('all', this)">Todas</button>
-    <button type="button" class="cat-pill" data-store-filter="amazon" onclick="setStoreFilter('amazon', this)">Amazon</button>
-    <button type="button" class="cat-pill" data-store-filter="mercado livre" onclick="setStoreFilter('mercado livre', this)">Mercado Livre</button>
-    <button type="button" class="cat-pill" data-store-filter="magazine luiza" onclick="setStoreFilter('magazine luiza', this)">Magalu</button>
-    <button type="button" class="cat-pill" data-store-filter="netshoes" onclick="setStoreFilter('netshoes', this)">Netshoes</button>
-    <button type="button" class="cat-pill" data-store-filter="shopee" onclick="setStoreFilter('shopee', this)">Shopee</button>
-    <select id="sortSelect" aria-label="Ordenar ofertas" onchange="applyFilters()">
-      <option value="recent">Mais Recentes</option>
-      <option value="discount">Maior Desconto</option>
-      <option value="price">Menor Preço</option>
-    </select>
-  </div>
-  <main>
     {christmas_spotlight_html}
+    {self._render_category_nav(categories)}
+    <div class="colunas"><div id="lista">
+      <div class="controls-bar" role="group" aria-label="Filtrar por loja">
+        <button type="button" class="cat-pill active" data-store-filter="all">Todas as lojas</button>
+        <button type="button" class="cat-pill" data-store-filter="mercado livre">Mercado Livre</button>
+        <button type="button" class="cat-pill" data-store-filter="amazon">Amazon</button>
+        <button type="button" class="cat-pill" data-store-filter="magazine luiza">Magalu</button>
+        <button type="button" class="cat-pill" data-store-filter="netshoes">Netshoes</button>
+        <button type="button" class="cat-pill" data-store-filter="shopee">Shopee</button>
+      </div>
+      <input type="hidden" id="sortSelect" value="recent">
+      <div class="abas" role="group" aria-label="Ordenar ofertas">
+        <button type="button" class="aba active" data-ordem="recent" aria-pressed="true">Mais recentes</button>
+        <button type="button" class="aba" data-ordem="discount" aria-pressed="false">Maior desconto</button>
+        <button type="button" class="aba" data-ordem="price" aria-pressed="false">Menor preço</button>
+      </div>
+      <div class="grid" id="grid">
+        {"".join(cards_html)}
+      </div>
+      <p class="empty" id="vazio" hidden>Nenhuma oferta encontrada. Confira o número ou tente uma palavra mais curta, como “ventilador”.</p>
+      <button type="button" class="btn mais" id="mais" hidden>Mostrar mais ofertas</button>
+    </div>
+    {self._lado_html()}</div>
     {amazon_spotlight_html}
-    <div class="grid" id="grid">
-      {"".join(cards_html)}
-    </div>
   </main>
-  <section class="follow-box">
-    <div class="cat-banner">
-      📲 Quer receber as próximas ofertas? <a href="{invite}" target="_blank" rel="noopener">Entre grátis no Telegram</a>.
-    </div>
-    <div class="cta-bar">
-      <a class="tg-btn" href="{invite}" target="_blank" rel="noopener">📢 Canal do Telegram (Grátis)</a>
-      {self._whatsapp_buttons_html()}
-      <a class="tg-btn" style="background:#334155" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">🔎 Pedir Oferta ao Bot</a>
-    </div>
-  </section>
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
   <script>
-    let currentStore = 'all';
-    function setStoreFilter(store, btn) {{
-      currentStore = store;
-      document.querySelectorAll('[data-store-filter]').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      applyFilters();
+    const PASSO = 30;
+    let currentStore = 'all', limite = PASSO;
+    const $ = id => document.getElementById(id);
+    function marcar(sel, btn) {{
+      document.querySelectorAll(sel).forEach(b => {{ b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); }});
     }}
-    function applyFilters() {{
-      const term = document.getElementById('q').value.toLowerCase().trim();
-      document.querySelectorAll('.video-spotlight,.christmas-spotlight,.amazon-spotlight').forEach(sec => sec.style.display = term ? 'none' : '');
-      const sortBy = document.getElementById('sortSelect').value;
-      const grid = document.getElementById('grid');
+    function setStoreFilter(store, btn) {{ currentStore = store; marcar('[data-store-filter]', btn); limite = PASSO; applyFilters(true); }}
+    document.querySelectorAll('[data-store-filter]').forEach(b => b.onclick = () => setStoreFilter(b.dataset.storeFilter, b));
+    document.querySelectorAll('[data-ordem]').forEach(b => b.onclick = () => {{ $('sortSelect').value = b.dataset.ordem; marcar('[data-ordem]', b); limite = PASSO; applyFilters(true); }});
+    $('mais').onclick = () => {{ limite += PASSO; applyFilters(true); }};
+    function applyFilters(manter) {{
+      if (!manter) limite = PASSO;
+      const term = $('q').value.toLowerCase().trim();
+      const num = term.replace(/^(n[ºo°]?\\s*|#)/, '');
+      document.querySelectorAll('.spotlight,.nav-cats').forEach(sec => sec.hidden = !!term);
+      const sortBy = $('sortSelect').value, grid = $('grid');
       const cards = Array.from(grid.querySelectorAll('.card'));
       cards.sort((a, b) => {{
         if (sortBy === 'discount') return Number(b.dataset.discount) - Number(a.dataset.discount);
         if (sortBy === 'price') return Number(a.dataset.price) - Number(b.dataset.price);
         return Number(a.dataset.order) - Number(b.dataset.order);
       }});
+      let achou = 0;
       cards.forEach(c => {{
-        const num = term.replace(/^(n[ºo°]?\\s*|#)/, '');
         const matchTerm = !term || (/^\\d+$/.test(num) ? c.dataset.title.split(' ').includes(num) : c.dataset.title.includes(term));
-        const matchStore = currentStore === 'all' || c.dataset.store === currentStore;
-        c.style.display = (matchTerm && matchStore) ? 'flex' : 'none';
+        const ok = matchTerm && (currentStore === 'all' || c.dataset.store === currentStore);
+        if (ok) achou++;
+        c.hidden = !ok || achou > limite;
         grid.appendChild(c);
       }});
+      $('vazio').hidden = achou > 0 || !cards.length;
+      $('mais').hidden = achou <= limite;
     }}
     (function initFromQuery() {{
       const params = new URLSearchParams(window.location.search);
@@ -1034,11 +1059,12 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
       if (loja) {{
         const btn = document.querySelector('[data-store-filter="' + loja + '"]');
         if (btn) setStoreFilter(loja, btn);
-      }} else if (q) {{
+      }} else {{
         applyFilters();
       }}
     }})();
   </script>
+{self.TEMPO_SCRIPT}
 {self._click_tracker_script()}
 </body>
 </html>
