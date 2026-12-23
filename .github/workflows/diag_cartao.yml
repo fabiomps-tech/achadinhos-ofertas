@@ -1,0 +1,21 @@
+name: Diagnostico do cartao do WhatsApp
+on:
+  push:
+    branches: [diag-cartao-whatsapp]
+permissions: {}
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for ua in "WhatsApp/2.23.20.0 A" "WhatsApp/2.2587.9 W" "WhatsApp/2.23.20.0 N" "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" "Mozilla/5.0 Chrome/140"; do
+            for u in zap capa_vitrine.jpg; do
+              for h in "" "--http1.1"; do
+              curl -sS -m 20 $h -A "$ua" -o o.bin -D h.txt -w "RES $u | %{http_code} | v%{http_version} | %{size_download} | %{time_total}s | %{content_type}" "https://vitrineachadinhos.pages.dev/$u"; echo " | $ua | og=$(grep -c og:image o.bin)"
+              done
+            done
+          done
+          echo HDR; cat h.txt; curl -sS -A "WhatsApp/2.23.20.0 A" -D - -o /dev/null https://vitrineachadinhos.pages.dev/zap
+          curl -sS https://vitrineachadinhos.pages.dev/robots.txt
+          echo DNS; getent ahosts vitrineachadinhos.pages.dev | head
