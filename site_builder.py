@@ -229,7 +229,7 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
 
 class SiteBuilder:
     # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram, /wa = grupo do WhatsApp.
-    ORIGIN_PATHS = ("tk", "tg")
+    ORIGIN_PATHS = ("tk", "tg", "yt")
     # Entradas leves: o WhatsApp não monta o cartão do link com a home inteira (mais de 800 KB).
     WHATSAPP_PATHS = ("wa", "zap")
 
@@ -271,8 +271,8 @@ class SiteBuilder:
             f"    var TRACK_URL = {json.dumps(track_url)};\n"
             "    // Rede de origem da visita, lembrada só enquanto a aba está aberta.\n"
             "    function origemVisita() {\n"
-            "      var redes = {tk: 'tiktok', tg: 'telegram', wa: 'whatsapp'};\n"
-            "      var m = window.location.pathname.match(/^\\/(tk|tg|wa)\\/?$/);\n"
+            "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', wa: 'whatsapp'};\n"
+            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|wa)\\/?$/);\n"
             "      var o = m ? redes[m[1]] : '';\n"
             "      try { if (!o) o = sessionStorage.getItem('origem') || ''; } catch (e) {}\n"
             "      if (!o && document.referrer) {\n"
