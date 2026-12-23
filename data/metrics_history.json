@@ -4503,53 +4503,67 @@
  },
  {
   "date": "2026-12-23",
-  "collected_at": "2026-12-23T10:01:06.906958+00:00",
+  "collected_at": "2026-12-23T16:54:16.818706+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 7,
-   "total_views": 10675,
-   "video_count": 268,
+   "total_views": 10804,
+   "video_count": 270,
    "videos": [
+    {
+     "id": "7IE7IiZ2Jns",
+     "title": "Jogo de Taças de Vidro para Sobremesa Transparente 150ml 6 Peç por R$ 34,00 (-56% OFF) #shorts",
+     "published_at": "2026-12-23T16:30:20Z",
+     "views": 0,
+     "likes": 0
+    },
+    {
+     "id": "DxtL2dhoygQ",
+     "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros por R$ 393,30 (-44% OFF) #shorts",
+     "published_at": "2026-12-23T14:30:22Z",
+     "views": 1,
+     "likes": 0
+    },
     {
      "id": "qd5AducZwq4",
      "title": "Patinete Juvenil Reforçado Radical Com Guidão Regulável por R$ 206,90 (-51% OFF) #shorts",
      "published_at": "2026-12-23T00:30:13Z",
-     "views": 5,
+     "views": 7,
      "likes": 0
     },
     {
      "id": "lNEUK_CHVpg",
      "title": "Patinete Skatenet Max com Led Ajustável Pink Bandeirante infan por R$ 389,99 (-35% OFF) #shorts",
      "published_at": "2026-12-22T23:00:15Z",
-     "views": 8,
+     "views": 10,
      "likes": 0
     },
     {
      "id": "3vuVHjnNGvU",
      "title": "Tênis Fila Kr7 Pro Speed Tech Masculino - Vermelho+Verde por R$ 369,99 (-47% OFF) #shorts",
      "published_at": "2026-12-22T21:30:20Z",
-     "views": 2,
+     "views": 3,
      "likes": 0
     },
     {
      "id": "zPla1wA25Ec",
      "title": "Ventilador de Teto Arno Ultimate Bivolt Branco 3 Pás com Contr por R$ 669,90 (-52% OFF) #shorts",
      "published_at": "2026-12-22T19:30:37Z",
-     "views": 52,
+     "views": 55,
      "likes": 0
     },
     {
      "id": "FFlLSBZjuoE",
      "title": "Climatizador Potente Symphony Sumo 40i Casa & Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts",
      "published_at": "2026-12-22T16:30:09Z",
-     "views": 60,
+     "views": 62,
      "likes": 0
     },
     {
      "id": "Lrv393fbSa0",
      "title": "Patinete Bandeirante Skatenet Max Led 3 Rodas 120kg Preto por R$ 367,99 (-39% OFF) #shorts",
      "published_at": "2026-12-22T14:30:26Z",
-     "views": 4,
+     "views": 5,
      "likes": 0
     },
     {
@@ -4563,14 +4577,14 @@
      "id": "YKwRPL0ldkA",
      "title": "Camiseta Nike Sportwear Icon Futura Masculina - Preto+Branco por R$ 69,99 (-46% OFF) #shorts",
      "published_at": "2026-12-21T23:00:03Z",
-     "views": 8,
+     "views": 9,
      "likes": 0
     },
     {
      "id": "QTdH5eVU4y0",
      "title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violet por R$ 650,86 (-31% OFF) #shorts",
      "published_at": "2026-12-21T21:30:34Z",
-     "views": 76,
+     "views": 79,
      "likes": 0
     },
     {
@@ -4591,14 +4605,14 @@
      "id": "TZNbZmIHo1o",
      "title": "Bota Couro Timberland Mt. Maddsen Masculina - Caramelo por R$ 589,99 (-34% OFF) #shorts",
      "published_at": "2026-12-21T14:30:15Z",
-     "views": 56,
+     "views": 59,
      "likes": 0
     },
     {
      "id": "xnaVY3RxO-s",
      "title": "HONEYWHALE E2 Patinete Elétrico Infantil, 138W-15KM/H-8KM, Mot por R$ 634,79 (-71% OFF) #shorts",
      "published_at": "2026-12-21T00:30:00Z",
-     "views": 18,
+     "views": 20,
      "likes": 0
     },
     {
@@ -4640,7 +4654,7 @@
      "id": "nhc0w4gg4Q8",
      "title": "Chuveiro Eletrônico Fame Intense Black 7800W Preto/Cromado por R$ 284,58 (-37% OFF) #shorts",
      "published_at": "2026-12-20T13:32:11Z",
-     "views": 55,
+     "views": 53,
      "likes": 0
     },
     {
@@ -4710,7 +4724,7 @@
      "id": "PQzvb9IsbQQ",
      "title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano W por R$ 290,50 (-69% OFF) #shorts",
      "published_at": "2026-12-19T14:30:18Z",
-     "views": 63,
+     "views": 65,
      "likes": 0
     },
     {
@@ -4787,7 +4801,7 @@
      "id": "Y276OW_sVdk",
      "title": "Caixa de Som Bluetooth Philco Extreme PBS55BT 50W por R$ 238,36 (-65% OFF) #shorts",
      "published_at": "2026-12-17T19:30:36Z",
-     "views": 36,
+     "views": 37,
      "likes": 0
     },
     {
@@ -4843,21 +4857,7 @@
      "id": "EvsDPnvD75g",
      "title": "Monitor AOC 18,5\" LED HD com HDMI E970SWHNL por R$ 299,00 (-50% OFF) #shorts",
      "published_at": "2026-12-16T21:30:06Z",
-     "views": 14,
-     "likes": 0
-    },
-    {
-     "id": "AijC91lfFtE",
-     "title": "Air Fryer Mondial Family IV 3,5L Inox Digital AF-30-DI 220V por R$ 263,12 (-60% OFF) #shorts",
-     "published_at": "2026-12-16T19:30:31Z",
-     "views": 8,
-     "likes": 0
-    },
-    {
-     "id": "BoY19xj4Qv0",
-     "title": "Aparador Philips Multigroom Série 3000 8 em 1 MG3917 por R$ 110,31 (-57% OFF) #shorts",
-     "published_at": "2026-12-16T16:30:09Z",
-     "views": 27,
+     "views": 15,
      "likes": 0
     }
    ]
@@ -4867,26 +4867,71 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 5,
    "posts_read": 20,
-   "views_recent_posts": 34
+   "views_recent_posts": 33
   },
   "bluesky": {
    "ok": true,
-   "followers": 0,
-   "posts": 378,
+   "followers": 1,
+   "posts": 381,
    "likes_last_100": 2,
    "reposts_last_100": 0
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 30,
-   "visits": 30,
+   "pageviews": 77,
+   "visits": 77,
    "top_pages": [
     [
      "/",
-     30
+     46
+    ],
+    [
+     "/tk/",
+     5
+    ],
+    [
+     "/yt/",
+     3
+    ],
+    [
+     "/ig/",
+     2
+    ],
+    [
+     "/termos/",
+     2
+    ],
+    [
+     "/ofertas/guarda-sol-articulado-2-40m-ventilado-com-protecao-uv-e-bolsa/",
+     2
+    ],
+    [
+     "/ofertas/garrafa-termica-stanley-aerolight-flip-straw-1-1l-heat-wave-fros/",
+     2
+    ],
+    [
+     "/ofertas/ventilador-de-mesa-arno-ultra-silence-force-bluetooth-vdbt/",
+     2
+    ],
+    [
+     "/ofertas/relogio-champion-de-pulso-ceramica-com-fundo-branco/",
+     2
+    ],
+    [
+     "/ofertas/bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul/",
+     1
     ]
    ],
-   "referrers": []
+   "referrers": [
+    [
+     "(direto/app)",
+     73
+    ],
+    [
+     "www.youtube.com",
+     4
+    ]
+   ]
   }
  }
 ]
