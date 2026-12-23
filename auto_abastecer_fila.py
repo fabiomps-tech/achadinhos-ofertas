@@ -27,6 +27,7 @@ from typing import Any
 from playwright.sync_api import BrowserContext, Page
 
 import fila_ml
+import pelando_quentes
 from auto_conferir_precos import _extract_jsonld_price, _parse_brl_number
 from browser_local import is_captcha_or_challenge, open_browser_context
 
@@ -54,6 +55,35 @@ NETSHOES_OFFERS_URLS = [
     "https://www.netshoes.com.br/busca?nsCat=Natural&q=mochila+academia&sort=highest-discount",
 ]
 
+SHOPEE_OFFERS_URLS = [
+    "https://shopee.com.br/flash_sale",
+    "https://shopee.com.br/search?keyword=fone%20bluetooth&sortBy=sales",
+    "https://shopee.com.br/search?keyword=garrafa%20termica&sortBy=sales",
+    "https://shopee.com.br/search?keyword=aspirador%20portatil&sortBy=sales",
+    "https://shopee.com.br/search?keyword=smartwatch&sortBy=sales",
+    "https://shopee.com.br/search?keyword=ventilador&sortBy=sales",
+]
+
+
+def _shopee_code(url: str) -> str:
+    m = re.search(r"/product/(\d+)/(\d+)", url or "")
+    if m:
+        return f"{m.group(1)}_{m.group(2)}"
+    m2 = re.search(r"-i\.(\d+)\.(\d+)", url or "")
+    if m2:
+        return f"{m2.group(1)}_{m2.group(2)}"
+    return ""
+
+
+def _shopee_canonical_url(url: str) -> str:
+    m = re.search(r"/product/(\d+)/(\d+)", url or "")
+    if m:
+        return f"https://shopee.com.br/product/{m.group(1)}/{m.group(2)}"
+    m2 = re.search(r"-i\.(\d+)\.(\d+)", url or "")
+    if m2:
+        return f"https://shopee.com.br/product/{m2.group(1)}/{m2.group(2)}"
+    return (url or "").split("#")[0].split("?")[0]
+
 
 def _netshoes_code(url: str) -> str:
     m = re.search(r"/p/[^?#]*-([A-Z0-9]{3}-\d{4}-\d{3})", url or "", re.I)
@@ -66,6 +96,10 @@ def _netshoes_code(url: str) -> str:
 def _magalu_code(url: str) -> str:
     m = re.search(r"/p/(\d+)", url or "")
     return m.group(1) if m else ""
+
+
+def _amazon_asin(url: str) -> str:
+    return pelando_quentes.amazon_asin(url)
 
 
 def _title_key(title: str) -> str:
@@ -86,6 +120,12 @@ def _load_existing_keys(fila: list[dict]) -> set[str]:
         ncode = _netshoes_code(url)
         if ncode:
             keys.add(f"netshoes:{ncode}")
+        scode = _shopee_code(url)
+        if scode:
+            keys.add(f"shopee:{scode}")
+        asin = _amazon_asin(url)
+        if asin:
+            keys.add(f"amazon:{asin}")
         tkey = _title_key(str(item.get("title") or ""))
         if tkey:
             keys.add(f"t:{tkey}")
@@ -183,7 +223,7 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
     return candidates
 
 
-def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos: int = 0) -> dict | None:
+def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos: int = 0, procura: bool = False) -> dict | None:
     """Abre a página do produto no ML e lê título, preço atual, preço original e imagem."""
     page = ctx.new_page()
     try:
@@ -226,8 +266,8 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        procura = fila_ml.tem_procura(posicao, vendidos)
-        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
+        tem_proc = procura or fila_ml.tem_procura(posicao, vendidos)
+        if discount_pct < fila_ml.min_desconto_para(title, tem_proc) or _is_avoided(title, tem_proc):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         return {
@@ -353,7 +393,7 @@ def _download_product_image(page: Page, image_url: str, prefix: str, code: str) 
     # Fallback: captura a foto diretamente do elemento visível já carregado na página
     try:
         img_el = page.locator(
-            'img[data-testid="image-selected"], [data-testid="image-selected-thumbnail"] img, img[src*="mlcdn.com.br"], img[src*="static.netshoes.com.br"]'
+            'img[data-testid="image-selected"], [data-testid="image-selected-thumbnail"] img, img[src*="mlcdn.com.br"], img[src*="static.netshoes.com.br"], img[src*="susercontent.com"]'
         ).first
         if img_el.count() > 0:
             shot = img_el.screenshot(type="jpeg", quality=92, timeout=8000)
@@ -434,7 +474,7 @@ def _collect_netshoes_candidates(ctx: BrowserContext, existing: set[str]) -> lis
     return candidates
 
 
-def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool) -> dict | None:
+def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool, procura: bool = False) -> dict | None:
     """Abre a página do produto na Netshoes e lê título, preço atual, preço original e imagem."""
     page = ctx.new_page()
     try:
@@ -485,7 +525,7 @@ def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool) -> di
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         code = _netshoes_code(clean_url) or clean_url.rstrip("/").split("/")[-1][:16]
@@ -518,7 +558,7 @@ def _download_magalu_image(page: Page, image_url: str, code: str) -> str:
     return _download_product_image(page, image_url, "magalu", code)
 
 
-def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool) -> dict | None:
+def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool, procura: bool = False) -> dict | None:
     """Abre a página do produto no Magalu e exige vendido e entregue pelo próprio Magazine Luiza."""
     page = ctx.new_page()
     try:
@@ -573,7 +613,7 @@ def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool) -> dict
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         code = _magalu_code(clean_url)
@@ -624,12 +664,309 @@ def _git_push_fila(added: list[dict]) -> None:
     subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=False)
 
 
-def run(n_ml: int, n_magalu: int, n_netshoes: int, dry_run: bool, headless: bool, push: bool) -> int:
+def _collect_shopee_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
+    """Coleta links candidatos nas páginas de ofertas/busca da Shopee Brasil."""
+    candidates: list[dict] = []
+    seen_codes: set[str] = set()
+    for url in SHOPEE_OFFERS_URLS:
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.wait_for_timeout(4000)
+            if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
+                print(f"[Shopee] Aviso: login/CAPTCHA em {url} — pulando.")
+                break
+            items = page.evaluate("""() => {
+                const out = [];
+                const links = document.querySelectorAll('a[href*="-i."], a[href*="/product/"]');
+                for (const a of links) {
+                    const href = a.href || '';
+                    if (!href.includes('shopee.com.br')) continue;
+                    if (!/(-i\\.\\d+\\.\\d+|\\/product\\/\\d+\\/\\d+)/.test(href)) continue;
+                    const card = a.closest('li, [data-sqe="item"], [class*="item"], [class*="card"]') || a;
+                    const txt = (card.innerText || '').trim();
+                    const lines = txt.split('\\n').map(s => s.trim()).filter(Boolean);
+                    const title = lines.find(l => l.length >= 12 && !/^R\\$/.test(l) && !/^\\d+%/.test(l)) || '';
+                    const prices = txt.match(/R\\$\\s*[\\d.]+(?:,\\d{2})?/g) || [];
+                    const discM = txt.match(/-?(\\d+)%\\s*(?:OFF)?/i);
+                    out.push({
+                        title,
+                        url: href.split('#')[0].split('?')[0],
+                        prices,
+                        disc: discM ? discM[1] : '',
+                    });
+                }
+                return out;
+            }""")
+            for it in items:
+                raw_link = str(it.get("url") or "")
+                link = _shopee_canonical_url(raw_link)
+                code = _shopee_code(link)
+                title = str(it.get("title") or "").strip()
+                if not (link and code and title) or code in seen_codes or _is_avoided(title):
+                    continue
+                tkey = _title_key(title)
+                if f"shopee:{code}" in existing or (tkey and f"t:{tkey}" in existing):
+                    continue
+                nums = [v for v in (_parse_brl_number(p) for p in (it.get("prices") or [])) if v]
+                cur = min(nums) if nums else 0.0
+                old = max(nums) if len(nums) >= 2 else 0.0
+                disc = int(it["disc"]) if str(it.get("disc") or "").isdigit() else (
+                    round((1 - cur / old) * 100) if old > cur > 0 else 0
+                )
+                if disc and disc < fila_ml.min_desconto_para(title) - 5:
+                    continue
+                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
+                    continue
+                seen_codes.add(code)
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "score": _score_candidate(title, cur or 100.0, disc or 35),
+                })
+        except Exception as exc:
+            print(f"[Shopee] Aviso ao ler {url}: {exc}")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    return candidates
+
+
+def _verify_shopee_product(ctx: BrowserContext, url: str, dry_run: bool = False, procura: bool = False) -> dict | None:
+    """Abre a página do produto na Shopee, valida preço/desconto e salva foto local."""
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(4000)
+        if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
+            return None
+        jsonld_price = _extract_jsonld_price(page)
+        data = page.evaluate("""() => {
+            const bodyTxt = (document.body.innerText || '').slice(0, 4000);
+            const low = bodyTxt.toLowerCase();
+            if (low.includes('esgotado') || low.includes('produto não encontrado') || low.includes('produto indisponível')) {
+                return { unavailable: true };
+            }
+            const h1 = document.querySelector('h1, [class*="product-title"], span[class*="attM6y"]');
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            const title = (h1 ? h1.innerText : (ogTitle ? ogTitle.getAttribute('content') : '') || '').trim();
+            const prices = bodyTxt.match(/R\\$\\s*[\\d.]+(?:,\\d{2})?/g) || [];
+            const discM = bodyTxt.match(/(\\d+)%\\s*OFF/i);
+            const ogImg = document.querySelector('meta[property="og:image"]');
+            const prodImg = document.querySelector('img[src*="susercontent.com"]');
+            return {
+                unavailable: false,
+                title,
+                prices: prices.slice(0, 8),
+                disc: discM ? discM[1] : '',
+                imageUrl: (ogImg && ogImg.getAttribute('content')) || (prodImg && prodImg.getAttribute('src')) || '',
+            };
+        }""")
+        if not data or data.get("unavailable"):
+            return None
+        title = re.sub(r"\s*\|\s*Shopee\s+Brasil.*$", "", str(data.get("title") or ""), flags=re.I).strip()
+        nums = [v for v in (_parse_brl_number(p) for p in (data.get("prices") or [])) if v and v >= 5.0]
+        price = jsonld_price or (min(nums) if nums else None)
+        original = max(nums) if len(nums) >= 2 else None
+        if price and (not original or original <= price) and str(data.get("disc") or "").isdigit():
+            d_pct = int(data["disc"])
+            if 10 <= d_pct <= 85:
+                original = round(price / (1.0 - d_pct / 100.0), 2)
+        image_url = str(data.get("imageUrl") or "").strip()
+        if not (title and price and original and image_url):
+            return None
+        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
+            return None
+        discount_pct = round((1.0 - price / original) * 100)
+        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
+            return None
+        clean_url = _shopee_canonical_url(page.url or url)
+        code = _shopee_code(clean_url)
+        if not code:
+            return None
+        final_img = image_url if dry_run else _download_product_image(page, image_url, "shopee", code)
+        return {
+            "title": title,
+            "source": "Shopee",
+            "price": round(price, 2),
+            "original_price": round(original, 2),
+            "discount_percent": discount_pct,
+            "url": clean_url,
+            "image_url": final_img,
+            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"[Shopee] Aviso ao verificar {url}: {exc}")
+        return None
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+
+
+def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False, procura: bool = True) -> dict | None:
+    """Abre a página do produto na Amazon Brasil, valida preço real e devolve URL limpa /dp/ASIN."""
+    page = ctx.new_page()
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.wait_for_timeout(3500)
+        if is_captcha_or_challenge(page):
+            return None
+        data = page.evaluate("""() => {
+            const outOfStock = document.querySelector('#outOfStock, #availability .a-color-price');
+            const availTxt = ((document.querySelector('#availability') || {}).innerText || '').toLowerCase();
+            if (availTxt.includes('não disponível') || availTxt.includes('indisponível')) {
+                return { unavailable: true };
+            }
+            const t = document.querySelector('#productTitle');
+            const curEl = document.querySelector(
+                '#corePriceDisplay_desktop_feature_div .priceToPay .a-offscreen, ' +
+                '#corePrice_feature_div .apexPriceToPay .a-offscreen, ' +
+                '.priceToPay .a-offscreen, ' +
+                '.a-price .a-offscreen'
+            );
+            const oldEl = document.querySelector(
+                '#corePriceDisplay_desktop_feature_div .basisPrice .a-offscreen, ' +
+                '.basisPrice .a-offscreen, ' +
+                '#corePriceDisplay_desktop_feature_div .a-text-price .a-offscreen'
+            );
+            const imgEl = document.querySelector('#landingImage, #imgBlkFront');
+            const ogImg = document.querySelector('meta[property="og:image"]');
+            return {
+                unavailable: false,
+                title: t ? t.innerText.trim() : '',
+                curTxt: curEl ? curEl.innerText.trim() : '',
+                oldTxt: oldEl ? oldEl.innerText.trim() : '',
+                imageUrl: (imgEl && (imgEl.getAttribute('data-old-hires') || imgEl.getAttribute('src'))) ||
+                          (ogImg && ogImg.getAttribute('content')) || '',
+            };
+        }""")
+        if not data or data.get("unavailable"):
+            return None
+        title = str(data.get("title") or "").strip()
+        price = _parse_brl_number(data.get("curTxt"))
+        original = _parse_brl_number(data.get("oldTxt"))
+        image_url = str(data.get("imageUrl") or "").strip()
+        asin = _amazon_asin(page.url or url)
+        if not (title and price and original and image_url and asin):
+            return None
+        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
+            return None
+        discount_pct = round((1.0 - price / original) * 100)
+        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
+            return None
+        return {
+            "title": title,
+            "source": "Amazon",
+            "price": round(price, 2),
+            "original_price": round(original, 2),
+            "discount_percent": discount_pct,
+            "url": f"https://www.amazon.com.br/dp/{asin}",
+            "image_url": image_url,
+            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+        }
+    except Exception as exc:
+        print(f"[Amazon] Aviso ao verificar {url}: {exc}")
+        return None
+    finally:
+        try:
+            page.close()
+        except Exception:
+            pass
+
+
+def _product_existing_key(prod: dict) -> str:
+    url = str(prod.get("url") or "")
+    src = str(prod.get("source") or "").lower()
+    if "mercado livre" in src:
+        mid = fila_ml.mlb_id(url)
+        return f"ml:{mid}" if mid else ""
+    if "magazine" in src or "magalu" in src:
+        code = _magalu_code(url)
+        return f"magalu:{code}" if code else ""
+    if "shopee" in src:
+        code = _shopee_code(url)
+        return f"shopee:{code}" if code else ""
+    if "netshoes" in src:
+        code = _netshoes_code(url)
+        return f"netshoes:{code}" if code else ""
+    if "amazon" in src:
+        asin = _amazon_asin(url)
+        return f"amazon:{asin}" if asin else ""
+    return ""
+
+
+def _verify_pelando_candidate(ctx: BrowserContext, cand: dict, dry_run: bool) -> dict | None:
+    loja = cand.get("loja")
+    url = str(cand.get("url") or "")
+    if loja == "ml":
+        return _verify_ml_product(ctx, url, procura=True)
+    if loja == "magalu":
+        return _verify_magalu_product(ctx, url, dry_run=dry_run, procura=True)
+    if loja == "shopee":
+        return _verify_shopee_product(ctx, url, dry_run=dry_run, procura=True)
+    if loja == "netshoes":
+        return _verify_netshoes_product(ctx, url, dry_run=dry_run, procura=True)
+    if loja == "amazon":
+        return _verify_amazon_product(ctx, url, dry_run=dry_run, procura=True)
+    return None
+
+
+def run(
+    n_ml: int,
+    n_magalu: int,
+    n_netshoes: int,
+    dry_run: bool,
+    headless: bool,
+    push: bool,
+    n_shopee: int = 0,
+    n_pelando: int = 0,
+    pelando_min_temp: int = 80,
+) -> int:
     fila = json.loads(FILA_PATH.read_text(encoding="utf-8-sig")) if FILA_PATH.exists() else []
     existing = _load_existing_keys(fila)
     added: list[dict] = []
 
     with open_browser_context(headless=headless) as ctx:
+        # 0. Termômetro Pelando (ofertas bombando, validadas direto na loja para gerar o nosso link)
+        pelando_picked: list[dict] = []
+        if n_pelando > 0:
+            print(f"Buscando até {n_pelando} oferta(s) bombando no Pelando (temp >= {pelando_min_temp}°)...")
+            p_cands = pelando_quentes.coletar_candidatos_pelando(
+                existing_keys=existing,
+                familias_recentes=_familias_recentes(),
+                min_temp=pelando_min_temp,
+            )
+            print(f"  -> {len(p_cands)} candidato(s) do Pelando em lojas afiliadas.")
+            familias_pelando: set[str] = set()
+            for cand in p_cands[:20]:
+                if len(pelando_picked) >= n_pelando:
+                    break
+                fam = fila_ml.familia(cand["title"])
+                if fam and fam in familias_pelando:
+                    continue
+                prod = _verify_pelando_candidate(ctx, cand, dry_run=dry_run)
+                if not prod:
+                    continue
+                pkey = _product_existing_key(prod)
+                tkey = _title_key(prod["title"])
+                if (pkey and pkey in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if pkey:
+                    existing.add(pkey)
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                if fam:
+                    familias_pelando.add(fam)
+                pelando_picked.append(prod)
+                print(
+                    f"  + [Pelando->{prod['source']}] {cand['temperature']}° | "
+                    f"{prod['title'][:55]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
+                )
         # 1. Netshoes (via Rakuten Advertising MID 43984)
         netshoes_picked: list[dict] = []
         if n_netshoes > 0:
@@ -676,7 +1013,30 @@ def run(n_ml: int, n_magalu: int, n_netshoes: int, dry_run: bool, headless: bool
                 magalu_picked.append(prod)
                 print(f"  + [Magalu] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        # 2. Mercado Livre (se Magalu não atingiu a meta, completa com ML)
+        # 3. Shopee Brasil
+        shopee_picked: list[dict] = []
+        if n_shopee > 0:
+            print(f"Buscando até {n_shopee} oferta(s) da Shopee (>= {MIN_DISCOUNT_PCT}% OFF)...")
+            s_cands = _collect_shopee_candidates(ctx, existing)
+            print(f"  -> {len(s_cands)} candidato(s) nas ofertas da Shopee.")
+            for cand in s_cands[:15]:
+                if len(shopee_picked) >= n_shopee:
+                    break
+                prod = _verify_shopee_product(ctx, cand["url"], dry_run=dry_run)
+                if not prod:
+                    continue
+                scode = _shopee_code(prod["url"])
+                tkey = _title_key(prod["title"])
+                if (scode and f"shopee:{scode}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if scode:
+                    existing.add(f"shopee:{scode}")
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                shopee_picked.append(prod)
+                print(f"  + [Shopee] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
+
+        # 4. Mercado Livre (se Magalu não atingiu a meta, completa com ML)
         ml_target = n_ml + max(0, n_magalu - len(magalu_picked))
         ml_picked: list[dict] = []
         if ml_target > 0:
@@ -704,7 +1064,7 @@ def run(n_ml: int, n_magalu: int, n_netshoes: int, dry_run: bool, headless: bool
                 ml_picked.append(prod)
                 print(f"  + [ML] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        added = netshoes_picked + ml_picked + magalu_picked
+        added = pelando_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
 
     if not added:
         print("Nenhuma oferta nova qualificada encontrada nesta rodada.")
@@ -731,11 +1091,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--ml", type=int, default=1, help="Quantidade de ofertas do Mercado Livre (padrão: 1)")
     p.add_argument("--magalu", type=int, default=1, help="Quantidade de ofertas do Magalu (padrão: 1)")
     p.add_argument("--netshoes", type=int, default=1, help="Quantidade de ofertas da Netshoes (padrão: 1)")
+    p.add_argument("--shopee", type=int, default=2, help="Quantidade de ofertas da Shopee (padrão: 2)")
+    p.add_argument("--pelando", type=int, default=0, help="Quantidade de ofertas bombando do Pelando (padrão: 0)")
+    p.add_argument("--pelando-min-temp", type=int, default=80, help="Temperatura mínima no Pelando (padrão: 80)")
     p.add_argument("--dry-run", action="store_true", help="Apenas mostra o que encontraria, sem gravar")
     p.add_argument("--headless", action="store_true", help="Roda navegador sem janela visível")
     p.add_argument("--push", action="store_true", help="Faz commit e push de ofertas_fila.json e imagens ao final")
     args = p.parse_args(argv)
-    return run(args.ml, args.magalu, args.netshoes, args.dry_run, args.headless, args.push)
+    return run(
+        args.ml,
+        args.magalu,
+        args.netshoes,
+        args.dry_run,
+        args.headless,
+        args.push,
+        n_shopee=args.shopee,
+        n_pelando=args.pelando,
+        pelando_min_temp=args.pelando_min_temp,
+    )
 
 
 if __name__ == "__main__":
