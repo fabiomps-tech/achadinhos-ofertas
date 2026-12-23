@@ -106,3 +106,8 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - O relatório diário lê os totais em `/stats`, com uma chave calculada do `CLOUDFLARE_API_TOKEN`. Se esse token for trocado, rodar "Publicar painel de cliques" de novo.
 - Não gravar IP, navegador ou outro dado pessoal nos cliques. `workers/click-tracker/` é a versão antiga e não é usada.
 - Esqueceu a senha: gravar um novo `codigo_hash` (SHA-256 de um código aleatório) na tabela `config` e abrir `/#criar=<código>`.
+
+## Atualização 23/12/2026: novo visual da vitrine (aprovado pelo Fabio)
+- Fundo claro, ofertas em lista, abas de ordenação, 30 ofertas por vez + "Mostrar mais ofertas", busca pelo nº do vídeo no topo de todas as páginas. Cores do logo: azul-marinho, verde (botões) e laranja (etiqueta do nº e busca). O selo do número agora é laranja, não amarelo.
+- Tudo em `site_builder.py` (`BASE_CSS`, `_topo_html`, `_lado_html`, `_render_card`); fontes em `assets/fontes/` e logo do topo em `assets/logo_topo.webp`, hospedados no próprio site.
+- Para ver uma mudança antes de publicar: subir num branch e rodar "Publicar só a vitrine" nele. Sai em https://previa.vitrineachadinhos.pages.dev, sem tocar no site principal.
