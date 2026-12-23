@@ -386,6 +386,9 @@ class SiteBuilder:
             shutil.copy2(fonte, destino / fonte.name)
         if (assets / "logo_topo.webp").is_file():
             shutil.copy2(assets / "logo_topo.webp", self.site_dir / "logo_topo.webp")
+        # Imagem do cartão que aparece ao colar o link da vitrine no WhatsApp.
+        if (assets / "capa_vitrine.jpg").is_file():
+            shutil.copy2(assets / "capa_vitrine.jpg", self.site_dir / "capa_vitrine.jpg")
 
     def _copy_product_images(self) -> None:
         src_dir = Path(__file__).resolve().parent / "assets" / "produtos"
@@ -1035,7 +1038,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
 
         home_title = "Achadinhos e Ofertas Relâmpago — Promoções Amazon, Mercado Livre e Shopee"
         home_desc = "Melhores ofertas, descontos reais e achadinhos da Amazon, Mercado Livre e Shopee atualizados automaticamente. Entre no canal gratuito do Telegram e WhatsApp!"
-        home_social = self._social_meta(home_title, home_desc, f"{self.base_url}/", og_type="website")
+        home_social = self._social_meta(home_title, home_desc, f"{self.base_url}/", "/capa_vitrine.jpg", og_type="website")
 
         page_html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
