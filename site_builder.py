@@ -183,8 +183,8 @@ footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem
 
 
 class SiteBuilder:
-    # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram.
-    ORIGIN_PATHS = ("tk", "tg")
+    # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram, /wa = grupo do WhatsApp.
+    ORIGIN_PATHS = ("tk", "tg", "wa")
 
     def __init__(self, settings: Settings, site_dir: Path | None = None) -> None:
         self.settings = settings

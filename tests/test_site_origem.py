@@ -1,4 +1,4 @@
-"""Links por rede (/tk e /tg): cópia da home, com canonical na home e fora do sitemap."""
+"""Links por rede (/tk, /tg e /wa): cópia da home, com canonical na home e fora do sitemap."""
 import dataclasses
 import sys
 import tempfile
@@ -19,7 +19,7 @@ class TestLinksPorRede(unittest.TestCase):
             home = index.read_text(encoding="utf-8")
             sitemap = (Path(tmp) / "sitemap.xml").read_text(encoding="utf-8")
             self.assertIn('<link rel="canonical" href="https://exemplo.pages.dev/">', home)
-            for rede in ("tk", "tg"):
+            for rede in ("tk", "tg", "wa"):
                 self.assertEqual((Path(tmp) / rede / "index.html").read_text(encoding="utf-8"), home)
                 self.assertNotIn(f"/{rede}/", sitemap)
 
