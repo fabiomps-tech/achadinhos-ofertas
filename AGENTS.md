@@ -95,3 +95,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - `auto_tiktok_studio.py`: não marcar "Conteúdo de marca / Parceria paga" nem "Conteúdo gerado por IA" por padrão (`TIKTOK_MARK_AI=0`); a transparência segue via `#publi` na legenda.
 - `tiktok_studio.py`: ritmo reduzido para **1 vídeo a cada 24 h** em horário nobre (`20:00` / `21:30` BRT).
 
+## Atualização 23/12/2026: links por rede (/tk e /tg)
+- `site_builder.py` (`ORIGIN_PATHS`) gera `/tk/` e `/tg/` como cópias da home, para o Cloudflare Web Analytics mostrar de qual rede veio a visita (aba Visits → Paths).
+- `https://vitrineachadinhos.pages.dev/tk` vai no link do perfil do TikTok; `https://vitrineachadinhos.pages.dev/tg` vai no canal do Telegram.
+- O canonical das cópias é a home e elas ficam fora do sitemap. Não mudar o `SITE_URL`: vídeos e legendas continuam com o endereço principal.

@@ -183,6 +183,9 @@ footer { text-align:center; color:var(--muted); font-size:.85rem; padding:1.5rem
 
 
 class SiteBuilder:
+    # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram.
+    ORIGIN_PATHS = ("tk", "tg")
+
     def __init__(self, settings: Settings, site_dir: Path | None = None) -> None:
         self.settings = settings
         self.site_dir = site_dir or (settings.db_path.parent / "site")
@@ -1021,6 +1024,11 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
 """
         index_path = self.site_dir / "index.html"
         index_path.write_text(page_html, encoding="utf-8")
+        # Cópias da home para saber de qual rede veio a visita (o canonical continua sendo a home; ficam fora do sitemap).
+        for origem in self.ORIGIN_PATHS:
+            origem_dir = self.site_dir / origem
+            origem_dir.mkdir(parents=True, exist_ok=True)
+            (origem_dir / "index.html").write_text(page_html, encoding="utf-8")
 
         url_entries = "\n".join(
             f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{iso_today}</lastmod>\n"
