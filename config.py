@@ -64,6 +64,10 @@ def _env_map(name: str) -> dict[str, str]:
     return result
 
 
+# Painel de cliques (workers/painel). Endereço público; a leitura exige senha ou token.
+DEFAULT_CLICK_TRACKER_URL = "https://painel-achadinhos.pages.dev"
+
+
 @dataclass
 class Settings:
     telegram_bot_token: str = ""
@@ -177,7 +181,7 @@ class Settings:
             site_url=os.getenv("SITE_URL", "https://vitrineachadinhos.pages.dev").strip().rstrip("/"),
             google_site_verification=os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),
             ga4_measurement_id="".join(os.getenv("GA4_MEASUREMENT_ID", "").split()),
-            click_tracker_url="".join(os.getenv("CLICK_TRACKER_URL", "").split()).rstrip("/"),
+            click_tracker_url="".join((os.getenv("CLICK_TRACKER_URL") or DEFAULT_CLICK_TRACKER_URL).split()).rstrip("/"),
             click_tracker_token="".join(os.getenv("CLICK_TRACKER_TOKEN", "").split()),
             bluesky_handle=os.getenv("BLUESKY_HANDLE", "").strip(),
             bluesky_app_password=os.getenv("BLUESKY_APP_PASSWORD", "").strip(),

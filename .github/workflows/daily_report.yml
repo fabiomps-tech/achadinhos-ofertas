@@ -24,11 +24,13 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           CLICK_TRACKER_URL: ${{ secrets.CLICK_TRACKER_URL }}
-          CLICK_TRACKER_TOKEN: ${{ secrets.CLICK_TRACKER_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
           SITE_URL: ${{ secrets.SITE_URL }}
         run: |
           python -u youtube_analytics.py || true
+          # Mesmo cálculo de painel.yml: a chave de leitura do painel sai do token que já existe.
+          export CLICK_TRACKER_TOKEN=$(printf 'painel-stats' | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" -r | cut -d' ' -f1)
           python -u click_analytics.py || true
           python -u metrics_dashboard.py || true
       - name: Salvar métricas de curadoria no repositório

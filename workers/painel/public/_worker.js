@@ -1,0 +1,157 @@
+/**
+ * Painel de cliques da vitrine (Cloudflare Pages + D1, plano gratuito).
+ *   POST /track      clique em oferta (sem dado pessoal: nem IP, nem navegador são gravados)
+ *   GET  /stats      total por produto, para o relatório diário (Bearer STATS_TOKEN)
+ *   /api/*           login e números do painel (cookie de sessão)
+ * A senha é transformada no navegador (PBKDF2) e nunca chega aqui em texto puro.
+ */
+const SITES = { "https://vitrineachadinhos.pages.dev": "vitrineachadinhos" };
+const ROBO = /bot|crawl|spider|slurp|headless|preview|lighthouse|facebookexternalhit|python|curl/i;
+const DIA_MS = 86400000;
+const SESSAO_MS = 90 * DIA_MS;
+
+const dia = (ms) => new Date(ms - 3 * 3600000).toISOString().slice(0, 10);
+const txt = (v, n) => String(v ?? "").trim().slice(0, n);
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const sha = async (s) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+const aleatorio = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+const json = (o, status = 200, h = {}) =>
+  new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...h } });
+
+async function igual(a, b) {
+  const [x, y] = await Promise.all([sha(String(a)), sha(String(b))]);
+  return x === y;
+}
+
+async function registrar(req, env) {
+  const origem = req.headers.get("Origin") || "";
+  const site = SITES[origem];
+  const cors = { "Access-Control-Allow-Origin": origem || "null", Vary: "Origin" };
+  if (!site) return json({ ok: false }, 403);
+  if (ROBO.test(req.headers.get("User-Agent") || "")) return json({ ok: true, ignorado: true }, 200, cors);
+  const bruto = await req.text();
+  if (bruto.length > 4000) return json({ ok: false }, 413, cors);
+  let d;
+  try { d = JSON.parse(bruto); } catch { return json({ ok: false }, 400, cors); }
+  const slug = txt(d?.slug || d?.deal_id, 120);
+  if (!/^[\w.:-]+$/.test(slug)) return json({ ok: false }, 400, cors);
+  const agora = Date.now();
+  await env.DB.prepare("INSERT INTO cliques (ts,dia,site,slug,deal_id,titulo,loja,categoria,preco,local,origem) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(agora, dia(agora), site, slug, txt(d.deal_id, 120), txt(d.title, 160) || slug, txt(d.store, 60) || "Outras",
+      txt(d.category, 80), Number(d.price) || 0, txt(d.location, 20), txt(d.origem, 40).toLowerCase() || "direto")
+    .run();
+  return json({ ok: true }, 200, cors);
+}
+
+async function stats(req, env) {
+  const esperado = String(env.STATS_TOKEN || "");
+  if (!esperado || !(await igual(req.headers.get("Authorization") || "", `Bearer ${esperado}`))) return json({ ok: false }, 401);
+  const { results } = await env.DB.prepare(
+    "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE dia >= ? GROUP BY slug, dia"
+  ).bind(dia(Date.now() - 89 * DIA_MS)).all();
+  const m = new Map();
+  for (const r of results) {
+    const o = m.get(r.slug) || { slug: r.slug, deal_id: r.slug, title: r.titulo, store: r.loja, category: r.categoria, price: r.preco, clicks: 0, by_day: {}, last: 0 };
+    o.clicks += r.n; o.by_day[r.dia] = r.n; o.last = Math.max(o.last, r.ts);
+    m.set(r.slug, o);
+  }
+  const offers = [...m.values()].map(({ last, ...o }) => ({ ...o, last_click_at: new Date(last).toISOString() })).sort((a, b) => b.clicks - a.clicks);
+  return json({ ok: true, updated_at: new Date().toISOString(), total_clicks: offers.reduce((s, o) => s + o.clicks, 0), offers });
+}
+
+const lerConfig = async (env, k) => (await env.DB.prepare("SELECT valor FROM config WHERE chave=?").bind(k).first())?.valor;
+
+async function logado(req, env) {
+  const t = (req.headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-s=([0-9a-f]{64})/)?.[1];
+  if (!t) return false;
+  return !!(await env.DB.prepare("SELECT 1 FROM sessoes WHERE hash=? AND expira>?").bind(await sha(t), Date.now()).first());
+}
+
+async function abrirSessao(env) {
+  const t = aleatorio();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM sessoes WHERE expira<?").bind(Date.now()),
+    env.DB.prepare("INSERT INTO sessoes VALUES (?,?)").bind(await sha(t), Date.now() + SESSAO_MS),
+  ]);
+  return json({ ok: true }, 200, { "Set-Cookie": `__Host-s=${t}; Path=/; Max-Age=${SESSAO_MS / 1000}; HttpOnly; Secure; SameSite=Strict` });
+}
+
+/** No máximo 8 tentativas erradas por aparelho a cada 15 minutos. */
+async function bloqueado(req, env, quem) {
+  const desde = Date.now() - 15 * 60000;
+  await env.DB.prepare("DELETE FROM tentativas WHERE ts<?").bind(desde).run();
+  return (await env.DB.prepare("SELECT COUNT(*) n FROM tentativas WHERE quem=?").bind(quem).first()).n >= 8;
+}
+
+async function api(req, env, url) {
+  const rota = url.pathname.slice(5);
+  if (req.method === "POST") {
+    if (req.headers.get("Origin") !== url.origin) return json({ ok: false }, 403);
+    const corpo = await req.json().catch(() => ({}));
+    if (rota === "sair") {
+      const t = (req.headers.get("Cookie") || "").match(/__Host-s=([0-9a-f]{64})/)?.[1];
+      if (t) await env.DB.prepare("DELETE FROM sessoes WHERE hash=?").bind(await sha(t)).run();
+      return json({ ok: true }, 200, { "Set-Cookie": "__Host-s=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict" });
+    }
+    if (rota !== "entrar" && rota !== "criar-senha") return json({ ok: false }, 404);
+    const quem = await sha("ip:" + (req.headers.get("CF-Connecting-IP") || "?"));
+    if (await bloqueado(req, env, quem)) return json({ ok: false, erro: "Muitas tentativas. Espere 15 minutos." }, 429);
+    const errou = () => env.DB.prepare("INSERT INTO tentativas VALUES (?,?)").bind(quem, Date.now()).run();
+    const chave = txt(corpo.chave, 64);
+    if (!/^[0-9a-f]{64}$/.test(chave)) return json({ ok: false, erro: "Senha inválida." }, 400);
+    if (rota === "criar-senha") {
+      const codigo = await lerConfig(env, "codigo_hash");
+      if (!codigo || (await sha(txt(corpo.codigo, 100))) !== codigo) { await errou(); return json({ ok: false, erro: "Este link de criação já foi usado ou não vale mais." }, 403); }
+      // O código vale uma vez só: quem apagar primeiro é quem define a senha.
+      const r = await env.DB.prepare("DELETE FROM config WHERE chave='codigo_hash' AND valor=?").bind(codigo).run();
+      if (!r.meta.changes) return json({ ok: false, erro: "Este link já foi usado." }, 403);
+      await env.DB.batch([
+        env.DB.prepare("INSERT OR REPLACE INTO config VALUES ('senha_hash',?)").bind(await sha(chave)),
+        env.DB.prepare("DELETE FROM sessoes"),
+      ]);
+      return abrirSessao(env);
+    }
+    const senha = await lerConfig(env, "senha_hash");
+    if (!senha || (await sha(chave)) !== senha) { await errou(); return json({ ok: false, erro: "Senha incorreta." }, 401); }
+    return abrirSessao(env);
+  }
+  if (rota !== "dados") return json({ ok: false }, 404);
+  if (!(await logado(req, env))) return json({ ok: false }, 401);
+  const dias = { 1: 1, 7: 7, 30: 30 }[url.searchParams.get("dias")] || 1;
+  const agora = Date.now(), hoje = dia(agora), de = dia(agora - (dias - 1) * DIA_MS);
+  const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
+  const [produtos, origens, lojas, porDia, ultimos, tot] = await env.DB.batch([
+    q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE dia>=? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de),
+    q("SELECT origem nome, COUNT(*) n FROM cliques WHERE dia>=? GROUP BY origem ORDER BY n DESC LIMIT 12", de),
+    q("SELECT loja nome, COUNT(*) n FROM cliques WHERE dia>=? GROUP BY loja ORDER BY n DESC LIMIT 12", de),
+    q("SELECT dia, COUNT(*) n FROM cliques WHERE dia>=? GROUP BY dia", dia(agora - 29 * DIA_MS)),
+    q("SELECT ts, slug, titulo, loja, origem FROM cliques WHERE dia>=? ORDER BY id DESC LIMIT 20", dia(agora - 29 * DIA_MS)),
+    q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE dia>=?", de),
+  ]);
+  const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
+  const serie = Array.from({ length: 30 }, (_, i) => { const d = dia(agora - (29 - i) * DIA_MS); return { dia: d, n: mapa[d] || 0 }; });
+  return json({ ok: true, agora, hoje, dias, total: tot.results[0].n, qtdProdutos: tot.results[0].p, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    try {
+      if (url.pathname === "/track") {
+        if (req.method !== "POST") return json({ ok: false }, 405);
+        return await registrar(req, env);
+      }
+      if (url.pathname === "/stats" && req.method === "GET") return await stats(req, env);
+      if (url.pathname.startsWith("/api/")) return await api(req, env, url);
+    } catch (e) {
+      console.error(e);
+      return json({ ok: false, erro: "Falha temporária. Tente de novo." }, 500);
+    }
+    const r = new Response((await env.ASSETS.fetch(req)).body, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+    r.headers.set("X-Robots-Tag", "noindex, nofollow");
+    r.headers.set("X-Frame-Options", "DENY");
+    r.headers.set("Referrer-Policy", "no-referrer");
+    r.headers.set("Cache-Control", "no-cache");
+    return r;
+  },
+};

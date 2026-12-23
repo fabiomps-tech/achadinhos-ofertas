@@ -99,3 +99,10 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - `site_builder.py` (`ORIGIN_PATHS`) gera `/tk/`, `/tg/` e `/wa/` como cópias da home, para o Cloudflare Web Analytics mostrar de qual rede veio a visita (aba Visits → Paths).
 - `https://vitrineachadinhos.pages.dev/tk` vai no link do perfil do TikTok; `https://vitrineachadinhos.pages.dev/tg` vai no canal do Telegram; `https://vitrineachadinhos.pages.dev/wa` vai no grupo do WhatsApp.
 - O canonical das cópias é a home e elas ficam fora do sitemap. Não mudar o `SITE_URL`: vídeos e legendas continuam com o endereço principal.
+
+## Atualização 23/12/2026: painel de cliques por produto
+- `workers/painel/` (Cloudflare Pages + banco D1 `painel-achadinhos`, plano gratuito): recebe cada clique da vitrine e mostra tudo em https://painel-achadinhos.pages.dev (com senha do Fabio). Publica sozinho por `.github/workflows/painel.yml` quando a pasta muda.
+- A vitrine envia os cliques para o painel por padrão (`DEFAULT_CLICK_TRACKER_URL` em `config.py`), com a rede de origem (`/tk`, `/tg`, `/wa` ou o site anterior).
+- O relatório diário lê os totais em `/stats`, com uma chave calculada do `CLOUDFLARE_API_TOKEN`. Se esse token for trocado, rodar "Publicar painel de cliques" de novo.
+- Não gravar IP, navegador ou outro dado pessoal nos cliques. `workers/click-tracker/` é a versão antiga e não é usada.
+- Esqueceu a senha: gravar um novo `codigo_hash` (SHA-256 de um código aleatório) na tabela `config` e abrir `/#criar=<código>`.

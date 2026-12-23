@@ -11,7 +11,7 @@ from typing import Any
 
 import requests
 
-from config import BASE_DIR, load_dotenv
+from config import BASE_DIR, DEFAULT_CLICK_TRACKER_URL, load_dotenv
 
 try:
     from zoneinfo import ZoneInfo
@@ -172,7 +172,7 @@ def sync_vitrine_clicks(base_dir: Path | None = None) -> dict[str, Any]:
     out_path = root / "data" / "vitrine_clicks.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    tracker_url = "".join(os.getenv("CLICK_TRACKER_URL", "").split()).rstrip("/")
+    tracker_url = "".join((os.getenv("CLICK_TRACKER_URL") or DEFAULT_CLICK_TRACKER_URL).split()).rstrip("/")
     tracker_token = "".join(os.getenv("CLICK_TRACKER_TOKEN", "").split())
     ga4_id = "".join(os.getenv("GA4_MEASUREMENT_ID", "").split())
 

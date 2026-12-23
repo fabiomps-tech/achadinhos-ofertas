@@ -222,6 +222,25 @@ class SiteBuilder:
             "  <script>\n"
             "  (function() {\n"
             f"    var TRACK_URL = {json.dumps(track_url)};\n"
+            "    // Rede de origem da visita, lembrada só enquanto a aba está aberta.\n"
+            "    function origemVisita() {\n"
+            "      var redes = {tk: 'tiktok', tg: 'telegram', wa: 'whatsapp'};\n"
+            "      var m = window.location.pathname.match(/^\\/(tk|tg|wa)\\/?$/);\n"
+            "      var o = m ? redes[m[1]] : '';\n"
+            "      try { if (!o) o = sessionStorage.getItem('origem') || ''; } catch (e) {}\n"
+            "      if (!o && document.referrer) {\n"
+            "        try {\n"
+            "          var h = new URL(document.referrer).hostname.replace(/^www\\./, '');\n"
+            "          if (h && h !== window.location.hostname) {\n"
+            "            var c = h.match(/(tiktok|telegram|whatsapp|youtube|google|instagram|facebook)/);\n"
+            "            o = c ? c[1] : h.slice(0, 40);\n"
+            "          }\n"
+            "        } catch (e) {}\n"
+            "      }\n"
+            "      try { if (o) sessionStorage.setItem('origem', o); } catch (e) {}\n"
+            "      return o || 'direto';\n"
+            "    }\n"
+            "    var ORIGEM = origemVisita();\n"
             "    document.addEventListener('click', function(ev) {\n"
             "      var el = ev.target && ev.target.closest ? ev.target.closest('[data-track-click]') : null;\n"
             "      if (!el) return;\n"
@@ -234,7 +253,7 @@ class SiteBuilder:
             "        price: Number(el.getAttribute('data-deal-price') || 0),\n"
             "        location: el.getAttribute('data-cta-loc') || 'card',\n"
             "        page_path: window.location.pathname || '/',\n"
-            "        referrer: document.referrer || '',\n"
+            "        origem: ORIGEM,\n"
             "        ts: new Date().toISOString()\n"
             "      };\n"
             "      if (typeof window.gtag === 'function') {\n"
@@ -255,9 +274,9 @@ class SiteBuilder:
             "        var body = JSON.stringify(payload);\n"
             "        try {\n"
             "          if (navigator.sendBeacon) {\n"
-            "            navigator.sendBeacon(TRACK_URL, new Blob([body], {type: 'application/json'}));\n"
+            "            navigator.sendBeacon(TRACK_URL, new Blob([body], {type: 'text/plain'}));\n"
             "          } else {\n"
-            "            fetch(TRACK_URL, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: body, keepalive: true, mode: 'cors'}).catch(function(){});\n"
+            "            fetch(TRACK_URL, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: body, keepalive: true, mode: 'cors'}).catch(function(){});\n"
             "          }\n"
             "        } catch (e) {}\n"
             "      }\n"
@@ -732,6 +751,8 @@ como rascunho, para a conta do canal.</p>
 <p>Este site não tem cadastro, login nem formulários, e não coleta nome, e-mail ou outros dados pessoais dos visitantes.
 A hospedagem (Netlify) pode registrar dados técnicos de acesso, como endereço IP e navegador, para segurança e
 funcionamento do serviço, conforme a política da própria Netlify.</p>
+<p>Contamos as visitas e os cliques nas ofertas (produto, loja, horário e rede de origem, como TikTok ou WhatsApp),
+sem gravar nada que identifique a pessoa.</p>
 <h2>2. Lojas parceiras</h2>
 <p>Ao clicar em uma oferta, você vai para o site da loja (Amazon, Mercado Livre, Shopee etc.), que segue a sua própria
 política de privacidade e pode usar cookies para registrar a indicação do afiliado.</p>

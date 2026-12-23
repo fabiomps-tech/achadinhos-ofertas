@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Painel de cliques — Achadinhos</title>
+<style>
+:root{--f:#f6f7f9;--c:#fff;--t:#16202e;--s:#5b6675;--l:#dfe3e9;--b:#2563c9;--bf:#dbe7fb;--e:#b42318}
+@media(prefers-color-scheme:dark){:root{--f:#10151d;--c:#19212c;--t:#eef2f7;--s:#a3afbf;--l:#2c3746;--b:#6ea3f5;--bf:#24395c;--e:#ff9a8f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:20px 16px 48px}
+h1{font-size:1.35rem;margin:0}h2{font-size:1rem;margin:0 0 12px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.s{color:var(--s);font-size:.875rem}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--l);background:var(--c);padding:8px 16px}
+button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.p{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}@media(prefers-color-scheme:dark){.p{color:#0c1420}}
+.per{display:flex;gap:8px;margin:20px 0}.per button{flex:1;max-width:140px}.per [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){.per [aria-pressed=true]{color:#0c1420}}
+section{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:16px;margin-top:16px}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:16px}.num b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+ol,ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--l)}li:first-child{border-top:0;padding-top:0}
+.li{display:flex;justify-content:space-between;gap:12px}.li>:first-child{min-width:0;overflow-wrap:anywhere}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--bf);margin-top:6px}.bar i{display:block;height:100%;border-radius:3px;background:var(--b)}
+a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{grid-template-columns:1fr 1fr}}
+.graf{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--l)}.graf i{flex:1;background:var(--b);border-radius:2px 2px 0 0;min-height:0}
+.eixo{display:flex;justify-content:space-between;margin-top:6px}
+#login{max-width:380px;margin:12vh auto 0}#login form{display:grid;gap:12px;margin-top:16px}#login label{display:grid;gap:4px}
+.erro{color:var(--e);margin:0}
+</style>
+</head>
+<body>
+<main>
+<div id="login" hidden>
+  <h1 id="lt">Painel de cliques</h1><p class="s" id="ls"></p>
+  <form id="f"><label>Senha<input id="s1" type="password" required minlength="8" autocomplete="current-password"></label>
+  <label id="r" hidden>Repita a senha<input id="s2" type="password" autocomplete="new-password"></label>
+  <p class="erro" id="err" role="alert"></p><button class="p" id="ok">Entrar</button></form>
+</div>
+<div id="painel" hidden>
+  <div class="topo"><div><h1>Cliques nas ofertas</h1><div class="s" id="at" aria-live="off"></div></div><button id="sair">Sair</button></div>
+  <div class="per" role="group" aria-label="Período"><button data-d="1">Hoje</button><button data-d="7">7 dias</button><button data-d="30">30 dias</button></div>
+  <p class="erro" id="falha" role="alert"></p>
+  <section class="num"><div><b id="n1">0</b><span class="s">cliques</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div></section>
+  <section><h2>Produtos mais clicados</h2><ol id="prod"></ol></section>
+  <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
+  <section><h2>Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span>hoje</span></div></section>
+  <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
+  <p class="s">Clique mostra quem foi para a loja. Vendas aparecem só no painel de cada loja.</p>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i),VIT="https://vitrineachadinhos.pages.dev";
+const NOMES={tiktok:"TikTok",telegram:"Telegram",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",instagram:"Instagram",facebook:"Facebook",direto:"Direto ou sem origem"};
+const nome=o=>NOMES[o]||o,cod=new URLSearchParams(location.hash.slice(1)).get("criar");
+let dias=1,timer;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+async function chave(s){const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(s),"PBKDF2",false,["deriveBits"]);
+ const b=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode("painel-achadinhos-v1"),iterations:310000},k,256);
+ return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function login(){clearInterval(timer);$("painel").hidden=true;$("login").hidden=false;
+ if(cod){$("lt").textContent="Crie a senha do painel";$("ls").textContent="Use pelo menos 8 caracteres. Este link só funciona uma vez.";$("r").hidden=false;$("s2").required=true;$("s1").autocomplete="new-password";$("ok").textContent="Criar senha e entrar"}}
+$("f").onsubmit=async ev=>{ev.preventDefault();$("err").textContent="";
+ if(cod&&$("s1").value!==$("s2").value){$("err").textContent="As duas senhas estão diferentes.";return}
+ $("ok").disabled=true;
+ try{const r=await fetch("/api/"+(cod?"criar-senha":"entrar"),{method:"POST",body:JSON.stringify({chave:await chave($("s1").value),codigo:cod})}),j=await r.json();
+  if(j.ok){if(cod){location.replace("/");return}$("s1").value="";carregar(true)}else $("err").textContent=j.erro||"Não deu certo. Tente de novo."}
+ catch{$("err").textContent="Sem conexão. Tente de novo."}finally{$("ok").disabled=false}};
+$("sair").onclick=async()=>{await fetch("/api/sair",{method:"POST",body:"{}"});login()};
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{dias=+b.dataset.d;carregar()});
+function lista(id,itens,fn,vazio){const u=$(id);u.replaceChildren(...(itens.length?itens.map(fn):[el("li","s",vazio)]))}
+const barra=(n,m)=>{const b=el("div","bar"),i=el("i");i.style.width=100*n/m+"%";b.append(i);return b};
+const simples=m=>r=>{const l=el("li"),d=el("div","li");d.append(el("span","",r.nome_||r.nome),el("b","",r.n));l.append(d,barra(r.n,m));return l};
+const link=r=>{const a=el("a","",r.titulo);a.href=VIT+"/ofertas/"+encodeURIComponent(r.slug)+"/";a.target="_blank";a.rel="noopener";return a};
+const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const dm=d=>d.slice(8)+"/"+d.slice(5,7);
+async function carregar(ini){
+ document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===dias));
+ const ped=dias;let r;try{r=await fetch("/api/dados?dias="+ped,{cache:"no-store"})}catch{$("falha").textContent="Sem conexão. Os números podem estar atrasados.";return}
+ if(r.status===401)return login();if(!r.ok){$("falha").textContent="Não consegui atualizar agora. Tento de novo em 30 segundos.";return}
+ const j=await r.json();if(ped!==dias)return;$("falha").textContent="";$("login").hidden=true;$("painel").hidden=false;
+ $("at").textContent="Atualizado às "+new Date(j.agora).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo"})+", a cada 30 segundos";
+ $("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;
+ const v="Nenhum clique neste período ainda.",mp=Math.max(1,...j.produtos.map(p=>p.n));
+ lista("prod",j.produtos,p=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(link(p),el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));d.append(e,el("b","",p.n));l.append(d,barra(p.n,mp));return l},v);
+ lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
+ lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
+ const m=Math.max(...j.serie.map(d=>d.n));$("graf").replaceChildren(...j.serie.map(d=>{const i=el("i");i.style.height=(m?100*d.n/m:0)+"%";i.title=dm(d.dia)+": "+d.n;return i}));
+ $("graf").setAttribute("aria-label","Cliques por dia. Maior dia: "+m);$("g0").textContent=dm(j.serie[0].dia);$("gm").textContent="maior dia: "+m;
+ lista("ult",j.ultimos,u=>{const l=el("li");l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)));return l},"Nenhum clique ainda.");
+ if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
+document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());
+cod?login():carregar(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+name = "painel-achadinhos"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "painel-achadinhos"
+database_id = "8f81c556-f145-4c74-b812-f23f48ab6c3f"
