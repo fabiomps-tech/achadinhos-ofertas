@@ -1,0 +1,42 @@
+name: Publicar só a vitrine (sem postar ofertas)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deals-db
+  cancel-in-progress: false
+
+jobs:
+  vitrine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build and deploy vitrine to Cloudflare Pages
+        env:
+          DB_PATH: data/deals.db
+          SITE_URL: ${{ secrets.SITE_URL }}
+          CHANNEL_INVITE_LINK: ${{ secrets.CHANNEL_INVITE_LINK }}
+          AMAZON_AFFILIATE_TAG: ${{ secrets.AMAZON_AFFILIATE_TAG }}
+          AMAZON_TRACKING_IDS: ""
+          ML_AFFILIATE_MATT_TOOL: ${{ secrets.ML_AFFILIATE_MATT_TOOL }}
+          ML_AFFILIATE_MATT_WORD: ${{ secrets.ML_AFFILIATE_MATT_WORD }}
+          SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
+          MAGALU_STORE_SLUG: ${{ secrets.MAGALU_STORE_SLUG }}
+          RAKUTEN_PUBLISHER_ID: ${{ secrets.RAKUTEN_PUBLISHER_ID || 'Z7lbsXjPEnM' }}
+          GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
+          GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+          CLICK_TRACKER_URL: ${{ secrets.CLICK_TRACKER_URL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT: ${{ secrets.CLOUDFLARE_PAGES_PROJECT }}
+        run: python -u cf_pages_upload.py
