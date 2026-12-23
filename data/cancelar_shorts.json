@@ -387,7 +387,8 @@
     "decisao": "cancelar",
     "motivo": "preço subiu 10% (de R$ 382.20 para R$ 420.00)",
     "conferido_em": "2026-12-23T13:08:59+00:00",
-    "status": "erro",
-    "erro": "erro ao mudar para Privado no Studio (Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"tp-yt-paper-radio-button[name=\\\"PRIVATE\\\"], #private-radio-button, tp-yt-paper-radio-button:has-text(\\\"Privado\\\"), tp-yt-paper-radio-button:has-text(\\\"Private\\\")\").first to be visible\n); screenshot: yt_cancel_qU-tWlvrGJc.png"
+    "status": "cancelado",
+    "erro": "erro ao mudar para Privado no Studio (Locator.wait_for: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"tp-yt-paper-radio-button[name=\\\"PRIVATE\\\"], #private-radio-button, tp-yt-paper-radio-button:has-text(\\\"Privado\\\"), tp-yt-paper-radio-button:has-text(\\\"Private\\\")\").first to be visible\n); screenshot: yt_cancel_qU-tWlvrGJc.png",
+    "cancelado_em": "2026-12-23T15:09:38+00:00"
   }
 ]
