@@ -1064,7 +1064,6 @@ class AffiliateAgent:
                 tiktok_caption = (
                     f"🧐 REAL ou FALSA? {deal.title} por {format_brl(deal.price)} → {bf_verdict.label}!\n"
                     f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
-                    f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     f"#blackfriday #blackfraude #achadinhos #ofertas #{slugify(deal.source).replace('-', '')} #publi"
                 )
@@ -1073,7 +1072,6 @@ class AffiliateAgent:
                 tiktok_caption = (
                     f"🔥 {deal.title} por {format_brl(deal.price)}{tt_disc}!\n"
                     f"🔗 O link com desconto está na vitrine: link na bio!{num_hint}\n"
-                    f"📲 Reserva: ofertas no Telegram {self.settings.channel_invite_link}\n"
                     "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
                     f"#achadinhos #ofertas #promocao #{slugify(deal.source).replace('-', '')} #tiktokmademebuyit #publi"
                 )

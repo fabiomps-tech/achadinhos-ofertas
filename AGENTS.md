@@ -89,3 +89,9 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 
 ## Atualização 22/12/2026 (decisão do Fabio): "link na bio" nos vídeos
 - Nos próximos vídeos (narração em `voice_script.py`, `media_generator.py`, `bf_video.py`, e textos na tela em `media_generator.py`, `bf_video.py`, `top3_short.py`), trocar "link na vitrine" / "link do perfil" por **"link na bio"** (ex.: "Procure o {n} no link na bio!", "O link está na bio!", "Nº {n} NO LINK NA BIO!", "TOQUE NO LINK NA BIO"). O link da bio continua apontando para a vitrine (`settings.site_url`).
+
+## Atualização 22/12/2026 (noite): recuperação de alcance no TikTok
+- Legenda do TikTok (`agent.py` e limpeza defensiva `limpar_legenda_tiktok` em `tiktok_studio.py`): **não incluir URL externa** (`https://t.me/...`) na legenda do TikTok, pois o algoritmo penaliza redirecionamento externo na legenda (a linha de reserva do Telegram continua normalmente no YouTube e no Instagram).
+- `auto_tiktok_studio.py`: não marcar "Conteúdo de marca / Parceria paga" nem "Conteúdo gerado por IA" por padrão (`TIKTOK_MARK_AI=0`); a transparência segue via `#publi` na legenda.
+- `tiktok_studio.py`: ritmo reduzido para **1 vídeo a cada 24 h** em horário nobre (`20:00` / `21:30` BRT).
+

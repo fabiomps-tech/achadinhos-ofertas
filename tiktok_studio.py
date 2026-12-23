@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -137,6 +138,16 @@ def _horarios_youtube(
     return out
 
 
+def limpar_legenda_tiktok(legenda: str) -> str:
+    """Remove linhas com URL externa (ex: t.me) que derrubam o alcance no TikTok."""
+    linhas = []
+    for linha in legenda.splitlines():
+        if re.search(r"https?://\S+|t\.me/\S+", linha, flags=re.I):
+            continue
+        linhas.append(linha)
+    return "\n".join(linhas).strip()
+
+
 def listar(max_itens: int = 1, agora: datetime | None = None,
            pasta: Path = PASTA, index_path: Path = INDEX, log_path: Path = LOG_PATH) -> list[dict]:
     agora = agora or datetime.now(timezone.utc)
@@ -169,7 +180,7 @@ def listar(max_itens: int = 1, agora: datetime | None = None,
     horarios_escolhidos = proximos_horarios(set(ocupados), len(escolhidos), agora)
     out = []
     for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios_escolhidos):
-        legenda = txt.read_text(encoding="utf-8").strip()
+        legenda = limpar_legenda_tiktok(txt.read_text(encoding="utf-8"))
         out.append(
             {
                 "slug": slug,
