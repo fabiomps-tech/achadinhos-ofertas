@@ -712,7 +712,7 @@ class AffiliateAgent:
         target = max(1, limit)
         # Garante cota de até 50% para a loja prioritária: Magazine Luiza durante o teste
         # Magalu (até MAGALU_TEST_UNTIL, inclusive); depois, Amazon BR (priorizando Mais
-        # Vendidos / faixa R$ 20–180).
+        # Vendidos e maior desconto; o preço não conta).
         if target >= 2:
             amz_target = target // 2
             prio_key = self._priority_store_key()
@@ -722,9 +722,7 @@ class AffiliateAgent:
                 amz_all.sort(
                     key=lambda d: (
                         1 if "mais vendido" in (d.title or "").lower() else 0,
-                        1 if 20.0 <= float(d.price or 0.0) <= 180.0 else 0,
                         d.discount_percent,
-                        -float(d.price or 0.0),
                     ),
                     reverse=True,
                 )

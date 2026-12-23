@@ -111,3 +111,11 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Fundo claro, ofertas em lista, abas de ordenação, 30 ofertas por vez + "Mostrar mais ofertas", busca pelo nº do vídeo no topo de todas as páginas. Cores do logo: azul-marinho, verde (botões) e laranja (etiqueta do nº e busca). O selo do número agora é laranja, não amarelo.
 - Tudo em `site_builder.py` (`BASE_CSS`, `_topo_html`, `_lado_html`, `_render_card`); fontes em `assets/fontes/` e logo do topo em `assets/logo_topo.webp`, hospedados no próprio site.
 - Para ver uma mudança antes de publicar: subir num branch e rodar "Publicar só a vitrine" nele. Sai em https://previa.vitrineachadinhos.pages.dev, sem tocar no site principal.
+
+## Atualização 23/12/2026: escolher pela procura (decisão do Fabio)
+- "Quero vender o que as pessoas querem comprar, não importa tanto o valor." Substitui as faixas de preço (R$ 50–150, R$ 50–300, teto de R$ 450) e a prioridade por comissão das notas anteriores.
+- `fila_ml.py`: `ler_procura` lê do cartão do Mercado Livre a posição ("3º MAIS VENDIDO") e a quantidade ("+250mil vendidos"); `pontuar` dá a nota (procura, depois desconto; comissão só desempata; preço não conta). As buscas são os rankings `/mais-vendidos/<categoria>` e as páginas de ofertas.
+- Mais vendido entra com desconto a partir de 15%; os outros continuam com 30% (25% nas categorias de alta comissão).
+- Sem repetição: um tipo de produto que apareceu nas últimas 10 ofertas perde 80 pontos, e cada rodada não traz dois do mesmo tipo.
+- Nunca entram: bebida alcoólica, remédio, suplemento, armas, cartão presente/produto digital e compra de supermercado.
+- Vitrine: os botões "Grupo no WhatsApp" e "Canal no Telegram" ficam no alto de todas as páginas.

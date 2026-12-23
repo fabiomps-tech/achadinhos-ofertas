@@ -1,0 +1,44 @@
+"""Escolha de ofertas pela procura (mais vendidos), sem olhar o preço."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import fila_ml as f
+
+
+class TestProcura(unittest.TestCase):
+    def test_ler_cartao(self):
+        self.assertEqual(f.ler_procura("1º MAIS VENDIDO\nLiquidificador 4.8 | +250mil vendidos"), (1, 250000))
+        self.assertEqual(f.ler_procura("12º MAIS VENDIDO Fone | +1,5 mil vendidos"), (12, 1500))
+        self.assertEqual(f.ler_procura("Cabo +500 vendidos"), (0, 500))
+        self.assertEqual(f.ler_procura("Copo +1M vendidos"), (0, 1000000))
+        self.assertEqual(f.ler_procura("MAIS VENDIDO Ventilador R$ 199"), (0, 0))
+
+    def test_procura_ganha_de_comissao_e_desconto(self):
+        campeao = f.pontuar("Liquidificador Mondial", 106, 20, posicao=1, vendidos=250000)
+        self.assertGreater(campeao, f.pontuar("Patinete Infantil", 372, 60))
+
+    def test_preco_nao_decide(self):
+        barato = f.pontuar("Air Fryer Mondial", 90, 30, 3, 50000)
+        caro = f.pontuar("Air Fryer Mondial", 900, 30, 3, 50000)
+        self.assertLessEqual(abs(barato - caro), 10)
+
+    def test_nao_repete_familia(self):
+        rec = {f.familia("Patinete Skatenet Max")}
+        self.assertLess(f.pontuar("Patinetes Led", 300, 50, 1, 100000, rec), f.pontuar("Garrafa Stanley", 150, 25, 10, 5000, rec))
+        self.assertEqual(f.familia("Kit 2 Ventiladores Arno"), "ventilador")
+
+    def test_filtros(self):
+        self.assertTrue(f.nao_serve("Smartphone Motorola"))
+        self.assertFalse(f.nao_serve("Smartphone Motorola", procura=True))
+        self.assertFalse(f.nao_serve("Armário de Cozinha", procura=True))
+        for ruim in ("Whey Protein 1kg", "Xbox Gift Card R$ 100 (Digital)"):
+            self.assertTrue(f.nao_serve(ruim, procura=True))
+        self.assertEqual(f.min_desconto_para("Air Fryer", True), 15)
+        self.assertEqual(f.min_desconto_para("Air Fryer"), 30)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import math
 import re
 import sys
 import time
@@ -30,13 +31,12 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 HEADERS = {"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"}
 
-# Estratégia de cliques + ROI (22/12/2026):
-# Faixa R$ 50–150 gera muito mais cliques impulsivos; teto R$ 450 mantém ventiladores/casa
-# sem inundar a fila com itens de R$ 500–680 de baixa taxa de clique.
-MIN_PRICE = 45.0
-MAX_PRICE = 450.0
-IDEAL_PRICE_MIN = 50.0
-IDEAL_PRICE_MAX = 150.0
+# Estratégia (23/12/2026, decisão do Fabio): vender o que as pessoas querem comprar; o preço não importa tanto.
+# Limites largos só para barrar erro de leitura e item barato demais para render comissão.
+MIN_PRICE = 25.0
+MAX_PRICE = 5000.0
+# Mais vendido do Mercado Livre entra com desconto menor, porque já tem procura comprovada.
+MIN_DISCOUNT_MAIS_VENDIDO = 15
 MIN_DISCOUNT_PCT = 30
 MIN_DISCOUNT_ALTA_COMISSAO = 25
 
@@ -69,7 +69,17 @@ PRIORIDADE = [
     "tenis olympikus", "tenis new balance", "tenis fila", "mochila", "mala de viagem",
 ]
 
-# Itens proibidos, 0-view ou de comissão minúscula (ex.: acessórios de celular 2,5% = R$ 0,73)
+# Nunca entram, nem sendo mais vendidos (restritos ou produto digital)
+BLOQUEADOS = [
+    "cerveja", "vinho", "whisky", "vodka", "erotico", "vibrador", "sex shop", "arma", "airsoft", "pistola de pressao",
+    "faca tatica", "remedio", "medicamento", "suplemento", "whey", "creatina", "omega", "vitamina",
+    # Compra de supermercado: vende muito, mas rende centavos e ninguém assiste ao vídeo
+    "papel higienico", "papel toalha", "amaciante", "sabao", "detergente", "desinfetante", "percarbonato",
+    "agua sanitaria", "cif", "lysoform", "fralda", "racao", "pilha", "capsula", "cafe em po",
+    "cigarro", "vape", "gift card", "cartao presente", "(digital)", "razer gold", "recarga",
+]
+
+# Só entram se forem mais vendidos (sem procura comprovada renderam pouco)
 EVITAR = [
     # Restritos / eletrônicos caros / games
     "cerveja", "vinho", "whisky", "vodka", "adulto", "sex", "arma", "pistola airsoft",
@@ -92,19 +102,23 @@ EVITAR = [
     "cabide", "escorredor",
 ]
 
-# Buscas direcionadas do ML além da vitrine /ofertas (equilíbrio entre cliques R$ 50-150 e alta comissão)
+# Rankings de mais vendidos por categoria (posição e quantidade vendida) e, depois, a vitrine de ofertas.
 ML_BUSCAS_ALVO = [
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB5726",    # Eletrodomésticos
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1574",    # Casa, Móveis e Decoração
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1246",    # Beleza e Cuidado Pessoal
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1000",    # Eletrônicos, Áudio e Vídeo
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1051",    # Celulares e Telefones
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB263532",  # Ferramentas
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1276",    # Esportes e Fitness
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1430",    # Calçados, Roupas e Bolsas
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1648",    # Informática
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1144",    # Games
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB5672",    # Acessórios para Veículos
+    "https://www.mercadolivre.com.br/mais-vendidos/MLB1132",    # Brinquedos
     "https://www.mercadolivre.com.br/ofertas",
     "https://www.mercadolivre.com.br/ofertas?page=2",
     "https://www.mercadolivre.com.br/ofertas?page=3",
-    "https://lista.mercadolivre.com.br/garrafa-termica-stanley_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/fone-bluetooth-qcy_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/parafusadeira-furadeira_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/liquidificador-mondial_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/ventilador-arno_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/patinete_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/relogio-masculino-champion_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/purificador-de-agua_Desconto_25-100_NoIndex_True",
 ]
 
 
@@ -128,7 +142,56 @@ def is_prioridade(title: str) -> bool:
     return is_alta_comissao(t) or any(w in t for w in PRIORIDADE)
 
 
-def min_desconto_para(title: str) -> int:
+def ler_procura(texto: str) -> tuple[int, int]:
+    """Lê do cartão a posição no ranking e a quantidade vendida: '3º MAIS VENDIDO ... +250mil vendidos' -> (3, 250000)."""
+    t = re.sub(r"\s+", " ", texto or "").lower()
+    pos = re.search(r"(\d{1,3})\s*[º°o]\s*mais vendido", t)
+    qtd = re.search(r"\+?\s*(\d+(?:[.,]\d+)?)\s*(mil|milh[aãoõ]\w*|m\b)?\s*vendidos", t)
+    vendidos = 0
+    if qtd:
+        num, escala = qtd.group(1), qtd.group(2) or ""
+        if escala:
+            vendidos = int(float(num.replace(",", ".")) * (1000 if escala == "mil" else 1_000_000))
+        else:
+            vendidos = int(re.sub(r"\D", "", num))
+    return (int(pos.group(1)) if pos else 0), vendidos
+
+
+def tem_procura(posicao: int = 0, vendidos: int = 0) -> bool:
+    return posicao > 0 or vendidos >= 1000
+
+
+def familia(title: str) -> str:
+    """Tipo do produto (primeira palavra que diz algo): 'Kit 2 Ventilador Arno' -> 'ventilador'."""
+    ignorar = {"kit", "conjunto", "jogo", "de", "do", "da", "com", "para", "par", "novo", "nova", "mini", "super", "combo", "original"}
+    for w in re.findall(r"[a-z]{3,}", norm(title)):
+        if w not in ignorar:
+            return re.sub(r"(?<=[rz])es$|s$", "", w)
+    return ""
+
+
+def nao_serve(title: str, procura: bool = False) -> bool:
+    t = norm(title)
+    bloqueado = any(re.search(rf"(?<![a-z]){re.escape(b)}(?![a-z])", t) for b in BLOQUEADOS)
+    return bloqueado or (not procura and any(b in t for b in EVITAR))
+
+
+def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendidos: int = 0, familias_recentes: set[str] | None = None) -> int:
+    """Nota da oferta: procura primeiro, depois desconto; a comissão só desempata e o preço não conta."""
+    nota = min(discount_pct, 60)
+    if posicao:
+        nota += max(0, 62 - 2 * posicao)
+    if vendidos >= 100:
+        nota += min(75, round(15 * math.log10(vendidos / 100)) + 15)
+    nota += min(int(estimar_comissao_brl(title, price) / 4), 10)
+    if familias_recentes and familia(title) in familias_recentes:
+        nota -= 80  # varia a vitrine: nada de patinete todo dia
+    return nota
+
+
+def min_desconto_para(title: str, procura: bool = False) -> int:
+    if procura:
+        return MIN_DISCOUNT_MAIS_VENDIDO
     return MIN_DISCOUNT_ALTA_COMISSAO if is_alta_comissao(title) else MIN_DISCOUNT_PCT
 
 
@@ -247,20 +310,16 @@ def escolher(cands: list[dict], fila: list[dict], n: int) -> list[dict]:
         t = norm(c["title"])
         if c["url"] in urls or (mlb_id(c["url"]) and mlb_id(c["url"]) in ids) or t[:40] in titulos:
             return False
-        if any(w in t for w in EVITAR):
+        if nao_serve(t):
             return False
         disc = 100 * (1 - c["price_card"] / c["old_card"]) if c["old_card"] else 0
         min_disc = min_desconto_para(c["title"])
         return disc >= min_disc and MIN_PRICE <= c["price_card"] <= MAX_PRICE
 
-    def nota(c: dict) -> tuple:
-        ideal_band = IDEAL_PRICE_MIN <= c["price_card"] <= IDEAL_PRICE_MAX
-        mid_band = IDEAL_PRICE_MAX < c["price_card"] <= 280.0
-        alta = is_alta_comissao(c["title"])
-        prio = is_prioridade(c["title"])
-        comissao = min(estimar_comissao_brl(c["title"], c["price_card"]), 30.0)
-        disc = 1 - c["price_card"] / c["old_card"]
-        return (ideal_band, prio or alta, mid_band, disc, comissao)
+    recentes = {familia(d.get("title", "")) for d in fila[-10:]} - {""}
+
+    def nota(c: dict) -> int:
+        return pontuar(c["title"], c["price_card"], round(100 * (1 - c["price_card"] / c["old_card"])), familias_recentes=recentes)
 
     vistos, escolhidos = set(), []
     for c in sorted(filter(ok, cands), key=nota, reverse=True):
@@ -273,7 +332,7 @@ def escolher(cands: list[dict], fila: list[dict], n: int) -> list[dict]:
         if not info:
             continue
         titulo_final = info["title_page"] or c["title"]
-        if any(w in norm(titulo_final) for w in EVITAR):
+        if nao_serve(titulo_final):
             continue
         if not (MIN_PRICE <= info["price"] <= MAX_PRICE):
             continue

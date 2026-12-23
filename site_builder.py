@@ -110,8 +110,10 @@ BASE_CSS = """
 body { font:400 1rem/1.5 Barlow,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--fundo); color:var(--texto); }
 a { color:inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--laranja); outline-offset:2px; }
-.faixa-zap { display:flex; justify-content:center; align-items:center; gap:.4rem; min-height:44px; padding:.4rem 1rem; background:var(--verde); color:var(--marinho); font-weight:600; text-align:center; text-decoration:none; }
-.faixa-zap b { text-decoration:underline; text-underline-offset:3px; }
+.comunidades { display:flex; justify-content:center; gap:.6rem; padding:.55rem .8rem; background:#fff; border-bottom:1px solid var(--linha); }
+.comunidades a { flex:1 1 0; max-width:260px; display:flex; align-items:center; justify-content:center; min-height:44px; padding:.3rem .6rem; border-radius:10px; font-weight:700; line-height:1.15; text-align:center; text-decoration:none; }
+.com-zap { background:var(--verde); color:var(--marinho); }
+.com-tg { background:#1b6fb3; color:#fff; }
 .topo { background:var(--marinho); color:#fff; }
 .topo-in { max-width:1120px; margin:0 auto; padding:.75rem 1rem 1rem; display:grid; grid-template-columns:auto 1fr; gap:.75rem 1.5rem; align-items:center; }
 .marca { display:flex; align-items:center; gap:.6rem; text-decoration:none; }
@@ -194,7 +196,6 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
   .marca img { width:40px; height:40px; }
   .marca h1, .brand-title { max-width:none; font-size:1.1rem; }
   .corpo { padding:0 .8rem 2rem; }
-  .faixa-zap { font-size:.92rem; }
   .card { grid-template-columns:104px minmax(0,1fr); column-gap:.8rem; padding:.7rem; row-gap:.3rem; }
   .card > .foto { grid-row:1 / span 4; }
   .thumb, .sem-foto { height:112px; }
@@ -411,12 +412,16 @@ class SiteBuilder:
     def _topo_html(self, titulo_tag: str = "p", busca_viva: bool = False) -> str:
         """Faixa do WhatsApp + cabeçalho com a busca pelo número do vídeo (igual em todas as páginas)."""
         wa_link = (self.settings.whatsapp_group_link or self.settings.whatsapp_channel_link or "").strip()
-        faixa = (
-            f'<a class="faixa-zap" href="{html.escape(wa_link)}" target="_blank" rel="noopener">'
-            "<span>Ofertas no WhatsApp: <b>entre no grupo</b></span></a>\n  "
-            if wa_link
-            else ""
+        tg_link = (self.settings.channel_invite_link or "").strip()
+        botoes = "".join(
+            f'<a class="{classe}" href="{html.escape(link)}" target="_blank" rel="noopener">{texto}</a>'
+            for link, classe, texto in (
+                (wa_link, "com-zap", "Grupo no WhatsApp"),
+                (tg_link, "com-tg", "Canal no Telegram"),
+            )
+            if link
         )
+        faixa = f'<nav class="comunidades" aria-label="Receba as ofertas">{botoes}</nav>\n  ' if botoes else ""
         classe = ' class="brand-title"' if titulo_tag == "p" else ""
         viva = ' oninput="applyFilters()"' if busca_viva else ""
         envio = ' onsubmit="event.preventDefault();applyFilters();document.getElementById(\'lista\').scrollIntoView()"' if busca_viva else ""

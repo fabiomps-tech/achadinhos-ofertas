@@ -3,7 +3,8 @@
 Segue todas as regras do projeto (AGENTS.md):
 - Só acrescenta no FINAL de data/ofertas_fila.json (nunca altera posições existentes).
 - Lê o preço real na página de cada produto na hora; exige desconto >= 30% (25% para alta comissão).
-- Prioriza alta comissão e ticket R$ 130 a R$ 680 (patinete, relógio, ventilador, purificador, tech/casa).
+- Prioriza o que as pessoas mais compram (ranking e quantidade vendida no ML), sem olhar o preço,
+  e evita repetir o mesmo tipo de produto das últimas 10 ofertas. Mais vendido aceita desconto >= 15%.
 - No Magalu, aceita APENAS produtos vendidos e entregues pelo próprio Magazine Luiza
   e salva a foto em assets/produtos/magalu-<codigo>.jpg.
 - Nunca repete produto já existente na fila (código ML/Magalu ou 5 primeiras palavras do título).
@@ -38,18 +39,7 @@ MIN_DISCOUNT_PCT = fila_ml.MIN_DISCOUNT_PCT
 MIN_PRICE = fila_ml.MIN_PRICE
 MAX_PRICE = fila_ml.MAX_PRICE
 
-ML_OFFERS_URLS = [
-    "https://www.mercadolivre.com.br/ofertas",
-    "https://www.mercadolivre.com.br/ofertas?page=2",
-    "https://www.mercadolivre.com.br/ofertas?page=3",
-    "https://lista.mercadolivre.com.br/garrafa-termica-stanley_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/fone-bluetooth-qcy_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/parafusadeira-furadeira_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/liquidificador-mondial_Desconto_30-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/ventilador-arno_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/patinete_Desconto_25-100_NoIndex_True",
-    "https://lista.mercadolivre.com.br/relogio-masculino-champion_Desconto_25-100_NoIndex_True",
-]
+ML_OFFERS_URLS = fila_ml.ML_BUSCAS_ALVO
 
 MAGALU_OFFERS_URLS = [
     "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
@@ -102,31 +92,24 @@ def _load_existing_keys(fila: list[dict]) -> set[str]:
     return keys
 
 
-def _is_avoided(title: str) -> bool:
-    nt = fila_ml.norm(title)
-    return any(bad in nt for bad in fila_ml.EVITAR)
+def _is_avoided(title: str, procura: bool = False) -> bool:
+    return fila_ml.nao_serve(title, procura)
 
 
-def _score_candidate(title: str, price: float, discount_pct: int) -> int:
-    """Pontua priorizando cliques na faixa R$ 50–150 e boa comissão sem deixar itens caros dominarem."""
-    comissao_est = fila_ml.estimar_comissao_brl(title, price)
-    score = min(int(comissao_est * 1.5), 25) + discount_pct
-    if fila_ml.is_alta_comissao(title):
-        score += 35
-    elif fila_ml.is_prioridade(title):
-        score += 35
-    else:
-        score -= 10
-    if 50.0 <= price <= 150.0:
-        score += 55
-    elif 150.0 < price <= 280.0:
-        score += 20
-    elif price > 350.0:
-        score -= 25
-    return score
+def _familias_recentes(quantas: int = 10) -> set[str]:
+    try:
+        fila = json.loads(FILA_PATH.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    return {fila_ml.familia(str(d.get("title") or "")) for d in fila[-quantas:]} - {""}
 
 
-def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 10) -> list[dict]:
+def _score_candidate(title: str, price: float, discount_pct: int, posicao: int = 0, vendidos: int = 0) -> int:
+    """Procura (ranking e quantidade vendida) primeiro; preço não conta; evita repetir o mesmo tipo de produto."""
+    return fila_ml.pontuar(title, price, discount_pct, posicao, vendidos, _familias_recentes())
+
+
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 15) -> list[dict]:
     """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
     candidates: list[dict] = []
     seen_urls: set[str] = set()
@@ -148,13 +131,14 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
                     const title = (a.innerText || a.getAttribute('title') || '').trim();
                     const curEl = c.querySelector('.poly-price__current .andes-money-amount__fraction, .andes-money-amount:not(.andes-money-amount--previous) .andes-money-amount__fraction');
                     const oldEl = c.querySelector('s .andes-money-amount__fraction, .andes-money-amount--previous .andes-money-amount__fraction');
-                    const discEl = c.querySelector('.andes-money-amount__discount, .promotion-item__discount-text');
+                    const discEl = c.querySelector('.andes-money-amount__discount, .poly-price__discount-polylabel, .promotion-item__discount-text');
                     out.push({
                         title,
                         url: a.href.split('#')[0].split('?')[0],
                         cur: curEl ? curEl.innerText : '',
                         old: oldEl ? oldEl.innerText : '',
                         disc: discEl ? discEl.innerText : '',
+                        texto: (c.innerText || '').slice(0, 600),
                     });
                 }
                 return out;
@@ -162,9 +146,11 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
             for it in items:
                 link = str(it.get("url") or "")
                 title = str(it.get("title") or "").strip()
+                posicao, vendidos = fila_ml.ler_procura(str(it.get("texto") or ""))
+                procura = fila_ml.tem_procura(posicao, vendidos)
                 if not link or not title or "click1.mercadolivre" in link:
                     continue
-                if link in seen_urls or _is_avoided(title):
+                if link in seen_urls or _is_avoided(title, procura):
                     continue
                 mid = fila_ml.mlb_id(link)
                 tkey = _title_key(title)
@@ -174,7 +160,7 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
                 old = _parse_brl_number(it.get("old")) or 0.0
                 disc_m = re.search(r"(\d+)\s*%", str(it.get("disc") or ""))
                 disc = int(disc_m.group(1)) if disc_m else (round((1 - cur / old) * 100) if old > cur > 0 else 0)
-                if disc < fila_ml.min_desconto_para(title):
+                if disc < fila_ml.min_desconto_para(title, procura):
                     continue
                 if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
                     continue
@@ -182,7 +168,9 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
                 candidates.append({
                     "title": title,
                     "url": link,
-                    "score": _score_candidate(title, cur or 150.0, disc),
+                    "score": _score_candidate(title, cur or 150.0, disc, posicao, vendidos),
+                    "posicao": posicao,
+                    "vendidos": vendidos,
                 })
         except Exception as exc:
             print(f"[ML] Aviso ao ler {url}: {exc}")
@@ -195,7 +183,7 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
     return candidates
 
 
-def _verify_ml_product(ctx: BrowserContext, url: str) -> dict | None:
+def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos: int = 0) -> dict | None:
     """Abre a página do produto no ML e lê título, preço atual, preço original e imagem."""
     page = ctx.new_page()
     try:
@@ -238,7 +226,8 @@ def _verify_ml_product(ctx: BrowserContext, url: str) -> dict | None:
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title) or _is_avoided(title):
+        procura = fila_ml.tem_procura(posicao, vendidos)
+        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         return {
@@ -250,6 +239,7 @@ def _verify_ml_product(ctx: BrowserContext, url: str) -> dict | None:
             "url": clean_url,
             "image_url": image_url,
             "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
+            **({"vendidos": vendidos} if vendidos else {}),
         }
     except Exception as exc:
         print(f"[ML] Aviso ao verificar {url}: {exc}")
@@ -693,12 +683,16 @@ def run(n_ml: int, n_magalu: int, n_netshoes: int, dry_run: bool, headless: bool
             print(f"Buscando até {ml_target} oferta(s) do Mercado Livre (>= {MIN_DISCOUNT_PCT}% OFF)...")
             ml_cands = _collect_ml_candidates(ctx, existing)
             print(f"  -> {len(ml_cands)} candidato(s) nas ofertas do ML.")
-            for cand in ml_cands[:18]:
+            familias_da_rodada: set[str] = set()
+            for cand in ml_cands[:30]:
                 if len(ml_picked) >= ml_target:
                     break
-                prod = _verify_ml_product(ctx, cand["url"])
+                if fila_ml.familia(cand["title"]) in familias_da_rodada:
+                    continue
+                prod = _verify_ml_product(ctx, cand["url"], cand.get("posicao", 0), cand.get("vendidos", 0))
                 if not prod:
                     continue
+                familias_da_rodada.add(fila_ml.familia(cand["title"]))
                 mid = fila_ml.mlb_id(prod["url"])
                 tkey = _title_key(prod["title"])
                 if (mid and f"ml:{mid}" in existing) or (tkey and f"t:{tkey}" in existing):
