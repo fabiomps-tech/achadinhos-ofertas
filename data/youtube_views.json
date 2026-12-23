@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "23/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-23T07:01:04.510163-03:00",
+  "updated_at_brt": "23/12/2026 13:54 BRT",
+  "updated_at_iso": "2026-12-23T13:54:14.552512-03:00",
   "source_mode": "public_watch",
-  "total_videos": 245,
-  "videos_with_views": 234,
-  "total_views": 9464,
-  "avg_views": 40.4,
+  "total_videos": 249,
+  "videos_with_views": 236,
+  "total_views": 9500,
+  "avg_views": 40.3,
   "median_views": 28.0,
   "top_videos": [
     {
@@ -400,6 +400,23 @@
       "yt_title": "Calça Cargo Feminina Wide Leg Cintura Alta Jeans Stillger por R$ 65,77 (-41% OFF) #shorts"
     },
     {
+      "video_id": "QTdH5eVU4y0",
+      "deal_id": "queue_ee1471ac8abf_348",
+      "youtube_url": "https://youtube.com/shorts/QTdH5eVU4y0",
+      "uploaded_at": "2026-12-21T11:01:48+00:00",
+      "title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violeta",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 650.86,
+      "discount_percent": 31,
+      "price_band": "Acima de R$ 400",
+      "views": 79,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "m0Rqsdx9gko",
       "deal_id": "queue_97a5d240b68c_183",
       "youtube_url": "https://youtube.com/shorts/m0Rqsdx9gko",
@@ -415,23 +432,6 @@
       "likes": null,
       "comments": null,
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
-    },
-    {
-      "video_id": "tlevc6dbPn8",
-      "deal_id": "queue_d3e3c88c27ca_316",
-      "youtube_url": "https://youtube.com/shorts/tlevc6dbPn8",
-      "uploaded_at": "2026-12-15T08:56:38+00:00",
-      "title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar",
-      "store": "Magazine Luiza",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 63.0,
-      "discount_percent": 67,
-      "price_band": "R$ 50 a R$ 150",
-      "views": 77,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Cesto de Roupa Bambu com Tampa e Alças 70 Litros BrinqLar por R$ 63,00 (-67% OFF) #shorts"
     }
   ],
   "by_category": [
@@ -439,41 +439,41 @@
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
       "videos": 45,
-      "total_views": 2313,
+      "total_views": 2322,
       "best_views": 199,
       "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
       "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-      "avg_views": 51.4
+      "avg_views": 51.6
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
-      "videos": 17,
-      "total_views": 819,
+      "videos": 18,
+      "total_views": 825,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 48.2
+      "avg_views": 45.8
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 36,
-      "total_views": 1491,
+      "total_views": 1497,
       "best_views": 141,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 41.4
+      "avg_views": 41.6
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 136,
-      "total_views": 4841,
+      "videos": 137,
+      "total_views": 4856,
       "best_views": 264,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 35.6
+      "avg_views": 35.4
     }
   ],
   "by_store": [
@@ -485,21 +485,21 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 184,
-      "total_views": 7820,
-      "avg_views": 42.5
+      "videos": 185,
+      "total_views": 7849,
+      "avg_views": 42.4
     },
     {
       "store": "Amazon",
       "videos": 31,
-      "total_views": 977,
+      "total_views": 978,
       "avg_views": 31.5
     },
     {
       "store": "Magazine Luiza",
-      "videos": 8,
-      "total_views": 227,
-      "avg_views": 28.4
+      "videos": 9,
+      "total_views": 228,
+      "avg_views": 25.3
     },
     {
       "store": "Outras",
@@ -510,34 +510,34 @@
     {
       "store": "Netshoes",
       "videos": 4,
-      "total_views": 69,
-      "avg_views": 17.2
+      "total_views": 74,
+      "avg_views": 18.5
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
-      "videos": 25,
+      "videos": 26,
       "total_views": 983,
-      "avg_views": 39.3
+      "avg_views": 37.8
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 84,
-      "total_views": 3539,
-      "avg_views": 42.1
+      "total_views": 3541,
+      "avg_views": 42.2
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 86,
-      "total_views": 3366,
-      "avg_views": 39.1
+      "videos": 87,
+      "total_views": 3377,
+      "avg_views": 38.8
     },
     {
       "band": "Acima de R$ 400",
       "videos": 35,
-      "total_views": 1480,
-      "avg_views": 42.3
+      "total_views": 1503,
+      "avg_views": 42.9
     },
     {
       "band": "Sem preço",
@@ -1494,7 +1494,7 @@
       "price": 71.9,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 11,
+      "views": 12,
       "likes": null,
       "comments": null,
       "yt_title": "Flash Limp MOP6088 Fit Mop Lava e Seca por R$ 71,90 (-55% OFF) #shorts"
@@ -4112,7 +4112,7 @@
       "price": 238.36,
       "discount_percent": 65,
       "price_band": "R$ 150 a R$ 400",
-      "views": 36,
+      "views": 37,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth Philco Extreme PBS55BT 50W por R$ 238,36 (-65% OFF) #shorts"
@@ -4265,7 +4265,7 @@
       "price": 290.5,
       "discount_percent": 69,
       "price_band": "R$ 150 a R$ 400",
-      "views": 63,
+      "views": 65,
       "likes": null,
       "comments": null,
       "yt_title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano W por R$ 290,50 (-69% OFF) #shorts"
@@ -4452,7 +4452,7 @@
       "price": 634.79,
       "discount_percent": 71,
       "price_band": "Acima de R$ 400",
-      "views": 18,
+      "views": 20,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4469,7 +4469,7 @@
       "price": 589.99,
       "discount_percent": 34,
       "price_band": "Acima de R$ 400",
-      "views": 56,
+      "views": 59,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4489,7 +4489,7 @@
       "views": 35,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Relógio De Pulso Champion Ca21875h Ca21875u Com Corria De Cerâ por R$ 474,32 (-44% OFF) #shorts"
     },
     "lC4MYyI6LxE": {
       "video_id": "lC4MYyI6LxE",
@@ -4520,7 +4520,7 @@
       "price": 650.86,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 76,
+      "views": 79,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4537,10 +4537,10 @@
       "price": 69.99,
       "discount_percent": 46,
       "price_band": "R$ 50 a R$ 150",
-      "views": 8,
+      "views": 9,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Camiseta Nike Sportwear Icon Futura Masculina - Preto+Branco por R$ 69,99 (-46% OFF) #shorts"
     },
     "FItWb6_oOH4": {
       "video_id": "FItWb6_oOH4",
@@ -4571,7 +4571,7 @@
       "price": 367.99,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 4,
+      "views": 5,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4588,7 +4588,7 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": 60,
+      "views": 69,
       "likes": null,
       "comments": null,
       "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
@@ -4605,7 +4605,7 @@
       "price": 669.9,
       "discount_percent": 52,
       "price_band": "Acima de R$ 400",
-      "views": 52,
+      "views": 58,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4622,7 +4622,7 @@
       "price": 369.99,
       "discount_percent": 47,
       "price_band": "R$ 150 a R$ 400",
-      "views": 2,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4639,7 +4639,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": 8,
+      "views": 10,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4656,10 +4656,10 @@
       "price": 206.9,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": 6,
+      "views": 9,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Patinete Juvenil Reforçado Radical Com Guidão Regulável por R$ 206,90 (-51% OFF) #shorts"
     },
     "DxtL2dhoygQ": {
       "video_id": "DxtL2dhoygQ",
@@ -4673,7 +4673,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 1,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4707,6 +4707,74 @@
       "price": 299.83,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "8QoK6LG2aYA": {
+      "video_id": "8QoK6LG2aYA",
+      "deal_id": "queue_0a09b961d9ae_369",
+      "youtube_url": "https://youtube.com/shorts/8QoK6LG2aYA",
+      "uploaded_at": "2026-12-23T11:01:42+00:00",
+      "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 623.48,
+      "discount_percent": 48,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "uLqkjiSTscc": {
+      "video_id": "uLqkjiSTscc",
+      "deal_id": "queue_cc8a17d3c8f0_365",
+      "youtube_url": "https://youtube.com/shorts/uLqkjiSTscc",
+      "uploaded_at": "2026-12-23T11:03:35+00:00",
+      "title": "Patinete Infantil Simula Turbo Nitro 3 Rodas LED Fumaça Bluetooth Dobrável Luz e Música",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 249.99,
+      "discount_percent": 38,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "7IE7IiZ2Jns": {
+      "video_id": "7IE7IiZ2Jns",
+      "deal_id": "queue_ac14ff74ca4b_375",
+      "youtube_url": "https://youtube.com/shorts/7IE7IiZ2Jns",
+      "uploaded_at": "2026-12-23T16:02:51+00:00",
+      "title": "Jogo de Taças de Vidro para Sobremesa Transparente 150ml 6 Peças Haus Concept Lótus",
+      "store": "Magazine Luiza",
+      "category_slug": "games",
+      "category_label": "Games e Consoles",
+      "price": 34.0,
+      "discount_percent": 56,
+      "price_band": "Até R$ 50",
+      "views": 0,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "pt_7k0BYNq0": {
+      "video_id": "pt_7k0BYNq0",
+      "deal_id": "queue_defda2c7a116_374",
+      "youtube_url": "https://youtube.com/shorts/pt_7k0BYNq0",
+      "uploaded_at": "2026-12-23T16:04:58+00:00",
+      "title": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 1329.67,
+      "discount_percent": 51,
+      "price_band": "Acima de R$ 400",
       "views": null,
       "likes": null,
       "comments": null,
