@@ -343,7 +343,7 @@ class AffiliateAgent:
                 self.settings.telegram_channel_id,
                 post_html,
                 button_text="🌐 Ver Vitrine Completa",
-                button_url=self.settings.site_url,
+                button_url=f"{self.settings.site_url.rstrip('/')}/tg",  # /tg: visita vinda do Telegram
                 extra_buttons=[("📤 Enviar Top 5 p/ Amigo", share_url)],
             )
             if self.bluesky.enabled:
