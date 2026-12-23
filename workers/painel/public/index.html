@@ -18,7 +18,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{o
 .per{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.per button{flex:1 1 90px;max-width:170px}#datas{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 16px}#datas label{display:grid;gap:4px;flex:1 1 140px;max-width:200px}#datas input{width:100%}.per [aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff;font-weight:600}
 @media(prefers-color-scheme:dark){.per [aria-pressed=true]{color:#0c1420}}
 section{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:16px;margin-top:16px}
-.num{display:grid;grid-template-columns:1fr 1fr;gap:16px}.num b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}.num b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
 ol,ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--l)}li:first-child{border-top:0;padding-top:0}
 .li{display:flex;justify-content:space-between;gap:12px}.li>:first-child{min-width:0;overflow-wrap:anywhere}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:6px;border-radius:3px;background:var(--bf);margin-top:6px}.bar i{display:block;height:100%;border-radius:3px;background:var(--b)}
@@ -42,7 +42,7 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
   <div class="per" role="group" aria-label="Período"><button data-d="1">Hoje</button><button data-d="7">7 dias</button><button data-d="30">30 dias</button><button data-d="0" aria-expanded="false" aria-controls="datas">Escolher datas</button></div>
   <form id="datas" hidden><label><span class="s">De</span><input id="de" type="date" required></label><label><span class="s">Até</span><input id="ate" type="date" required></label><button class="p">Ver período</button></form>
   <p class="erro" id="falha" role="alert"></p>
-  <section class="num"><div><b id="n1">0</b><span class="s">cliques</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div></section>
+  <section class="num"><div><b id="n1">0</b><span class="s">cliques</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
   <section><h2>Produtos mais clicados</h2><ol id="prod"></ol></section>
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
@@ -87,7 +87,7 @@ async function carregar(ini){
  if(r.status===401)return login();if(r.status===400){$("falha").textContent=(await r.json()).erro;return}if(!r.ok){$("falha").textContent="Não consegui atualizar agora. Tento de novo em 30 segundos.";return}
  const j=await r.json();if(ped!==atual())return;$("falha").textContent="";$("login").hidden=true;$("painel").hidden=false;
  $("at").textContent="Atualizado às "+new Date(j.agora).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo"})+", a cada 30 segundos";
- $("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;
+ $("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
  const v="Nenhum clique neste período ainda.",mp=Math.max(1,...j.produtos.map(p=>p.n));
  lista("prod",j.produtos,p=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(link(p),el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));d.append(e,el("b","",p.n));l.append(d,barra(p.n,mp));return l},v);
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);

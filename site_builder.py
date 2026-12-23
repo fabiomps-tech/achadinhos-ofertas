@@ -110,10 +110,19 @@ BASE_CSS = """
 body { font:400 1rem/1.5 Barlow,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--fundo); color:var(--texto); }
 a { color:inherit; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--laranja); outline-offset:2px; }
-.comunidades { display:flex; justify-content:center; gap:.6rem; padding:.55rem .8rem; background:#fff; border-bottom:1px solid var(--linha); }
-.comunidades a { flex:1 1 0; max-width:260px; display:flex; align-items:center; justify-content:center; min-height:44px; padding:.3rem .6rem; border-radius:10px; font-weight:700; line-height:1.15; text-align:center; text-decoration:none; }
-.com-zap { background:var(--verde); color:var(--marinho); }
-.com-tg { background:#1b6fb3; color:#fff; }
+.zap { background:var(--verde); color:var(--marinho); }
+.zap-in { max-width:1120px; margin:0 auto; padding:1.4rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:1.5rem 2.5rem; }
+.zap-tit { font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:2.7rem; line-height:1; text-wrap:balance; }
+.zap-sub { font-size:1.1rem; font-weight:600; margin-top:.45rem; }
+.zap-acao { flex:0 0 auto; display:grid; gap:.5rem; justify-items:center; }
+.zap-btn { display:inline-flex; align-items:center; justify-content:center; gap:.6rem; min-height:60px; padding:.6rem 1.8rem; border-radius:14px; background:var(--marinho); color:#fff; font-weight:700; font-size:1.3rem; line-height:1.1; text-decoration:none; }
+.zap-btn svg { flex:0 0 auto; color:var(--verde); }
+.zap-btn:hover { background:#17284f; }
+.zap-tg { display:inline-flex; align-items:center; min-height:36px; font-weight:600; text-underline-offset:3px; }
+.convite { background:var(--verde); color:var(--marinho); border-radius:12px; padding:1.1rem 1.2rem; display:flex; align-items:center; justify-content:space-between; gap:.9rem 1.5rem; }
+.convite p { font-family:"Barlow Condensed",Barlow,sans-serif; font-weight:700; font-size:1.7rem; line-height:1.05; text-wrap:balance; }
+.convite .zap-btn { flex:0 0 auto; min-height:52px; font-size:1.1rem; padding:.5rem 1.3rem; }
+.zap-fixo { display:none; }
 .topo { background:var(--marinho); color:#fff; }
 .topo-in { max-width:1120px; margin:0 auto; padding:.75rem 1rem 1rem; display:grid; grid-template-columns:auto 1fr; gap:.75rem 1.5rem; align-items:center; }
 .marca { display:flex; align-items:center; gap:.6rem; text-decoration:none; }
@@ -192,6 +201,13 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
 @media (max-width:860px) { .colunas { grid-template-columns:minmax(0,1fr); } .lado { position:static; } }
 @media (max-width:640px) {
   .sticky-cta { display:flex; }
+  .zap-in { flex-direction:column; align-items:stretch; text-align:center; padding:1.1rem .9rem .7rem; gap:.9rem; }
+  .zap-tit { font-size:2.35rem; }
+  .zap-sub { font-size:1rem; }
+  .zap-acao { justify-items:stretch; gap:.2rem; }
+  .zap-tg { justify-content:center; min-height:44px; }
+  .convite { flex-direction:column; align-items:stretch; text-align:center; }
+  .zap-fixo { position:fixed; inset:auto 0 0; z-index:9; display:flex; align-items:center; justify-content:center; gap:.6rem; min-height:58px; padding:.5rem 1rem; background:var(--verde); color:var(--marinho); border-top:3px solid var(--marinho); font-weight:700; font-size:1.15rem; text-decoration:none; }
   .topo-in { grid-template-columns:1fr; padding:.6rem .8rem .8rem; }
   .marca img { width:40px; height:40px; }
   .marca h1, .brand-title { max-width:none; font-size:1.1rem; }
@@ -409,19 +425,40 @@ class SiteBuilder:
                 btns.append(f'<a class="tg-btn{extra}" href="{html.escape(link)}" target="_blank" rel="noopener">{texto}</a>')
         return "\n      ".join(btns)
 
+    BALAO = (
+        '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" '
+        'd="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 5v2h10V8zm0 4v2h7v-2z"/></svg>'
+    )
+
+    def _botao_grupo(self, local: str, texto: str, classe: str = "zap-btn") -> str:
+        """Botão do grupo do WhatsApp; o toque é contado no painel (loja "WhatsApp", fora do ranking de produtos)."""
+        link = (self.settings.whatsapp_group_link or self.settings.whatsapp_channel_link or "").strip()
+        if not link:
+            return ""
+        return (
+            f'<a class="{classe}" href="{html.escape(link)}" target="_blank" rel="noopener" data-track-click="1" '
+            f'data-deal-id="grupo-whatsapp" data-deal-slug="grupo-whatsapp" data-deal-title="Grupo do WhatsApp" '
+            f'data-deal-store="WhatsApp" data-cta-loc="{local}">{self.BALAO}<span>{texto}</span></a>'
+        )
+
     def _topo_html(self, titulo_tag: str = "p", busca_viva: bool = False) -> str:
         """Faixa do WhatsApp + cabeçalho com a busca pelo número do vídeo (igual em todas as páginas)."""
         wa_link = (self.settings.whatsapp_group_link or self.settings.whatsapp_channel_link or "").strip()
         tg_link = (self.settings.channel_invite_link or "").strip()
-        botoes = "".join(
-            f'<a class="{classe}" href="{html.escape(link)}" target="_blank" rel="noopener">{texto}</a>'
-            for link, classe, texto in (
-                (wa_link, "com-zap", "Grupo no WhatsApp"),
-                (tg_link, "com-tg", "Canal no Telegram"),
-            )
-            if link
+        tg_html = (
+            f'<a class="zap-tg" href="{html.escape(tg_link)}" target="_blank" rel="noopener">Prefere o Telegram? Entre no canal</a>'
+            if tg_link
+            else ""
         )
-        faixa = f'<nav class="comunidades" aria-label="Receba as ofertas">{botoes}</nav>\n  ' if botoes else ""
+        faixa = (
+            '<section class="zap" aria-label="Grupo de ofertas no WhatsApp"><div class="zap-in">'
+            '<div><p class="zap-tit">Entre no grupo de ofertas do WhatsApp</p>'
+            '<p class="zap-sub">Achadinhos direto no seu celular. É grátis e você sai quando quiser.</p></div>'
+            f'<div class="zap-acao">{self._botao_grupo("topo", "Entrar no grupo agora")}{tg_html}</div>'
+            "</div></section>\n  "
+            if wa_link
+            else ""
+        )
         classe = ' class="brand-title"' if titulo_tag == "p" else ""
         viva = ' oninput="applyFilters()"' if busca_viva else ""
         envio = ' onsubmit="event.preventDefault();applyFilters();document.getElementById(\'lista\').scrollIntoView()"' if busca_viva else ""
@@ -734,6 +771,7 @@ class SiteBuilder:
     <div class="colunas"><div class="grid">{cards}</div>
     {self._lado_html()}</div>
   </main>
+  {self._botao_grupo("fixo", "Entrar no grupo do WhatsApp", "zap-fixo")}
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
@@ -930,6 +968,12 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             )
 
         cards_html = [self._render_card(d) for d in enriched]
+        botao_convite = self._botao_grupo("lista", "Entrar no grupo")
+        convite_html = (
+            f'<aside class="convite" id="convite"><p>Gostou destas ofertas? Tem mais no grupo do WhatsApp</p>{botao_convite}</aside>'
+            if botao_convite and len(enriched) > 5
+            else ""
+        )
         schema_items = [
             {
                 "@type": "ListItem",
@@ -1012,6 +1056,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
       </div>
       <div class="grid" id="grid">
         {"".join(cards_html)}
+        {convite_html}
       </div>
       <p class="empty" id="vazio" hidden>Nenhuma oferta encontrada. Confira o número ou tente uma palavra mais curta, como “ventilador”.</p>
       <button type="button" class="btn mais" id="mais" hidden>Mostrar mais ofertas</button>
@@ -1019,6 +1064,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
     {self._lado_html()}</div>
     {amazon_spotlight_html}
   </main>
+  {self._botao_grupo("fixo", "Entrar no grupo do WhatsApp", "zap-fixo")}
   <footer>
     Links de afiliado: ao comprar pelos links acima, o canal pode receber uma comissão sem custo extra para você.{self.LEGAL_FOOTER}
   </footer>
@@ -1053,6 +1099,12 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
         c.hidden = !ok || achou > limite;
         grid.appendChild(c);
       }});
+      const convite = $('convite');
+      if (convite) {{
+        const vistos = cards.filter(c => !c.hidden);
+        convite.hidden = vistos.length < 5;
+        if (vistos.length >= 5) vistos[4].after(convite);
+      }}
       $('vazio').hidden = achou > 0 || !cards.length;
       $('mais').hidden = achou <= limite;
     }}

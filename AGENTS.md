@@ -118,4 +118,4 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Mais vendido entra com desconto a partir de 15%; os outros continuam com 30% (25% nas categorias de alta comissão).
 - Sem repetição: um tipo de produto que apareceu nas últimas 10 ofertas perde 80 pontos, e cada rodada não traz dois do mesmo tipo.
 - Nunca entram: bebida alcoólica, remédio, suplemento, armas, cartão presente/produto digital e compra de supermercado.
-- Vitrine: os botões "Grupo no WhatsApp" e "Canal no Telegram" ficam no alto de todas as páginas.
+- Vitrine: a prioridade visual é levar gente para o **grupo do WhatsApp** (pedido do Fabio): bloco verde grande no alto de todas as páginas, convite depois da 5ª oferta e barra fixa no celular (home e categorias). O Telegram fica como link menor. Os toques no grupo aparecem no painel, separados dos produtos.

@@ -47,7 +47,7 @@ async function stats(req, env) {
   const esperado = String(env.STATS_TOKEN || "");
   if (!esperado || !(await igual(req.headers.get("Authorization") || "", `Bearer ${esperado}`))) return json({ ok: false }, 401);
   const { results } = await env.DB.prepare(
-    "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE dia >= ? GROUP BY slug, dia"
+    "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia >= ? GROUP BY slug, dia"
   ).bind(dia(Date.now() - 89 * DIA_MS)).all();
   const m = new Map();
   for (const r of results) {
@@ -129,13 +129,14 @@ async function api(req, env, url) {
     de = serieDe = pDe; ate = pAte;
   }
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [produtos, origens, lojas, porDia, ultimos, tot] = await env.DB.batch([
-    q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
-    q("SELECT origem nome, COUNT(*) n FROM cliques WHERE dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
-    q("SELECT loja nome, COUNT(*) n FROM cliques WHERE dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
-    q("SELECT dia, COUNT(*) n FROM cliques WHERE dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
-    q("SELECT ts, slug, titulo, loja, origem FROM cliques WHERE dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
-    q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE dia BETWEEN ? AND ?", de, ate),
+  const [produtos, origens, lojas, porDia, ultimos, tot, grupo] = await env.DB.batch([
+    q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
+    q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
+    q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
+    q("SELECT dia, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
+    q("SELECT ts, slug, titulo, loja, origem FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
+    q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
+    q("SELECT COUNT(*) n FROM cliques WHERE loja='WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
   ]);
   const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
   const serie = [];
@@ -143,7 +144,7 @@ async function api(req, env, url) {
     const d = new Date(t).toISOString().slice(0, 10);
     serie.push({ dia: d, n: mapa[d] || 0 });
   }
-  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
+  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
 }
 
 export default {
