@@ -121,3 +121,4 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Nunca entram: bebida alcoólica, remédio, suplemento, armas, cartão presente/produto digital e compra de supermercado.
 - Vitrine: a prioridade visual é levar gente para o **grupo do WhatsApp** (pedido do Fabio): bloco verde grande no alto de todas as páginas, convite depois da 5ª oferta e barra fixa no celular (home e categorias). O Telegram fica como link menor. Os toques no grupo aparecem no painel, separados dos produtos.
 - Capa do link: `assets/capa_vitrine.jpg` (1200x630, sem produtos) é a imagem do cartão ao colar o link da home, `/tk`, `/tg` ou `/wa` no WhatsApp. Produtos continuam com a própria foto.
+- `/wa` e `/zap` são páginas mínimas (`_entrada_whatsapp_html`) com a capa e envio imediato para a home, marcando a origem WhatsApp. Não voltar a copiar a home nelas: com mais de 800 KB o WhatsApp não mostrou o cartão do link.

@@ -229,7 +229,9 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
 
 class SiteBuilder:
     # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram, /wa = grupo do WhatsApp.
-    ORIGIN_PATHS = ("tk", "tg", "wa")
+    ORIGIN_PATHS = ("tk", "tg")
+    # Entradas leves: o WhatsApp não monta o cartão do link com a home inteira (mais de 800 KB).
+    WHATSAPP_PATHS = ("wa", "zap")
 
     def __init__(self, settings: Settings, site_dir: Path | None = None) -> None:
         self.settings = settings
@@ -423,6 +425,32 @@ class SiteBuilder:
             f'  <meta name="twitter:description" content="{d_safe}">\n'
             f'  <meta name="twitter:image" content="{i_safe}">\n'
         )
+
+    def _entrada_whatsapp_html(self, nome: str) -> str:
+        """Página mínima com a capa do link; quem toca cai na home com a origem WhatsApp."""
+        meta = self._social_meta(
+            "Ofertas de 5 lojas num lugar só",
+            "Mercado Livre, Amazon, Magalu, Shopee e Netshoes. Grátis e sem cadastro.",
+            f"{self.base_url}/{nome}",
+            "/capa_vitrine.jpg",
+        )
+        # no-referrer: a home conta esta entrada como visita nova.
+        return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas de 5 lojas num lugar só</title>
+{meta}  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <script>try {{ sessionStorage.setItem('origem', 'whatsapp'); }} catch (e) {{}} location.replace('/');</script>
+</head>
+<body><p><a href="/">Ver as ofertas da vitrine</a></p></body>
+</html>
+"""
 
     def _amazon_coupons_button_html(self) -> str:
         conv = self.converter.convert("https://www.amazon.com.br/cupons", channel="site")
@@ -1152,6 +1180,10 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             origem_dir = self.site_dir / origem
             origem_dir.mkdir(parents=True, exist_ok=True)
             (origem_dir / "index.html").write_text(page_html, encoding="utf-8")
+        for nome in self.WHATSAPP_PATHS:
+            (self.site_dir / nome / "index.html").unlink(missing_ok=True)
+            # Arquivo na raiz (wa.html): o Cloudflare abre /wa direto, sem redirecionar para /wa/.
+            (self.site_dir / f"{nome}.html").write_text(self._entrada_whatsapp_html(nome), encoding="utf-8")
 
         url_entries = "\n".join(
             f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{iso_today}</lastmod>\n"
