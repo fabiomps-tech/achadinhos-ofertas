@@ -457,7 +457,7 @@ class SiteBuilder:
             links = {}
             for sigla, canal in (("tg", "telegram"), ("wa", "whatsapp")):
                 conv = self.converter.convert(url, channel=canal)
-                if conv.monetized and conv.store not in ("Amazon", "Shopee"):
+                if conv.monetized and conv.store != "Amazon":
                     links[sigla] = conv.affiliate_url
             if links:
                 mapa[str(num)] = {

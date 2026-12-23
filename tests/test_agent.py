@@ -53,7 +53,9 @@ class TestAffiliateAgent(unittest.TestCase):
         res = conv.convert("https://shopee.com.br/produto-i.123.456")
         self.assertTrue(res.monetized)
         self.assertEqual(res.store, "Shopee")
-        self.assertIn("af_siteid=998877", res.affiliate_url)
+        self.assertTrue(res.affiliate_url.startswith("https://s.shopee.com.br/an_redir?"))
+        self.assertIn("affiliate_id=998877", res.affiliate_url)
+        self.assertIn("origin_link=https%3A%2F%2Fshopee.com.br%2Fproduto-i.123.456", res.affiliate_url)
 
     def test_magalu_conversion(self) -> None:
         conv = AffiliateConverter(self.settings)
@@ -351,7 +353,8 @@ class TestAffiliateAgent(unittest.TestCase):
         self.assertNotIn("ofertas_bot_telegram", ml.affiliate_url)
 
         shp = conv.convert("https://shopee.com.br/product/1/2", channel="whatsapp")
-        self.assertIn("af_siteid=998877", shp.affiliate_url)
+        self.assertTrue(shp.affiliate_url.startswith("https://s.shopee.com.br/an_redir?"))
+        self.assertIn("affiliate_id=998877", shp.affiliate_url)
         self.assertIn("sub_id=whatsapp", shp.affiliate_url)
 
     def test_site_has_legal_pages(self) -> None:

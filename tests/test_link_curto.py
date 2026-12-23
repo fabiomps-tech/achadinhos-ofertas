@@ -25,7 +25,7 @@ def test_link_do_post():
     assert link_do_post(_deal(), "whatsapp", SITE, conferir=lambda u: True) == f"{SITE}/o/10/wa"
 
 
-@pytest.mark.parametrize("deal", [_deal("Amazon"), _deal("Shopee"), _deal(deal_id="rss_1"), _deal(monetized=False)])
+@pytest.mark.parametrize("deal", [_deal("Amazon"), _deal(deal_id="rss_1"), _deal(monetized=False)])
 def test_sem_link_curto_usa_o_direto(deal):
     assert link_do_post(deal, "telegram", SITE) == deal.affiliate_url
 

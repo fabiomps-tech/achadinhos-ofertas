@@ -55,9 +55,8 @@ def link_do_post(deal: Deal, canal: str, site_url: str, conferir=_esperar_no_ar)
     direto = deal.affiliate_url or deal.url
     num = _numero(deal.deal_id)
     sigla = CANAIS.get(canal)
-    # Amazon: as regras do programa são rígidas com redirecionamento. Shopee: o PC já usa o link oficial
-    # s.shopee.com.br/an_redir, que ainda não está no GitHub (e portanto não está no o.json).
-    if not (num and sigla and site_url and deal.monetized) or re.search("amazon|shopee", deal.source or "", re.I):
+    # Amazon fica com o link direto: as regras do programa são rígidas com redirecionamento.
+    if not (num and sigla and site_url and deal.monetized) or "amazon" in (deal.source or "").lower():
         return direto
     curto = f"{site_url.rstrip('/')}/o/{num}/{sigla}"
     if canal == "telegram":

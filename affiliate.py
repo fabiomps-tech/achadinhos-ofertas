@@ -36,7 +36,7 @@ class AffiliateConverter:
             return self._convert_amazon(url, parsed, safe_channel)
         if "mercadolivre.com" in host or "mercadolibre.com" in host:
             return self._convert_mercadolivre(url, parsed, safe_channel)
-        if "shopee." in host:
+        if "shopee." in host or host == "shope.ee" or host.endswith(".shope.ee"):
             return self._convert_shopee(url, parsed, safe_channel)
         if "magazineluiza.com" in host or "magazinevoce.com" in host:
             return self._convert_magalu(url, parsed, safe_channel)
@@ -94,17 +94,55 @@ class AffiliateConverter:
         return AffiliateLinkResult(url, affiliate_url, "Mercado Livre", True)
 
     def _convert_shopee(self, url: str, parsed, channel: str = "") -> AffiliateLinkResult:
-        aff_id = self.settings.shopee_affiliate_id
+        aff_id = (self.settings.shopee_affiliate_id or "").strip()
         if not aff_id:
             return AffiliateLinkResult(url, url, "Shopee", False)
 
-        params = dict(parse_qsl(parsed.query, keep_blank_values=False))
-        params["af_siteid"] = aff_id
-        params["pid"] = "affiliates"
+        host = parsed.netloc.lower()
+        # Links oficiais já encurtados pela Shopee (ex.: s.shopee.com.br/XYZ ou shope.ee/XYZ)
+        if (host.startswith("s.shopee.") or host == "shope.ee" or host.endswith(".shope.ee")) and "/an_redir" not in parsed.path:
+            return AffiliateLinkResult(url, url, "Shopee", True)
+
+        # Se já veio encapsulado em an_redir, extrai o origin_link para evitar dupla conversão
+        target_parsed = parsed
+        if "/an_redir" in parsed.path:
+            q = dict(parse_qsl(parsed.query, keep_blank_values=False))
+            origin = (q.get("origin_link") or "").strip()
+            if origin.startswith("http"):
+                target_parsed = urlparse(origin)
+
+        # Remove parâmetros antigos/legados de rastreio antes de montar o Link Universal oficial
+        drop_keys = {
+            "af_siteid",
+            "pid",
+            "sub_id",
+            "mmp_pid",
+            "uls_trackid",
+            "sp_atk",
+            "xptdk",
+            "__mobile__",
+            "utm_source",
+            "utm_medium",
+            "utm_campaign",
+            "utm_content",
+            "utm_term",
+        }
+        clean_params = [
+            (k, v)
+            for k, v in parse_qsl(target_parsed.query, keep_blank_values=False)
+            if k.lower() not in drop_keys
+        ]
+        clean_origin = urlunparse(
+            target_parsed._replace(query=urlencode(clean_params), fragment="")
+        )
+
+        redir_params: dict[str, str] = {
+            "origin_link": clean_origin,
+            "affiliate_id": aff_id,
+        }
         if channel:
-            params["sub_id"] = channel
-        new_query = urlencode(params)
-        affiliate_url = urlunparse(parsed._replace(query=new_query))
+            redir_params["sub_id"] = channel
+        affiliate_url = f"https://s.shopee.com.br/an_redir?{urlencode(redir_params)}"
         return AffiliateLinkResult(url, affiliate_url, "Shopee", True)
 
     def _convert_magalu(self, url: str, parsed, channel: str = "") -> AffiliateLinkResult:
