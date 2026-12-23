@@ -3694,5 +3694,36 @@
     "url": "https://www.mercadolivre.com.br/ventilador-de-mesa-arno-ultra-silence-force-bluetooth-vdbt/p/MLB22306110",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_742747-MLA118752263362_102026-O.webp",
     "added_at": "2026-12-22T18:06:22-03:00"
+  },
+  {
+    "title": "Bota Couro Timberland Boot Direct Attach 6 Pro Masculina - Marrom",
+    "source": "Netshoes",
+    "price": 784.99,
+    "original_price": 1199.99,
+    "discount_percent": 35,
+    "url": "https://www.netshoes.com.br/p/bota-couro-timberland-boot-direct-attach-6-pro-masculina-D15-2176-030",
+    "image_url": "assets/produtos/netshoes-d15-2176-030.jpg",
+    "added_at": "2026-12-23T06:01:24-03:00"
+  },
+  {
+    "title": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto",
+    "source": "Mercado Livre",
+    "price": 1329.67,
+    "original_price": 2699.0,
+    "discount_percent": 51,
+    "url": "https://www.mercadolivre.com.br/celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto/p/MLB54961556",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_895724-MLA91526198522_092025-O.webp",
+    "added_at": "2026-12-23T06:03:41-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Jogo de Taças de Vidro para Sobremesa Transparente 150ml 6 Peças Haus Concept Lótus",
+    "source": "Magazine Luiza",
+    "price": 34.0,
+    "original_price": 76.8,
+    "discount_percent": 56,
+    "url": "https://www.magazineluiza.com.br/jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas-haus-concept-lotus/p/238303600/ud/tcsb/",
+    "image_url": "assets/produtos/magalu-238303600.jpg",
+    "added_at": "2026-12-23T06:02:13-03:00"
   }
 ]
