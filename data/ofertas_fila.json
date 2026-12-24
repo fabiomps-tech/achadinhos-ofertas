@@ -3869,5 +3869,67 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_828936-MLB88748640584_082025-O-projetor-portatil-4k-hd-android-110-smart-wifi-5g-bluetooth.webp",
     "added_at": "2026-12-24T10:19:59-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "Haier Ar Condicionado Portátil 12.000 BTU/h Frio Gás R32 Desumidificação 3 Velocidades Controle Remoto HMPF-12FC1NBP Branco 127V",
+    "source": "Amazon",
+    "price": 1611.29,
+    "original_price": 2301.0,
+    "discount_percent": 30,
+    "url": "https://www.amazon.com.br/dp/B0HGMW3GCK",
+    "image_url": "https://m.media-amazon.com/images/I/41cCOxNDd3L._AC_SL1200_.jpg",
+    "added_at": "2026-12-24T14:00:48-03:00"
+  },
+  {
+    "title": "Tênis Sneaker Sandrini Spryte Masculino Urbano Casual",
+    "source": "Mercado Livre",
+    "price": 78.99,
+    "original_price": 189.99,
+    "discount_percent": 58,
+    "url": "https://produto.mercadolivre.com.br/MLB-5792527808-tnis-sneaker-sandrini-spryte-masculino-urbano-casual-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_602859-MLB108178015973_032026-O-tnis-sneaker-sandrini-spryte-masculino-urbano-casual.webp",
+    "added_at": "2026-12-24T14:00:56-03:00"
+  },
+  {
+    "title": "Caixa de Som LG XBOOM GO XG8T Bluetooth 5.3, 40W, Som Imersivo, LED Personalizável, Party Mode, Resistente à Água IPX7, Bateria Longa Duração e Design Compacto",
+    "source": "Amazon",
+    "price": 588.05,
+    "original_price": 1499.0,
+    "discount_percent": 61,
+    "url": "https://www.amazon.com.br/dp/B0CTRXP4VH",
+    "image_url": "https://m.media-amazon.com/images/I/61imzVjM9vL._AC_SL1500_.jpg",
+    "added_at": "2026-12-24T14:01:23-03:00"
+  },
+  {
+    "title": "Camiseta Puma Small n. 1 Logo Masculina - Branco",
+    "source": "Netshoes",
+    "price": 89.98,
+    "original_price": 399.99,
+    "discount_percent": 78,
+    "url": "https://www.netshoes.com.br/p/camiseta-puma-small-n-1-logo-masculina-PI3-5716-014",
+    "image_url": "assets/produtos/netshoes-pi3-5716-014.jpg",
+    "added_at": "2026-12-24T14:02:12-03:00"
+  },
+  {
+    "title": "Ducha Eletrônica Lorenzetti Loren Shower Ultra 7500w 220v Branco",
+    "source": "Mercado Livre",
+    "price": 124.25,
+    "original_price": 398.9,
+    "discount_percent": 69,
+    "url": "https://www.mercadolivre.com.br/ducha-eletronica-lorenzetti-loren-shower-ultra-7500w-220v-branco/p/MLB19590092",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_896908-MLA101388142032_122025-O.webp",
+    "added_at": "2026-12-24T14:06:22-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Liquidificador Turbo Power Mondial 550W - L-99 FB",
+    "source": "Mercado Livre",
+    "price": 91.93,
+    "original_price": 172.9,
+    "discount_percent": 47,
+    "url": "https://www.mercadolivre.com.br/liquidificador-turbo-power-mondial-550w-l-99-fb/p/MLB15578948",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_744049-MLA99539379058_122025-O.webp",
+    "added_at": "2026-12-24T14:06:31-03:00",
+    "vendidos": 250000
   }
 ]
