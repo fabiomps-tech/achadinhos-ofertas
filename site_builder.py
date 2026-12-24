@@ -15,7 +15,7 @@ from scraper import achadinho_num
 
 BRT = ZoneInfo("America/Sao_Paulo")
 
-from affiliate import AffiliateConverter
+from affiliate import ML_ETIQUETAS, AffiliateConverter
 from config import Settings
 from copywriter import format_brl
 
@@ -288,6 +288,7 @@ class SiteBuilder:
             "      return o || 'direto';\n"
             "    }\n"
             "    var ORIGEM = origemVisita();\n"
+            f"    var ETIQUETAS = {json.dumps({k: v for k, v in ML_ETIQUETAS.items() if k != 'site'})};\n"
             "    // Aparelho do dono: /?eu=nao-contar para de contar aqui; /?eu=contar volta. Fica só neste navegador.\n"
             "    var IGNORAR = false;\n"
             "    (function() {\n"
@@ -336,6 +337,9 @@ class SiteBuilder:
             "    document.addEventListener('click', function(ev) {\n"
             "      var el = ev.target && ev.target.closest ? ev.target.closest('[data-track-click]') : null;\n"
             "      if (!el) return;\n"
+            "      // Mercado Livre: troca a etiqueta da vitrine pela da rede que trouxe a pessoa.\n"
+            "      var et = ETIQUETAS[ORIGEM];\n"
+            f"      if (et && el.href) el.href = el.href.replace('matt_word={ML_ETIQUETAS['site']}', 'matt_word=' + et);\n"
             "      var payload = {\n"
             "        deal_id: el.getAttribute('data-deal-id') || '',\n"
             "        slug: el.getAttribute('data-deal-slug') || '',\n"

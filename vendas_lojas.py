@@ -70,6 +70,14 @@ def ler_ml_cliques(texto: str) -> int | None:
     return int(m[1].replace(".", "")) if m else None
 
 
+def ler_ml_etiquetas(texto: str) -> list[dict]:
+    """Tabela da aba Etiquetas de rastreamento: etiqueta, cliques, unidades, conversão, ganho."""
+    i = texto.rfind("Taxa de conversão")
+    linhas = re.findall(r"\n\s*([a-z0-9]{3,30})\s+([\d.]+)\s+([\d.]+)\s+[\d.,]+\s*%\s+R\$\s*([\d.]+)(?:\s*,\s*(\d{2}))?", texto[i:] if i >= 0 else "")
+    return [{"nome": n, "cliques": int(c.replace(".", "")), "vendas": int(u.replace(".", "")), "ganho": float(r.replace(".", "") + "." + (ct or "00"))}
+            for n, c, u, r, ct in linhas]
+
+
 def ler_magalu(texto: str) -> list[dict]:
     """Pedidos da loja no Magazine Você. O nome do cliente aparece na página e não é guardado."""
     vendas = []
@@ -151,7 +159,13 @@ def coletar_ml(page, hoje: date) -> tuple[list[dict], dict]:
     vendas = list(vistas.values())
     if len(vendas) < int(total[1]):
         print(f"[ML] Atenção: li {len(vendas)} de {total[1]} vendas.")
-    return vendas, {"loja": "Mercado Livre", "de": de.isoformat(), "ate": hoje.isoformat(), "cliques": cliques}
+    etiquetas: list[dict] = []
+    try:
+        page.locator("main").get_by_text("Etiquetas de rastreamento", exact=True).last.click(timeout=15000)
+        etiquetas = ler_ml_etiquetas(_esperar_texto(page, ("Taxa de conversão",), 40))
+    except Exception as exc:
+        print(f"[ML] Não li as etiquetas: {str(exc).splitlines()[0][:120]}")
+    return vendas, {"loja": "Mercado Livre", "de": de.isoformat(), "ate": hoje.isoformat(), "cliques": cliques, "etiquetas": etiquetas}
 
 
 def coletar_magalu(page) -> list[dict]:

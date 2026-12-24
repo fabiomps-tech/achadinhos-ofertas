@@ -70,7 +70,7 @@ async function vendas(req, env) {
   ).bind(v.id, txt(v.loja, 40), v.dia, txt(v.titulo, 160), num(v.valor), num(v.ganho), num(v.unidades) || 1, v.direta === 0 || v.direta === 1 ? v.direta : null, txt(v.status, 30), agora, num(v.num) || null, txt(v.oferta, 160)));
   for (const r of (Array.isArray(c.resumos) ? c.resumos : []).slice(0, 5)) {
     if (!DATA.test(r?.de) || !DATA.test(r?.ate)) continue;
-    cmds.push(env.DB.prepare("INSERT OR REPLACE INTO config VALUES (?,?)").bind("resumo:" + txt(r.loja, 40), JSON.stringify({ loja: txt(r.loja, 40), de: r.de, ate: r.ate, cliques: num(r.cliques), lido: agora })));
+    cmds.push(env.DB.prepare("INSERT OR REPLACE INTO config VALUES (?,?)").bind("resumo:" + txt(r.loja, 40), JSON.stringify({ loja: txt(r.loja, 40), de: r.de, ate: r.ate, cliques: num(r.cliques), lido: agora, etiquetas: (Array.isArray(r.etiquetas) ? r.etiquetas : []).slice(0, 20).map((e) => ({ nome: txt(e?.nome, 30), cliques: num(e?.cliques), vendas: num(e?.vendas), ganho: num(e?.ganho) })) })));
   }
   if (cmds.length) await env.DB.batch(cmds);
   return json({ ok: true, gravadas: lista.length });

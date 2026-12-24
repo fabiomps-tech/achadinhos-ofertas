@@ -19,6 +19,18 @@ class AffiliateLinkResult:
     monetized: bool
 
 
+# Etiquetas criadas em Mercado Livre > Afiliados > Administrar etiquetas. O link só é contado
+# com uma etiqueta que existe lá: crie no site antes de acrescentar aqui.
+ML_ETIQUETAS = {
+    "site": "achadinhosvitrine",
+    "whatsapp": "achadinhoswhatsapp",
+    "telegram": "achadinhostelegram",
+    "youtube": "achadinhosyoutube",
+    "tiktok": "achadinhostiktok",
+    "instagram": "achadinhosinstagram",
+}
+
+
 class AffiliateConverter:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -79,7 +91,7 @@ class AffiliateConverter:
 
     def _convert_mercadolivre(self, url: str, parsed, channel: str = "") -> AffiliateLinkResult:
         tool = self.settings.ml_affiliate_matt_tool
-        word = self.settings.ml_affiliate_matt_word
+        word = ML_ETIQUETAS.get(channel) or self.settings.ml_affiliate_matt_word
         if not tool:
             return AffiliateLinkResult(url, url, "Mercado Livre", False)
 

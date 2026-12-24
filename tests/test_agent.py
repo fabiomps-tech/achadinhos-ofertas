@@ -301,7 +301,7 @@ class TestAffiliateAgent(unittest.TestCase):
         self.assertIn("twitter:card", home_html)
         self.assertIn("data-store-filter", home_html)
         self.assertIn("sortSelect", home_html)
-        self.assertIn("matt_word=ofertas_bot", home_html)
+        self.assertIn("matt_word=achadinhosvitrine", home_html)
 
         offer_html = (sb.site_dir / "ofertas" / "air-fryer-britania-8l-visor-glass" / "index.html").read_text(
             encoding="utf-8"
@@ -349,8 +349,8 @@ class TestAffiliateAgent(unittest.TestCase):
         self.assertEqual(amz.affiliate_url, "https://www.amazon.com.br/dp/B09B8VGCR8?tag=meucanal-20")
 
         ml = conv.convert("https://www.mercadolivre.com.br/fone/p/MLB123", channel="telegram")
-        self.assertIn("matt_word=ofertas_bot", ml.affiliate_url)
-        self.assertNotIn("ofertas_bot_telegram", ml.affiliate_url)
+        self.assertIn("matt_word=achadinhostelegram", ml.affiliate_url)
+        self.assertNotIn("ofertas_bot", ml.affiliate_url)
 
         shp = conv.convert("https://shopee.com.br/product/1/2", channel="whatsapp")
         self.assertTrue(shp.affiliate_url.startswith("https://s.shopee.com.br/an_redir?"))

@@ -133,3 +133,9 @@ def test_liga_venda_ao_achadinho():
             {"title": "Pulseira Para Relógio Preta Lisa", "source": "Mercado Livre", "added_at": "2026-12-01"}]
     v = vl.ler_ml(ML, date(2026, 12, 24))
     assert [vl.achar_oferta(x, fila) for x in v] == [1, None, None]
+
+
+def test_etiquetas():
+    t = "Vendas\nEtiquetas de rastreamento\nEtiqueta de rastreamento\n\t\nCliques\n\t\nUnidades vendidas\n\t\nTaxa de conversão\n\t\nGanho estimado\n\n\nachadinhoswhatsapp\n\t\n1.214\n\t\n12\n\t\n5,61%\n\t\nR$87,20\n\n\nachadinhosvitrine\n\t\n3\n\t\n0\n\t\n0%\n\t\nR$0"
+    assert vl.ler_ml_etiquetas(t) == [{"nome": "achadinhoswhatsapp", "cliques": 1214, "vendas": 12, "ganho": 87.20},
+                                      {"nome": "achadinhosvitrine", "cliques": 3, "vendas": 0, "ganho": 0.0}]
