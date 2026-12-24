@@ -19,7 +19,7 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{o
 @media(prefers-color-scheme:dark){.per [aria-pressed=true]{color:#0c1420}}
 section{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:16px;margin-top:16px}
 .num{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}.num b{display:block;font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
-ol,ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--l)}li:first-child{border-top:0;padding-top:0}
+.num .rs{font-size:1.4rem;line-height:1.6}ol,ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--l)}li:first-child{border-top:0;padding-top:0}
 .li{display:flex;justify-content:space-between;gap:12px}.li>:first-child{min-width:0;overflow-wrap:anywhere}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:6px;border-radius:3px;background:var(--bf);margin-top:6px}.bar i{display:block;height:100%;border-radius:3px;background:var(--b)}
 a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{grid-template-columns:1fr 1fr}}
@@ -44,12 +44,13 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
   <p class="erro" id="falha" role="alert"></p>
   <section class="num"><div><b id="n0">0</b><span class="s">visitas à vitrine</span></div><div><b id="n1">0</b><span class="s">cliques em ofertas</span></div><div><b id="n4">–</b><span class="s">cliques a cada 100 visitas</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
   <div class="duas"><section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section></div>
+  <section><h2>Vendas nas lojas</h2><div class="num"><div><b id="vd0">0</b><span class="s">pedidos</span></div><div><b id="vd1" class="rs">–</b><span class="s">valor vendido</span></div><div><b id="vd2" class="rs">–</b><span class="s">seu ganho estimado</span></div></div><p class="s" id="vdr" style="margin:12px 0"></p><ul id="vend"></ul></section>
   <section><h2>Produtos mais clicados</h2><ol id="prod"></ol></section>
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
   <section><h2>Suas próprias visitas</h2><p class="s" style="margin:0 0 12px">Toque uma vez em cada celular, computador ou navegador que você usa. Ele deixa de contar visitas e cliques.</p><div class="li" style="flex-wrap:wrap;justify-content:flex-start;align-items:center"><button class="p" id="nc">Não contar este aparelho</button><a id="vc" target="_blank" rel="noopener" href="https://vitrineachadinhos.pages.dev/?eu=contar">Voltar a contar</a></div></section>
-  <p class="s">Cada pessoa que abre a vitrine conta 1 visita por aba, mesmo que veja várias páginas. As visitas são contadas desde 23/12/2026. Clique mostra quem foi para a loja. Vendas aparecem só no painel de cada loja.</p>
+  <p class="s">Cada pessoa que abre a vitrine conta 1 visita por aba, mesmo que veja várias páginas. As visitas são contadas desde 23/12/2026. As vendas são lidas nas contas do Mercado Livre e do Magalu quando o computador está ligado. A loja não diz qual clique virou venda, só o produto vendido. O ganho é uma estimativa até a loja aprovar o pedido.</p>
 </div>
 </main>
 <script>
@@ -98,6 +99,10 @@ async function carregar(ini){
  $("n0").textContent=j.visitas;$("n4").textContent=j.visitas?(100*j.cliquesComVisita/j.visitas).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–";$("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
  const v="Nenhum clique neste período ainda.",mp=Math.max(1,...j.produtos.map(p=>p.n));
  lista("prod",j.produtos,p=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(link(p),el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));d.append(e,el("b","",p.n));l.append(d,barra(p.n,mp));return l},v);
+ const rs=x=>x.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),fora=x=>/cancelada|recusada/.test(x.status||"");
+ $("vd0").textContent=j.vendasTot.n;$("vd1").textContent=rs(j.vendasTot.valor);$("vd2").textContent=rs(j.vendasTot.ganho);
+ $("vdr").textContent=j.resumos.map(r=>r.loja+", "+dm(r.de)+" a "+dm(r.ate)+": "+r.cliques+" cliques e "+r.pedidos+" pedidos"+(r.cliques?", "+(100*r.pedidos/r.cliques).toLocaleString("pt-BR",{maximumFractionDigits:1})+"% viraram venda":"")+". Lido em "+quando(r.lido)+".").join(" ");
+ lista("vend",j.vendas,x=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(el("div","",x.oferta||x.titulo),el("div","s",dm(x.dia)+" · "+x.loja+" · "+rs(x.valor)+(x.num?" · achadinho nº "+x.num:"")+(x.direta===0?" · clicou em outro produto e levou este":"")+(fora(x)?" · cancelada":"")));d.append(e,el("b","",fora(x)?"–":rs(x.ganho)));l.append(d);return l},"Nenhuma venda neste período.");
  lista("vorig",j.visOrigens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.visOrigens.map(o=>o.n))),"Nenhuma visita neste período ainda.");
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);

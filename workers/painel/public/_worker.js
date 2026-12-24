@@ -2,6 +2,7 @@
  * Painel de cliques da vitrine (Cloudflare Pages + D1, plano gratuito).
  *   POST /track      clique em oferta ou visita à vitrine (sem dado pessoal: nem IP, nem navegador são gravados)
  *   GET  /stats      total por produto, para o relatório diário (Bearer STATS_TOKEN)
+ *   POST /vendas     vendas lidas nas lojas pelo robô do PC (Bearer STATS_TOKEN)
  *   /api/*           login e números do painel (cookie de sessão)
  * A senha é transformada no navegador (PBKDF2) e nunca chega aqui em texto puro.
  */
@@ -49,9 +50,34 @@ async function registrar(req, env) {
   return json({ ok: true }, 200, cors);
 }
 
-async function stats(req, env) {
+async function autorizado(req, env) {
   const esperado = String(env.STATS_TOKEN || "");
-  if (!esperado || !(await igual(req.headers.get("Authorization") || "", `Bearer ${esperado}`))) return json({ ok: false }, 401);
+  return !!esperado && (await igual(req.headers.get("Authorization") || "", `Bearer ${esperado}`));
+}
+
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+const num = (v) => Math.max(0, Math.min(1e6, Number(v) || 0));
+
+async function vendas(req, env) {
+  if (!(await autorizado(req, env))) return json({ ok: false }, 401);
+  const c = await req.json().catch(() => null);
+  if (!Array.isArray(c?.vendas) || c.vendas.length > 400) return json({ ok: false }, 400);
+  const agora = Date.now();
+  const lista = c.vendas.filter((v) => /^[0-9a-f]{24}$/.test(v?.id) && DATA.test(v.dia) && v.titulo);
+  const cmds = lista.map((v) => env.DB.prepare(
+    `INSERT INTO vendas (id,loja,dia,titulo,valor,ganho,unidades,direta,status,visto,num,oferta) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+     ON CONFLICT(id) DO UPDATE SET valor=excluded.valor, ganho=excluded.ganho, status=excluded.status, visto=excluded.visto, num=COALESCE(excluded.num,num), oferta=COALESCE(NULLIF(excluded.oferta,''),oferta)`
+  ).bind(v.id, txt(v.loja, 40), v.dia, txt(v.titulo, 160), num(v.valor), num(v.ganho), num(v.unidades) || 1, v.direta === 0 || v.direta === 1 ? v.direta : null, txt(v.status, 30), agora, num(v.num) || null, txt(v.oferta, 160)));
+  for (const r of (Array.isArray(c.resumos) ? c.resumos : []).slice(0, 5)) {
+    if (!DATA.test(r?.de) || !DATA.test(r?.ate)) continue;
+    cmds.push(env.DB.prepare("INSERT OR REPLACE INTO config VALUES (?,?)").bind("resumo:" + txt(r.loja, 40), JSON.stringify({ loja: txt(r.loja, 40), de: r.de, ate: r.ate, cliques: num(r.cliques), lido: agora })));
+  }
+  if (cmds.length) await env.DB.batch(cmds);
+  return json({ ok: true, gravadas: lista.length });
+}
+
+async function stats(req, env) {
+  if (!(await autorizado(req, env))) return json({ ok: false }, 401);
   const { results } = await env.DB.prepare(
     "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia >= ? GROUP BY slug, dia"
   ).bind(dia(Date.now() - 89 * DIA_MS)).all();
@@ -135,7 +161,7 @@ async function api(req, env, url) {
     de = serieDe = pDe; ate = pAte;
   }
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita] = await env.DB.batch([
+  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita, vend, vendTot, resumos] = await env.DB.batch([
     q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
     q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
@@ -148,6 +174,9 @@ async function api(req, env, url) {
     q("SELECT dia, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
     // Para a taxa, só valem cliques dentro da vitrine (posts vão direto para a loja), feitos depois que as visitas começaram a ser contadas.
     q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(local,'')<>'post' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
+    q("SELECT dia, loja, titulo, valor, ganho, unidades, direta, status, num, oferta FROM vendas WHERE dia BETWEEN ? AND ? ORDER BY dia DESC, valor DESC LIMIT 60", de, ate),
+    q("SELECT COUNT(*) n, COALESCE(SUM(valor),0) valor, COALESCE(SUM(ganho),0) ganho FROM vendas WHERE COALESCE(status,'') NOT IN ('cancelada','recusada') AND dia BETWEEN ? AND ?", de, ate),
+    q("SELECT valor, (SELECT COUNT(*) FROM vendas v WHERE v.loja=json_extract(config.valor,'$.loja') AND COALESCE(v.status,'') NOT IN ('cancelada','recusada') AND v.dia BETWEEN json_extract(config.valor,'$.de') AND json_extract(config.valor,'$.ate')) pedidos FROM config WHERE chave LIKE 'resumo:%'"),
   ]);
   const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
   const mapaVis = Object.fromEntries(visPorDia.results.map((r) => [r.dia, r.n]));
@@ -157,7 +186,7 @@ async function api(req, env, url) {
     serie.push({ dia: d, n: mapa[d] || 0 });
     serieVis.push({ dia: d, n: mapaVis[d] || 0 });
   }
-  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results });
+  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results, vendas: vend.results, vendasTot: vendTot.results[0], resumos: resumos.results.map((r) => ({ ...JSON.parse(r.valor), pedidos: r.pedidos })) });
 }
 
 export default {
@@ -168,6 +197,7 @@ export default {
         if (req.method !== "POST") return json({ ok: false }, 405);
         return await registrar(req, env);
       }
+      if (url.pathname === "/vendas") return req.method === "POST" ? await vendas(req, env) : json({ ok: false }, 405);
       if (url.pathname === "/stats" && req.method === "GET") return await stats(req, env);
       if (url.pathname.startsWith("/api/")) return await api(req, env, url);
     } catch (e) {

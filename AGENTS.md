@@ -131,3 +131,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Amazon continua com link direto. No WhatsApp, se a oferta ainda não estiver na vitrine publicada, vai o link de afiliado normal.
 - Cliques de post não entram na conta de "cliques a cada 100 visitas".
 - Shopee usa o link oficial `s.shopee.com.br/an_redir` (`affiliate.py`). Enviar `data/ofertas_fila.json` para a `main` publica a vitrine; o post do WhatsApp espera até 5 min por ela.
+
+## Vendas no painel
+- `vendas_lojas.py` roda no PC (junto da conferência de preços), lê as vendas do Mercado Livre e do Magalu e envia para `POST /vendas` do painel (tabela D1 `vendas`). Números de venda e ganho nunca vão para o repositório, que é público.
+- Login: `entrar_nas_lojas.bat` no PC, uma vez (o robô usa um navegador próprio).
