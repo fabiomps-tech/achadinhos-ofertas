@@ -462,5 +462,43 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-24T17:07:59+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_0dd36d80a23e_378",
+    "num": 379,
+    "produto": "Ventilador de Mesa Mondial Turbo NVT-40-8P-B 40cm 8 Pás 3 Velocidades Preto e Prata",
+    "preco_video": 189.9,
+    "preco_atual": 189.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-24T21:07:37+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_e29b40707847_380",
+    "num": 381,
+    "produto": "Pokémon TCG, Celebração de 30 anos – Blister Duplo Pokémon com moeda",
+    "preco_video": 57.26,
+    "preco_atual": 137.74,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 141% (de R$ 57.26 para R$ 137.74)",
+    "conferido_em": "2026-12-24T21:07:45+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-24T21:08:18+00:00"
+  },
+  {
+    "deal_id": "queue_6df352886d54_384",
+    "num": 385,
+    "produto": "Fone de Ouvido Bluetooth Dapon H02D,Modo Sem Fio e P2 3,5mm, Dobrável, Almofadas Macias,Microfone Integrado, Controle no Fone, Carregamento Tipo-C Preto",
+    "preco_video": 70.36,
+    "preco_atual": 75.66,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 8% (de R$ 70.36 para R$ 75.66)",
+    "conferido_em": "2026-12-24T21:08:25+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-24T21:08:47+00:00"
   }
 ]
