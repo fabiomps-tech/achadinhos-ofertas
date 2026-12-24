@@ -3776,5 +3776,56 @@
     "url": "https://www.amazon.com.br/dp/B0HFNSM2T3",
     "image_url": "https://m.media-amazon.com/images/I/61z3WkmMcUL._AC_SX569_.jpg",
     "added_at": "2026-12-23T20:35:40-03:00"
+  },
+  {
+    "title": "Marvel's Wolverine - PlayStation 5",
+    "source": "Amazon",
+    "price": 176.35,
+    "original_price": 399.9,
+    "discount_percent": 56,
+    "url": "https://www.amazon.com.br/dp/B0GWCCBDRR",
+    "image_url": "https://m.media-amazon.com/images/I/81HieNgPHTL._AC_SL1500_.jpg",
+    "added_at": "2026-12-24T06:00:53-03:00"
+  },
+  {
+    "title": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
+    "source": "Amazon",
+    "price": 1958.98,
+    "original_price": 3367.49,
+    "discount_percent": 42,
+    "url": "https://www.amazon.com.br/dp/B0FY6RY66N",
+    "image_url": "https://m.media-amazon.com/images/I/516kcD9zc8L._AC_SL1000_.jpg",
+    "added_at": "2026-12-24T06:01:04-03:00"
+  },
+  {
+    "title": "Tênis Asics Magic Speed 4 Feminino - Preto+Azul",
+    "source": "Netshoes",
+    "price": 807.49,
+    "original_price": 1299.99,
+    "discount_percent": 38,
+    "url": "https://www.netshoes.com.br/p/tenis-asics-magic-speed-4-feminino-2FW-2961-118",
+    "image_url": "assets/produtos/netshoes-2fw-2961-118.jpg",
+    "added_at": "2026-12-24T06:03:07-03:00"
+  },
+  {
+    "title": "Fone de Ouvido Bluetooth Dapon H02D,Modo Sem Fio e P2 3,5mm, Dobrável, Almofadas Macias,Microfone Integrado, Controle no Fone, Carregamento Tipo-C Preto",
+    "source": "Mercado Livre",
+    "price": 70.36,
+    "original_price": 149.0,
+    "discount_percent": 53,
+    "url": "https://www.mercadolivre.com.br/fone-de-ouvido-bluetooth-dapon-h02dmodo-sem-fio-e-p2-35mm-dobravel-almofadas-maciasmicrofone-integrado-controle-no-fone-carregamento-tipo-c-preto/p/MLB24117280",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_673950-MLA99394598783_112025-O.webp",
+    "added_at": "2026-12-24T06:11:58-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+    "source": "Magazine Luiza",
+    "price": 118.32,
+    "original_price": 172.9,
+    "discount_percent": 32,
+    "url": "https://www.magazineluiza.com.br/ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades-60w/p/231203700/ar/arvm/",
+    "image_url": "assets/produtos/magalu-231203700.jpg",
+    "added_at": "2026-12-24T06:05:26-03:00"
   }
 ]
