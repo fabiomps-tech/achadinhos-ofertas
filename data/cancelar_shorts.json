@@ -426,5 +426,29 @@
     "motivo": "preço caiu para R$ 1329.00 (vídeo mostra R$ 1329.67)",
     "conferido_em": "2026-12-23T21:07:28+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_2658d596500d_376",
+    "num": 377,
+    "produto": "Camiseta Dri-FIT Nike Park Masculina - Preto+Branco",
+    "preco_video": 94.99,
+    "preco_atual": 94.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-24T13:22:51+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_365282f84c8f_377",
+    "num": 378,
+    "produto": "Bebê Reborn Bonecas Realista De Silicone Menina 48 Cm",
+    "preco_video": 139.9,
+    "preco_atual": 139.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-24T13:23:51+00:00",
+    "status": "ok"
   }
 ]
