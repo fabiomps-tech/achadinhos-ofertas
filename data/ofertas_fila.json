@@ -3931,5 +3931,67 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_744049-MLA99539379058_122025-O.webp",
     "added_at": "2026-12-24T14:06:31-03:00",
     "vendidos": 250000
+  },
+  {
+    "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático",
+    "source": "Amazon",
+    "price": 255.55,
+    "original_price": 389.9,
+    "discount_percent": 34,
+    "url": "https://www.amazon.com.br/dp/B0H7XG2F65",
+    "image_url": "https://m.media-amazon.com/images/I/51wTmQu0M+L._AC_SL1200_.jpg",
+    "added_at": "2026-12-24T18:00:31-03:00"
+  },
+  {
+    "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
+    "source": "Mercado Livre",
+    "price": 2563.83,
+    "original_price": 3247.0,
+    "discount_percent": 21,
+    "url": "https://www.mercadolivre.com.br/impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams/p/MLB75566556",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_983642-MLA113487561852_072026-O.webp",
+    "added_at": "2026-12-24T18:00:36-03:00"
+  },
+  {
+    "title": "Perfume Dolce & Gabbana The Only One, EDPI, 30ml",
+    "source": "Amazon",
+    "price": 409.01,
+    "original_price": 590.0,
+    "discount_percent": 31,
+    "url": "https://www.amazon.com.br/dp/B083ZKY9C8",
+    "image_url": "https://m.media-amazon.com/images/I/51zkrSszoRL._AC_SL1500_.jpg",
+    "added_at": "2026-12-24T18:01:09-03:00"
+  },
+  {
+    "title": "Camiseta Nike M Park Viii Masculino - Preto",
+    "source": "Netshoes",
+    "price": 69.99,
+    "original_price": 129.99,
+    "discount_percent": 46,
+    "url": "https://www.netshoes.com.br/p/camiseta-nike-m-park-viii-masculino-SGL-05LI-026",
+    "image_url": "assets/produtos/netshoes-camiseta-nike-m-.jpg",
+    "added_at": "2026-12-24T18:02:29-03:00"
+  },
+  {
+    "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
+    "source": "Mercado Livre",
+    "price": 26.99,
+    "original_price": 69.99,
+    "discount_percent": 61,
+    "url": "https://www.mercadolivre.com.br/fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-conecta-rapido-com-case-carregador-e-microfone-fast-plug/p/MLB25263382",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_788934-MLA123701109879_122026-O.webp",
+    "added_at": "2026-12-24T18:04:39-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo",
+    "source": "Mercado Livre",
+    "price": 169.9,
+    "original_price": 259.9,
+    "discount_percent": 35,
+    "url": "https://www.mercadolivre.com.br/parafusadeira-furadeira-de-impacto-the-black-tools-profissional-tb-21px-2-baterias-com-maleta-60hz-amarelo/p/MLB30144703",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_981459-MLA117136184907_092026-O.webp",
+    "added_at": "2026-12-24T18:04:47-03:00",
+    "vendidos": 250000
   }
 ]
