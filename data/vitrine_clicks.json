@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "24/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-24T07:01:07.543174-03:00",
+  "updated_at_brt": "24/12/2026 13:53 BRT",
+  "updated_at_iso": "2026-12-24T13:53:14.229396-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 2,
-  "last_7d_clicks": 2,
-  "unique_offers_clicked": 1,
+  "total_clicks": 9,
+  "last_7d_clicks": 9,
+  "unique_offers_clicked": 8,
   "top_offers": [
     {
       "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
@@ -19,27 +19,149 @@
         "2026-12-23": 2
       },
       "last_click_at": "2026-12-23T20:00:13.491Z"
+    },
+    {
+      "slug": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
+      "deal_id": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
+      "title": "Controle Sem Fio Joystick REDFIN Bluetooth Compatível Para Ps4 Videogame Tv Samsung Pc P4 Ps 4 Manete Pc Gamer Tv Smart Controle Bluetooth C",
+      "store": "Mercado Livre",
+      "category": "Games e Consoles",
+      "price": 59.9,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T14:41:32.455Z"
+    },
+    {
+      "slug": "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr",
+      "deal_id": "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr",
+      "title": "Fone de Ouvido Bluetooth Dapon H02D,Modo Sem Fio e P2 3,5mm, Dobrável, Almofadas Macias,Microfone Integrado, Controle no Fone, Carregamento",
+      "store": "Mercado Livre",
+      "category": "Games e Consoles",
+      "price": 70.36,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T10:38:03.118Z"
+    },
+    {
+      "slug": "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth",
+      "deal_id": "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth",
+      "title": "Projetor Portátil 4k Hd Android 11.0 Smart Wifi 5g Bluetooth",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 179.9,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T14:42:40.444Z"
+    },
+    {
+      "slug": "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c",
+      "deal_id": "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c",
+      "title": "Relógio Mondaine Masculino Prata Fundo Azul Analógico Social E Casual Elegante Moderno Luxo Prova D'água Original",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 183.21,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T14:39:22.898Z"
+    },
+    {
+      "slug": "tenis-asics-magic-speed-4-feminino-preto-azul",
+      "deal_id": "tenis-asics-magic-speed-4-feminino-preto-azul",
+      "title": "Tênis Asics Magic Speed 4 Feminino - Preto+Azul",
+      "store": "Netshoes",
+      "category": "Ofertas em Destaque",
+      "price": 807.49,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T10:37:23.785Z"
+    },
+    {
+      "slug": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
+      "deal_id": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
+      "title": "Ventilador de Teto 120W 6 Pás Silencioso com Controle Remoto Luminária LED 3 Cores de Luz Branco Quente Neutro e Frio Alta Vazão de Ar Ilumi",
+      "store": "Mercado Livre",
+      "category": "Games e Consoles",
+      "price": 46.39,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T14:40:42.112Z"
+    },
+    {
+      "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+      "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+      "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+      "store": "Magazine Luiza",
+      "category": "Casa, Cozinha e Ferramentas",
+      "price": 118.32,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-24": 1
+      },
+      "last_click_at": "2026-12-24T10:38:06.783Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 2
+      "clicks": 7
+    },
+    {
+      "store": "Netshoes",
+      "clicks": 1
+    },
+    {
+      "store": "Magazine Luiza",
+      "clicks": 1
     }
   ],
   "by_category": [
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 2
+      "clicks": 4
+    },
+    {
+      "category": "Games e Consoles",
+      "clicks": 3
+    },
+    {
+      "category": "Ofertas em Destaque",
+      "clicks": 1
+    },
+    {
+      "category": "Casa, Cozinha e Ferramentas",
+      "clicks": 1
     }
   ],
   "by_day": [
     {
       "date": "2026-12-23",
       "clicks": 2
+    },
+    {
+      "date": "2026-12-24",
+      "clicks": 7
     }
   ],
   "clicks_by_slug": {
-    "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2
+    "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
+    "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
+    "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
+    "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
+    "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
+    "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
+    "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum": 1,
+    "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 1
   }
 }
