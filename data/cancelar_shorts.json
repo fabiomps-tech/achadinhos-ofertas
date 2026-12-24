@@ -450,5 +450,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-24T13:23:51+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_2407a6b1c40a_379",
+    "num": 380,
+    "produto": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
+    "preco_video": 1899.9,
+    "preco_atual": 1899.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-24T17:07:59+00:00",
+    "status": "ok"
   }
 ]
