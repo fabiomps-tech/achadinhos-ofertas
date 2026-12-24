@@ -1,53 +1,53 @@
 {
-  "generated_at_brt": "23/12/2026 13:54 BRT",
-  "today_brt": "2026-12-23",
+  "generated_at_brt": "24/12/2026 07:01 BRT",
+  "today_brt": "2026-12-24",
   "summary": {
-    "total_deals": 382,
-    "today_deals": 3,
-    "last_7d_deals": 57,
-    "days_tracked": 31,
+    "total_deals": 387,
+    "today_deals": 0,
+    "last_7d_deals": 56,
+    "days_tracked": 32,
     "by_store": {
-      "Magazine Luiza": 15,
-      "Mercado Livre": 292,
-      "Amazon": 55,
+      "Magazine Luiza": 16,
+      "Mercado Livre": 293,
+      "Amazon": 57,
       "Shopee": 10,
-      "Outras": 10
+      "Outras": 11
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 382,
-      "YouTube": 245,
-      "Instagram": 218,
-      "TikTok": 275
+      "Telegram": 387,
+      "YouTube": 251,
+      "Instagram": 220,
+      "TikTok": 280
     }
   },
   "magalu": {
     "slug_configured": false,
     "priority_rank": 1,
-    "total": 15,
-    "today": 1,
-    "last_7d": 5,
-    "monetized": 15,
+    "total": 16,
+    "today": 0,
+    "last_7d": 3,
+    "monetized": 16,
     "monetized_pct": 100,
-    "videos": 15,
+    "videos": 16,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 15,
-      "YouTube": 15,
+      "Telegram": 16,
+      "YouTube": 16,
       "Instagram": 6,
-      "TikTok": 15
+      "TikTok": 16
     }
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "23/12/2026 13:54 BRT",
+      "updated_at_brt": "24/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 249,
-      "videos_with_views": 236,
-      "total_views": 9500,
-      "avg_views": 40.3,
+      "total_videos": 255,
+      "videos_with_views": 240,
+      "total_views": 9854,
+      "avg_views": 41.1,
       "median_views": 28.0,
       "top_videos": [
         {
@@ -62,7 +62,7 @@
           "price": 198.05,
           "discount_percent": 33,
           "price_band": "R$ 150 a R$ 400",
-          "views": 264,
+          "views": 267,
           "likes": null,
           "comments": null,
           "yt_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca por R$ 198,05 (-33% OFF) #shorts"
@@ -79,7 +79,7 @@
           "price": 94.9,
           "discount_percent": 54,
           "price_band": "R$ 50 a R$ 150",
-          "views": 263,
+          "views": 264,
           "likes": null,
           "comments": null,
           "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
@@ -184,6 +184,23 @@
           "views": 157,
           "likes": null,
           "comments": null,
+          "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
+        },
+        {
+          "video_id": "DxtL2dhoygQ",
+          "deal_id": "queue_5af5bd2eb683_364",
+          "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
+          "uploaded_at": "2026-12-22T16:05:39+00:00",
+          "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 393.3,
+          "discount_percent": 44,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 150,
+          "likes": null,
+          "comments": null,
           "yt_title": ""
         },
         {
@@ -202,23 +219,6 @@
           "likes": null,
           "comments": null,
           "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
-        },
-        {
-          "video_id": "iaoNdj5Swn8",
-          "deal_id": "queue_f89c55c4cacb_147",
-          "youtube_url": "https://youtube.com/shorts/iaoNdj5Swn8",
-          "uploaded_at": "2026-12-02T09:32:46.053322+00:00",
-          "title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR",
-          "store": "Mercado Livre",
-          "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
-          "price": 179.01,
-          "discount_percent": 39,
-          "price_band": "R$ 150 a R$ 400",
-          "views": 127,
-          "likes": null,
-          "comments": null,
-          "yt_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR por R$ 179,01 (-39% OFF) #shorts"
         }
       ],
       "by_category": [
@@ -226,41 +226,41 @@
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
           "videos": 45,
-          "total_views": 2322,
+          "total_views": 2341,
           "best_views": 199,
           "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
           "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "avg_views": 51.6
+          "avg_views": 52.0
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 18,
-          "total_views": 825,
+          "total_views": 842,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 45.8
+          "avg_views": 46.8
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 36,
-          "total_views": 1497,
+          "videos": 39,
+          "total_views": 1579,
           "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 41.6
+          "avg_views": 40.5
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 137,
-          "total_views": 4856,
-          "best_views": 264,
+          "videos": 138,
+          "total_views": 5092,
+          "best_views": 267,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 35.4
+          "avg_views": 36.9
         }
       ],
       "by_store": [
@@ -272,9 +272,9 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 185,
-          "total_views": 7849,
-          "avg_views": 42.4
+          "videos": 189,
+          "total_views": 8195,
+          "avg_views": 43.4
         },
         {
           "store": "Amazon",
@@ -285,8 +285,8 @@
         {
           "store": "Magazine Luiza",
           "videos": 9,
-          "total_views": 228,
-          "avg_views": 25.3
+          "total_views": 231,
+          "avg_views": 25.7
         },
         {
           "store": "Outras",
@@ -297,34 +297,34 @@
         {
           "store": "Netshoes",
           "videos": 4,
-          "total_views": 74,
-          "avg_views": 18.5
+          "total_views": 79,
+          "avg_views": 19.8
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
           "videos": 26,
-          "total_views": 983,
-          "avg_views": 37.8
+          "total_views": 986,
+          "avg_views": 37.9
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 84,
-          "total_views": 3541,
+          "total_views": 3549,
           "avg_views": 42.2
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 87,
-          "total_views": 3377,
-          "avg_views": 38.8
+          "videos": 89,
+          "total_views": 3605,
+          "avg_views": 40.5
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 35,
-          "total_views": 1503,
-          "avg_views": 42.9
+          "videos": 37,
+          "total_views": 1618,
+          "avg_views": 43.7
         },
         {
           "band": "Sem preço",
@@ -335,12 +335,12 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "23/12/2026 13:54 BRT",
+      "updated_at_brt": "24/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 1,
-      "last_7d_clicks": 1,
+      "total_clicks": 2,
+      "last_7d_clicks": 2,
       "unique_offers_clicked": 1,
       "top_offers": [
         {
@@ -350,48 +350,28 @@
           "store": "Mercado Livre",
           "category": "Eletrônicos e Tecnologia",
           "price": 1329.67,
-          "clicks": 1,
+          "clicks": 2,
           "by_day": {
-            "2026-12-23": 1
+            "2026-12-23": 2
           },
-          "last_click_at": "2026-12-23T15:46:47.266Z"
+          "last_click_at": "2026-12-23T20:00:13.491Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 1
+          "clicks": 2
         }
       ],
       "by_category": [
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 1
+          "clicks": 2
         }
       ]
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-17",
-      "label": "17/12",
-      "total": 6,
-      "stores": {
-        "Magazine Luiza": 3,
-        "Mercado Livre": 3,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 6,
-        "YouTube": 6,
-        "Instagram": 6,
-        "TikTok": 6
-      }
-    },
     {
       "date": "2026-12-18",
       "label": "18/12",
@@ -495,21 +475,41 @@
     {
       "date": "2026-12-23",
       "label": "23/12",
-      "total": 3,
+      "total": 8,
       "stores": {
-        "Magazine Luiza": 1,
-        "Mercado Livre": 1,
-        "Amazon": 0,
+        "Magazine Luiza": 2,
+        "Mercado Livre": 2,
+        "Amazon": 2,
         "Shopee": 0,
-        "Outras": 1
+        "Outras": 2
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 3,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 8,
+        "YouTube": 8,
+        "Instagram": 4,
+        "TikTok": 7
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "label": "24/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]

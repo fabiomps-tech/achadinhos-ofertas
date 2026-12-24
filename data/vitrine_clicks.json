@@ -1,10 +1,10 @@
 {
-  "updated_at_brt": "23/12/2026 13:54 BRT",
-  "updated_at_iso": "2026-12-23T13:54:14.906139-03:00",
+  "updated_at_brt": "24/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-24T07:01:07.543174-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 1,
-  "last_7d_clicks": 1,
+  "total_clicks": 2,
+  "last_7d_clicks": 2,
   "unique_offers_clicked": 1,
   "top_offers": [
     {
@@ -14,32 +14,32 @@
       "store": "Mercado Livre",
       "category": "Eletrônicos e Tecnologia",
       "price": 1329.67,
-      "clicks": 1,
+      "clicks": 2,
       "by_day": {
-        "2026-12-23": 1
+        "2026-12-23": 2
       },
-      "last_click_at": "2026-12-23T15:46:47.266Z"
+      "last_click_at": "2026-12-23T20:00:13.491Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 1
+      "clicks": 2
     }
   ],
   "by_category": [
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 1
+      "clicks": 2
     }
   ],
   "by_day": [
     {
       "date": "2026-12-23",
-      "clicks": 1
+      "clicks": 2
     }
   ],
   "clicks_by_slug": {
-    "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 1
+    "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2
   }
 }

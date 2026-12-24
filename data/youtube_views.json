@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "23/12/2026 13:54 BRT",
-  "updated_at_iso": "2026-12-23T13:54:14.552512-03:00",
+  "updated_at_brt": "24/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-24T07:01:07.195884-03:00",
   "source_mode": "public_watch",
-  "total_videos": 249,
-  "videos_with_views": 236,
-  "total_views": 9500,
-  "avg_views": 40.3,
+  "total_videos": 255,
+  "videos_with_views": 240,
+  "total_views": 9854,
+  "avg_views": 41.1,
   "median_views": 28.0,
   "top_videos": [
     {
@@ -20,7 +20,7 @@
       "price": 198.05,
       "discount_percent": 33,
       "price_band": "R$ 150 a R$ 400",
-      "views": 264,
+      "views": 267,
       "likes": null,
       "comments": null,
       "yt_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca por R$ 198,05 (-33% OFF) #shorts"
@@ -37,7 +37,7 @@
       "price": 94.9,
       "discount_percent": 54,
       "price_band": "R$ 50 a R$ 150",
-      "views": 263,
+      "views": 264,
       "likes": null,
       "comments": null,
       "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
@@ -142,6 +142,23 @@
       "views": 157,
       "likes": null,
       "comments": null,
+      "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
+    },
+    {
+      "video_id": "DxtL2dhoygQ",
+      "deal_id": "queue_5af5bd2eb683_364",
+      "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
+      "uploaded_at": "2026-12-22T16:05:39+00:00",
+      "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 393.3,
+      "discount_percent": 44,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 150,
+      "likes": null,
+      "comments": null,
       "yt_title": ""
     },
     {
@@ -224,7 +241,7 @@
       "price": 76.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 116,
+      "views": 118,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio Masculino Opk Prata à Prova d&#39;Água 6010 por R$ 76,99 (-68% OFF) #shorts"
@@ -241,7 +258,7 @@
       "price": 288.0,
       "discount_percent": 52,
       "price_band": "R$ 150 a R$ 400",
-      "views": 116,
+      "views": 117,
       "likes": null,
       "comments": null,
       "yt_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W por R$ 288,00 (-52% OFF) #shorts"
@@ -349,6 +366,23 @@
       "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
     },
     {
+      "video_id": "FFlLSBZjuoE",
+      "deal_id": "queue_c946ee7d38d2_359",
+      "youtube_url": "https://youtube.com/shorts/FFlLSBZjuoE",
+      "uploaded_at": "2026-12-22T02:52:45+00:00",
+      "title": "Climatizador Potente Symphony Sumo 40i Casa & Lazer Wt Cor Cinza",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 629.9,
+      "discount_percent": 55,
+      "price_band": "Acima de R$ 400",
+      "views": 86,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
+    },
+    {
       "video_id": "ZOCdxwJcUCE",
       "deal_id": "queue_6789c8a6c54a_342",
       "youtube_url": "https://youtube.com/shorts/ZOCdxwJcUCE",
@@ -398,40 +432,6 @@
       "likes": null,
       "comments": null,
       "yt_title": "Calça Cargo Feminina Wide Leg Cintura Alta Jeans Stillger por R$ 65,77 (-41% OFF) #shorts"
-    },
-    {
-      "video_id": "QTdH5eVU4y0",
-      "deal_id": "queue_ee1471ac8abf_348",
-      "youtube_url": "https://youtube.com/shorts/QTdH5eVU4y0",
-      "uploaded_at": "2026-12-21T11:01:48+00:00",
-      "title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violeta",
-      "store": "Mercado Livre",
-      "category_slug": "eletronicos",
-      "category_label": "Eletrônicos e Tecnologia",
-      "price": 650.86,
-      "discount_percent": 31,
-      "price_band": "Acima de R$ 400",
-      "views": 79,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
-    },
-    {
-      "video_id": "m0Rqsdx9gko",
-      "deal_id": "queue_97a5d240b68c_183",
-      "youtube_url": "https://youtube.com/shorts/m0Rqsdx9gko",
-      "uploaded_at": "2026-12-06T09:22:04.899129+00:00",
-      "title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável",
-      "store": "Mercado Livre",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 599.9,
-      "discount_percent": 75,
-      "price_band": "Acima de R$ 400",
-      "views": 79,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
     }
   ],
   "by_category": [
@@ -439,41 +439,41 @@
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
       "videos": 45,
-      "total_views": 2322,
+      "total_views": 2341,
       "best_views": 199,
       "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
       "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-      "avg_views": 51.6
+      "avg_views": 52.0
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
       "videos": 18,
-      "total_views": 825,
+      "total_views": 842,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 45.8
+      "avg_views": 46.8
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
-      "videos": 36,
-      "total_views": 1497,
+      "videos": 39,
+      "total_views": 1579,
       "best_views": 141,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 41.6
+      "avg_views": 40.5
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 137,
-      "total_views": 4856,
-      "best_views": 264,
+      "videos": 138,
+      "total_views": 5092,
+      "best_views": 267,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 35.4
+      "avg_views": 36.9
     }
   ],
   "by_store": [
@@ -485,9 +485,9 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 185,
-      "total_views": 7849,
-      "avg_views": 42.4
+      "videos": 189,
+      "total_views": 8195,
+      "avg_views": 43.4
     },
     {
       "store": "Amazon",
@@ -498,8 +498,8 @@
     {
       "store": "Magazine Luiza",
       "videos": 9,
-      "total_views": 228,
-      "avg_views": 25.3
+      "total_views": 231,
+      "avg_views": 25.7
     },
     {
       "store": "Outras",
@@ -510,34 +510,34 @@
     {
       "store": "Netshoes",
       "videos": 4,
-      "total_views": 74,
-      "avg_views": 18.5
+      "total_views": 79,
+      "avg_views": 19.8
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
       "videos": 26,
-      "total_views": 983,
-      "avg_views": 37.8
+      "total_views": 986,
+      "avg_views": 37.9
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 84,
-      "total_views": 3541,
+      "total_views": 3549,
       "avg_views": 42.2
     },
     {
       "band": "R$ 150 a R$ 400",
-      "videos": 87,
-      "total_views": 3377,
-      "avg_views": 38.8
+      "videos": 89,
+      "total_views": 3605,
+      "avg_views": 40.5
     },
     {
       "band": "Acima de R$ 400",
-      "videos": 35,
-      "total_views": 1503,
-      "avg_views": 42.9
+      "videos": 37,
+      "total_views": 1618,
+      "avg_views": 43.7
     },
     {
       "band": "Sem preço",
@@ -950,7 +950,7 @@
       "price": 198.05,
       "discount_percent": 33,
       "price_band": "R$ 150 a R$ 400",
-      "views": 264,
+      "views": 267,
       "likes": null,
       "comments": null,
       "yt_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca por R$ 198,05 (-33% OFF) #shorts"
@@ -1018,7 +1018,7 @@
       "price": 94.9,
       "discount_percent": 54,
       "price_band": "R$ 50 a R$ 150",
-      "views": 263,
+      "views": 264,
       "likes": null,
       "comments": null,
       "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
@@ -1443,7 +1443,7 @@
       "price": 89.91,
       "discount_percent": 65,
       "price_band": "R$ 50 a R$ 150",
-      "views": 45,
+      "views": 46,
       "likes": null,
       "comments": null,
       "yt_title": "Parafusadeira Furadeira de Impacto 21V Bivolt com Maleta The B por R$ 89,91 (-65% OFF) #shorts"
@@ -1732,7 +1732,7 @@
       "price": 88.2,
       "discount_percent": 48,
       "price_band": "R$ 50 a R$ 150",
-      "views": 41,
+      "views": 44,
       "likes": null,
       "comments": null,
       "yt_title": "Secador de Cabelos Mondial 2000W SCN-01 Preto por R$ 88,20 (-48% OFF) #shorts"
@@ -2531,7 +2531,7 @@
       "price": 351.48,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 15,
+      "views": 16,
       "likes": null,
       "comments": null,
       "yt_title": "Som Automotivo Rádio Pioneer Bluetooth USB MP3 por R$ 351,48 (-49% OFF) #shorts"
@@ -2803,7 +2803,7 @@
       "price": 288.0,
       "discount_percent": 52,
       "price_band": "R$ 150 a R$ 400",
-      "views": 116,
+      "views": 117,
       "likes": null,
       "comments": null,
       "yt_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W por R$ 288,00 (-52% OFF) #shorts"
@@ -2990,7 +2990,7 @@
       "price": 599.9,
       "discount_percent": 75,
       "price_band": "Acima de R$ 400",
-      "views": 79,
+      "views": 80,
       "likes": null,
       "comments": null,
       "yt_title": "Drone GT8 4K Câmera Dupla GPS 2 Baterias Dobrável por R$ 599,90 (-75% OFF) #shorts"
@@ -3568,7 +3568,7 @@
       "price": 229.08,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 74,
+      "views": 75,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts"
@@ -3619,7 +3619,7 @@
       "price": 513.81,
       "discount_percent": 54,
       "price_band": "Acima de R$ 400",
-      "views": 30,
+      "views": 31,
       "likes": null,
       "comments": null,
       "yt_title": "Purificador de Água Gelada Electrolux PC01X Compressor Cinza por R$ 513,81 (-54% OFF) #shorts"
@@ -3721,7 +3721,7 @@
       "price": 76.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 116,
+      "views": 118,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio Masculino Opk Prata à Prova d&#39;Água 6010 por R$ 76,99 (-68% OFF) #shorts"
@@ -3741,7 +3741,7 @@
       "views": 10,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Carrinho de Bebê Cosco Kids Toffy Preto por R$ 350,91 (-41% OFF) #shorts"
     },
     "alondgfzB1s": {
       "video_id": "alondgfzB1s",
@@ -4095,7 +4095,7 @@
       "price": 169.99,
       "discount_percent": 57,
       "price_band": "R$ 150 a R$ 400",
-      "views": 9,
+      "views": 11,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4197,7 +4197,7 @@
       "price": 128.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 47,
+      "views": 48,
       "likes": null,
       "comments": null,
       "yt_title": "Casinha De Boneca Castelo Da Princesa 283 Pcs Rosa Com Quatro  por R$ 128,99 (-68% OFF) #shorts"
@@ -4265,7 +4265,7 @@
       "price": 290.5,
       "discount_percent": 69,
       "price_band": "R$ 150 a R$ 400",
-      "views": 65,
+      "views": 67,
       "likes": null,
       "comments": null,
       "yt_title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano W por R$ 290,50 (-69% OFF) #shorts"
@@ -4438,7 +4438,7 @@
       "views": 157,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
     },
     "xnaVY3RxO-s": {
       "video_id": "xnaVY3RxO-s",
@@ -4469,7 +4469,7 @@
       "price": 589.99,
       "discount_percent": 34,
       "price_band": "Acima de R$ 400",
-      "views": 59,
+      "views": 63,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4486,7 +4486,7 @@
       "price": 474.32,
       "discount_percent": 44,
       "price_band": "Acima de R$ 400",
-      "views": 35,
+      "views": 36,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio De Pulso Champion Ca21875h Ca21875u Com Corria De Cerâ por R$ 474,32 (-44% OFF) #shorts"
@@ -4503,7 +4503,7 @@
       "price": 478.11,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 47,
+      "views": 48,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4520,7 +4520,7 @@
       "price": 650.86,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 79,
+      "views": 83,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4571,7 +4571,7 @@
       "price": 367.99,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 5,
+      "views": 8,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4588,7 +4588,7 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": 69,
+      "views": 86,
       "likes": null,
       "comments": null,
       "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
@@ -4605,7 +4605,7 @@
       "price": 669.9,
       "discount_percent": 52,
       "price_band": "Acima de R$ 400",
-      "views": 58,
+      "views": 72,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4622,7 +4622,7 @@
       "price": 369.99,
       "discount_percent": 47,
       "price_band": "R$ 150 a R$ 400",
-      "views": 3,
+      "views": 4,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4639,7 +4639,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": 10,
+      "views": 15,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4656,7 +4656,7 @@
       "price": 206.9,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": 9,
+      "views": 16,
       "likes": null,
       "comments": null,
       "yt_title": "Patinete Juvenil Reforçado Radical Com Guidão Regulável por R$ 206,90 (-51% OFF) #shorts"
@@ -4673,7 +4673,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 1,
+      "views": 150,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4707,7 +4707,7 @@
       "price": 299.83,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 53,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4724,7 +4724,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": null,
+      "views": 56,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4741,7 +4741,7 @@
       "price": 249.99,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4758,7 +4758,7 @@
       "price": 34.0,
       "discount_percent": 56,
       "price_band": "Até R$ 50",
-      "views": 0,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4775,6 +4775,108 @@
       "price": 1329.67,
       "discount_percent": 51,
       "price_band": "Acima de R$ 400",
+      "views": 16,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "A1E9_OOMX5Y": {
+      "video_id": "A1E9_OOMX5Y",
+      "deal_id": "queue_2658d596500d_376",
+      "youtube_url": "https://youtube.com/shorts/A1E9_OOMX5Y",
+      "uploaded_at": "2026-12-23T21:26:21+00:00",
+      "title": "Camiseta Dri-FIT Nike Park Masculina - Preto+Branco",
+      "store": "Netshoes",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 94.99,
+      "discount_percent": 76,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "daB7C2-yx5s": {
+      "video_id": "daB7C2-yx5s",
+      "deal_id": "queue_20679e3ef611_373",
+      "youtube_url": "https://youtube.com/shorts/daB7C2-yx5s",
+      "uploaded_at": "2026-12-23T21:03:20+00:00",
+      "title": "Bota Couro Timberland Boot Direct Attach 6 Pro Masculina - Marrom",
+      "store": "Netshoes",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 784.99,
+      "discount_percent": 35,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "PS04nEmWbHU": {
+      "video_id": "PS04nEmWbHU",
+      "deal_id": "queue_365282f84c8f_377",
+      "youtube_url": "https://youtube.com/shorts/PS04nEmWbHU",
+      "uploaded_at": "2026-12-24T00:03:08+00:00",
+      "title": "Bebê Reborn Bonecas Realista De Silicone Menina 48 Cm",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 139.9,
+      "discount_percent": 61,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "22AvQe7IZEA": {
+      "video_id": "22AvQe7IZEA",
+      "deal_id": "queue_2407a6b1c40a_379",
+      "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
+      "uploaded_at": "2026-12-24T00:05:04+00:00",
+      "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 1899.9,
+      "discount_percent": 30,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "anzQ9mHZ9sw": {
+      "video_id": "anzQ9mHZ9sw",
+      "deal_id": "queue_0dd36d80a23e_378",
+      "youtube_url": "https://youtube.com/shorts/anzQ9mHZ9sw",
+      "uploaded_at": "2026-12-24T00:07:04+00:00",
+      "title": "Ventilador de Mesa Mondial Turbo NVT-40-8P-B 40cm 8 Pás 3 Velocidades Preto e Prata",
+      "store": "Magazine Luiza",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 189.9,
+      "discount_percent": 34,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "ag4VE_DWDvY": {
+      "video_id": "ag4VE_DWDvY",
+      "deal_id": "queue_e29b40707847_380",
+      "youtube_url": "https://youtube.com/shorts/ag4VE_DWDvY",
+      "uploaded_at": "2026-12-24T00:08:23+00:00",
+      "title": "Pokémon TCG, Celebração de 30 anos – Blister Duplo Pokémon com moeda",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 57.26,
+      "discount_percent": 18,
+      "price_band": "R$ 50 a R$ 150",
       "views": null,
       "likes": null,
       "comments": null,
