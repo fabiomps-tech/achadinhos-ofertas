@@ -1031,5 +1031,43 @@
       "scheduled_for": "2026-12-24T14:30:00Z",
       "uploaded_at": "2026-12-23T21:03:20+00:00"
     }
+  },
+  "queue_365282f84c8f_377": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/PS04nEmWbHU",
+      "scheduled_for": "2026-12-24T16:30:00Z",
+      "uploaded_at": "2026-12-24T00:03:08+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhT3xWysgdP/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-24T00:04:10+00:00"
+    }
+  },
+  "queue_2407a6b1c40a_379": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/22AvQe7IZEA",
+      "scheduled_for": "2026-12-24T19:30:00Z",
+      "uploaded_at": "2026-12-24T00:05:04+00:00"
+    },
+    "instagram": {
+      "url": "https://www.instagram.com/reel/DhT3_8ChNCp/",
+      "scheduled_for": "",
+      "uploaded_at": "2026-12-24T00:06:08+00:00"
+    }
+  },
+  "queue_0dd36d80a23e_378": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/anzQ9mHZ9sw",
+      "scheduled_for": "2026-12-24T21:30:00Z",
+      "uploaded_at": "2026-12-24T00:07:04+00:00"
+    }
+  },
+  "queue_e29b40707847_380": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/ag4VE_DWDvY",
+      "scheduled_for": "2026-12-24T23:00:00Z",
+      "uploaded_at": "2026-12-24T00:08:23+00:00"
+    }
   }
 }
