@@ -926,6 +926,7 @@ def run(
     n_shopee: int = 0,
     n_pelando: int = 0,
     pelando_min_temp: int = 80,
+    n_hardmob: int = 0,
 ) -> int:
     fila = json.loads(FILA_PATH.read_text(encoding="utf-8-sig")) if FILA_PATH.exists() else []
     existing = _load_existing_keys(fila)
@@ -934,6 +935,7 @@ def run(
     with open_browser_context(headless=headless) as ctx:
         # 0. Termômetro Pelando (ofertas bombando, validadas direto na loja para gerar o nosso link)
         pelando_picked: list[dict] = []
+        familias_bombando: set[str] = set()
         if n_pelando > 0:
             print(f"Buscando até {n_pelando} oferta(s) bombando no Pelando (temp >= {pelando_min_temp}°)...")
             p_cands = pelando_quentes.coletar_candidatos_pelando(
@@ -942,12 +944,11 @@ def run(
                 min_temp=pelando_min_temp,
             )
             print(f"  -> {len(p_cands)} candidato(s) do Pelando em lojas afiliadas.")
-            familias_pelando: set[str] = set()
             for cand in p_cands[:20]:
                 if len(pelando_picked) >= n_pelando:
                     break
                 fam = fila_ml.familia(cand["title"])
-                if fam and fam in familias_pelando:
+                if fam and fam in familias_bombando:
                     continue
                 prod = _verify_pelando_candidate(ctx, cand, dry_run=dry_run)
                 if not prod:
@@ -961,11 +962,45 @@ def run(
                 if tkey:
                     existing.add(f"t:{tkey}")
                 if fam:
-                    familias_pelando.add(fam)
+                    familias_bombando.add(fam)
                 pelando_picked.append(prod)
                 print(
                     f"  + [Pelando->{prod['source']}] {cand['temperature']}° | "
                     f"{prod['title'][:55]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
+                )
+
+        # 0b. HardMOB Promoções (fórum de ofertas quentes, validadas na loja com o nosso link)
+        hardmob_picked: list[dict] = []
+        if n_hardmob > 0:
+            print(f"Buscando até {n_hardmob} oferta(s) no HardMOB Promoções...")
+            h_cands = pelando_quentes.coletar_candidatos_hardmob(
+                existing_keys=existing,
+                familias_recentes=_familias_recentes(),
+            )
+            print(f"  -> {len(h_cands)} candidato(s) do HardMOB em lojas afiliadas.")
+            for cand in h_cands[:15]:
+                if len(hardmob_picked) >= n_hardmob:
+                    break
+                fam = fila_ml.familia(cand["title"])
+                if fam and fam in familias_bombando:
+                    continue
+                prod = _verify_pelando_candidate(ctx, cand, dry_run=dry_run)
+                if not prod:
+                    continue
+                pkey = _product_existing_key(prod)
+                tkey = _title_key(prod["title"])
+                if (pkey and pkey in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if pkey:
+                    existing.add(pkey)
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                if fam:
+                    familias_bombando.add(fam)
+                hardmob_picked.append(prod)
+                print(
+                    f"  + [HardMOB->{prod['source']}] {prod['title'][:55]} | "
+                    f"R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
                 )
         # 1. Netshoes (via Rakuten Advertising MID 43984)
         netshoes_picked: list[dict] = []
@@ -1064,7 +1099,7 @@ def run(
                 ml_picked.append(prod)
                 print(f"  + [ML] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        added = pelando_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
+        added = pelando_picked + hardmob_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
 
     if not added:
         print("Nenhuma oferta nova qualificada encontrada nesta rodada.")
@@ -1094,6 +1129,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--shopee", type=int, default=2, help="Quantidade de ofertas da Shopee (padrão: 2)")
     p.add_argument("--pelando", type=int, default=0, help="Quantidade de ofertas bombando do Pelando (padrão: 0)")
     p.add_argument("--pelando-min-temp", type=int, default=80, help="Temperatura mínima no Pelando (padrão: 80)")
+    p.add_argument("--hardmob", type=int, default=0, help="Quantidade de ofertas do HardMOB Promoções (padrão: 0)")
     p.add_argument("--dry-run", action="store_true", help="Apenas mostra o que encontraria, sem gravar")
     p.add_argument("--headless", action="store_true", help="Roda navegador sem janela visível")
     p.add_argument("--push", action="store_true", help="Faz commit e push de ofertas_fila.json e imagens ao final")
@@ -1108,6 +1144,7 @@ def main(argv: list[str] | None = None) -> int:
         n_shopee=args.shopee,
         n_pelando=args.pelando,
         pelando_min_temp=args.pelando_min_temp,
+        n_hardmob=args.hardmob,
     )
 
 

@@ -37,7 +37,13 @@ AMAZON_ASIN_RE = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})", re.I)
 _CUPOM_RE = re.compile(
     r"(?:^\s*cupom\b|\bcupom\s+(?:shopee|mercado\s+livre|magalu|amazon|de\s+desconto)\b"
     r"|\b\d+%\s*off\s+acima\s+de\b|r\$\s*\d+\s*off\s+acima\s+de\b|\bvoucher\b|\bgr[aá]tis\b"
-    r"|\b(?:ps5|ps4|xbox|nintendo\s+switch|steam|m[ií]dia\s+f[ií]sica)\b)",
+    r"|\b(?:ps5|ps4|playstation|xbox|nintendo\s+switch|steam|m[ií]dia\s+f[ií]sica|whiskey|bourbon)\b)",
+    re.I,
+)
+
+HARDMOB_FORUM_URL = "https://www.hardmob.com.br/forums/407-Promocoes"
+_HARDMOB_LOJA_PREFIX = re.compile(
+    r"^\s*\[?\s*(ml|mercado\s+livre|amazon|magalu|magazine\s+luiza|shopee|netshoes)\s*\]?\s*[-:|]",
     re.I,
 )
 
@@ -252,10 +258,127 @@ def filtrar_e_ordenar(
                 "price_pelando": round(float(price), 2),
                 "score": score,
                 "pelando_slug": str(d.get("slug") or ""),
+                "origem": "Pelando",
             }
         )
 
     candidates.sort(key=lambda c: (c["score"], c["temperature"]), reverse=True)
+    return candidates
+
+
+def extrair_topicos_hardmob(doc: str) -> list[dict[str, str]]:
+    """Extrai tópicos recentes (não fixados) da listagem de Promoções do HardMOB."""
+    out: list[dict[str, str]] = []
+    items = re.findall(
+        r'<li class="threadbit([^"]*)"[^>]*>(.*?)</li>\s*(?=<li class="threadbit|</ol>)',
+        doc or "",
+        re.S,
+    )
+    for cls, body in items:
+        if "sticky" in cls.lower():
+            continue
+        a = re.search(r'class="title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', body, re.S)
+        if not a:
+            continue
+        href = html_lib.unescape(a.group(1)).split("?")[0].lstrip("/")
+        title = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^>]+>", "", a.group(2)))).strip()
+        if not (href and title):
+            continue
+        out.append({"title": title, "thread_url": f"https://www.hardmob.com.br/{href}"})
+    return out
+
+
+def extrair_link_loja_hardmob(thread_html: str, lojas: set[str] | frozenset[str] = LOJAS_SUPORTADAS) -> tuple[str, str]:
+    """Encontra o primeiro link de loja afiliada no tópico do HardMOB e devolve (loja, url_limpa)."""
+    for raw_url in re.findall(r'href="(https?://[^"]+)"', thread_html or ""):
+        url = html_lib.unescape(raw_url).strip()
+        loja = identificar_loja(url)
+        if not loja or loja not in lojas:
+            continue
+        clean = limpar_url_loja(url, loja)
+        if clean:
+            return loja, clean
+    return "", ""
+
+
+def _http_get_com_retry(url: str, timeout: int = 20, retries: int = 2) -> requests.Response | None:
+    for attempt in range(retries):
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=timeout)
+            if resp.status_code == 200:
+                return resp
+            return None
+        except Exception as exc:
+            if attempt + 1 >= retries:
+                print(f"[HardMOB] Aviso ao ler {url}: {exc}")
+    return None
+
+
+def coletar_candidatos_hardmob(
+    existing_keys: set[str],
+    familias_recentes: set[str] | None = None,
+    lojas: set[str] | frozenset[str] = LOJAS_SUPORTADAS,
+    max_threads: int = 12,
+    forum_url: str = HARDMOB_FORUM_URL,
+) -> list[dict[str, Any]]:
+    """Lê tópicos recentes do HardMOB Promoções em lojas afiliadas, limpa links e remove afiliado de terceiros."""
+    resp = _http_get_com_retry(forum_url)
+    if not resp:
+        return []
+    resp.encoding = resp.encoding or "utf-8"
+    topics = extrair_topicos_hardmob(resp.text)
+    familias_rec = familias_recentes or set()
+    candidates: list[dict[str, Any]] = []
+    seen_urls: set[str] = set()
+    checked = 0
+
+    for pos, top in enumerate(topics):
+        if checked >= max_threads:
+            break
+        raw_title = top["title"]
+        if not _HARDMOB_LOJA_PREFIX.search(raw_title):
+            continue
+        # Remove prefixo "ML - " / "Amazon - " para checar título/bloqueados
+        clean_title = _HARDMOB_LOJA_PREFIX.sub("", raw_title).strip()
+        if parece_cupom_ou_invalido(clean_title, top["thread_url"]):
+            continue
+        if fila_ml.nao_serve(clean_title, procura=True):
+            continue
+        tkey = _title_key(clean_title)
+        if tkey and f"t:{tkey}" in existing_keys:
+            continue
+
+        checked += 1
+        t_resp = _http_get_com_retry(top["thread_url"], timeout=15, retries=2)
+        if not t_resp:
+            continue
+        loja, clean_url = extrair_link_loja_hardmob(t_resp.text, lojas=lojas)
+        if not (loja and clean_url) or clean_url in seen_urls:
+            continue
+
+        pkey = _chave_produto_pelando(loja, clean_url)
+        if pkey and pkey in existing_keys:
+            continue
+
+        seen_urls.add(clean_url)
+        score = max(100, 350 - pos * 10)
+        if fila_ml.familia(clean_title) in familias_rec:
+            score -= 500
+
+        candidates.append(
+            {
+                "title": clean_title,
+                "url": clean_url,
+                "loja": loja,
+                "temperature": score,
+                "price_pelando": 0.0,
+                "score": score,
+                "pelando_slug": "",
+                "origem": "HardMOB",
+            }
+        )
+
+    candidates.sort(key=lambda c: c["score"], reverse=True)
     return candidates
 
 

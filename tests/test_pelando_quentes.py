@@ -140,3 +140,26 @@ def test_filtrar_e_ordenar_respeita_bloqueados_cupons_duplicados_e_temperatura()
     assert [c["loja"] for c in cands] == ["magalu", "amazon"]
     assert cands[0]["temperature"] == 1592
     assert cands[1]["url"] == "https://www.amazon.com.br/dp/B0CW3RW688"
+
+
+def test_hardmob_extrai_topicos_e_remove_tag_hmob():
+    forum_html = """
+    <ol>
+      <li class="threadbit sticky"><a class="title" href="threads/1-FAQ?s=abc">FAQ</a></li>
+      <li class="threadbit new"><a class="title" href="threads/843851-Amazon-Protetor?s=abc">Amazon - Protetor Solar Neutrogena - R$ 29,09</a></li>
+    </ol>
+    """
+    tops = pq.extrair_topicos_hardmob(forum_html)
+    assert len(tops) == 1
+    assert tops[0]["thread_url"] == "https://www.hardmob.com.br/threads/843851-Amazon-Protetor"
+
+    thread_html = '<a href="https://www.amazon.com.br/gp/product/B08NVMP2YZ?tag=hmob-20">ir</a>'
+    loja, clean = pq.extrair_link_loja_hardmob(thread_html)
+    assert loja == "amazon"
+    assert clean == "https://www.amazon.com.br/dp/B08NVMP2YZ"
+    assert "hmob" not in clean
+
+
+def test_barra_jogos_playstation_e_whiskey():
+    assert pq.parece_cupom_ou_invalido("Marvel's Wolverine - PlayStation 5", "https://www.amazon.com.br/dp/B000000001")
+    assert pq.parece_cupom_ou_invalido("Jack Daniel's Tennessee Whiskey 750ml", "https://www.amazon.com.br/dp/B000000002")
