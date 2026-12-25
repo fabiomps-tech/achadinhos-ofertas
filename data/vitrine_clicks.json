@@ -1,12 +1,25 @@
 {
-  "updated_at_brt": "25/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-25T07:01:07.057706-03:00",
+  "updated_at_brt": "25/12/2026 13:54 BRT",
+  "updated_at_iso": "2026-12-25T13:54:08.359667-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 10,
-  "last_7d_clicks": 10,
-  "unique_offers_clicked": 9,
+  "total_clicks": 18,
+  "last_7d_clicks": 18,
+  "unique_offers_clicked": 14,
   "top_offers": [
+    {
+      "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
+      "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
+      "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 2563.83,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-25": 3
+      },
+      "last_click_at": "2026-12-25T12:41:32.647Z"
+    },
     {
       "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
       "deal_id": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
@@ -19,6 +32,19 @@
         "2026-12-23": 2
       },
       "last_click_at": "2026-12-23T20:00:13.491Z"
+    },
+    {
+      "slug": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
+      "deal_id": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
+      "title": "Patinete Infantil 3 Rodas Com Led Som E Cesta Menino Menina Cor Rosa",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 78.9,
+      "clicks": 2,
+      "by_day": {
+        "2026-12-25": 2
+      },
+      "last_click_at": "2026-12-25T15:49:24.996Z"
     },
     {
       "slug": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
@@ -45,6 +71,19 @@
         "2026-12-24": 1
       },
       "last_click_at": "2026-12-24T14:41:32.455Z"
+    },
+    {
+      "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+      "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+      "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 26.99,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T11:51:47.526Z"
     },
     {
       "slug": "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr",
@@ -99,6 +138,32 @@
       "last_click_at": "2026-12-24T10:37:23.785Z"
     },
     {
+      "slug": "tenis-kappa-park-2-0-original-unissex-caminhada-academia",
+      "deal_id": "tenis-kappa-park-2-0-original-unissex-caminhada-academia",
+      "title": "Tênis Kappa Park 2.0 Original Unissex Caminhada Academia",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 96.9,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T15:49:05.371Z"
+    },
+    {
+      "slug": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
+      "deal_id": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
+      "title": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 45.99,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T15:49:34.926Z"
+    },
+    {
       "slug": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
       "deal_id": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
       "title": "Ventilador de Teto 120W 6 Pás Silencioso com Controle Remoto Luminária LED 3 Cores de Luz Branco Quente Neutro e Frio Alta Vazão de Ar Ilumi",
@@ -128,7 +193,7 @@
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 8
+      "clicks": 16
     },
     {
       "store": "Netshoes",
@@ -141,16 +206,16 @@
   ],
   "by_category": [
     {
+      "category": "Ofertas em Destaque",
+      "clicks": 9
+    },
+    {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 4
+      "clicks": 5
     },
     {
       "category": "Games e Consoles",
       "clicks": 3
-    },
-    {
-      "category": "Ofertas em Destaque",
-      "clicks": 2
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
@@ -165,16 +230,25 @@
     {
       "date": "2026-12-24",
       "clicks": 8
+    },
+    {
+      "date": "2026-12-25",
+      "clicks": 8
     }
   ],
   "clicks_by_slug": {
+    "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 3,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
+    "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor": 2,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
     "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
+    "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 1,
     "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
+    "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
+    "top-puma-original-feminino-alta-sustentacao-academia-fitness": 1,
     "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum": 1,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 1
   }

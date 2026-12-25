@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "25/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-25T07:01:06.683047-03:00",
+  "updated_at_brt": "25/12/2026 13:54 BRT",
+  "updated_at_iso": "2026-12-25T13:54:07.792199-03:00",
   "source_mode": "public_watch",
-  "total_videos": 261,
-  "videos_with_views": 247,
-  "total_views": 10578,
-  "avg_views": 42.8,
-  "median_views": 28.0,
+  "total_videos": 265,
+  "videos_with_views": 248,
+  "total_views": 10673,
+  "avg_views": 43.0,
+  "median_views": 28.5,
   "top_videos": [
     {
       "video_id": "8QoK6LG2aYA",
@@ -20,7 +20,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 359,
+      "views": 368,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -60,6 +60,23 @@
       "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
     },
     {
+      "video_id": "DxtL2dhoygQ",
+      "deal_id": "queue_5af5bd2eb683_364",
+      "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
+      "uploaded_at": "2026-12-22T16:05:39+00:00",
+      "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 393.3,
+      "discount_percent": 44,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 252,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "eJY0JmT-9Ts",
       "deal_id": "queue_62f2c0ac3abd_164",
       "youtube_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
@@ -94,23 +111,6 @@
       "yt_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg por R$ 103,53 (-42% OFF) #shorts"
     },
     {
-      "video_id": "DxtL2dhoygQ",
-      "deal_id": "queue_5af5bd2eb683_364",
-      "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
-      "uploaded_at": "2026-12-22T16:05:39+00:00",
-      "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
-      "store": "Mercado Livre",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 393.3,
-      "discount_percent": 44,
-      "price_band": "R$ 150 a R$ 400",
-      "views": 234,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
-    },
-    {
       "video_id": "iN10zKHn0A4",
       "deal_id": "queue_45fbfbc96b5e_171",
       "youtube_url": "https://youtube.com/shorts/iN10zKHn0A4",
@@ -142,7 +142,7 @@
       "views": 199,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI por R$ 127,16 (-52% OFF) #shorts"
     },
     {
       "video_id": "-cQHWKb0GdA",
@@ -173,7 +173,7 @@
       "price": 656.1,
       "discount_percent": 53,
       "price_band": "Acima de R$ 400",
-      "views": 159,
+      "views": 160,
       "likes": null,
       "comments": null,
       "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
@@ -194,6 +194,23 @@
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
+    },
+    {
+      "video_id": "22AvQe7IZEA",
+      "deal_id": "queue_2407a6b1c40a_379",
+      "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
+      "uploaded_at": "2026-12-24T00:05:04+00:00",
+      "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 1899.9,
+      "discount_percent": 30,
+      "price_band": "Acima de R$ 400",
+      "views": 127,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
     },
     {
       "video_id": "iaoNdj5Swn8",
@@ -326,24 +343,7 @@
       "price": 299.83,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 101,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
-    },
-    {
-      "video_id": "22AvQe7IZEA",
-      "deal_id": "queue_2407a6b1c40a_379",
-      "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
-      "uploaded_at": "2026-12-24T00:05:04+00:00",
-      "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
-      "store": "Amazon",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 1899.9,
-      "discount_percent": 30,
-      "price_band": "Acima de R$ 400",
-      "views": 98,
+      "views": 104,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -439,41 +439,41 @@
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
       "videos": 46,
-      "total_views": 2380,
+      "total_views": 2391,
       "best_views": 199,
       "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
       "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-      "avg_views": 51.7
+      "avg_views": 52.0
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
       "videos": 18,
-      "total_views": 848,
+      "total_views": 850,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 47.1
+      "avg_views": 47.2
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 40,
-      "total_views": 1675,
+      "total_views": 1692,
       "best_views": 141,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 41.9
+      "avg_views": 42.3
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 143,
-      "total_views": 5675,
-      "best_views": 359,
+      "videos": 144,
+      "total_views": 5740,
+      "best_views": 368,
       "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
       "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-      "avg_views": 39.7
+      "avg_views": 39.9
     }
   ],
   "by_store": [
@@ -485,21 +485,21 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 190,
-      "total_views": 8697,
+      "videos": 191,
+      "total_views": 8745,
       "avg_views": 45.8
     },
     {
       "store": "Amazon",
       "videos": 33,
-      "total_views": 1110,
-      "avg_views": 33.6
+      "total_views": 1148,
+      "avg_views": 34.8
     },
     {
       "store": "Magazine Luiza",
       "videos": 10,
-      "total_views": 262,
-      "avg_views": 26.2
+      "total_views": 271,
+      "avg_views": 27.1
     },
     {
       "store": "Outras",
@@ -523,21 +523,21 @@
     },
     {
       "band": "R$ 50 a R$ 150",
-      "videos": 87,
-      "total_views": 3580,
-      "avg_views": 41.1
+      "videos": 88,
+      "total_views": 3585,
+      "avg_views": 40.7
     },
     {
       "band": "R$ 150 a R$ 400",
       "videos": 90,
-      "total_views": 3793,
-      "avg_views": 42.1
+      "total_views": 3830,
+      "avg_views": 42.6
     },
     {
       "band": "Acima de R$ 400",
       "videos": 40,
-      "total_views": 2121,
-      "avg_views": 53.0
+      "total_views": 2174,
+      "avg_views": 54.4
     },
     {
       "band": "Sem preço",
@@ -2310,7 +2310,7 @@
       "price": 329.0,
       "discount_percent": 30,
       "price_band": "R$ 150 a R$ 400",
-      "views": 50,
+      "views": 51,
       "likes": null,
       "comments": null,
       "yt_title": "Air Fryer Oven Britânia 11L 8 Funções 1800W Painel Digital BAF por R$ 329,00 (-30% OFF) #shorts"
@@ -2905,7 +2905,7 @@
       "price": 549.9,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 53,
+      "views": 55,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 20 Infantil Feminina XGT Mariinha com Cesta por R$ 549,90 (-38% OFF) #shorts"
@@ -3194,7 +3194,7 @@
       "price": 125.28,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 21,
+      "views": 22,
       "likes": null,
       "comments": null,
       "yt_title": "Piscina Inflável Fun Redonda 1400L com Kit Reparo Mor por R$ 125,28 (-55% OFF) #shorts"
@@ -3279,7 +3279,7 @@
       "price": 549.82,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 43,
+      "views": 45,
       "likes": null,
       "comments": null,
       "yt_title": "Carro Elétrico Infantil 6V Controle Remoto Bluetooth Urban Max por R$ 549,82 (-38% OFF) #shorts"
@@ -4197,7 +4197,7 @@
       "price": 128.99,
       "discount_percent": 68,
       "price_band": "R$ 50 a R$ 150",
-      "views": 53,
+      "views": 56,
       "likes": null,
       "comments": null,
       "yt_title": "Casinha De Boneca Castelo Da Princesa 283 Pcs Rosa Com Quatro  por R$ 128,99 (-68% OFF) #shorts"
@@ -4265,7 +4265,7 @@
       "price": 290.5,
       "discount_percent": 69,
       "price_band": "R$ 150 a R$ 400",
-      "views": 68,
+      "views": 72,
       "likes": null,
       "comments": null,
       "yt_title": "Robô Aspirador Positivo PRA90 3 em 1 Varre Aspira Passa Pano W por R$ 290,50 (-69% OFF) #shorts"
@@ -4302,7 +4302,7 @@
       "views": 40,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica por R$ 119,99 (-60% OFF) #shorts"
     },
     "HfBRw0Ydzt4": {
       "video_id": "HfBRw0Ydzt4",
@@ -4333,7 +4333,7 @@
       "price": 67.49,
       "discount_percent": 78,
       "price_band": "R$ 50 a R$ 150",
-      "views": 2,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4353,7 +4353,7 @@
       "views": 2,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Kit Relógio Colar e Brincos Ponto De Luz Dourado e Prateado Fe por R$ 128,08 (-60% OFF) #shorts"
     },
     "-noiFhwrNbY": {
       "video_id": "-noiFhwrNbY",
@@ -4370,7 +4370,7 @@
       "views": 199,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI por R$ 127,16 (-52% OFF) #shorts"
     },
     "QmQC3rLBOrc": {
       "video_id": "QmQC3rLBOrc",
@@ -4435,7 +4435,7 @@
       "price": 656.1,
       "discount_percent": 53,
       "price_band": "Acima de R$ 400",
-      "views": 159,
+      "views": 160,
       "likes": null,
       "comments": null,
       "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
@@ -4639,7 +4639,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": 16,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4673,7 +4673,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 234,
+      "views": 252,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4707,7 +4707,7 @@
       "price": 299.83,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 101,
+      "views": 104,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4724,7 +4724,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 359,
+      "views": 368,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4775,7 +4775,7 @@
       "price": 1329.67,
       "discount_percent": 51,
       "price_band": "Acima de R$ 400",
-      "views": 31,
+      "views": 32,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4829,7 +4829,7 @@
       "views": 8,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Bebê Reborn Bonecas Realista De Silicone Menina 48 Cm por R$ 139,90 (-61% OFF) #shorts"
     },
     "22AvQe7IZEA": {
       "video_id": "22AvQe7IZEA",
@@ -4843,7 +4843,7 @@
       "price": 1899.9,
       "discount_percent": 30,
       "price_band": "Acima de R$ 400",
-      "views": 98,
+      "views": 127,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4860,7 +4860,7 @@
       "price": 189.9,
       "discount_percent": 34,
       "price_band": "R$ 150 a R$ 400",
-      "views": 24,
+      "views": 33,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4945,7 +4945,7 @@
       "price": 588.05,
       "discount_percent": 61,
       "price_band": "Acima de R$ 400",
-      "views": 29,
+      "views": 38,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4962,7 +4962,7 @@
       "price": 124.25,
       "discount_percent": 69,
       "price_band": "R$ 50 a R$ 150",
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4979,6 +4979,74 @@
       "price": 1958.98,
       "discount_percent": 42,
       "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "fQgcFYz4zlI": {
+      "video_id": "fQgcFYz4zlI",
+      "deal_id": "queue_d5a3b4a46065_400",
+      "youtube_url": "https://youtube.com/shorts/fQgcFYz4zlI",
+      "uploaded_at": "2026-12-25T11:01:41+00:00",
+      "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 26.99,
+      "discount_percent": 61,
+      "price_band": "Até R$ 50",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "onRWOJk4F88": {
+      "video_id": "onRWOJk4F88",
+      "deal_id": "queue_c29f27e432bc_396",
+      "youtube_url": "https://youtube.com/shorts/onRWOJk4F88",
+      "uploaded_at": "2026-12-25T11:03:48+00:00",
+      "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 255.55,
+      "discount_percent": 34,
+      "price_band": "R$ 150 a R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "sqm-_JeL86g": {
+      "video_id": "sqm-_JeL86g",
+      "deal_id": "queue_ec3cd229e903_407",
+      "youtube_url": "https://youtube.com/shorts/sqm-_JeL86g",
+      "uploaded_at": "2026-12-25T16:03:04+00:00",
+      "title": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 45.99,
+      "discount_percent": 69,
+      "price_band": "Até R$ 50",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "3Ng2TBEkkkA": {
+      "video_id": "3Ng2TBEkkkA",
+      "deal_id": "queue_71d9a884c9a2_408",
+      "youtube_url": "https://youtube.com/shorts/3Ng2TBEkkkA",
+      "uploaded_at": "2026-12-25T16:05:22+00:00",
+      "title": "Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 38.79,
+      "discount_percent": 96,
+      "price_band": "Até R$ 50",
       "views": null,
       "likes": null,
       "comments": null,
