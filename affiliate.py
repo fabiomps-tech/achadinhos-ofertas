@@ -28,6 +28,8 @@ ML_ETIQUETAS = {
     "youtube": "achadinhosyoutube",
     "tiktok": "achadinhostiktok",
     "instagram": "achadinhosinstagram",
+    # Sem etiqueta própria no Mercado Livre: usa a da vitrine (a geral não pode aparecer em link público).
+    "facebook": "achadinhosvitrine",
 }
 
 

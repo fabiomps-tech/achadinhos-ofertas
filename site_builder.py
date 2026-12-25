@@ -459,7 +459,7 @@ class SiteBuilder:
             if not num or not url.startswith("http"):
                 continue
             links = {}
-            for sigla, canal in (("tg", "telegram"), ("wa", "whatsapp")):
+            for sigla, canal in (("tg", "telegram"), ("wa", "whatsapp"), ("fb", "facebook")):
                 conv = self.converter.convert(url, channel=canal)
                 if conv.monetized and conv.store != "Amazon":
                     links[sigla] = conv.affiliate_url

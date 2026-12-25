@@ -55,6 +55,14 @@ def test_mapa_de_destinos(tmp_path: Path):
     mapa = json.loads((tmp_path / "o.json").read_text(encoding="utf-8"))
     assert list(mapa) == ["10"]
     assert "magazinevoce.com.br/loja/" in mapa["10"]["wa"] and "utm_medium=whatsapp" in mapa["10"]["wa"]
+    assert "magazinevoce.com.br/loja/" in mapa["10"]["fb"]
+
+
+def test_facebook_usa_a_etiqueta_da_vitrine():
+    from affiliate import AffiliateConverter
+    s = Settings(ml_affiliate_matt_tool="1", ml_affiliate_matt_word="etiquetageral")
+    link = AffiliateConverter(s).convert("https://www.mercadolivre.com.br/x/p/MLB1", channel="facebook").affiliate_url
+    assert "matt_word=achadinhosvitrine" in link and "etiquetageral" not in link
 
 
 def test_envio_leva_o_worker():

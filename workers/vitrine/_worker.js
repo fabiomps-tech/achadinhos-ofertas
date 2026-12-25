@@ -1,10 +1,10 @@
 /**
- * Links curtos dos posts: /o/<nº do achadinho>/<tg|wa>
+ * Links curtos dos posts: /o/<nº do achadinho>/<tg|wa|fb>
  * Anota o clique no painel e manda direto para a loja (302). Só roda em /o/* (ver _routes.json);
  * o resto da vitrine continua sendo arquivo estático.
  */
 const PAINEL = "https://painel-achadinhos.pages.dev/track";
-const CANAIS = { tg: "post-telegram", wa: "post-whatsapp" };
+const CANAIS = { tg: "post-telegram", wa: "post-whatsapp", fb: "post-facebook" };
 const LOJAS = /(^|\.)(mercadolivre\.com\.br|magazinevoce\.com\.br|shopee\.com\.br|netshoes\.com\.br)$/;
 
 /** Destino de reserva (?u=) para ofertas que ainda não entraram na vitrine: só lojas parceiras. */
@@ -27,7 +27,7 @@ const ir = (para, achou) =>
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
-    const m = url.pathname.match(/^\/o\/(\d{1,6})\/(tg|wa)\/?$/);
+    const m = url.pathname.match(/^\/o\/(\d{1,6})\/(tg|wa|fb)\/?$/);
     if (!m) return url.pathname.startsWith("/o/") ? ir("/", false) : env.ASSETS.fetch(req);
     const [, num, canal] = m;
     let o = null;
