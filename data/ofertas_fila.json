@@ -4055,5 +4055,37 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_899152-MLB113410235826_072026-O-top-puma-original-feminino-alta-sustentacao-academia-fitness.webp",
     "added_at": "2026-12-25T06:06:24-03:00",
     "vendidos": 250000
+  },
+  {
+    "title": "Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g",
+    "source": "Amazon",
+    "price": 38.79,
+    "original_price": 969.75,
+    "discount_percent": 96,
+    "url": "https://www.amazon.com.br/dp/B08NVMP2YZ",
+    "image_url": "https://m.media-amazon.com/images/I/4172WubM1kL._AC_SL1000_.jpg",
+    "added_at": "2026-12-25T10:01:58-03:00"
+  },
+  {
+    "title": "Patinete Infantil 3 Rodas Com Led Som E Cesta Menino Menina Cor Rosa",
+    "source": "Mercado Livre",
+    "price": 78.9,
+    "original_price": 149.9,
+    "discount_percent": 47,
+    "url": "https://www.mercadolivre.com.br/patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor-rosa/p/MLB25656157",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_829394-MLA99479039346_112025-O.webp",
+    "added_at": "2026-12-25T10:06:47-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul",
+    "source": "Mercado Livre",
+    "price": 1363.99,
+    "original_price": 1987.0,
+    "discount_percent": 31,
+    "url": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela-de-67-nfc-ip54-azul/p/MLB54982411",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_889169-MLA96868779849_102025-O.webp",
+    "added_at": "2026-12-25T10:06:53-03:00",
+    "vendidos": 50000
   }
 ]
