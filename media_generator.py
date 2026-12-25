@@ -899,7 +899,7 @@ class MediaGenerator:
         cta_sub_font = _load_font(36, bold=True)
         avatar = _make_circular_avatar(self.logo_path, 76)
 
-        hook_text = f"-{deal.discount_percent}% OFF HOJE!" if deal.discount_percent > 0 else "CAIU MUITO O PREÇO!"
+        hook_text = f"-{deal.discount_percent}% OFF HOJE!" if deal.discount_percent > 0 else "OFERTA DO DIA!"
         short_title = deal.title[:58] + ("..." if len(deal.title) > 58 else "")
         title_lines = textwrap.wrap(short_title, width=28)[:2]
         savings = (
