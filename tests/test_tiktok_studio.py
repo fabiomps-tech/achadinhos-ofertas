@@ -10,10 +10,17 @@ BRT = timezone(timedelta(hours=-3))
 
 
 class TestTikTokStudio(unittest.TestCase):
-    def test_slots_respect_24h_interval_and_prime_hours(self) -> None:
-        agora = datetime(2026, 12, 15, 11, 10, tzinfo=BRT)
-        out = proximos_horarios({"2026-12-15T20:00:00-03:00"}, 2, agora)
-        self.assertEqual(out, ["2026-12-16T20:00:00-03:00", "2026-12-17T20:00:00-03:00"])
+    def test_quatro_horarios_por_dia_so_hoje(self) -> None:
+        manha = datetime(2026, 12, 28, 9, 48, tzinfo=BRT)
+        horas = lambda ocupados, agora, n=6: [h[11:16] for h in proximos_horarios(ocupados, n, agora)]
+        self.assertEqual(horas(set(), manha), ["11:30", "15:30", "18:30", "21:00"])
+        self.assertTrue(all(h.startswith("2026-12-28") for h in proximos_horarios(set(), 6, manha)))
+        self.assertEqual(horas(set(), manha.replace(hour=15)), ["18:30", "21:00"])
+        # 20:00 já marcado (regra antiga): respeita 90 min; agendamento de outro dia não atrapalha
+        self.assertEqual(horas({"2026-12-28T20:00:00-03:00"}, manha), ["11:30", "15:30", "18:30"])
+        self.assertEqual(len(horas({"2026-12-30T20:00:00-03:00"}, manha)), 4)
+        cheio = {f"2026-12-28T{h}:00-03:00" for h in ("08:00", "10:00", "13:30", "17:00")}
+        self.assertEqual(horas(cheio, manha), [])
 
     def test_list_skips_done_and_old(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -29,12 +36,8 @@ class TestTikTokStudio(unittest.TestCase):
             log = t / "log.json"
             log.write_text(json.dumps([{"slug": "feito", "agendado_para": "2026-12-15T20:00:00-03:00"}]), encoding="utf-8")
             out = listar(6, agora, pasta, t / "_index.json", log)
-            # o dia 15 já tem vídeo: espera em vez de agendar para o dia 16
-            self.assertEqual(out, [])
-            log.write_text(json.dumps([{"slug": "feito", "agendado_para": "2026-12-14T20:00:00-03:00"}]), encoding="utf-8")
-            out = listar(6, agora, pasta, t / "_index.json", log)
             self.assertEqual([o["slug"] for o in out], ["novo"])
-            self.assertEqual(out[0]["agendar_para"], "2026-12-15T20:00:00-03:00")
+            self.assertEqual(out[0]["agendar_para"], "2026-12-15T11:30:00-03:00")
 
     def test_list_strips_external_urls_from_caption(self) -> None:
         raw = (

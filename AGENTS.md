@@ -136,5 +136,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - `vendas_lojas.py` roda no PC (junto da conferência de preços), lê as vendas do Mercado Livre e do Magalu e envia para `POST /vendas` do painel (tabela D1 `vendas`). Números de venda e ganho nunca vão para o repositório, que é público.
 - Login: `entrar_nas_lojas.bat` no PC, uma vez (o robô usa um navegador próprio).
 
-## Atualização 25/12/2026: TikTok só agenda para o mesmo dia
-- `tiktok_studio.py` (`listar`): só devolve horário do **próprio dia** (20:00 / 21:30 BRT). Se o dia já tem vídeo, a rodada não agenda nada e a próxima tenta de novo. Antes, com 2 rodadas por dia e 1 vídeo a cada 24 h, a fila andava para a frente e o vídeo ia ao ar 2 dias depois, com risco de preço antigo.
+## Atualização 25/12/2026: TikTok com 4 vídeos por dia, sempre do mesmo dia
+- Pedido do Fabio: **4 vídeos por dia** no TikTok, às 11:30, 15:30, 18:30 e 21:00 BRT (substitui o "1 a cada 24 h" de 22/12). Mínimo de 90 min entre vídeos.
+- `tiktok_studio.py` só devolve horários do **próprio dia**, para o vídeo não ir ao ar com preço antigo. `rodar_tiktok_studio.bat` usa `--max 4`: a rodada da manhã preenche o dia e a da tarde completa o que faltar.
+

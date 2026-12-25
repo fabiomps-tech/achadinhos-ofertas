@@ -375,7 +375,7 @@ def run(max_itens: int, fetch_media: bool, dry_run: bool, headless: bool, push: 
 
     itens = ts.listar(max_itens)
     if not itens:
-        print("Nada a agendar: ou o dia já tem vídeo, ou não há vídeo elegível (até 24h, <= 3,7 MB e não agendado).")
+        print("Nada a agendar: ou o dia já está completo, ou não há vídeo elegível (até 24h, <= 3,7 MB e não agendado).")
         return 0
 
     print(f"Encontrados {len(itens)} vídeo(s) pronto(s) para o TikTok Studio:")
@@ -417,7 +417,7 @@ def run(max_itens: int, fetch_media: bool, dry_run: bool, headless: bool, push: 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--max", type=int, default=1, help="Máximo de vídeos por rodada (padrão: 1)")
+    p.add_argument("--max", type=int, default=4, help="Máximo de vídeos por rodada (padrão: 4)")
     p.add_argument("--fetch-media", action="store_true", help="Baixa output/tiktok_prontos do branch origin/media antes")
     p.add_argument("--dry-run", action="store_true", help="Lista vídeos e verifica sessão sem enviar nada")
     p.add_argument("--headless", action="store_true", help="Roda navegador em segundo plano (padrão: janela visível)")

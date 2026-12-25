@@ -5,7 +5,7 @@ A tarefa agendada "Achadinhos — agendar no TikTok Studio" (Chrome do Fabio) us
     python tiktok_studio.py listar --max 6
         Lista, em JSON, os vídeos do TikTok prontos (pasta output/tiktok_prontos, trazida do branch
         `media`) que ainda não foram agendados no Studio, cada um com a legenda (.txt) e um horário
-        livre HOJE (20:00 ou 21:30 BRT, 1 vídeo a cada 24 h). Se o dia já tem vídeo, lista vazia.
+        livre HOJE (11:30, 15:30, 18:30 ou 21:00 BRT). Com 4 vídeos no dia, lista vazia.
 
     python tiktok_studio.py registrar <slug> --agendado-para 2026-12-15T11:30:00-03:00
         Anota em data/tiktok_studio_log.json que o vídeo foi agendado (para nunca repetir).
@@ -28,8 +28,9 @@ LOG_PATH = ROOT / "data" / "tiktok_studio_log.json"
 PASTA = ROOT / "output" / "tiktok_prontos"
 INDEX = ROOT / "output" / "_index.json"
 BRT = timezone(timedelta(hours=-3))
-HORARIOS = ["20:00", "21:30"]  # Horario nobre (1 video a cada 24h)
-MIN_INTERVAL_HOURS = 24.0
+HORARIOS = ["11:30", "15:30", "18:30", "21:00"]  # 4 videos por dia (pedido do Fabio em 25/12/2026)
+MAX_POR_DIA = 4
+MIN_INTERVALO = timedelta(minutes=90)
 SOCIAL_LOG_PATH = ROOT / "data" / "social_log.json"
 FILA_PATH = ROOT / "data" / "ofertas_fila.json"
 MAX_IDADE_H = 24  # vídeos mais velhos podem ter preço desatualizado
@@ -73,35 +74,20 @@ def _slugs_cancelados() -> set[str]:
     return {s for s in out if s}
 
 
-def _ultimo_agendamento(ocupados: set[str]) -> datetime | None:
-    dts = [d for s in ocupados if (d := _parse(s)) is not None]
-    return max(dts) if dts else None
-
-
 def proximos_horarios(ocupados: set[str], qtd: int, agora: datetime | None = None) -> list[str]:
-    """Proximos horarios livres (ISO com -03:00), respeitando intervalo minimo de 24h."""
-    agora = agora or datetime.now(timezone.utc)
-    minimo = agora + timedelta(minutes=30)
-    ultimo = _ultimo_agendamento(ocupados)
-    if ultimo is not None:
-        minimo = max(minimo, ultimo + timedelta(hours=MIN_INTERVAL_HOURS))
+    """Horários livres de HOJE (ISO com -03:00): até MAX_POR_DIA vídeos, com MIN_INTERVALO entre eles."""
+    agora = (agora or datetime.now(timezone.utc)).astimezone(BRT)
+    marcados = [d.astimezone(BRT) for s in ocupados if (d := _parse(s)) is not None]
+    vagas = MAX_POR_DIA - sum(d.date() == agora.date() for d in marcados)
     out: list[str] = []
-    dia = minimo.astimezone(BRT).date()
-    ultimo_escolhido = ultimo
-    for _ in range(15):
-        for h in HORARIOS:
-            hh, mm = map(int, h.split(":"))
-            cand = datetime(dia.year, dia.month, dia.day, hh, mm, tzinfo=BRT)
-            iso = cand.isoformat()
-            if cand < minimo or iso in ocupados:
-                continue
-            if ultimo_escolhido is not None and (cand - ultimo_escolhido) < timedelta(hours=MIN_INTERVAL_HOURS):
-                continue
-            out.append(iso)
-            ultimo_escolhido = cand
-            if len(out) >= qtd:
-                return out
-        dia += timedelta(days=1)
+    for h in HORARIOS:
+        if len(out) >= min(qtd, vagas):
+            break
+        hh, mm = map(int, h.split(":"))
+        cand = agora.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if cand < agora + timedelta(minutes=30) or any(abs(cand - d) < MIN_INTERVALO for d in marcados):
+            continue
+        out.append(cand.isoformat())
     return out
 
 
@@ -177,10 +163,6 @@ def listar(max_itens: int = 1, agora: datetime | None = None,
     candidatos.sort(key=lambda c: c[0], reverse=True)  # mais novos primeiro (preço mais atual)
     escolhidos = candidatos[:max_itens]
     horarios_escolhidos = proximos_horarios(set(ocupados), len(escolhidos), agora)
-    # Só agenda para o mesmo dia: com 2 rodadas diárias e 1 vídeo por dia, a fila andava para a
-    # frente e o vídeo ia ao ar dias depois, com risco de preço desatualizado.
-    hoje = agora.astimezone(BRT).date()
-    horarios_escolhidos = [h for h in horarios_escolhidos if datetime.fromisoformat(h).date() == hoje]
     out = []
     for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios_escolhidos):
         legenda = limpar_legenda_tiktok(txt.read_text(encoding="utf-8"))
@@ -214,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
     s1 = sub.add_parser("listar")
-    s1.add_argument("--max", type=int, default=1)
+    s1.add_argument("--max", type=int, default=4)
     s2 = sub.add_parser("registrar")
     s2.add_argument("slug")
     s2.add_argument("--agendado-para", required=True)
