@@ -30,6 +30,7 @@ import fila_ml
 import pelando_quentes
 from auto_conferir_precos import _extract_jsonld_price, _parse_brl_number
 from browser_local import is_captcha_or_challenge, open_browser_context
+from scraper import preco_antigo_confiavel
 
 ROOT = Path(__file__).resolve().parent
 FILA_PATH = ROOT / "data" / "ofertas_fila.json"
@@ -831,8 +832,7 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
             );
             const oldEl = document.querySelector(
                 '#corePriceDisplay_desktop_feature_div .basisPrice .a-offscreen, ' +
-                '.basisPrice .a-offscreen, ' +
-                '#corePriceDisplay_desktop_feature_div .a-text-price .a-offscreen'
+                '.basisPrice .a-offscreen'
             );
             const imgEl = document.querySelector('#landingImage, #imgBlkFront');
             const ogImg = document.querySelector('meta[property="og:image"]');
@@ -853,6 +853,9 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
         image_url = str(data.get("imageUrl") or "").strip()
         asin = _amazon_asin(page.url or url)
         if not (title and price and original and image_url and asin):
+            return None
+        if not preco_antigo_confiavel(title, price, original):
+            print(f"[Amazon] Preço antigo suspeito (R$ {original} p/ R$ {price}), pulando: {title[:50]}")
             return None
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None

@@ -140,3 +140,6 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - Pedido do Fabio: **4 vídeos por dia** no TikTok, às 11:30, 15:30, 18:30 e 21:00 BRT (substitui o "1 a cada 24 h" de 22/12). Mínimo de 90 min entre vídeos.
 - `tiktok_studio.py` só devolve horários do **próprio dia**, para o vídeo não ir ao ar com preço antigo. `rodar_tiktok_studio.bat` usa `--max 4`: a rodada da manhã preenche o dia e a da tarde completa o que faltar.
 
+
+## Atualização 25/12/2026: preço antigo falso (preço por kg/litro)
+- O protetor Neutrogena nº 409 saiu com "-96% (de R$ 969,75)": era o preço por quilo da Amazon, lido como preço antigo. Agora a leitura da Amazon usa só `.basisPrice`, e `scraper.preco_antigo_confiavel` recusa desconto acima de 85% ou preço antigo igual ao preço por kg/litro. Testes em `tests/test_preco_antigo.py`.

@@ -16,6 +16,24 @@ from pathlib import Path
 from config import Settings
 
 
+MAX_DESCONTO_CRIVEL = 85  # acima disso quase sempre é erro de leitura do preço antigo
+
+
+def preco_antigo_confiavel(title: str, price: float, original: float | None) -> bool:
+    """Falso quando o "preço antigo" parece ser preço por kg/litro ou dá um desconto absurdo."""
+    if not original or not price or original <= price:
+        return True
+    if (1 - price / original) * 100 > MAX_DESCONTO_CRIVEL:
+        return False
+    for num, unidade in re.findall(r"(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|litros?)\b", title.lower()):
+        qtd = float(num.replace(",", "."))
+        if unidade in {"g", "ml"}:
+            qtd /= 1000
+        if qtd > 0 and abs(price / qtd - original) / original < 0.01:
+            return False
+    return True
+
+
 @dataclass
 class Deal:
     deal_id: str
@@ -178,6 +196,8 @@ class DealHunter:
             orig = item.get("original_price")
             original_price = float(orig) if orig else None
             discount = int(item.get("discount_percent", 0) or 0)
+            if not preco_antigo_confiavel(title, price, original_price):
+                original_price, discount = None, 0
             if not discount and original_price and price > 0 and original_price > price:
                 discount = round(((original_price - price) / original_price) * 100)
             deal_id = str(
