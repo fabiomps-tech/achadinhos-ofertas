@@ -29,8 +29,12 @@ class TestTikTokStudio(unittest.TestCase):
             log = t / "log.json"
             log.write_text(json.dumps([{"slug": "feito", "agendado_para": "2026-12-15T20:00:00-03:00"}]), encoding="utf-8")
             out = listar(6, agora, pasta, t / "_index.json", log)
+            # o dia 15 já tem vídeo: espera em vez de agendar para o dia 16
+            self.assertEqual(out, [])
+            log.write_text(json.dumps([{"slug": "feito", "agendado_para": "2026-12-14T20:00:00-03:00"}]), encoding="utf-8")
+            out = listar(6, agora, pasta, t / "_index.json", log)
             self.assertEqual([o["slug"] for o in out], ["novo"])
-            self.assertEqual(out[0]["agendar_para"], "2026-12-16T20:00:00-03:00")
+            self.assertEqual(out[0]["agendar_para"], "2026-12-15T20:00:00-03:00")
 
     def test_list_strips_external_urls_from_caption(self) -> None:
         raw = (

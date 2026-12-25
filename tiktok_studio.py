@@ -5,8 +5,7 @@ A tarefa agendada "Achadinhos — agendar no TikTok Studio" (Chrome do Fabio) us
     python tiktok_studio.py listar --max 6
         Lista, em JSON, os vídeos do TikTok prontos (pasta output/tiktok_prontos, trazida do branch
         `media`) que ainda não foram agendados no Studio, cada um com a legenda (.txt) e um horário
-        livre sugerido nos mesmos 6 horários do YouTube (11:30, 13:30, 16:30, 18:30, 20:00 ou 21:30,
-        BRT, espelhando o horário agendado no YouTube quando futuro e livre).
+        livre HOJE (20:00 ou 21:30 BRT, 1 vídeo a cada 24 h). Se o dia já tem vídeo, lista vazia.
 
     python tiktok_studio.py registrar <slug> --agendado-para 2026-12-15T11:30:00-03:00
         Anota em data/tiktok_studio_log.json que o vídeo foi agendado (para nunca repetir).
@@ -178,6 +177,10 @@ def listar(max_itens: int = 1, agora: datetime | None = None,
     candidatos.sort(key=lambda c: c[0], reverse=True)  # mais novos primeiro (preço mais atual)
     escolhidos = candidatos[:max_itens]
     horarios_escolhidos = proximos_horarios(set(ocupados), len(escolhidos), agora)
+    # Só agenda para o mesmo dia: com 2 rodadas diárias e 1 vídeo por dia, a fila andava para a
+    # frente e o vídeo ia ao ar dias depois, com risco de preço desatualizado.
+    hoje = agora.astimezone(BRT).date()
+    horarios_escolhidos = [h for h in horarios_escolhidos if datetime.fromisoformat(h).date() == hoje]
     out = []
     for (quando, slug, mp4, txt), hora in zip(escolhidos, horarios_escolhidos):
         legenda = limpar_legenda_tiktok(txt.read_text(encoding="utf-8"))

@@ -375,7 +375,7 @@ def run(max_itens: int, fetch_media: bool, dry_run: bool, headless: bool, push: 
 
     itens = ts.listar(max_itens)
     if not itens:
-        print("Nenhum vídeo elegível (até 24h, <= 3,7 MB e não agendado) em output/tiktok_prontos.")
+        print("Nada a agendar: ou o dia já tem vídeo, ou não há vídeo elegível (até 24h, <= 3,7 MB e não agendado).")
         return 0
 
     print(f"Encontrados {len(itens)} vídeo(s) pronto(s) para o TikTok Studio:")
