@@ -500,5 +500,30 @@
     "conferido_em": "2026-12-24T21:08:25+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-24T21:08:47+00:00"
+  },
+  {
+    "deal_id": "queue_fd00e4860922_381",
+    "num": 382,
+    "produto": "Marvel's Wolverine - PlayStation 5",
+    "preco_video": 176.35,
+    "preco_atual": 199.5,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 13% (de R$ 176.35 para R$ 199.50)",
+    "conferido_em": "2026-12-25T13:07:26+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-25T13:07:49+00:00"
+  },
+  {
+    "deal_id": "queue_a001136bbe49_394",
+    "num": 395,
+    "produto": "Ducha Eletrônica Lorenzetti Loren Shower Ultra 7500w 220v Branco",
+    "preco_video": 124.25,
+    "preco_atual": 124.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 124.00 (vídeo mostra R$ 124.25)",
+    "conferido_em": "2026-12-25T13:07:57+00:00",
+    "status": "ok"
   }
 ]
