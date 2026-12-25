@@ -525,5 +525,18 @@
     "motivo": "preço caiu para R$ 124.00 (vídeo mostra R$ 124.25)",
     "conferido_em": "2026-12-25T13:07:57+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_7504ef8fefe5_382",
+    "num": 383,
+    "produto": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
+    "preco_video": 1958.98,
+    "preco_atual": 3061.92,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 56% (de R$ 1958.98 para R$ 3061.92)",
+    "conferido_em": "2026-12-25T17:15:33+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-25T17:16:02+00:00"
   }
 ]
