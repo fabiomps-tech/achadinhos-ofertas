@@ -1,33 +1,33 @@
 {
-  "generated_at_brt": "24/12/2026 13:53 BRT",
-  "today_brt": "2026-12-24",
+  "generated_at_brt": "25/12/2026 07:01 BRT",
+  "today_brt": "2026-12-25",
   "summary": {
-    "total_deals": 395,
-    "today_deals": 8,
-    "last_7d_deals": 64,
-    "days_tracked": 32,
+    "total_deals": 408,
+    "today_deals": 0,
+    "last_7d_deals": 65,
+    "days_tracked": 33,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 297,
-      "Amazon": 59,
+      "Mercado Livre": 304,
+      "Amazon": 63,
       "Shopee": 10,
-      "Outras": 12
+      "Outras": 14
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 395,
-      "YouTube": 253,
-      "Instagram": 222,
-      "TikTok": 282
+      "Telegram": 408,
+      "YouTube": 257,
+      "Instagram": 226,
+      "TikTok": 286
     }
   },
   "magalu": {
     "slug_configured": false,
     "priority_rank": 1,
     "total": 17,
-    "today": 1,
-    "last_7d": 4,
+    "today": 0,
+    "last_7d": 3,
     "monetized": 17,
     "monetized_pct": 100,
     "videos": 16,
@@ -42,14 +42,31 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "24/12/2026 13:53 BRT",
+      "updated_at_brt": "25/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 257,
-      "videos_with_views": 243,
-      "total_views": 10033,
-      "avg_views": 41.3,
+      "total_videos": 261,
+      "videos_with_views": 247,
+      "total_views": 10578,
+      "avg_views": 42.8,
       "median_views": 28.0,
       "top_videos": [
+        {
+          "video_id": "8QoK6LG2aYA",
+          "deal_id": "queue_0a09b961d9ae_369",
+          "youtube_url": "https://youtube.com/shorts/8QoK6LG2aYA",
+          "uploaded_at": "2026-12-23T11:01:42+00:00",
+          "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 623.48,
+          "discount_percent": 48,
+          "price_band": "Acima de R$ 400",
+          "views": 359,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
         {
           "video_id": "6LM7HCjPTbQ",
           "deal_id": "queue_2c55301cd5bb_53",
@@ -119,6 +136,23 @@
           "yt_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg por R$ 103,53 (-42% OFF) #shorts"
         },
         {
+          "video_id": "DxtL2dhoygQ",
+          "deal_id": "queue_5af5bd2eb683_364",
+          "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
+          "uploaded_at": "2026-12-22T16:05:39+00:00",
+          "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 393.3,
+          "discount_percent": 44,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 234,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
+        {
           "video_id": "iN10zKHn0A4",
           "deal_id": "queue_45fbfbc96b5e_171",
           "youtube_url": "https://youtube.com/shorts/iN10zKHn0A4",
@@ -153,40 +187,6 @@
           "yt_title": ""
         },
         {
-          "video_id": "8QoK6LG2aYA",
-          "deal_id": "queue_0a09b961d9ae_369",
-          "youtube_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "uploaded_at": "2026-12-23T11:01:42+00:00",
-          "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
-          "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
-          "price": 623.48,
-          "discount_percent": 48,
-          "price_band": "Acima de R$ 400",
-          "views": 174,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
-        },
-        {
-          "video_id": "DxtL2dhoygQ",
-          "deal_id": "queue_5af5bd2eb683_364",
-          "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
-          "uploaded_at": "2026-12-22T16:05:39+00:00",
-          "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
-          "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
-          "price": 393.3,
-          "discount_percent": 44,
-          "price_band": "R$ 150 a R$ 400",
-          "views": 167,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
-        },
-        {
           "video_id": "-cQHWKb0GdA",
           "deal_id": "queue_e6e1fc79e720_146",
           "youtube_url": "https://youtube.com/shorts/-cQHWKb0GdA",
@@ -215,7 +215,7 @@
           "price": 656.1,
           "discount_percent": 53,
           "price_band": "Acima de R$ 400",
-          "views": 157,
+          "views": 159,
           "likes": null,
           "comments": null,
           "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
@@ -225,18 +225,18 @@
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 45,
-          "total_views": 2346,
+          "videos": 46,
+          "total_views": 2380,
           "best_views": 199,
           "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
           "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "avg_views": 52.1
+          "avg_views": 51.7
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 18,
-          "total_views": 847,
+          "total_views": 848,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
@@ -245,22 +245,22 @@
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 39,
-          "total_views": 1592,
+          "videos": 40,
+          "total_views": 1675,
           "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 40.8
+          "avg_views": 41.9
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 141,
-          "total_views": 5248,
-          "best_views": 267,
-          "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
-          "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 37.2
+          "videos": 143,
+          "total_views": 5675,
+          "best_views": 359,
+          "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+          "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
+          "avg_views": 39.7
         }
       ],
       "by_store": [
@@ -273,20 +273,20 @@
         {
           "store": "Mercado Livre",
           "videos": 190,
-          "total_views": 8359,
-          "avg_views": 44.0
+          "total_views": 8697,
+          "avg_views": 45.8
         },
         {
           "store": "Amazon",
-          "videos": 31,
-          "total_views": 978,
-          "avg_views": 31.5
+          "videos": 33,
+          "total_views": 1110,
+          "avg_views": 33.6
         },
         {
           "store": "Magazine Luiza",
-          "videos": 9,
-          "total_views": 235,
-          "avg_views": 26.1
+          "videos": 10,
+          "total_views": 262,
+          "avg_views": 26.2
         },
         {
           "store": "Outras",
@@ -296,9 +296,9 @@
         },
         {
           "store": "Netshoes",
-          "videos": 6,
-          "total_views": 90,
-          "avg_views": 15.0
+          "videos": 7,
+          "total_views": 138,
+          "avg_views": 19.7
         }
       ],
       "by_price_band": [
@@ -310,21 +310,21 @@
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 86,
-          "total_views": 3556,
-          "avg_views": 41.3
+          "videos": 87,
+          "total_views": 3580,
+          "avg_views": 41.1
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 89,
-          "total_views": 3646,
-          "avg_views": 41.0
+          "videos": 90,
+          "total_views": 3793,
+          "avg_views": 42.1
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 38,
-          "total_views": 1747,
-          "avg_views": 46.0
+          "videos": 40,
+          "total_views": 2121,
+          "avg_views": 53.0
         },
         {
           "band": "Sem preço",
@@ -335,13 +335,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "24/12/2026 13:53 BRT",
+      "updated_at_brt": "25/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 9,
-      "last_7d_clicks": 9,
-      "unique_offers_clicked": 8,
+      "total_clicks": 10,
+      "last_7d_clicks": 10,
+      "unique_offers_clicked": 9,
       "top_offers": [
         {
           "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
@@ -355,6 +355,19 @@
             "2026-12-23": 2
           },
           "last_click_at": "2026-12-23T20:00:13.491Z"
+        },
+        {
+          "slug": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
+          "deal_id": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
+          "title": "Bicicleta Infantil Com Rodinhas Aro 16 Branco E Azul",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 382.2,
+          "clicks": 1,
+          "by_day": {
+            "2026-12-24": 1
+          },
+          "last_click_at": "2026-12-24T18:22:45.373Z"
         },
         {
           "slug": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
@@ -451,7 +464,7 @@
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 7
+          "clicks": 8
         },
         {
           "store": "Netshoes",
@@ -473,7 +486,7 @@
         },
         {
           "category": "Ofertas em Destaque",
-          "clicks": 1
+          "clicks": 2
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
@@ -483,26 +496,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-18",
-      "label": "18/12",
-      "total": 12,
-      "stores": {
-        "Magazine Luiza": 1,
-        "Mercado Livre": 7,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 4
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 12,
-        "YouTube": 8,
-        "Instagram": 7,
-        "TikTok": 8
-      }
-    },
     {
       "date": "2026-12-19",
       "label": "19/12",
@@ -606,21 +599,41 @@
     {
       "date": "2026-12-24",
       "label": "24/12",
-      "total": 8,
+      "total": 21,
       "stores": {
         "Magazine Luiza": 1,
-        "Mercado Livre": 4,
-        "Amazon": 2,
+        "Mercado Livre": 11,
+        "Amazon": 6,
         "Shopee": 0,
-        "Outras": 1
+        "Outras": 3
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 8,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 21,
+        "YouTube": 6,
+        "Instagram": 6,
+        "TikTok": 6
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "label": "25/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
