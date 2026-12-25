@@ -3993,5 +3993,67 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_981459-MLA117136184907_092026-O.webp",
     "added_at": "2026-12-24T18:04:47-03:00",
     "vendidos": 250000
+  },
+  {
+    "title": "1:43 RACE FORMULA MCLAREN MCL39 (2025) 4 LANDO NORRIS",
+    "source": "Amazon",
+    "price": 48.35,
+    "original_price": 73.0,
+    "discount_percent": 34,
+    "url": "https://www.amazon.com.br/dp/B0G45SD2W8",
+    "image_url": "https://m.media-amazon.com/images/I/61WUHW2rnTL._AC_SL1500_.jpg",
+    "added_at": "2026-12-25T06:00:42-03:00"
+  },
+  {
+    "title": "Geladeira Cycle Defrost Duplex 410L Inverter Branca Midea",
+    "source": "Amazon",
+    "price": 1894.35,
+    "original_price": 2392.95,
+    "discount_percent": 21,
+    "url": "https://www.amazon.com.br/dp/B0GQJQ2MFF",
+    "image_url": "https://m.media-amazon.com/images/I/31yUJPKGX5L._AC_SL1000_.jpg",
+    "added_at": "2026-12-25T06:00:51-03:00"
+  },
+  {
+    "title": "LEGO Super Mario Game Boy™ 72046 (421 Peças)",
+    "source": "Amazon",
+    "price": 398.05,
+    "original_price": 559.99,
+    "discount_percent": 29,
+    "url": "https://www.amazon.com.br/dp/B0DX3J6MT7",
+    "image_url": "https://m.media-amazon.com/images/I/810rmeI3X7L._AC_SL1500_.jpg",
+    "added_at": "2026-12-25T06:01:46-03:00"
+  },
+  {
+    "title": "Camiseta Dri-FIT Nike Flex Masculina - Preto+Branco",
+    "source": "Netshoes",
+    "price": 79.99,
+    "original_price": 129.99,
+    "discount_percent": 38,
+    "url": "https://www.netshoes.com.br/p/camiseta-drifit-nike-flex-masculina-SGL-05ZG-026",
+    "image_url": "assets/produtos/netshoes-camiseta-drifit-.jpg",
+    "added_at": "2026-12-25T06:03:59-03:00"
+  },
+  {
+    "title": "Tênis Kappa Park 2.0 Original Unissex Caminhada Academia",
+    "source": "Mercado Livre",
+    "price": 96.9,
+    "original_price": 169.99,
+    "discount_percent": 43,
+    "url": "https://produto.mercadolivre.com.br/MLB-4049279695-tnis-kappa-park-20-original-unissex-caminhada-academia-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_636204-MLB92283366432_092025-O-tnis-kappa-park-20-original-unissex-caminhada-academia.webp",
+    "added_at": "2026-12-25T06:06:18-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
+    "source": "Mercado Livre",
+    "price": 45.99,
+    "original_price": 149.0,
+    "discount_percent": 69,
+    "url": "https://www.mercadolivre.com.br/top-puma-original-feminino-alta-sustentacao-academia-fitness/up/MLBU1671517475",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_899152-MLB113410235826_072026-O-top-puma-original-feminino-alta-sustentacao-academia-fitness.webp",
+    "added_at": "2026-12-25T06:06:24-03:00",
+    "vendidos": 250000
   }
 ]
