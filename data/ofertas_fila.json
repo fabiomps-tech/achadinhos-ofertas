@@ -4087,5 +4087,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_889169-MLA96868779849_102025-O.webp",
     "added_at": "2026-12-25T10:06:53-03:00",
     "vendidos": 50000
+  },
+  {
+    "title": "Pedivela Single 170mm 34d Coroa Única Alumínio Ponta Quadrad",
+    "source": "Mercado Livre",
+    "price": 33.42,
+    "original_price": 49.9,
+    "discount_percent": 33,
+    "url": "https://www.mercadolivre.com.br/pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad/up/MLBU5204751509",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_947151-MLB118388070721_092026-O-pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad.webp",
+    "added_at": "2026-12-25T14:01:01-03:00"
+  },
+  {
+    "title": "Philco Multiprocessador 1000W 5 em 1 PMP10A 127W 2 Litros Preto com Inox",
+    "source": "Amazon",
+    "price": 269.91,
+    "original_price": 409.0,
+    "discount_percent": 34,
+    "url": "https://www.amazon.com.br/dp/B0DXMYPZB8",
+    "image_url": "https://m.media-amazon.com/images/I/613xqdBQ0OL._AC_SL1200_.jpg",
+    "added_at": "2026-12-25T14:01:11-03:00"
+  },
+  {
+    "title": "Aparador de Pelos Mondial Super Groom 10 BG-03 6W Bivolt — Completo",
+    "source": "Mercado Livre",
+    "price": 118.9,
+    "original_price": 220.0,
+    "discount_percent": 46,
+    "url": "https://www.mercadolivre.com.br/aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-completo/p/MLB24001849",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_948099-MLA109212540976_042026-O.webp",
+    "added_at": "2026-12-25T14:13:48-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Filamento 3D Petg Branco Premium Resistente Impressora 3D Master Print 1,75mm - 1kg",
+    "source": "Mercado Livre",
+    "price": 58.03,
+    "original_price": 99.99,
+    "discount_percent": 42,
+    "url": "https://www.mercadolivre.com.br/filamento-3d-petg-branco-premium-resistente-impressora-3d-master-print-175mm-1kg/p/MLB21278806",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_913849-MLA105989588051_012026-O.webp",
+    "added_at": "2026-12-25T14:14:14-03:00",
+    "vendidos": 100000
   }
 ]
