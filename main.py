@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from agent import AffiliateAgent
@@ -217,6 +218,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    # Trava do PC: com NUVEM_ATIVA.flag, quem publica Shorts é só o GitHub Actions
+    flag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "NUVEM_ATIVA.flag")
+    if os.name == "nt" and args.publish_shorts is not None and os.path.exists(flag):
+        print("[TRAVA] Shorts publicados pela nuvem. Para voltar ao PC, apague NUVEM_ATIVA.flag.")
+        return 0
 
     settings = Settings.from_env()
     agent = AffiliateAgent(settings)
