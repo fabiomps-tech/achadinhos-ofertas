@@ -538,5 +538,41 @@
     "conferido_em": "2026-12-25T17:15:33+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-25T17:16:02+00:00"
+  },
+  {
+    "deal_id": "queue_d5a3b4a46065_400",
+    "num": 401,
+    "produto": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
+    "preco_video": 26.99,
+    "preco_atual": 26.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-25T21:07:20+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_c29f27e432bc_396",
+    "num": 397,
+    "produto": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático",
+    "preco_video": 255.55,
+    "preco_atual": 255.55,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-25T21:07:30+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_ec3cd229e903_407",
+    "num": 408,
+    "produto": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
+    "preco_video": 45.99,
+    "preco_atual": 45.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-25T21:07:37+00:00",
+    "status": "ok"
   }
 ]
