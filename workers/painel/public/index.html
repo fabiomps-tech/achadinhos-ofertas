@@ -46,12 +46,12 @@ a{color:var(--b)}.nr{display:inline-block;background:#ff8a2b;color:#0a1733;font-
   <form id="datas" hidden><label><span class="s">De</span><input id="de" type="date" required></label><label><span class="s">Até</span><input id="ate" type="date" required></label><button class="p">Ver período</button></form>
   <p class="erro" id="falha" role="alert"></p>
   <section class="num"><div><b id="n0">0</b><span class="s">visitas à vitrine</span></div><div><b id="n1">0</b><span class="s">cliques em ofertas, sem os suspeitos</span></div><div><b id="n5">0</b><span class="s">cliques suspeitos de robô</span></div><div><b id="n4">–</b><span class="s">cliques a cada 100 visitas</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
-  <div class="duas"><section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section></div>
+  <div class="duas"><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section><section><h2 id="gt">Cliques nas ofertas por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section></div>
+  <section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section>
   <section><h2>Vendas nas lojas</h2><div class="num"><div><b id="vd0">0</b><span class="s">pedidos</span></div><div><b id="vd1" class="rs">–</b><span class="s">valor vendido</span></div><div><b id="vd2" class="rs">–</b><span class="s">seu ganho estimado</span></div></div><p class="s" id="vdr" style="margin:12px 0"></p><ul id="vend"></ul></section>
   <section><h2>Qual canal vende, no Mercado Livre</h2><p class="s" id="etr" style="margin:0 0 12px"></p><ul id="etq"></ul></section>
   <section><div class="ord"><h2>Produtos clicados</h2><label class="s">Ordenar por <select id="ord"><option value="n">mais clicados</option><option value="data">mais novos na vitrine</option><option value="ts">clique mais recente</option></select></label></div><ol id="prod"></ol></section>
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
-  <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
   <section><h2>Cliques suspeitos de robô</h2><p class="s" style="margin:0 0 12px">Ficam fora dos números acima. O filtro erra às vezes: alguém usando VPN pode cair aqui, e um robô bem disfarçado pode passar. A rede de quem clicou é vista desde 26/12/2026; antes disso, só dá para achar os repetidos.</p><ul id="susp"></ul></section>
   <section><h2>Suas próprias visitas</h2><p class="s" style="margin:0 0 12px">Toque uma vez em cada celular, computador ou navegador que você usa. Ele deixa de contar visitas e cliques.</p><div class="li" style="flex-wrap:wrap;justify-content:flex-start;align-items:center"><button class="p" id="nc">Não contar este aparelho</button><a id="vc" target="_blank" rel="noopener" href="https://vitrineachadinhos.pages.dev/?eu=contar">Voltar a contar</a></div></section>
@@ -132,7 +132,7 @@ async function carregar(ini){
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
  lista("susp",j.suspeitos.map(o=>({...o,nome_:MOT[o.nome]||o.nome})),simples(Math.max(1,...j.suspeitos.map(o=>o.n))),"Nenhum clique suspeito neste período.");
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
- grafico("graf","g",j.serie,"gt","Cliques",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
+ grafico("graf","g",j.serie,"gt","Cliques nas ofertas",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
  lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)+(u.rede?" · "+u.rede:"")+(u.suspeito?" · suspeito de robô":"")));return l},"Nenhum clique ainda.");
  if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
 document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());
