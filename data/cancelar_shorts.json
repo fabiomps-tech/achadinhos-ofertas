@@ -574,5 +574,29 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-25T21:07:37+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_71d9a884c9a2_408",
+    "num": 409,
+    "produto": "Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g",
+    "preco_video": 38.79,
+    "preco_atual": 38.79,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T13:07:54+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_a76a8454c764_418",
+    "num": 419,
+    "produto": "Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh",
+    "preco_video": 40.99,
+    "preco_atual": 40.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T13:08:02+00:00",
+    "status": "ok"
   }
 ]
