@@ -1,12 +1,25 @@
 {
-  "updated_at_brt": "25/12/2026 13:54 BRT",
-  "updated_at_iso": "2026-12-25T13:54:08.359667-03:00",
+  "updated_at_brt": "26/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-26T07:01:02.083277-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 18,
-  "last_7d_clicks": 18,
-  "unique_offers_clicked": 14,
+  "total_clicks": 38,
+  "last_7d_clicks": 38,
+  "unique_offers_clicked": 24,
   "top_offers": [
+    {
+      "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
+      "deal_id": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
+      "title": "Guarda Sol Praia Grande Gigante 2,40m Proteção UV Corta Vento Respirável Altura Ajustável Verão Piscina Camping Pesca Cor Azul",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 99.1,
+      "clicks": 8,
+      "by_day": {
+        "2026-12-25": 8
+      },
+      "last_click_at": "2026-12-25T23:30:43.798Z"
+    },
     {
       "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
       "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
@@ -19,6 +32,33 @@
         "2026-12-25": 3
       },
       "last_click_at": "2026-12-25T12:41:32.647Z"
+    },
+    {
+      "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+      "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+      "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+      "store": "Magazine Luiza",
+      "category": "Casa, Cozinha e Ferramentas",
+      "price": 118.32,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-24": 1,
+        "2026-12-25": 2
+      },
+      "last_click_at": "2026-12-25T23:14:56.959Z"
+    },
+    {
+      "slug": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
+      "deal_id": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
+      "title": "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 1363.99,
+      "clicks": 2,
+      "by_day": {
+        "2026-12-25": 2
+      },
+      "last_click_at": "2026-12-25T21:16:02.523Z"
     },
     {
       "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
@@ -47,6 +87,32 @@
       "last_click_at": "2026-12-25T15:49:24.996Z"
     },
     {
+      "slug": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
+      "deal_id": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
+      "title": "Aparador de Pelos Mondial Super Groom 10 BG-03 6W Bivolt — Completo",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 118.9,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T21:07:22.947Z"
+    },
+    {
+      "slug": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
+      "deal_id": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
+      "title": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
+      "store": "Amazon",
+      "category": "Ofertas em Destaque",
+      "price": 1958.98,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T23:41:59.145Z"
+    },
+    {
       "slug": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
       "deal_id": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
       "title": "Bicicleta Infantil Com Rodinhas Aro 16 Branco E Azul",
@@ -58,6 +124,32 @@
         "2026-12-24": 1
       },
       "last_click_at": "2026-12-24T18:22:45.373Z"
+    },
+    {
+      "slug": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
+      "deal_id": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
+      "title": "Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI",
+      "store": "Magazine Luiza",
+      "category": "Casa, Cozinha e Ferramentas",
+      "price": 139.0,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-26T00:26:57.198Z"
+    },
+    {
+      "slug": "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera",
+      "deal_id": "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera",
+      "title": "Carregador Inteligente Bateria Automotiva 12v 6a Bivolt Recupera Baterias 4ah A 100ah Todos Veículos Moto Carro Caminhão Barco Woosh",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 41.9,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-26": 1
+      },
+      "last_click_at": "2026-12-26T09:38:13.007Z"
     },
     {
       "slug": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
@@ -97,6 +189,58 @@
         "2026-12-24": 1
       },
       "last_click_at": "2026-12-24T10:38:03.118Z"
+    },
+    {
+      "slug": "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas",
+      "deal_id": "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas",
+      "title": "Jogo de Taças de Vidro para Sobremesa Transparente 150ml 6 Peças Haus Concept Lótus",
+      "store": "Magazine Luiza",
+      "category": "Games e Consoles",
+      "price": 34.0,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T23:52:01.613Z"
+    },
+    {
+      "slug": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
+      "deal_id": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
+      "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 69.99,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-26": 1
+      },
+      "last_click_at": "2026-12-26T09:38:32.500Z"
+    },
+    {
+      "slug": "liquidificador-mondial-turbo-full-900w-l-900-fb-preto",
+      "deal_id": "liquidificador-mondial-turbo-full-900w-l-900-fb-preto",
+      "title": "Liquidificador Mondial Turbo Full 900W L-900 FB Preto",
+      "store": "Mercado Livre",
+      "category": "Casa, Cozinha e Ferramentas",
+      "price": 104.35,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T18:20:39.129Z"
+    },
+    {
+      "slug": "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad",
+      "deal_id": "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad",
+      "title": "Pedivela Single 170mm 34d Coroa Única Alumínio Ponta Quadrad",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 33.42,
+      "clicks": 1,
+      "by_day": {
+        "2026-12-25": 1
+      },
+      "last_click_at": "2026-12-25T21:15:08.104Z"
     },
     {
       "slug": "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth",
@@ -175,51 +319,42 @@
         "2026-12-24": 1
       },
       "last_click_at": "2026-12-24T14:40:42.112Z"
-    },
-    {
-      "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-      "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-      "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
-      "store": "Magazine Luiza",
-      "category": "Casa, Cozinha e Ferramentas",
-      "price": 118.32,
-      "clicks": 1,
-      "by_day": {
-        "2026-12-24": 1
-      },
-      "last_click_at": "2026-12-24T10:38:06.783Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 16
-    },
-    {
-      "store": "Netshoes",
-      "clicks": 1
+      "clicks": 31
     },
     {
       "store": "Magazine Luiza",
+      "clicks": 5
+    },
+    {
+      "store": "Amazon",
+      "clicks": 1
+    },
+    {
+      "store": "Netshoes",
       "clicks": 1
     }
   ],
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 9
+      "clicks": 21
     },
     {
       "category": "Eletrônicos e Tecnologia",
+      "clicks": 8
+    },
+    {
+      "category": "Casa, Cozinha e Ferramentas",
       "clicks": 5
     },
     {
       "category": "Games e Consoles",
-      "clicks": 3
-    },
-    {
-      "category": "Casa, Cozinha e Ferramentas",
-      "clicks": 1
+      "clicks": 4
     }
   ],
   "by_day": [
@@ -233,23 +368,37 @@
     },
     {
       "date": "2026-12-25",
-      "clicks": 8
+      "clicks": 26
+    },
+    {
+      "date": "2026-12-26",
+      "clicks": 2
     }
   ],
   "clicks_by_slug": {
+    "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 8,
     "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 3,
+    "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
+    "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela": 2,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
     "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor": 2,
+    "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet": 1,
+    "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f": 1,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
+    "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
+    "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera": 1,
     "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
     "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 1,
     "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
+    "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas": 1,
+    "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada": 1,
+    "liquidificador-mondial-turbo-full-900w-l-900-fb-preto": 1,
+    "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
     "top-puma-original-feminino-alta-sustentacao-academia-fitness": 1,
-    "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum": 1,
-    "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 1
+    "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum": 1
   }
 }

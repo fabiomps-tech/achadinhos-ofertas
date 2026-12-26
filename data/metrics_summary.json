@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "25/12/2026 13:54 BRT",
-  "today_brt": "2026-12-25",
+  "generated_at_brt": "26/12/2026 07:01 BRT",
+  "today_brt": "2026-12-26",
   "summary": {
-    "total_deals": 414,
-    "today_deals": 6,
-    "last_7d_deals": 71,
-    "days_tracked": 33,
+    "total_deals": 425,
+    "today_deals": 1,
+    "last_7d_deals": 73,
+    "days_tracked": 34,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 308,
-      "Amazon": 64,
+      "Mercado Livre": 315,
+      "Amazon": 68,
       "Shopee": 10,
       "Outras": 15
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 414,
-      "YouTube": 261,
-      "Instagram": 230,
-      "TikTok": 290
+      "Telegram": 425,
+      "YouTube": 264,
+      "Instagram": 232,
+      "TikTok": 292
     }
   },
   "magalu": {
@@ -30,26 +30,43 @@
     "last_7d": 3,
     "monetized": 17,
     "monetized_pct": 100,
-    "videos": 16,
+    "videos": 17,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
       "Telegram": 17,
-      "YouTube": 16,
+      "YouTube": 17,
       "Instagram": 6,
       "TikTok": 16
     }
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "25/12/2026 13:54 BRT",
+      "updated_at_brt": "26/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 265,
-      "videos_with_views": 248,
-      "total_views": 10673,
-      "avg_views": 43.0,
-      "median_views": 28.5,
+      "total_videos": 269,
+      "videos_with_views": 252,
+      "total_views": 11765,
+      "avg_views": 46.7,
+      "median_views": 29.0,
       "top_videos": [
+        {
+          "video_id": "fYifom2kSz0",
+          "deal_id": "queue_c59e051181bf_385",
+          "youtube_url": "https://youtube.com/shorts/fYifom2kSz0",
+          "uploaded_at": "2026-12-25T18:39:00+00:00",
+          "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+          "store": "Magazine Luiza",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Ferramentas",
+          "price": 118.32,
+          "discount_percent": 32,
+          "price_band": "R$ 50 a R$ 150",
+          "views": 715,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
         {
           "video_id": "8QoK6LG2aYA",
           "deal_id": "queue_0a09b961d9ae_369",
@@ -62,7 +79,24 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 368,
+          "views": 383,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
+        {
+          "video_id": "DxtL2dhoygQ",
+          "deal_id": "queue_5af5bd2eb683_364",
+          "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
+          "uploaded_at": "2026-12-22T16:05:39+00:00",
+          "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
+          "store": "Mercado Livre",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 393.3,
+          "discount_percent": 44,
+          "price_band": "R$ 150 a R$ 400",
+          "views": 281,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -100,23 +134,6 @@
           "likes": null,
           "comments": null,
           "yt_title": "Uomini Spirit Desodorante Colônia 100ml por R$ 94,90 (-54% OFF) #shorts"
-        },
-        {
-          "video_id": "DxtL2dhoygQ",
-          "deal_id": "queue_5af5bd2eb683_364",
-          "youtube_url": "https://youtube.com/shorts/DxtL2dhoygQ",
-          "uploaded_at": "2026-12-22T16:05:39+00:00",
-          "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
-          "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
-          "price": 393.3,
-          "discount_percent": 44,
-          "price_band": "R$ 150 a R$ 400",
-          "views": 252,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
         },
         {
           "video_id": "eJY0JmT-9Ts",
@@ -170,6 +187,23 @@
           "yt_title": "Massageador Pistola Elétrica Profissional Muscular Portátil por R$ 29,60 (-62% OFF) #shorts"
         },
         {
+          "video_id": "22AvQe7IZEA",
+          "deal_id": "queue_2407a6b1c40a_379",
+          "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
+          "uploaded_at": "2026-12-24T00:05:04+00:00",
+          "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
+          "store": "Amazon",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 1899.9,
+          "discount_percent": 30,
+          "price_band": "Acima de R$ 400",
+          "views": 216,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
+        {
           "video_id": "-noiFhwrNbY",
           "deal_id": "queue_204819b76f85_345",
           "youtube_url": "https://youtube.com/shorts/-noiFhwrNbY",
@@ -185,85 +219,57 @@
           "likes": null,
           "comments": null,
           "yt_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI por R$ 127,16 (-52% OFF) #shorts"
-        },
-        {
-          "video_id": "-cQHWKb0GdA",
-          "deal_id": "queue_e6e1fc79e720_146",
-          "youtube_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "uploaded_at": "2026-12-02T09:25:31.817249+00:00",
-          "title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
-          "store": "Mercado Livre",
-          "category_slug": "games",
-          "category_label": "Games e Consoles",
-          "price": 313.11,
-          "discount_percent": 54,
-          "price_band": "R$ 150 a R$ 400",
-          "views": 162,
-          "likes": null,
-          "comments": null,
-          "yt_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilh por R$ 313,11 (-54% OFF) #shorts"
-        },
-        {
-          "video_id": "yE9-pLwZmdk",
-          "deal_id": "queue_07a747de8c5c_352",
-          "youtube_url": "https://youtube.com/shorts/yE9-pLwZmdk",
-          "uploaded_at": "2026-12-20T16:03:50+00:00",
-          "title": "Ventiladore De Teto Arno Ultimate Bivolt Branco",
-          "store": "Mercado Livre",
-          "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
-          "price": 656.1,
-          "discount_percent": 53,
-          "price_band": "Acima de R$ 400",
-          "views": 160,
-          "likes": null,
-          "comments": null,
-          "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
         }
       ],
       "by_category": [
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 46,
-          "total_views": 2391,
-          "best_views": 199,
-          "best_title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
-          "best_url": "https://youtube.com/shorts/-noiFhwrNbY",
-          "avg_views": 52.0
+          "videos": 47,
+          "total_views": 3147,
+          "best_views": 715,
+          "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+          "best_url": "https://youtube.com/shorts/fYifom2kSz0",
+          "avg_views": 67.0
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 18,
-          "total_views": 850,
+          "total_views": 851,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 47.2
+          "avg_views": 47.3
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 40,
-          "total_views": 1692,
+          "videos": 41,
+          "total_views": 1802,
           "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 42.3
+          "avg_views": 44.0
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 144,
-          "total_views": 5740,
-          "best_views": 368,
+          "videos": 146,
+          "total_views": 5965,
+          "best_views": 383,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 39.9
+          "avg_views": 40.9
         }
       ],
       "by_store": [
+        {
+          "store": "Magazine Luiza",
+          "videos": 11,
+          "total_views": 1021,
+          "avg_views": 92.8
+        },
         {
           "store": "Shopee",
           "videos": 3,
@@ -272,21 +278,15 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 191,
-          "total_views": 8745,
-          "avg_views": 45.8
+          "videos": 193,
+          "total_views": 8924,
+          "avg_views": 46.2
         },
         {
           "store": "Amazon",
-          "videos": 33,
-          "total_views": 1148,
-          "avg_views": 34.8
-        },
-        {
-          "store": "Magazine Luiza",
-          "videos": 10,
-          "total_views": 271,
-          "avg_views": 27.1
+          "videos": 34,
+          "total_views": 1292,
+          "avg_views": 38.0
         },
         {
           "store": "Outras",
@@ -297,34 +297,34 @@
         {
           "store": "Netshoes",
           "videos": 7,
-          "total_views": 138,
-          "avg_views": 19.7
+          "total_views": 157,
+          "avg_views": 22.4
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 26,
-          "total_views": 988,
-          "avg_views": 38.0
+          "videos": 28,
+          "total_views": 1041,
+          "avg_views": 37.2
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 88,
-          "total_views": 3585,
-          "avg_views": 40.7
+          "videos": 89,
+          "total_views": 4342,
+          "avg_views": 48.8
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 90,
-          "total_views": 3830,
-          "avg_views": 42.6
+          "videos": 91,
+          "total_views": 3926,
+          "avg_views": 43.1
         },
         {
           "band": "Acima de R$ 400",
           "videos": 40,
-          "total_views": 2174,
-          "avg_views": 54.4
+          "total_views": 2360,
+          "avg_views": 59.0
         },
         {
           "band": "Sem preço",
@@ -335,14 +335,27 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "25/12/2026 13:54 BRT",
+      "updated_at_brt": "26/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 18,
-      "last_7d_clicks": 18,
-      "unique_offers_clicked": 14,
+      "total_clicks": 38,
+      "last_7d_clicks": 38,
+      "unique_offers_clicked": 24,
       "top_offers": [
+        {
+          "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
+          "deal_id": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
+          "title": "Guarda Sol Praia Grande Gigante 2,40m Proteção UV Corta Vento Respirável Altura Ajustável Verão Piscina Camping Pesca Cor Azul",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 99.1,
+          "clicks": 8,
+          "by_day": {
+            "2026-12-25": 8
+          },
+          "last_click_at": "2026-12-25T23:30:43.798Z"
+        },
         {
           "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
           "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
@@ -355,6 +368,33 @@
             "2026-12-25": 3
           },
           "last_click_at": "2026-12-25T12:41:32.647Z"
+        },
+        {
+          "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+          "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
+          "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
+          "store": "Magazine Luiza",
+          "category": "Casa, Cozinha e Ferramentas",
+          "price": 118.32,
+          "clicks": 3,
+          "by_day": {
+            "2026-12-24": 1,
+            "2026-12-25": 2
+          },
+          "last_click_at": "2026-12-25T23:14:56.959Z"
+        },
+        {
+          "slug": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
+          "deal_id": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
+          "title": "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul",
+          "store": "Mercado Livre",
+          "category": "Eletrônicos e Tecnologia",
+          "price": 1363.99,
+          "clicks": 2,
+          "by_day": {
+            "2026-12-25": 2
+          },
+          "last_click_at": "2026-12-25T21:16:02.523Z"
         },
         {
           "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
@@ -383,6 +423,32 @@
           "last_click_at": "2026-12-25T15:49:24.996Z"
         },
         {
+          "slug": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
+          "deal_id": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
+          "title": "Aparador de Pelos Mondial Super Groom 10 BG-03 6W Bivolt — Completo",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 118.9,
+          "clicks": 1,
+          "by_day": {
+            "2026-12-25": 1
+          },
+          "last_click_at": "2026-12-25T21:07:22.947Z"
+        },
+        {
+          "slug": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
+          "deal_id": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
+          "title": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
+          "store": "Amazon",
+          "category": "Ofertas em Destaque",
+          "price": 1958.98,
+          "clicks": 1,
+          "by_day": {
+            "2026-12-25": 1
+          },
+          "last_click_at": "2026-12-25T23:41:59.145Z"
+        },
+        {
           "slug": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
           "deal_id": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
           "title": "Bicicleta Infantil Com Rodinhas Aro 16 Branco E Azul",
@@ -396,139 +462,58 @@
           "last_click_at": "2026-12-24T18:22:45.373Z"
         },
         {
-          "slug": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
-          "deal_id": "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v",
-          "title": "Controle Sem Fio Joystick REDFIN Bluetooth Compatível Para Ps4 Videogame Tv Samsung Pc P4 Ps 4 Manete Pc Gamer Tv Smart Controle Bluetooth C",
-          "store": "Mercado Livre",
-          "category": "Games e Consoles",
-          "price": 59.9,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T14:41:32.455Z"
-        },
-        {
-          "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 26.99,
+          "slug": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
+          "deal_id": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
+          "title": "Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI",
+          "store": "Magazine Luiza",
+          "category": "Casa, Cozinha e Ferramentas",
+          "price": 139.0,
           "clicks": 1,
           "by_day": {
             "2026-12-25": 1
           },
-          "last_click_at": "2026-12-25T11:51:47.526Z"
-        },
-        {
-          "slug": "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr",
-          "deal_id": "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr",
-          "title": "Fone de Ouvido Bluetooth Dapon H02D,Modo Sem Fio e P2 3,5mm, Dobrável, Almofadas Macias,Microfone Integrado, Controle no Fone, Carregamento",
-          "store": "Mercado Livre",
-          "category": "Games e Consoles",
-          "price": 70.36,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T10:38:03.118Z"
-        },
-        {
-          "slug": "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth",
-          "deal_id": "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth",
-          "title": "Projetor Portátil 4k Hd Android 11.0 Smart Wifi 5g Bluetooth",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 179.9,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T14:42:40.444Z"
-        },
-        {
-          "slug": "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c",
-          "deal_id": "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c",
-          "title": "Relógio Mondaine Masculino Prata Fundo Azul Analógico Social E Casual Elegante Moderno Luxo Prova D'água Original",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 183.21,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T14:39:22.898Z"
-        },
-        {
-          "slug": "tenis-asics-magic-speed-4-feminino-preto-azul",
-          "deal_id": "tenis-asics-magic-speed-4-feminino-preto-azul",
-          "title": "Tênis Asics Magic Speed 4 Feminino - Preto+Azul",
-          "store": "Netshoes",
-          "category": "Ofertas em Destaque",
-          "price": 807.49,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T10:37:23.785Z"
+          "last_click_at": "2026-12-26T00:26:57.198Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 16
-        },
-        {
-          "store": "Netshoes",
-          "clicks": 1
+          "clicks": 31
         },
         {
           "store": "Magazine Luiza",
+          "clicks": 5
+        },
+        {
+          "store": "Amazon",
+          "clicks": 1
+        },
+        {
+          "store": "Netshoes",
           "clicks": 1
         }
       ],
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 9
+          "clicks": 21
         },
         {
           "category": "Eletrônicos e Tecnologia",
+          "clicks": 8
+        },
+        {
+          "category": "Casa, Cozinha e Ferramentas",
           "clicks": 5
         },
         {
           "category": "Games e Consoles",
-          "clicks": 3
-        },
-        {
-          "category": "Casa, Cozinha e Ferramentas",
-          "clicks": 1
+          "clicks": 4
         }
       ]
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-19",
-      "label": "19/12",
-      "total": 9,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 7,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 2
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 4,
-        "Instagram": 4,
-        "TikTok": 5
-      }
-    },
     {
       "date": "2026-12-20",
       "label": "20/12",
@@ -624,7 +609,7 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 21,
-        "YouTube": 8,
+        "YouTube": 9,
         "Instagram": 8,
         "TikTok": 8
       }
@@ -632,21 +617,41 @@
     {
       "date": "2026-12-25",
       "label": "25/12",
-      "total": 6,
+      "total": 16,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 4,
-        "Amazon": 1,
+        "Mercado Livre": 10,
+        "Amazon": 5,
         "Shopee": 0,
         "Outras": 1
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 6,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 16,
+        "YouTube": 4,
+        "Instagram": 4,
+        "TikTok": 4
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "label": "26/12",
+      "total": 1,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 1,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 1,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
