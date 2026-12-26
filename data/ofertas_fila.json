@@ -4171,5 +4171,57 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_705624-MLA120956340977_112026-O.webp",
     "added_at": "2026-12-25T18:05:11-03:00",
     "vendidos": 50000
+  },
+  {
+    "title": "Camisa Casual Masculina Texturizada C/botões Old Money",
+    "source": "Mercado Livre",
+    "price": 76.6,
+    "original_price": 137.77,
+    "discount_percent": 44,
+    "url": "https://www.mercadolivre.com.br/camisa-casual-masculina-texturizada-cbotoes-old-money/up/MLBU6068851730",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_794514-MLB120718288262_112026-O-camisa-casual-masculina-texturizada-cbotoes-old-money.webp",
+    "added_at": "2026-12-26T06:00:46-03:00"
+  },
+  {
+    "title": "Bolsa e Mala Sacola de Mão para Viagem tamanho bordo (Cinza)",
+    "source": "Amazon",
+    "price": 33.2,
+    "original_price": 49.99,
+    "discount_percent": 34,
+    "url": "https://www.amazon.com.br/dp/B0BSHHFSK5",
+    "image_url": "https://m.media-amazon.com/images/I/51W2pzQSJXL._AC_SL1000_.jpg",
+    "added_at": "2026-12-26T06:01:09-03:00"
+  },
+  {
+    "title": "Monitor Gamer TCL 25 Polegadas QD-Mini LED Full HD G64 300Hz 1ms (GtG) Freesync HDR 600 nits 25G64",
+    "source": "Amazon",
+    "price": 1199.0,
+    "original_price": 1799.0,
+    "discount_percent": 33,
+    "url": "https://www.amazon.com.br/dp/B0FPDW9PLB",
+    "image_url": "https://m.media-amazon.com/images/I/91P194qjQmL._AC_SL1500_.jpg",
+    "added_at": "2026-12-26T06:01:36-03:00"
+  },
+  {
+    "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
+    "source": "Mercado Livre",
+    "price": 69.99,
+    "original_price": 135.41,
+    "discount_percent": 48,
+    "url": "https://produto.mercadolivre.com.br/MLB-4592320910-kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_774830-MLB122193134687_112026-O-kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada.webp",
+    "added_at": "2026-12-26T06:07:19-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Carregador Inteligente Bateria Automotiva 12v 6a Bivolt Recupera Baterias 4ah A 100ah Todos Veículos Moto Carro Caminhão Barco Woosh",
+    "source": "Mercado Livre",
+    "price": 41.9,
+    "original_price": 78.99,
+    "discount_percent": 47,
+    "url": "https://www.mercadolivre.com.br/carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera-baterias-4ah-a-100ah-todos-veiculos-moto-carro-caminhao-barco-woosh/p/MLB65770538",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_712572-MLA119455735087_102026-O.webp",
+    "added_at": "2026-12-26T06:07:40-03:00",
+    "vendidos": 100000
   }
 ]
