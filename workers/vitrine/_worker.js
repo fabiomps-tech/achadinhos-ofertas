@@ -39,8 +39,9 @@ export default {
     const destino = o?.[canal === "cond" ? "wa" : canal] || extra; // condomínio usa a etiqueta do WhatsApp
     if (!destino) return ir("/", false);
 
-    const conta = req.method === "GET" && !/(^|;\s*)nao_contar=1/.test(req.headers.get("Cookie") || "")
-      && !/prefetch|preview/i.test((req.headers.get("Sec-Purpose") || "") + (req.headers.get("Purpose") || "") + (req.headers.get("X-Purpose") || "") + (req.headers.get("X-Moz") || ""));
+    const conta = req.method === "GET" && !/(^|;\s*)nao_contar=1/.test(req.headers.get("Cookie") || "");
+    // Pré-carregamento (o app abre o link antes do toque): vai para o painel marcado, em vez de sumir.
+    const pre = /prefetch|preview|prerender/i.test(["Sec-Purpose", "Purpose", "X-Purpose", "X-Moz"].map((h) => req.headers.get(h) || "").join(" "));
     if (conta) {
       ctx.waitUntil(fetch(PAINEL, {
         method: "POST",
@@ -48,7 +49,7 @@ export default {
         body: JSON.stringify({ slug: o?.slug || `achadinho-${num}`, deal_id: o?.id || "", title: o?.titulo || `Achadinho nº ${num}`, store: o?.loja || loja(destino),
           category: o?.cat || "", price: o?.preco || 0, location: "post", origem: CANAIS[canal],
           // Só operadora, país e idioma informado: servem para separar robô de gente no painel. O IP não é gravado.
-          rede: req.cf?.asOrganization || "", pais: req.cf?.country || "", idioma: req.headers.has("Accept-Language") }),
+          rede: req.cf?.asOrganization || "", pais: req.cf?.country || "", idioma: req.headers.has("Accept-Language"), pre }),
       }).catch((e) => console.error(e)));
     }
     return ir(destino, true);

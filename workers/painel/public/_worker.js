@@ -65,10 +65,10 @@ async function registrar(req, env) {
   const doPost = d.location === "post";
   const rede = txt(doPost ? d.rede : req.cf?.asOrganization, 60), pais = txt(doPost ? d.pais : req.cf?.country, 2).toUpperCase();
   const idioma = doPost ? d.idioma : req.headers.has("Accept-Language");
-  const de = txt(d.origem, 40).toLowerCase() || "direto", motivo = suspeita(rede, pais, idioma);
+  const de = txt(d.origem, 40).toLowerCase() || "direto", motivo = suspeita(rede, pais, idioma) || (doPost && d.pre === true ? "pre-carregado" : "");
   await env.DB.prepare(`INSERT INTO cliques (ts,dia,site,slug,deal_id,titulo,loja,categoria,preco,local,origem,rede,pais,suspeito)
     SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13, CASE WHEN ?14<>'' THEN ?14
-      WHEN EXISTS (SELECT 1 FROM cliques WHERE slug=?4 AND origem=?11 AND ts>?15) THEN 'repetido' ELSE '' END`)
+      WHEN EXISTS (SELECT 1 FROM cliques WHERE slug=?4 AND origem=?11 AND ts>?15 AND suspeito<>'pre-carregado') THEN 'repetido' ELSE '' END`)
     .bind(agora, dia(agora), site, slug, txt(d.deal_id, 120), txt(d.title, 160) || slug, txt(d.store, 60) || "Outras",
       txt(d.category, 80), Number(d.price) || 0, txt(d.location, 20), de, rede, pais, motivo, agora - REPETIDO_MS)
     .run();

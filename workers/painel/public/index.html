@@ -92,8 +92,8 @@ const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo"
 const nr=n=>el("span","nr","nº "+n);
 const curto={"post-whatsapp":"um post do WhatsApp","post-telegram":"um post do Telegram","post-facebook":"um post do Facebook","post-condominio":"o WhatsApp do condomínio",direto:"sem origem"};
 const idade=d=>{const n=Math.round((Date.parse(hojeBR())-Date.parse(new Date(Date.parse(d)-108e5).toISOString().slice(0,10)))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
-const MOT={servidor:"Veio de rede de servidor, não de internet de casa ou celular",exterior:"Veio de fora do Brasil","sem idioma":"Navegador sem idioma, comum em robô",repetido:"Repetido em até 2 segundos no mesmo link"};
-const MOTC={servidor:"rede de servidor",exterior:"fora do Brasil","sem idioma":"navegador sem idioma",repetido:"repetido em até 2 segundos"};
+const MOT={servidor:"Veio de rede de servidor, não de internet de casa ou celular",exterior:"Veio de fora do Brasil","sem idioma":"Navegador sem idioma, comum em robô",repetido:"Repetido em até 2 segundos no mesmo link","pre-carregado":"O aplicativo abriu o link antes do toque; pode ou não ter virado clique"};
+const MOTC={servidor:"rede de servidor",exterior:"fora do Brasil","sem idioma":"navegador sem idioma",repetido:"repetido em até 2 segundos","pre-carregado":"pré-carregado pelo aplicativo"};
 let prods=[];
 function produto(p,mp){const l=el("li"),d=el("div","pr"),e=el("div"),t=el("div","tt"),c=el("b","",p.n);
  let f=el("span","ft");if(p.foto){f=el("img","ft");f.src=p.foto;f.alt="";f.loading="lazy";f.referrerPolicy="no-referrer";f.onerror=()=>f.replaceWith(el("span","ft"))}
