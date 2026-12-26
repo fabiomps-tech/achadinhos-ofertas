@@ -943,8 +943,9 @@ como rascunho, para a conta do canal.</p>
 <p>Este site não tem cadastro, login nem formulários, e não coleta nome, e-mail ou outros dados pessoais dos visitantes.
 A hospedagem (Netlify) pode registrar dados técnicos de acesso, como endereço IP e navegador, para segurança e
 funcionamento do serviço, conforme a política da própria Netlify.</p>
-<p>Contamos as visitas e os cliques nas ofertas (produto, loja, horário e rede de origem, como TikTok ou WhatsApp),
-sem gravar nada que identifique a pessoa.</p>
+<p>Contamos as visitas e os cliques nas ofertas (produto, loja, horário e rede de origem, como TikTok ou WhatsApp).
+Nos cliques, guardamos também o país e o nome da operadora de internet, para separar pessoas de robôs.
+Não gravamos o endereço IP nem nada que identifique a pessoa.</p>
 <h2>2. Lojas parceiras</h2>
 <p>Ao clicar em uma oferta, você vai para o site da loja (Amazon, Mercado Livre, Shopee etc.), que segue a sua própria
 política de privacidade e pode usar cookies para registrar a indicação do afiliado.</p>

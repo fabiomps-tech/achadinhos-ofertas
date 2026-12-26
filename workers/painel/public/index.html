@@ -45,7 +45,7 @@ a{color:var(--b)}.nr{display:inline-block;background:#ff8a2b;color:#0a1733;font-
   <div class="per" role="group" aria-label="Período"><button data-d="1">Hoje</button><button data-d="7">7 dias</button><button data-d="30">30 dias</button><button data-d="0" aria-expanded="false" aria-controls="datas">Escolher datas</button></div>
   <form id="datas" hidden><label><span class="s">De</span><input id="de" type="date" required></label><label><span class="s">Até</span><input id="ate" type="date" required></label><button class="p">Ver período</button></form>
   <p class="erro" id="falha" role="alert"></p>
-  <section class="num"><div><b id="n0">0</b><span class="s">visitas à vitrine</span></div><div><b id="n1">0</b><span class="s">cliques em ofertas</span></div><div><b id="n4">–</b><span class="s">cliques a cada 100 visitas</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
+  <section class="num"><div><b id="n0">0</b><span class="s">visitas à vitrine</span></div><div><b id="n1">0</b><span class="s">cliques em ofertas, sem os suspeitos</span></div><div><b id="n5">0</b><span class="s">cliques suspeitos de robô</span></div><div><b id="n4">–</b><span class="s">cliques a cada 100 visitas</span></div><div><b id="n2">0</b><span class="s">produtos clicados</span></div><div><b id="n3">0</b><span class="s">toques para entrar no grupo do WhatsApp</span></div></section>
   <div class="duas"><section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section></div>
   <section><h2>Vendas nas lojas</h2><div class="num"><div><b id="vd0">0</b><span class="s">pedidos</span></div><div><b id="vd1" class="rs">–</b><span class="s">valor vendido</span></div><div><b id="vd2" class="rs">–</b><span class="s">seu ganho estimado</span></div></div><p class="s" id="vdr" style="margin:12px 0"></p><ul id="vend"></ul></section>
   <section><h2>Qual canal vende, no Mercado Livre</h2><p class="s" id="etr" style="margin:0 0 12px"></p><ul id="etq"></ul></section>
@@ -53,13 +53,14 @@ a{color:var(--b)}.nr{display:inline-block;background:#ff8a2b;color:#0a1733;font-
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
+  <section><h2>Cliques suspeitos de robô</h2><p class="s" style="margin:0 0 12px">Ficam fora dos números acima. O filtro erra às vezes: alguém usando VPN pode cair aqui, e um robô bem disfarçado pode passar. A rede de quem clicou é vista desde 26/12/2026; antes disso, só dá para achar os repetidos.</p><ul id="susp"></ul></section>
   <section><h2>Suas próprias visitas</h2><p class="s" style="margin:0 0 12px">Toque uma vez em cada celular, computador ou navegador que você usa. Ele deixa de contar visitas e cliques.</p><div class="li" style="flex-wrap:wrap;justify-content:flex-start;align-items:center"><button class="p" id="nc">Não contar este aparelho</button><a id="vc" target="_blank" rel="noopener" href="https://vitrineachadinhos.pages.dev/?eu=contar">Voltar a contar</a></div></section>
   <p class="s">Cada pessoa que abre a vitrine conta 1 visita por aba, mesmo que veja várias páginas. As visitas são contadas desde 23/12/2026. As vendas são lidas nas contas do Mercado Livre e do Magalu quando o computador está ligado. A loja não diz qual clique virou venda, só o produto vendido. O ganho é uma estimativa até a loja aprovar o pedido.</p>
 </div>
 </main>
 <script>
 const $=i=>document.getElementById(i),VIT="https://vitrineachadinhos.pages.dev";
-const NOMES={tiktok:"TikTok",telegram:"Telegram",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",instagram:"Instagram",facebook:"Facebook",direto:"Direto ou sem origem","post-whatsapp":"Post do WhatsApp (direto na loja)","post-telegram":"Post do Telegram (direto na loja)","post-facebook":"Post do Facebook (direto na loja)"};
+const NOMES={tiktok:"TikTok",telegram:"Telegram",whatsapp:"WhatsApp",youtube:"YouTube",google:"Google",instagram:"Instagram",facebook:"Facebook",direto:"Direto ou sem origem","post-whatsapp":"Post do WhatsApp (direto na loja)","post-telegram":"Post do Telegram (direto na loja)","post-facebook":"Post do Facebook (direto na loja)","post-condominio":"WhatsApp do condomínio (direto na loja)"};
 const nome=o=>NOMES[o]||o,cod=new URLSearchParams(location.hash.slice(1)).get("criar");
 let dias=1,faixa=null,timer;const hojeBR=()=>new Date(Date.now()-108e5).toISOString().slice(0,10);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -89,8 +90,9 @@ const simples=m=>r=>{const l=el("li"),d=el("div","li");d.append(el("span","",r.n
 const link=r=>{const a=el("a","",r.titulo);a.href=VIT+"/ofertas/"+encodeURIComponent(r.slug)+"/";a.target="_blank";a.rel="noopener";return a};
 const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const nr=n=>el("span","nr","nº "+n);
-const curto={"post-whatsapp":"um post do WhatsApp","post-telegram":"um post do Telegram","post-facebook":"um post do Facebook",direto:"sem origem"};
+const curto={"post-whatsapp":"um post do WhatsApp","post-telegram":"um post do Telegram","post-facebook":"um post do Facebook","post-condominio":"o WhatsApp do condomínio",direto:"sem origem"};
 const idade=d=>{const n=Math.round((Date.parse(hojeBR())-Date.parse(new Date(Date.parse(d)-108e5).toISOString().slice(0,10)))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
+const MOT={servidor:"Veio de rede de servidor, não de internet de casa ou celular",exterior:"Veio de fora do Brasil","sem idioma":"Navegador sem idioma, comum em robô",repetido:"Repetido em até 2 segundos no mesmo link"};
 let prods=[];
 function produto(p,mp){const l=el("li"),d=el("div","pr"),e=el("div"),t=el("div","tt"),c=el("b","",p.n);
  let f=el("span","ft");if(p.foto){f=el("img","ft");f.src=p.foto;f.alt="";f.loading="lazy";f.referrerPolicy="no-referrer";f.onerror=()=>f.replaceWith(el("span","ft"))}
@@ -116,7 +118,7 @@ async function carregar(ini){
  if(r.status===401)return login();if(r.status===400){$("falha").textContent=(await r.json()).erro;return}if(!r.ok){$("falha").textContent="Não consegui atualizar agora. Tento de novo em 30 segundos.";return}
  const j=await r.json();if(ped!==atual())return;$("falha").textContent="";$("login").hidden=true;$("painel").hidden=false;
  $("at").textContent="Atualizado às "+new Date(j.agora).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo"})+", a cada 30 segundos";
- $("n0").textContent=j.visitas;$("n4").textContent=j.visitas?(100*j.cliquesComVisita/j.visitas).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–";$("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
+ $("n0").textContent=j.visitas;$("n4").textContent=j.visitas?(100*j.cliquesComVisita/j.visitas).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–";$("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;$("n5").textContent=j.suspeitos.reduce((s,x)=>s+x.n,0);
  const v="Nenhum clique neste período ainda.";prods=j.produtos;mostrarProdutos();
  const rs=x=>x.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),fora=x=>/cancelada|recusada/.test(x.status||"");
  $("vd0").textContent=j.vendasTot.n;$("vd1").textContent=rs(j.vendasTot.valor);$("vd2").textContent=rs(j.vendasTot.ganho);
@@ -128,9 +130,10 @@ async function carregar(ini){
  lista("vend",j.vendas,x=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(el("div","",x.oferta||x.titulo),el("div","s",dm(x.dia)+" · "+x.loja+" · "+rs(x.valor)+(x.num?" · achadinho nº "+x.num:"")+(x.direta===0?" · clicou em outro produto e levou este":"")+(fora(x)?" · cancelada":"")));d.append(e,el("b","",fora(x)?"–":rs(x.ganho)));l.append(d);return l},"Nenhuma venda neste período.");
  lista("vorig",j.visOrigens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.visOrigens.map(o=>o.n))),"Nenhuma visita neste período ainda.");
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
+ lista("susp",j.suspeitos.map(o=>({...o,nome_:MOT[o.nome]||o.nome})),simples(Math.max(1,...j.suspeitos.map(o=>o.n))),"Nenhum clique suspeito neste período.");
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
  grafico("graf","g",j.serie,"gt","Cliques",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
- lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)));return l},"Nenhum clique ainda.");
+ lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)+(u.rede?" · "+u.rede:"")+(u.suspeito?" · suspeito de robô":"")));return l},"Nenhum clique ainda.");
  if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
 document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());
 cod?login():carregar(true);

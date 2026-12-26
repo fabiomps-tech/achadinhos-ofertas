@@ -1,6 +1,6 @@
 /**
  * Painel de cliques da vitrine (Cloudflare Pages + D1, plano gratuito).
- *   POST /track      clique em oferta ou visita à vitrine (sem dado pessoal: nem IP, nem navegador são gravados)
+ *   POST /track      clique em oferta ou visita à vitrine (nem IP, nem navegador são gravados; só operadora e país, para separar robô de gente)
  *   GET  /stats      total por produto, para o relatório diário (Bearer STATS_TOKEN)
  *   POST /vendas     vendas lidas nas lojas pelo robô do PC (Bearer STATS_TOKEN)
  *   /api/*           login e números do painel (cookie de sessão)
@@ -8,6 +8,12 @@
  */
 const SITES = { "https://vitrineachadinhos.pages.dev": "vitrineachadinhos" };
 const ROBO = /^WhatsApp\/|bot|crawl|spider|slurp|headless|preview|lighthouse|facebookexternalhit|python|curl/i;
+/** Redes de servidor. Cloudflare, Akamai e Fastly ficam de fora: iPhones com Retransmissão Privada saem por elas. */
+const SERVIDOR = /facebook|meta platforms|google|amazon|\baws\b|microsoft|digital ?ocean|\bovh|hetzner|linode|oracle|contabo|leaseweb|m247|datacamp|alibaba|tencent|vultr|constant company|choopa|bytedance|hostinger|locaweb|scaleway/i;
+/** Motivo da suspeita, ou "" quando parece gente. O clique é gravado de qualquer jeito. */
+const suspeita = (rede, pais, idioma) =>
+  SERVIDOR.test(rede) ? "servidor" : pais && !["BR", "XX", "T1"].includes(pais) ? "exterior" : idioma === false ? "sem idioma" : "";
+const REPETIDO_MS = 2000;
 const DIA_MS = 86400000;
 /** Nº do achadinho: queue_<hash>_<posição> (posição + 1) ou queue_<nº>. */
 const numero = (id) => {
@@ -55,9 +61,16 @@ async function registrar(req, env) {
   const slug = txt(d?.slug || d?.deal_id, 120);
   if (!/^[\w.:-]+$/.test(slug)) return json({ ok: false }, 400, cors);
   const agora = Date.now();
-  await env.DB.prepare("INSERT INTO cliques (ts,dia,site,slug,deal_id,titulo,loja,categoria,preco,local,origem) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+  // Link curto: a vitrine informa a rede de quem clicou. Botão da vitrine: vem direto do navegador da pessoa.
+  const doPost = d.location === "post";
+  const rede = txt(doPost ? d.rede : req.cf?.asOrganization, 60), pais = txt(doPost ? d.pais : req.cf?.country, 2).toUpperCase();
+  const idioma = doPost ? d.idioma : req.headers.has("Accept-Language");
+  const de = txt(d.origem, 40).toLowerCase() || "direto", motivo = suspeita(rede, pais, idioma);
+  await env.DB.prepare(`INSERT INTO cliques (ts,dia,site,slug,deal_id,titulo,loja,categoria,preco,local,origem,rede,pais,suspeito)
+    SELECT ?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13, CASE WHEN ?14<>'' THEN ?14
+      WHEN EXISTS (SELECT 1 FROM cliques WHERE slug=?4 AND origem=?11 AND ts>?15) THEN 'repetido' ELSE '' END`)
     .bind(agora, dia(agora), site, slug, txt(d.deal_id, 120), txt(d.title, 160) || slug, txt(d.store, 60) || "Outras",
-      txt(d.category, 80), Number(d.price) || 0, txt(d.location, 20), txt(d.origem, 40).toLowerCase() || "direto")
+      txt(d.category, 80), Number(d.price) || 0, txt(d.location, 20), de, rede, pais, motivo, agora - REPETIDO_MS)
     .run();
   return json({ ok: true }, 200, cors);
 }
@@ -91,7 +104,7 @@ async function vendas(req, env) {
 async function stats(req, env) {
   if (!(await autorizado(req, env))) return json({ ok: false }, 401);
   const { results } = await env.DB.prepare(
-    "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia >= ? GROUP BY slug, dia"
+    "SELECT slug, dia, COUNT(*) n, MAX(titulo) titulo, MAX(loja) loja, MAX(categoria) categoria, MAX(preco) preco, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia >= ? GROUP BY slug, dia"
   ).bind(dia(Date.now() - 89 * DIA_MS)).all();
   const m = new Map();
   for (const r of results) {
@@ -173,25 +186,26 @@ async function api(req, env, url) {
     de = serieDe = pDe; ate = pAte;
   }
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita, vend, vendTot, resumos, prodOrig, prodVis, prodVend] = await env.DB.batch([
-    q("SELECT slug, MAX(deal_id) deal_id, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
-    q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
-    q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
-    q("SELECT dia, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
-    q("SELECT ts, slug, deal_id, titulo, loja, origem FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
-    q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
-    q("SELECT COUNT(*) n FROM cliques WHERE loja='WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
+  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita, vend, vendTot, resumos, prodOrig, prodVis, prodVend, susp] = await env.DB.batch([
+    q("SELECT slug, MAX(deal_id) deal_id, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
+    q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
+    q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
+    q("SELECT dia, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
+    q("SELECT ts, slug, deal_id, titulo, loja, origem, rede, suspeito FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
+    q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ?", de, ate),
+    q("SELECT COUNT(*) n FROM cliques WHERE loja='WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ?", de, ate),
     q("SELECT origem nome, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT dia, COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
     // Para a taxa, só valem cliques dentro da vitrine (posts vão direto para a loja), feitos depois que as visitas começaram a ser contadas.
-    q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(local,'')<>'post' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
+    q("SELECT COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(local,'')<>'post' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? AND ts >= (SELECT MIN(ts) FROM visitas)", de, ate),
     q("SELECT dia, loja, titulo, valor, ganho, unidades, direta, status, num, oferta FROM vendas WHERE dia BETWEEN ? AND ? ORDER BY dia DESC, valor DESC LIMIT 60", de, ate),
     q("SELECT COUNT(*) n, COALESCE(SUM(valor),0) valor, COALESCE(SUM(ganho),0) ganho FROM vendas WHERE COALESCE(status,'') NOT IN ('cancelada','recusada') AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT valor, (SELECT COUNT(*) FROM vendas v WHERE v.loja=json_extract(config.valor,'$.loja') AND COALESCE(v.status,'') NOT IN ('cancelada','recusada') AND v.dia BETWEEN json_extract(config.valor,'$.de') AND json_extract(config.valor,'$.ate')) pedidos FROM config WHERE chave LIKE 'resumo:%'"),
-    q("SELECT slug, origem, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug, origem ORDER BY n DESC", de, ate),
+    q("SELECT slug, origem, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia BETWEEN ? AND ? GROUP BY slug, origem ORDER BY n DESC", de, ate),
     q("SELECT pagina, COUNT(*) n FROM visitas WHERE pagina LIKE '/ofertas/%' AND dia BETWEEN ? AND ? GROUP BY pagina", de, ate),
     q("SELECT num, SUM(unidades) n FROM vendas WHERE num IS NOT NULL AND COALESCE(status,'') NOT IN ('cancelada','recusada') GROUP BY num"),
+    q("SELECT suspeito nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')<>'' AND dia BETWEEN ? AND ? GROUP BY suspeito ORDER BY n DESC", de, ate),
   ]);
   const cat = await catalogo();
   const vis = Object.fromEntries(prodVis.results.map((r) => [r.pagina.split("/")[2], r.n]));
@@ -210,7 +224,7 @@ async function api(req, env, url) {
     serie.push({ dia: d, n: mapa[d] || 0 });
     serieVis.push({ dia: d, n: mapaVis[d] || 0 });
   }
-  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: listaProdutos, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results.map(completar), vendas: vend.results, vendasTot: vendTot.results[0], resumos: resumos.results.map((r) => ({ ...JSON.parse(r.valor), pedidos: r.pedidos })) });
+  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: listaProdutos, origens: origens.results, suspeitos: susp.results, lojas: lojas.results, serie, ultimos: ultimos.results.map(completar), vendas: vend.results, vendasTot: vendTot.results[0], resumos: resumos.results.map((r) => ({ ...JSON.parse(r.valor), pedidos: r.pedidos })) });
 }
 
 export default {
