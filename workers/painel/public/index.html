@@ -93,6 +93,7 @@ const nr=n=>el("span","nr","nº "+n);
 const curto={"post-whatsapp":"um post do WhatsApp","post-telegram":"um post do Telegram","post-facebook":"um post do Facebook","post-condominio":"o WhatsApp do condomínio",direto:"sem origem"};
 const idade=d=>{const n=Math.round((Date.parse(hojeBR())-Date.parse(new Date(Date.parse(d)-108e5).toISOString().slice(0,10)))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
 const MOT={servidor:"Veio de rede de servidor, não de internet de casa ou celular",exterior:"Veio de fora do Brasil","sem idioma":"Navegador sem idioma, comum em robô",repetido:"Repetido em até 2 segundos no mesmo link"};
+const MOTC={servidor:"rede de servidor",exterior:"fora do Brasil","sem idioma":"navegador sem idioma",repetido:"repetido em até 2 segundos"};
 let prods=[];
 function produto(p,mp){const l=el("li"),d=el("div","pr"),e=el("div"),t=el("div","tt"),c=el("b","",p.n);
  let f=el("span","ft");if(p.foto){f=el("img","ft");f.src=p.foto;f.alt="";f.loading="lazy";f.referrerPolicy="no-referrer";f.onerror=()=>f.replaceWith(el("span","ft"))}
@@ -133,7 +134,7 @@ async function carregar(ini){
  lista("susp",j.suspeitos.map(o=>({...o,nome_:MOT[o.nome]||o.nome})),simples(Math.max(1,...j.suspeitos.map(o=>o.n))),"Nenhum clique suspeito neste período.");
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
  grafico("graf","g",j.serie,"gt","Cliques nas ofertas",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
- lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)+(u.rede?" · "+u.rede:"")+(u.suspeito?" · suspeito de robô":"")));return l},"Nenhum clique ainda.");
+ lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)+(u.rede?" · "+u.rede:"")+(u.suspeito?" · suspeito de robô: "+(MOTC[u.suspeito]||u.suspeito):"")));return l},"Nenhum clique ainda.");
  if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
 document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());
 cod?login():carregar(true);
