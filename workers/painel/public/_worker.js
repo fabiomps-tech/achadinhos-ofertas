@@ -9,6 +9,18 @@
 const SITES = { "https://vitrineachadinhos.pages.dev": "vitrineachadinhos" };
 const ROBO = /^WhatsApp\/|bot|crawl|spider|slurp|headless|preview|lighthouse|facebookexternalhit|python|curl/i;
 const DIA_MS = 86400000;
+/** Nº do achadinho: queue_<hash>_<posição> (posição + 1) ou queue_<nº>. */
+const numero = (id) => {
+  const m = String(id || "").match(/^queue_(?:([0-9a-f]+)_)?(\d+)$/);
+  return m ? Number(m[2]) + (m[1] ? 1 : 0) : null;
+};
+/** Data, foto e vídeo de cada nº, publicados pela vitrine. Sem eles, o painel continua funcionando. */
+async function catalogo() {
+  try {
+    const r = await fetch("https://vitrineachadinhos.pages.dev/painel.json", { cf: { cacheTtl: 300, cacheEverything: true }, signal: AbortSignal.timeout(4000) });
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
 const SESSAO_MS = 90 * DIA_MS;
 
 const dia = (ms) => new Date(ms - 3 * 3600000).toISOString().slice(0, 10);
@@ -161,12 +173,12 @@ async function api(req, env, url) {
     de = serieDe = pDe; ate = pAte;
   }
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
-  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita, vend, vendTot, resumos] = await env.DB.batch([
-    q("SELECT slug, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
+  const [produtos, origens, lojas, porDia, ultimos, tot, grupo, visitas, visOrigens, visPorDia, comVisita, vend, vendTot, resumos, prodOrig, prodVis, prodVend] = await env.DB.batch([
+    q("SELECT slug, MAX(deal_id) deal_id, titulo, loja, preco, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug ORDER BY n DESC, ts DESC LIMIT 30", de, ate),
     q("SELECT origem nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY origem ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT loja nome, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY loja ORDER BY n DESC LIMIT 12", de, ate),
     q("SELECT dia, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY dia", serieDe, ate),
-    q("SELECT ts, slug, titulo, loja, origem FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
+    q("SELECT ts, slug, deal_id, titulo, loja, origem FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? ORDER BY id DESC LIMIT 20", serieDe, ate),
     q("SELECT COUNT(*) n, COUNT(DISTINCT slug) p FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT COUNT(*) n FROM cliques WHERE loja='WhatsApp' AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT COUNT(*) n FROM visitas WHERE dia BETWEEN ? AND ?", de, ate),
@@ -177,7 +189,19 @@ async function api(req, env, url) {
     q("SELECT dia, loja, titulo, valor, ganho, unidades, direta, status, num, oferta FROM vendas WHERE dia BETWEEN ? AND ? ORDER BY dia DESC, valor DESC LIMIT 60", de, ate),
     q("SELECT COUNT(*) n, COALESCE(SUM(valor),0) valor, COALESCE(SUM(ganho),0) ganho FROM vendas WHERE COALESCE(status,'') NOT IN ('cancelada','recusada') AND dia BETWEEN ? AND ?", de, ate),
     q("SELECT valor, (SELECT COUNT(*) FROM vendas v WHERE v.loja=json_extract(config.valor,'$.loja') AND COALESCE(v.status,'') NOT IN ('cancelada','recusada') AND v.dia BETWEEN json_extract(config.valor,'$.de') AND json_extract(config.valor,'$.ate')) pedidos FROM config WHERE chave LIKE 'resumo:%'"),
+    q("SELECT slug, origem, COUNT(*) n FROM cliques WHERE loja<>'WhatsApp' AND dia BETWEEN ? AND ? GROUP BY slug, origem ORDER BY n DESC", de, ate),
+    q("SELECT pagina, COUNT(*) n FROM visitas WHERE pagina LIKE '/ofertas/%' AND dia BETWEEN ? AND ? GROUP BY pagina", de, ate),
+    q("SELECT num, SUM(unidades) n FROM vendas WHERE num IS NOT NULL AND COALESCE(status,'') NOT IN ('cancelada','recusada') GROUP BY num"),
   ]);
+  const cat = await catalogo();
+  const vis = Object.fromEntries(prodVis.results.map((r) => [r.pagina.split("/")[2], r.n]));
+  const vendidos = Object.fromEntries(prodVend.results.map((r) => [r.num, r.n]));
+  const completar = ({ deal_id, ...r }) => ({ ...r, num: numero(deal_id) });
+  const listaProdutos = produtos.results.map(completar).map((r) => ({
+    ...r, ...(({ data, foto, video }) => ({ data, foto, video }))(cat[r.num] || {}),
+    visitas: vis[r.slug] || 0, vendidos: vendidos[r.num] || 0,
+    origens: prodOrig.results.filter((o) => o.slug === r.slug).map(({ origem, n }) => ({ origem, n })),
+  }));
   const mapa = Object.fromEntries(porDia.results.map((r) => [r.dia, r.n]));
   const mapaVis = Object.fromEntries(visPorDia.results.map((r) => [r.dia, r.n]));
   const serie = [], serieVis = [];
@@ -186,7 +210,7 @@ async function api(req, env, url) {
     serie.push({ dia: d, n: mapa[d] || 0 });
     serieVis.push({ dia: d, n: mapaVis[d] || 0 });
   }
-  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: produtos.results, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results, vendas: vend.results, vendasTot: vendTot.results[0], resumos: resumos.results.map((r) => ({ ...JSON.parse(r.valor), pedidos: r.pedidos })) });
+  return json({ ok: true, agora, hoje, de, ate, total: tot.results[0].n, qtdProdutos: tot.results[0].p, grupo: grupo.results[0].n, visitas: visitas.results[0].n, cliquesComVisita: comVisita.results[0].n, visOrigens: visOrigens.results, serieVis, produtos: listaProdutos, origens: origens.results, lojas: lojas.results, serie, ultimos: ultimos.results.map(completar), vendas: vend.results, vendasTot: vendTot.results[0], resumos: resumos.results.map((r) => ({ ...JSON.parse(r.valor), pedidos: r.pedidos })) });
 }
 
 export default {

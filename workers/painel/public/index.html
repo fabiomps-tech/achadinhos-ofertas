@@ -22,7 +22,10 @@ section{background:var(--c);border:1px solid var(--l);border-radius:12px;padding
 .num .rs{font-size:1.4rem;line-height:1.6}ol,ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--l)}li:first-child{border-top:0;padding-top:0}
 .li{display:flex;justify-content:space-between;gap:12px}.li>:first-child{min-width:0;overflow-wrap:anywhere}.li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .bar{height:6px;border-radius:3px;background:var(--bf);margin-top:6px}.bar i{display:block;height:100%;border-radius:3px;background:var(--b)}
-a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{grid-template-columns:1fr 1fr}}
+a{color:var(--b)}.nr{display:inline-block;background:#ff8a2b;color:#0a1733;font-weight:700;font-size:.8125rem;border-radius:6px;padding:1px 8px;margin-right:8px;white-space:nowrap}.vd{display:inline-block;border:1px solid var(--l);font-weight:600;font-size:.8125rem;border-radius:6px;padding:0 8px}
+.pr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start}.pr>:nth-child(2){overflow-wrap:anywhere}.ft{width:64px;height:64px;border-radius:8px;background:#fff;border:1px solid var(--l);object-fit:contain;display:block}.tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.pr>b{font-size:1.25rem;line-height:1.2;text-align:right;font-variant-numeric:tabular-nums}.pr>b .s{display:block;font-weight:400}
+.ord{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:12px}.ord h2{margin:0}select{font:inherit;color:inherit;min-height:44px;border-radius:8px;border:1px solid var(--l);background:var(--c);padding:8px 12px}select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{grid-template-columns:1fr 1fr}}
 .graf{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--l)}.graf i{flex:1;background:var(--b);border-radius:2px 2px 0 0;min-height:0}
 .eixo{display:flex;justify-content:space-between;margin-top:6px}
 #login{max-width:380px;margin:12vh auto 0}#login form{display:grid;gap:12px;margin-top:16px}#login label{display:grid;gap:4px}
@@ -46,7 +49,7 @@ a{color:var(--b)}.duas{display:grid;gap:0 16px}@media(min-width:720px){.duas{gri
   <div class="duas"><section><h2>De onde vieram as visitas</h2><ul id="vorig"></ul></section><section><h2 id="vt">Visitas por dia, últimos 30 dias</h2><div class="graf" id="vgraf" role="img"></div><div class="eixo s"><span id="v0"></span><span id="vm"></span><span id="v1">hoje</span></div></section></div>
   <section><h2>Vendas nas lojas</h2><div class="num"><div><b id="vd0">0</b><span class="s">pedidos</span></div><div><b id="vd1" class="rs">–</b><span class="s">valor vendido</span></div><div><b id="vd2" class="rs">–</b><span class="s">seu ganho estimado</span></div></div><p class="s" id="vdr" style="margin:12px 0"></p><ul id="vend"></ul></section>
   <section><h2>Qual canal vende, no Mercado Livre</h2><p class="s" id="etr" style="margin:0 0 12px"></p><ul id="etq"></ul></section>
-  <section><h2>Produtos mais clicados</h2><ol id="prod"></ol></section>
+  <section><div class="ord"><h2>Produtos clicados</h2><label class="s">Ordenar por <select id="ord"><option value="n">mais clicados</option><option value="data">mais novos na vitrine</option><option value="ts">clique mais recente</option></select></label></div><ol id="prod"></ol></section>
   <div class="duas"><section><h2>De onde veio o clique</h2><ul id="orig"></ul></section><section><h2>Por loja</h2><ul id="loja"></ul></section></div>
   <section><h2 id="gt">Cliques por dia, últimos 30 dias</h2><div class="graf" id="graf" role="img"></div><div class="eixo s"><span id="g0"></span><span id="gm"></span><span id="g1">hoje</span></div></section>
   <section><h2>Últimos cliques</h2><ul id="ult"></ul></section>
@@ -85,6 +88,22 @@ const barra=(n,m)=>{const b=el("div","bar"),i=el("i");i.style.width=100*n/m+"%";
 const simples=m=>r=>{const l=el("li"),d=el("div","li");d.append(el("span","",r.nome_||r.nome),el("b","",r.n));l.append(d,barra(r.n,m));return l};
 const link=r=>{const a=el("a","",r.titulo);a.href=VIT+"/ofertas/"+encodeURIComponent(r.slug)+"/";a.target="_blank";a.rel="noopener";return a};
 const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const nr=n=>el("span","nr","nº "+n);
+const curto={"post-whatsapp":"post do WhatsApp","post-telegram":"post do Telegram","post-facebook":"post do Facebook",direto:"sem origem"};
+const idade=d=>{const n=Math.round((Date.parse(hojeBR())-Date.parse(new Date(Date.parse(d)-108e5).toISOString().slice(0,10)))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
+let prods=[];
+function produto(p,mp){const l=el("li"),d=el("div","pr"),e=el("div"),t=el("div","tt"),c=el("b","",p.n);
+ let f=el("span","ft");if(p.foto){f=el("img","ft");f.src=p.foto;f.alt="";f.loading="lazy";f.referrerPolicy="no-referrer";f.onerror=()=>f.replaceWith(el("span","ft"))}
+ if(p.num)t.append(nr(p.num));t.append(link(p));
+ e.append(t,el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));
+ const q=el("div","s",p.data?"Na vitrine desde "+quando(p.data)+" ("+idade(p.data)+")":"Data de entrada não encontrada");
+ if(p.video){const fut=Date.parse(p.video.data)>Date.now(),a=el("a","",fut?"vídeo programado para "+quando(p.video.data):"vídeo de "+quando(p.video.data));a.href=p.video.url;a.target="_blank";a.rel="noopener";q.append(" · ",a)}
+ e.append(q,el("div","s","Cliques: "+p.origens.map(o=>o.n+" "+(o.origem==="direto"?"sem origem":"de "+(curto[o.origem]||nome(o.origem)))).join(", ")+(p.visitas?" · página aberta "+p.visitas+(p.visitas===1?" vez":" vezes"):"")+" · último em "+quando(p.ts)));
+ if(p.vendidos)e.append(el("span","vd","Já vendeu "+p.vendidos));
+ c.append(el("span","s",p.n===1?"clique":"cliques"));d.append(f,e,c);l.append(d,barra(p.n,mp));return l}
+function mostrarProdutos(){const o=$("ord").value,v=p=>o==="data"?Date.parse(p.data)||0:p[o];
+ lista("prod",[...prods].sort((a,b)=>v(b)-v(a)||b.ts-a.ts),p=>produto(p,Math.max(1,...prods.map(x=>x.n))),"Nenhum clique neste período ainda.")}
+$("ord").onchange=mostrarProdutos;
 const dm=d=>d.slice(8)+"/"+d.slice(5,7);
 function grafico(id,x,serie,titulo,oque,j){const m=Math.max(...serie.map(d=>d.n));
  $(id).replaceChildren(...serie.map(d=>{const i=el("i");i.style.height=(m?100*d.n/m:0)+"%";i.title=dm(d.dia)+": "+d.n;return i}));
@@ -98,8 +117,7 @@ async function carregar(ini){
  const j=await r.json();if(ped!==atual())return;$("falha").textContent="";$("login").hidden=true;$("painel").hidden=false;
  $("at").textContent="Atualizado às "+new Date(j.agora).toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo"})+", a cada 30 segundos";
  $("n0").textContent=j.visitas;$("n4").textContent=j.visitas?(100*j.cliquesComVisita/j.visitas).toLocaleString("pt-BR",{maximumFractionDigits:1}):"–";$("n1").textContent=j.total;$("n2").textContent=j.qtdProdutos;$("n3").textContent=j.grupo;
- const v="Nenhum clique neste período ainda.",mp=Math.max(1,...j.produtos.map(p=>p.n));
- lista("prod",j.produtos,p=>{const l=el("li"),d=el("div","li"),e=el("div");e.append(link(p),el("div","s",p.loja+(p.preco?" · "+p.preco.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"")));d.append(e,el("b","",p.n));l.append(d,barra(p.n,mp));return l},v);
+ const v="Nenhum clique neste período ainda.";prods=j.produtos;mostrarProdutos();
  const rs=x=>x.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),fora=x=>/cancelada|recusada/.test(x.status||"");
  $("vd0").textContent=j.vendasTot.n;$("vd1").textContent=rs(j.vendasTot.valor);$("vd2").textContent=rs(j.vendasTot.ganho);
  $("vdr").textContent=j.resumos.map(r=>r.loja+", "+dm(r.de)+" a "+dm(r.ate)+": "+r.cliques+" cliques e "+r.pedidos+" pedidos"+(r.cliques?", "+(100*r.pedidos/r.cliques).toLocaleString("pt-BR",{maximumFractionDigits:1})+"% viraram venda":"")+". Lido em "+quando(r.lido)+".").join(" ");
@@ -112,7 +130,7 @@ async function carregar(ini){
  lista("orig",j.origens.map(o=>({...o,nome_:nome(o.nome)})),simples(Math.max(1,...j.origens.map(o=>o.n))),v);
  lista("loja",j.lojas,simples(Math.max(1,...j.lojas.map(o=>o.n))),v);
  grafico("graf","g",j.serie,"gt","Cliques",j);grafico("vgraf","v",j.serieVis,"vt","Visitas",j);
- lista("ult",j.ultimos,u=>{const l=el("li");l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)));return l},"Nenhum clique ainda.");
+ lista("ult",j.ultimos,u=>{const l=el("li");if(u.num)l.append(nr(u.num));l.append(link(u),el("div","s",quando(u.ts)+" · "+u.loja+" · "+nome(u.origem)));return l},"Nenhum clique ainda.");
  if(ini||!timer){clearInterval(timer);timer=setInterval(()=>document.hidden||$("painel").hidden||carregar(),30000)}}
 document.addEventListener("visibilitychange",()=>document.hidden||$("painel").hidden||carregar());
 cod?login():carregar(true);

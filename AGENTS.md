@@ -143,3 +143,8 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 
 ## Atualização 25/12/2026: preço antigo falso (preço por kg/litro)
 - O protetor Neutrogena nº 409 saiu com "-96% (de R$ 969,75)": era o preço por quilo da Amazon, lido como preço antigo. Agora a leitura da Amazon usa só `.basisPrice`, e `scraper.preco_antigo_confiavel` recusa desconto acima de 85% ou preço antigo igual ao preço por kg/litro. Testes em `tests/test_preco_antigo.py`.
+
+## Atualização 26/12/2026: painel com nº, data, foto e vídeo de cada produto (pedido do Fabio)
+- `site_builder.py` (`_painel_json`) publica `/painel.json` na vitrine, lido de `data/ofertas_fila.json` e `data/social_log.json`: data de entrada, foto e vídeo do YouTube de cada nº. O painel lê esse arquivo e, se ele falhar, segue mostrando os cliques.
+- Produtos no painel: nº, data na vitrine, vídeo, de onde veio cada clique, aberturas da página e vendas daquele nº. Dá para ordenar.
+- `/fb` = links do Facebook para a vitrine; `/o/<nº>/fb` = link direto do produto nos posts do Facebook (origem `post-facebook`).

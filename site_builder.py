@@ -229,7 +229,7 @@ footer { background:var(--papel); border-top:1px solid var(--linha); text-align:
 
 class SiteBuilder:
     # Links por rede: /tk = perfil do TikTok, /tg = canal do Telegram, /wa = grupo do WhatsApp.
-    ORIGIN_PATHS = ("tk", "tg", "yt", "ig")
+    ORIGIN_PATHS = ("tk", "tg", "yt", "ig", "fb")
     # Entradas leves: o WhatsApp não monta o cartão do link com a home inteira (mais de 800 KB).
     WHATSAPP_PATHS = ("wa", "zap")
 
@@ -271,8 +271,8 @@ class SiteBuilder:
             f"    var TRACK_URL = {json.dumps(track_url)};\n"
             "    // Rede de origem da visita, lembrada só enquanto a aba está aberta.\n"
             "    function origemVisita() {\n"
-            "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', ig: 'instagram', wa: 'whatsapp'};\n"
-            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|ig|wa)\\/?$/);\n"
+            "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', ig: 'instagram', fb: 'facebook', wa: 'whatsapp'};\n"
+            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|ig|fb|wa)\\/?$/);\n"
             "      var o = m ? redes[m[1]] : '';\n"
             "      try { if (!o) o = sessionStorage.getItem('origem') || ''; } catch (e) {}\n"
             "      if (!o && document.referrer) {\n"
@@ -468,6 +468,33 @@ class SiteBuilder:
                     **links, "id": d["deal_id"], "slug": d["slug"], "titulo": d["title"][:140],
                     "loja": str(d.get("source") or "Outras"), "cat": d["cat_label"], "preco": float(d.get("price") or 0),
                 }
+        return json.dumps(mapa, ensure_ascii=False, separators=(",", ":"))
+
+    def _painel_json(self, deals: list[dict], data_dir: Path | None = None) -> str:
+        """Data de entrada, foto e vídeo de cada nº, lidos pelo painel de cliques. Só dados que já são públicos."""
+        pasta = data_dir or Path(__file__).resolve().parent / "data"
+
+        def ler(nome: str, padrao):
+            try:
+                return json.loads((pasta / nome).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return padrao
+
+        mapa: dict[str, dict] = {}
+        for num, item in enumerate(ler("ofertas_fila.json", []), start=1):
+            foto = str(item.get("image_url") or "")
+            mapa[str(num)] = {
+                "data": str(item.get("added_at") or ""), "preco": float(item.get("price") or 0),
+                "foto": foto if foto.startswith("https://") else "",
+            }
+        for d in deals:  # fotos hospedadas no próprio site
+            num, foto = achadinho_num(str(d.get("deal_id") or "")), str(d.get("image_url") or "")
+            if num and str(num) in mapa and foto.startswith("/"):
+                mapa[str(num)]["foto"] = f"{self.base_url}{foto}"
+        for deal_id, redes in ler("social_log.json", {}).items():
+            yt, num = (redes or {}).get("youtube") or {}, achadinho_num(str(deal_id))
+            if num and str(num) in mapa and str(yt.get("url") or "").startswith("https://"):
+                mapa[str(num)]["video"] = {"url": yt["url"], "data": str(yt.get("scheduled_for") or yt.get("uploaded_at") or "")}
         return json.dumps(mapa, ensure_ascii=False, separators=(",", ":"))
 
     def _entrada_whatsapp_html(self, nome: str) -> str:
@@ -1225,6 +1252,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             origem_dir.mkdir(parents=True, exist_ok=True)
             (origem_dir / "index.html").write_text(page_html, encoding="utf-8")
         (self.site_dir / "o.json").write_text(self._links_curtos_json(enriched), encoding="utf-8")
+        (self.site_dir / "painel.json").write_text(self._painel_json(enriched), encoding="utf-8")
         for nome in self.WHATSAPP_PATHS:
             (self.site_dir / nome / "index.html").unlink(missing_ok=True)
             # Arquivo na raiz (wa.html): o Cloudflare abre /wa direto, sem redirecionar para /wa/.
