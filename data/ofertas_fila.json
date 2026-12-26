@@ -4223,5 +4223,57 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_712572-MLA119455735087_102026-O.webp",
     "added_at": "2026-12-26T06:07:40-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
+    "source": "Amazon",
+    "price": 54.14,
+    "original_price": 89.99,
+    "discount_percent": 40,
+    "url": "https://www.amazon.com.br/dp/B07CVMC9BY",
+    "image_url": "https://m.media-amazon.com/images/I/514WFUG6gRL._AC_SL1000_.jpg",
+    "added_at": "2026-12-26T10:00:45-03:00"
+  },
+  {
+    "title": "Jiditech Smartwatch Relógio Inteligente M66 Pro, Tela HD 1.83\", Chamadas Bluetooth, Monitor de Saúde 24h, Carregamento Sem Fio, Masculino Feminino Android e iOS, Prateado",
+    "source": "Mercado Livre",
+    "price": 62.9,
+    "original_price": 99.0,
+    "discount_percent": 36,
+    "url": "https://www.mercadolivre.com.br/jiditech-smartwatch-relogio-inteligente-m66-pro-tela-hd-183-chamadas-bluetooth-monitor-de-saude-24h-carregamento-sem-fio-masculino-feminino-android-e-ios-prateado/p/MLB76583670",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_851608-MLA118193914148_102026-O.webp",
+    "added_at": "2026-12-26T10:01:02-03:00"
+  },
+  {
+    "title": "TP-Link Deco X50 (2 un.) Roteador Mesh Wi-Fi 6 AX3000 Dual Band, Cobertura de até 400 m², Conexão para até 150 Dispositivos, 3 Portas Gigabit por Unidade e Mesh Gerenciado por IA",
+    "source": "Amazon",
+    "price": 605.2,
+    "original_price": 1499.0,
+    "discount_percent": 60,
+    "url": "https://www.amazon.com.br/dp/B0D4ZLWZBW",
+    "image_url": "https://m.media-amazon.com/images/I/41GlrURm1+L._AC_SL1000_.jpg",
+    "added_at": "2026-12-26T10:01:42-03:00"
+  },
+  {
+    "title": "Lava Roupas Líquido Omo Lavanderia Profissional Lavagem 7 L",
+    "source": "Mercado Livre",
+    "price": 73.19,
+    "original_price": 92.28,
+    "discount_percent": 21,
+    "url": "https://www.mercadolivre.com.br/lava-roupas-liquido-omo-lavanderia-profissional-lavagem-7-l/p/MLB17001072",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_893134-MLA115783362979_082026-O.webp",
+    "added_at": "2026-12-26T10:07:17-03:00",
+    "vendidos": 1000000
+  },
+  {
+    "title": "Mini Ventilador Soprador Ar Potente Turbo 130000rpm Assoprador Elétrico Sem Fio Recarregável USB-C 3 Níveis Jato Forte Portátil Multiuso Limpeza Teclado Carro Acende Churrasqueira Davely",
+    "source": "Mercado Livre",
+    "price": 46.9,
+    "original_price": 96.0,
+    "discount_percent": 51,
+    "url": "https://www.mercadolivre.com.br/mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-eletrico-sem-fio-recarregavel-usb-c-3-niveis-jato-forte-portatil-multiuso-limpeza-teclado-carro-acende-churrasqueira-davely/p/MLB69649128",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_861440-MLA124371382811_122026-O.webp",
+    "added_at": "2026-12-26T10:07:25-03:00",
+    "vendidos": 50000
   }
 ]
