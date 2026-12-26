@@ -598,5 +598,30 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-26T13:08:02+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_498dc35bbc8f_402",
+    "num": 403,
+    "produto": "1:43 RACE FORMULA MCLAREN MCL39 (2025) 4 LANDO NORRIS",
+    "preco_video": 48.35,
+    "preco_atual": 119.9,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 148% (de R$ 48.35 para R$ 119.90)",
+    "conferido_em": "2026-12-26T17:45:16+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-26T17:45:40+00:00"
+  },
+  {
+    "deal_id": "queue_d0182640cbb8_422",
+    "num": 423,
+    "produto": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
+    "preco_video": 69.99,
+    "preco_atual": 69.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T17:45:46+00:00",
+    "status": "ok"
   }
 ]
