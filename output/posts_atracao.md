@@ -1,23 +1,23 @@
-# Roteiros de Atração de Público (2026-12-25 16:01:38)
+# Roteiros de Atração de Público (2026-12-26 01:43:09)
 
-### Roteiro de Atração — Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 31% de desconto real!"
-- **Corpo (3-12s):** "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul saiu de R$ 1.987,00 por apenas R$ 1.363,99 na Mercado Livre."
+### Roteiro de Atração — Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 74% de desconto real!"
+- **Corpo (3-12s):** "Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh saiu de R$ 155,00 por apenas R$ 40,99 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul por R$ 1.363,99 (-31% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh por R$ 40,99 (-74% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Camiseta Dri-FIT Nike Flex Masculina - Preto+Branco
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 38% de desconto real!"
-- **Corpo (3-12s):** "Camiseta Dri-FIT Nike Flex Masculina - Preto+Branco saiu de R$ 129,99 por apenas R$ 79,99 na Netshoes."
+### Roteiro de Atração — Guarda Sol Praia Grande Gigante 2,40m Proteção UV Corta Vento Respirável Altura Ajustável Verão Piscina Camping Pesca Cor Azul
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 50% de desconto real!"
+- **Corpo (3-12s):** "Guarda Sol Praia Grande Gigante 2,40m Proteção UV Corta Vento Respirável Altura Ajustável Verão Piscina Camping Pesca Cor Azul saiu de R$ 199,90 por apenas R$ 99,10 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Camiseta Dri-FIT Nike Flex Masculina - Preto+Branco por R$ 79,99 (-38% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Guarda Sol Praia Grande Gigante 2,40m Proteção UV Corta Vento Respirável Altura Ajustável Verão Piscina Camping Pesca Cor Azul por R$ 99,10 (-50% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 96% de desconto real!"
-- **Corpo (3-12s):** "Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g saiu de R$ 969,75 por apenas R$ 38,79 na Amazon."
+### Roteiro de Atração — Lavadora Lava Jato Portátil Pressão 2 Baterias + Maleta
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 44% de desconto real!"
+- **Corpo (3-12s):** "Lavadora Lava Jato Portátil Pressão 2 Baterias + Maleta saiu de R$ 206,90 por apenas R$ 114,90 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, FPS 70, 40g por R$ 38,79 (-96% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Lavadora Lava Jato Portátil Pressão 2 Baterias + Maleta por R$ 114,90 (-44% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
