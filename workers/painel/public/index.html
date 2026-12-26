@@ -89,7 +89,7 @@ const simples=m=>r=>{const l=el("li"),d=el("div","li");d.append(el("span","",r.n
 const link=r=>{const a=el("a","",r.titulo);a.href=VIT+"/ofertas/"+encodeURIComponent(r.slug)+"/";a.target="_blank";a.rel="noopener";return a};
 const quando=t=>new Date(t).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
 const nr=n=>el("span","nr","nº "+n);
-const curto={"post-whatsapp":"post do WhatsApp","post-telegram":"post do Telegram","post-facebook":"post do Facebook",direto:"sem origem"};
+const curto={"post-whatsapp":"um post do WhatsApp","post-telegram":"um post do Telegram","post-facebook":"um post do Facebook",direto:"sem origem"};
 const idade=d=>{const n=Math.round((Date.parse(hojeBR())-Date.parse(new Date(Date.parse(d)-108e5).toISOString().slice(0,10)))/864e5);return n<=0?"hoje":n===1?"ontem":"há "+n+" dias"};
 let prods=[];
 function produto(p,mp){const l=el("li"),d=el("div","pr"),e=el("div"),t=el("div","tt"),c=el("b","",p.n);
