@@ -623,5 +623,41 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-26T17:45:46+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_d0182640cbb8_422",
+    "num": 423,
+    "produto": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
+    "preco_video": 69.99,
+    "preco_atual": 69.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T21:08:15+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_82357b2367d1_420",
+    "num": 421,
+    "produto": "Bolsa e Mala Sacola de Mão para Viagem tamanho bordo (Cinza)",
+    "preco_video": 33.2,
+    "preco_atual": 33.2,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T21:08:37+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_1d0c1032f050_428",
+    "num": 429,
+    "produto": "Mini Ventilador Soprador Ar Potente Turbo 130000rpm Assoprador Elétrico Sem Fio Recarregável USB-C 3 Níveis Jato Forte Portátil Multiuso Limpeza Teclado Carro Acende Churrasqueira Davely",
+    "preco_video": 46.9,
+    "preco_atual": 46.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-26T21:08:44+00:00",
+    "status": "ok"
   }
 ]
