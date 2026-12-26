@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "26/12/2026 07:01 BRT",
+  "generated_at_brt": "26/12/2026 12:56 BRT",
   "today_brt": "2026-12-26",
   "summary": {
-    "total_deals": 425,
-    "today_deals": 1,
-    "last_7d_deals": 73,
+    "total_deals": 433,
+    "today_deals": 9,
+    "last_7d_deals": 81,
     "days_tracked": 34,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 315,
-      "Amazon": 68,
+      "Mercado Livre": 321,
+      "Amazon": 70,
       "Shopee": 10,
       "Outras": 15
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 425,
-      "YouTube": 264,
-      "Instagram": 232,
-      "TikTok": 292
+      "Telegram": 433,
+      "YouTube": 266,
+      "Instagram": 234,
+      "TikTok": 294
     }
   },
   "magalu": {
@@ -42,11 +42,11 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "26/12/2026 07:01 BRT",
+      "updated_at_brt": "26/12/2026 12:56 BRT",
       "source_mode": "public_watch",
-      "total_videos": 269,
-      "videos_with_views": 252,
-      "total_views": 11765,
+      "total_videos": 271,
+      "videos_with_views": 253,
+      "total_views": 11819,
       "avg_views": 46.7,
       "median_views": 29.0,
       "top_videos": [
@@ -62,10 +62,10 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 715,
+          "views": 725,
           "likes": null,
           "comments": null,
-          "yt_title": ""
+          "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
         },
         {
           "video_id": "8QoK6LG2aYA",
@@ -96,7 +96,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 281,
+          "views": 288,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -170,6 +170,23 @@
           "yt_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg por R$ 103,53 (-42% OFF) #shorts"
         },
         {
+          "video_id": "22AvQe7IZEA",
+          "deal_id": "queue_2407a6b1c40a_379",
+          "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
+          "uploaded_at": "2026-12-24T00:05:04+00:00",
+          "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
+          "store": "Amazon",
+          "category_slug": "ofertas-gerais",
+          "category_label": "Ofertas em Destaque",
+          "price": 1899.9,
+          "discount_percent": 30,
+          "price_band": "Acima de R$ 400",
+          "views": 222,
+          "likes": null,
+          "comments": null,
+          "yt_title": ""
+        },
+        {
           "video_id": "iN10zKHn0A4",
           "deal_id": "queue_45fbfbc96b5e_171",
           "youtube_url": "https://youtube.com/shorts/iN10zKHn0A4",
@@ -185,23 +202,6 @@
           "likes": null,
           "comments": null,
           "yt_title": "Massageador Pistola Elétrica Profissional Muscular Portátil por R$ 29,60 (-62% OFF) #shorts"
-        },
-        {
-          "video_id": "22AvQe7IZEA",
-          "deal_id": "queue_2407a6b1c40a_379",
-          "youtube_url": "https://youtube.com/shorts/22AvQe7IZEA",
-          "uploaded_at": "2026-12-24T00:05:04+00:00",
-          "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
-          "store": "Amazon",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
-          "price": 1899.9,
-          "discount_percent": 30,
-          "price_band": "Acima de R$ 400",
-          "views": 216,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
         },
         {
           "video_id": "-noiFhwrNbY",
@@ -226,11 +226,11 @@
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
           "videos": 47,
-          "total_views": 3147,
-          "best_views": 715,
+          "total_views": 3159,
+          "best_views": 725,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 67.0
+          "avg_views": 67.2
         },
         {
           "slug": "games",
@@ -246,17 +246,17 @@
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 41,
-          "total_views": 1802,
+          "total_views": 1797,
           "best_views": 141,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 44.0
+          "avg_views": 43.8
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 146,
-          "total_views": 5965,
+          "videos": 147,
+          "total_views": 6012,
           "best_views": 383,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
@@ -267,8 +267,8 @@
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1021,
-          "avg_views": 92.8
+          "total_views": 1033,
+          "avg_views": 93.9
         },
         {
           "store": "Shopee",
@@ -279,14 +279,14 @@
         {
           "store": "Mercado Livre",
           "videos": 193,
-          "total_views": 8924,
-          "avg_views": 46.2
+          "total_views": 8933,
+          "avg_views": 46.3
         },
         {
           "store": "Amazon",
-          "videos": 34,
-          "total_views": 1292,
-          "avg_views": 38.0
+          "videos": 35,
+          "total_views": 1324,
+          "avg_views": 37.8
         },
         {
           "store": "Outras",
@@ -297,34 +297,34 @@
         {
           "store": "Netshoes",
           "videos": 7,
-          "total_views": 157,
-          "avg_views": 22.4
+          "total_views": 158,
+          "avg_views": 22.6
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 28,
-          "total_views": 1041,
-          "avg_views": 37.2
+          "videos": 29,
+          "total_views": 1058,
+          "avg_views": 36.5
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 89,
-          "total_views": 4342,
-          "avg_views": 48.8
+          "total_views": 4357,
+          "avg_views": 49.0
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 91,
-          "total_views": 3926,
-          "avg_views": 43.1
+          "total_views": 3939,
+          "avg_views": 43.3
         },
         {
           "band": "Acima de R$ 400",
           "videos": 40,
-          "total_views": 2360,
-          "avg_views": 59.0
+          "total_views": 2369,
+          "avg_views": 59.2
         },
         {
           "band": "Sem preço",
@@ -335,13 +335,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "26/12/2026 07:01 BRT",
+      "updated_at_brt": "26/12/2026 12:56 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 38,
-      "last_7d_clicks": 38,
-      "unique_offers_clicked": 24,
+      "total_clicks": 58,
+      "last_7d_clicks": 58,
+      "unique_offers_clicked": 29,
       "top_offers": [
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -350,11 +350,38 @@
           "store": "Mercado Livre",
           "category": "Ofertas em Destaque",
           "price": 99.1,
-          "clicks": 8,
+          "clicks": 9,
           "by_day": {
-            "2026-12-25": 8
+            "2026-12-25": 8,
+            "2026-12-26": 1
           },
-          "last_click_at": "2026-12-25T23:30:43.798Z"
+          "last_click_at": "2026-12-26T11:30:06.196Z"
+        },
+        {
+          "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
+          "deal_id": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
+          "title": "Lavadora Lava Jato Portátil Pressão 2 Baterias + Maleta",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 114.9,
+          "clicks": 6,
+          "by_day": {
+            "2026-12-26": 6
+          },
+          "last_click_at": "2026-12-26T14:04:00.167Z"
+        },
+        {
+          "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
+          "deal_id": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
+          "title": "Tênis Sneaker Sandrini Spryte Masculino Urbano Casual",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 78.99,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-26": 5
+          },
+          "last_click_at": "2026-12-26T15:51:29.577Z"
         },
         {
           "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
@@ -410,75 +437,50 @@
           "last_click_at": "2026-12-23T20:00:13.491Z"
         },
         {
-          "slug": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
-          "deal_id": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
-          "title": "Patinete Infantil 3 Rodas Com Led Som E Cesta Menino Menina Cor Rosa",
+          "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+          "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+          "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
           "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 78.9,
+          "category": "Eletrônicos e Tecnologia",
+          "price": 26.99,
           "clicks": 2,
           "by_day": {
-            "2026-12-25": 2
+            "2026-12-25": 1,
+            "2026-12-26": 1
           },
-          "last_click_at": "2026-12-25T15:49:24.996Z"
+          "last_click_at": "2026-12-26T11:30:33.530Z"
         },
         {
-          "slug": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
-          "deal_id": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
-          "title": "Aparador de Pelos Mondial Super Groom 10 BG-03 6W Bivolt — Completo",
+          "slug": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
+          "deal_id": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
+          "title": "Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh",
+          "store": "Mercado Livre",
+          "category": "Games e Consoles",
+          "price": 40.99,
+          "clicks": 2,
+          "by_day": {
+            "2026-12-26": 2
+          },
+          "last_click_at": "2026-12-26T11:46:04.498Z"
+        },
+        {
+          "slug": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
+          "deal_id": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
+          "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
           "store": "Mercado Livre",
           "category": "Ofertas em Destaque",
-          "price": 118.9,
-          "clicks": 1,
+          "price": 69.99,
+          "clicks": 2,
           "by_day": {
-            "2026-12-25": 1
+            "2026-12-26": 2
           },
-          "last_click_at": "2026-12-25T21:07:22.947Z"
-        },
-        {
-          "slug": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
-          "deal_id": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
-          "title": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
-          "store": "Amazon",
-          "category": "Ofertas em Destaque",
-          "price": 1958.98,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-25": 1
-          },
-          "last_click_at": "2026-12-25T23:41:59.145Z"
-        },
-        {
-          "slug": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
-          "deal_id": "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul",
-          "title": "Bicicleta Infantil Com Rodinhas Aro 16 Branco E Azul",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 382.2,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-24": 1
-          },
-          "last_click_at": "2026-12-24T18:22:45.373Z"
-        },
-        {
-          "slug": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
-          "deal_id": "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi",
-          "title": "Cafeteira Elétrica Arno Perfectta Inox 0,6L CFPI",
-          "store": "Magazine Luiza",
-          "category": "Casa, Cozinha e Ferramentas",
-          "price": 139.0,
-          "clicks": 1,
-          "by_day": {
-            "2026-12-25": 1
-          },
-          "last_click_at": "2026-12-26T00:26:57.198Z"
+          "last_click_at": "2026-12-26T11:46:43.589Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 31
+          "clicks": 51
         },
         {
           "store": "Magazine Luiza",
@@ -496,19 +498,19 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 21
+          "clicks": 37
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 8
+          "clicks": 9
+        },
+        {
+          "category": "Games e Consoles",
+          "clicks": 7
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
           "clicks": 5
-        },
-        {
-          "category": "Games e Consoles",
-          "clicks": 4
         }
       ]
     }
@@ -637,21 +639,21 @@
     {
       "date": "2026-12-26",
       "label": "26/12",
-      "total": 1,
+      "total": 9,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 1,
-        "Amazon": 0,
+        "Mercado Livre": 7,
+        "Amazon": 2,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 1,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 9,
+        "YouTube": 2,
+        "Instagram": 2,
+        "TikTok": 2
       }
     }
   ]
