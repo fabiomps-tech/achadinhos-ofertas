@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "26/12/2026 12:56 BRT",
-  "updated_at_iso": "2026-12-26T12:56:45.191319-03:00",
+  "updated_at_brt": "27/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-27T07:01:05.716740-03:00",
   "source_mode": "public_watch",
-  "total_videos": 271,
-  "videos_with_views": 253,
-  "total_views": 11819,
-  "avg_views": 46.7,
+  "total_videos": 275,
+  "videos_with_views": 257,
+  "total_views": 12068,
+  "avg_views": 47.0,
   "median_views": 29.0,
   "top_videos": [
     {
@@ -20,7 +20,7 @@
       "price": 118.32,
       "discount_percent": 32,
       "price_band": "R$ 50 a R$ 150",
-      "views": 725,
+      "views": 760,
       "likes": null,
       "comments": null,
       "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -37,7 +37,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 383,
+      "views": 392,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -54,7 +54,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 288,
+      "views": 326,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -139,7 +139,7 @@
       "price": 1899.9,
       "discount_percent": 30,
       "price_band": "Acima de R$ 400",
-      "views": 222,
+      "views": 227,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -224,7 +224,7 @@
       "price": 79.99,
       "discount_percent": 63,
       "price_band": "R$ 50 a R$ 150",
-      "views": 141,
+      "views": 143,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
@@ -241,7 +241,7 @@
       "price": 179.01,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 127,
+      "views": 128,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR por R$ 179,01 (-39% OFF) #shorts"
@@ -315,6 +315,23 @@
       "yt_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W por R$ 288,00 (-52% OFF) #shorts"
     },
     {
+      "video_id": "C3Xlw4c-hns",
+      "deal_id": "queue_3f2899a93cc7_372",
+      "youtube_url": "https://youtube.com/shorts/C3Xlw4c-hns",
+      "uploaded_at": "2026-12-23T01:45:31+00:00",
+      "title": "Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 299.83,
+      "discount_percent": 49,
+      "price_band": "R$ 150 a R$ 400",
+      "views": 111,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "5KtHiI7vpBw",
       "deal_id": "queue_421cdc56dc76_323",
       "youtube_url": "https://youtube.com/shorts/5KtHiI7vpBw",
@@ -332,21 +349,21 @@
       "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
     },
     {
-      "video_id": "C3Xlw4c-hns",
-      "deal_id": "queue_3f2899a93cc7_372",
-      "youtube_url": "https://youtube.com/shorts/C3Xlw4c-hns",
-      "uploaded_at": "2026-12-23T01:45:31+00:00",
-      "title": "Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT",
+      "video_id": "FFlLSBZjuoE",
+      "deal_id": "queue_c946ee7d38d2_359",
+      "youtube_url": "https://youtube.com/shorts/FFlLSBZjuoE",
+      "uploaded_at": "2026-12-22T02:52:45+00:00",
+      "title": "Climatizador Potente Symphony Sumo 40i Casa & Lazer Wt Cor Cinza",
       "store": "Mercado Livre",
-      "category_slug": "eletronicos",
-      "category_label": "Eletrônicos e Tecnologia",
-      "price": 299.83,
-      "discount_percent": 49,
-      "price_band": "R$ 150 a R$ 400",
-      "views": 106,
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 629.9,
+      "discount_percent": 55,
+      "price_band": "Acima de R$ 400",
+      "views": 108,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
     },
     {
       "video_id": "2IC9dcKnwQY",
@@ -366,21 +383,21 @@
       "yt_title": "Kit 6 Pares Meias Invisíveis Puma Sapatilha Adulto Original por R$ 45,97 (-38% OFF) #shorts"
     },
     {
-      "video_id": "FFlLSBZjuoE",
-      "deal_id": "queue_c946ee7d38d2_359",
-      "youtube_url": "https://youtube.com/shorts/FFlLSBZjuoE",
-      "uploaded_at": "2026-12-22T02:52:45+00:00",
-      "title": "Climatizador Potente Symphony Sumo 40i Casa & Lazer Wt Cor Cinza",
+      "video_id": "QTdH5eVU4y0",
+      "deal_id": "queue_ee1471ac8abf_348",
+      "youtube_url": "https://youtube.com/shorts/QTdH5eVU4y0",
+      "uploaded_at": "2026-12-21T11:01:48+00:00",
+      "title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violeta",
       "store": "Mercado Livre",
-      "category_slug": "casa",
-      "category_label": "Casa, Cozinha e Ferramentas",
-      "price": 629.9,
-      "discount_percent": 55,
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 650.86,
+      "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 99,
+      "views": 95,
       "likes": null,
       "comments": null,
-      "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
+      "yt_title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violet por R$ 650,86 (-31% OFF) #shorts"
     },
     {
       "video_id": "njqTVFkAV8I",
@@ -415,129 +432,112 @@
       "likes": null,
       "comments": null,
       "yt_title": "Sparta Maleta de Ferramentas Kit com 165 Peças por R$ 72,59 (-56% OFF) #shorts"
-    },
-    {
-      "video_id": "11R_XUkrSvw",
-      "deal_id": "queue_2d113c32ec12_48",
-      "youtube_url": "https://youtube.com/shorts/11R_XUkrSvw",
-      "uploaded_at": "2026-11-24T12:26:01.337505+00:00",
-      "title": "Kit 10 Potes de Vidro Marmita Hermético 640ml Freezer Fitness Vitrex",
-      "store": "Mercado Livre",
-      "category_slug": "casa",
-      "category_label": "Casa, Cozinha e Ferramentas",
-      "price": 88.27,
-      "discount_percent": 55,
-      "price_band": "R$ 50 a R$ 150",
-      "views": 93,
-      "likes": null,
-      "comments": null,
-      "yt_title": "Kit 10 Potes de Vidro Marmita Hermético 640ml Freezer Fitness  por R$ 88,27 (-55% OFF) #shorts"
     }
   ],
   "by_category": [
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Ferramentas",
-      "videos": 47,
-      "total_views": 3159,
-      "best_views": 725,
+      "videos": 48,
+      "total_views": 3250,
+      "best_views": 760,
       "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
       "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-      "avg_views": 67.2
+      "avg_views": 67.7
     },
     {
       "slug": "games",
       "category": "Games e Consoles",
-      "videos": 18,
-      "total_views": 851,
+      "videos": 19,
+      "total_views": 861,
       "best_views": 162,
       "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
       "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-      "avg_views": 47.3
+      "avg_views": 45.3
     },
     {
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 41,
-      "total_views": 1797,
-      "best_views": 141,
+      "total_views": 1819,
+      "best_views": 143,
       "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
       "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-      "avg_views": 43.8
+      "avg_views": 44.4
     },
     {
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
-      "videos": 147,
-      "total_views": 6012,
-      "best_views": 383,
+      "videos": 149,
+      "total_views": 6138,
+      "best_views": 392,
       "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
       "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-      "avg_views": 40.9
+      "avg_views": 41.2
     }
   ],
   "by_store": [
     {
       "store": "Magazine Luiza",
       "videos": 11,
-      "total_views": 1033,
-      "avg_views": 93.9
+      "total_views": 1077,
+      "avg_views": 97.9
     },
     {
       "store": "Shopee",
       "videos": 3,
-      "total_views": 275,
-      "avg_views": 91.7
+      "total_views": 277,
+      "avg_views": 92.3
     },
     {
       "store": "Mercado Livre",
-      "videos": 193,
-      "total_views": 8933,
+      "videos": 196,
+      "total_views": 9076,
       "avg_views": 46.3
     },
     {
       "store": "Amazon",
-      "videos": 35,
-      "total_views": 1324,
-      "avg_views": 37.8
+      "videos": 36,
+      "total_views": 1371,
+      "avg_views": 38.1
+    },
+    {
+      "store": "Netshoes",
+      "videos": 7,
+      "total_views": 171,
+      "avg_views": 24.4
     },
     {
       "store": "Outras",
       "videos": 4,
       "total_views": 96,
       "avg_views": 24.0
-    },
-    {
-      "store": "Netshoes",
-      "videos": 7,
-      "total_views": 158,
-      "avg_views": 22.6
     }
   ],
   "by_price_band": [
     {
       "band": "Até R$ 50",
-      "videos": 29,
-      "total_views": 1058,
-      "avg_views": 36.5
+      "videos": 32,
+      "total_views": 1134,
+      "avg_views": 35.4
     },
     {
       "band": "R$ 50 a R$ 150",
-      "videos": 89,
-      "total_views": 4357,
+      "videos": 90,
+      "total_views": 4413,
       "avg_views": 49.0
     },
     {
       "band": "R$ 150 a R$ 400",
       "videos": 91,
-      "total_views": 3939,
-      "avg_views": 43.3
+      "total_views": 4007,
+      "avg_views": 44.0
     },
     {
       "band": "Acima de R$ 400",
       "videos": 40,
-      "total_views": 2369,
-      "avg_views": 59.2
+      "total_views": 2418,
+      "avg_views": 60.5
     },
     {
       "band": "Sem preço",
@@ -610,7 +610,7 @@
       "price": 79.99,
       "discount_percent": 63,
       "price_band": "R$ 50 a R$ 150",
-      "views": 141,
+      "views": 143,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM por R$ 79,99 (-63% OFF) #shorts"
@@ -882,7 +882,7 @@
       "price": 245.96,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 90,
+      "views": 93,
       "likes": null,
       "comments": null,
       "yt_title": "Air Fryer Britânia 8L Redstone Visor Glass BAF80A por R$ 245,96 (-50% OFF) #shorts"
@@ -1817,7 +1817,7 @@
       "price": 37.9,
       "discount_percent": 41,
       "price_band": "Até R$ 50",
-      "views": 54,
+      "views": 55,
       "likes": null,
       "comments": null,
       "yt_title": "Copo Térmico Inox Parede Dupla com Tampa WOLFF por R$ 37,90 (-41% OFF) #shorts"
@@ -2225,7 +2225,7 @@
       "price": 270.57,
       "discount_percent": 46,
       "price_band": "R$ 150 a R$ 400",
-      "views": 10,
+      "views": 11,
       "likes": null,
       "comments": null,
       "yt_title": "Panela de Pressão Elétrica 5L Inox Multifuncional Kian PPE-101 por R$ 270,57 (-46% OFF) #shorts"
@@ -2395,7 +2395,7 @@
       "price": 179.01,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 127,
+      "views": 128,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador Parede e Mesa 8 Pás 180W WAP Flow Turbo WV01PR por R$ 179,01 (-39% OFF) #shorts"
@@ -2888,7 +2888,7 @@
       "price": 206.1,
       "discount_percent": 45,
       "price_band": "R$ 150 a R$ 400",
-      "views": 13,
+      "views": 14,
       "likes": null,
       "comments": null,
       "yt_title": "Air Fryer Philco 4L Redstone 1500W PAF40A por R$ 206,10 (-45% OFF) #shorts"
@@ -3245,7 +3245,7 @@
       "price": 1119.0,
       "discount_percent": 44,
       "price_band": "Acima de R$ 400",
-      "views": 62,
+      "views": 63,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som Sabala DR-909 Bluetooth 5.4 200W À Prova d&#39;Água por R$ 1.119,00 (-44% OFF) #shorts"
@@ -3279,7 +3279,7 @@
       "price": 549.82,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 45,
+      "views": 47,
       "likes": null,
       "comments": null,
       "yt_title": "Carro Elétrico Infantil 6V Controle Remoto Bluetooth Urban Max por R$ 549,82 (-38% OFF) #shorts"
@@ -3568,7 +3568,7 @@
       "price": 229.08,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 76,
+      "views": 77,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C por R$ 229,08 (-49% OFF) #shorts"
@@ -4146,7 +4146,7 @@
       "price": 229.0,
       "discount_percent": 61,
       "price_band": "R$ 150 a R$ 400",
-      "views": 30,
+      "views": 35,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa Arno Air Force VA46 40cm 6 Pás por R$ 229,00 (-61% OFF) #shorts"
@@ -4183,7 +4183,7 @@
       "views": 4,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Fone de Ouvido Bluetooth Samsung Buds Core Branco por R$ 203,40 (-47% OFF) #shorts"
     },
     "jB7P6goLU8c": {
       "video_id": "jB7P6goLU8c",
@@ -4248,7 +4248,7 @@
       "price": 260.1,
       "discount_percent": 63,
       "price_band": "R$ 150 a R$ 400",
-      "views": 59,
+      "views": 60,
       "likes": null,
       "comments": null,
       "yt_title": "Panela De Pressão Elétrica Digital 6l, Fmaxx, Inox 1000w por R$ 260,10 (-63% OFF) #shorts"
@@ -4299,7 +4299,7 @@
       "price": 119.99,
       "discount_percent": 60,
       "price_band": "R$ 50 a R$ 150",
-      "views": 40,
+      "views": 41,
       "likes": null,
       "comments": null,
       "yt_title": "Kit 3 Calça Jeans Masculina Slim Fit Lycra Direto Da Fabrica por R$ 119,99 (-60% OFF) #shorts"
@@ -4452,7 +4452,7 @@
       "price": 634.79,
       "discount_percent": 71,
       "price_band": "Acima de R$ 400",
-      "views": 22,
+      "views": 23,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4469,7 +4469,7 @@
       "price": 589.99,
       "discount_percent": 34,
       "price_band": "Acima de R$ 400",
-      "views": 68,
+      "views": 70,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4486,7 +4486,7 @@
       "price": 474.32,
       "discount_percent": 44,
       "price_band": "Acima de R$ 400",
-      "views": 37,
+      "views": 38,
       "likes": null,
       "comments": null,
       "yt_title": "Relógio De Pulso Champion Ca21875h Ca21875u Com Corria De Cerâ por R$ 474,32 (-44% OFF) #shorts"
@@ -4503,7 +4503,7 @@
       "price": 478.11,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 48,
+      "views": 49,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4520,7 +4520,7 @@
       "price": 650.86,
       "discount_percent": 31,
       "price_band": "Acima de R$ 400",
-      "views": 90,
+      "views": 95,
       "likes": null,
       "comments": null,
       "yt_title": "Hoverboard Com Música, Bluetooth E Rodas Iluminadas Cor Violet por R$ 650,86 (-31% OFF) #shorts"
@@ -4571,7 +4571,7 @@
       "price": 367.99,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 15,
+      "views": 17,
       "likes": null,
       "comments": null,
       "yt_title": "Patinete Bandeirante Skatenet Max Led 3 Rodas 120kg Preto por R$ 367,99 (-39% OFF) #shorts"
@@ -4588,7 +4588,7 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": 99,
+      "views": 108,
       "likes": null,
       "comments": null,
       "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
@@ -4639,7 +4639,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": 19,
+      "views": 20,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4673,7 +4673,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 288,
+      "views": 326,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4707,7 +4707,7 @@
       "price": 299.83,
       "discount_percent": 49,
       "price_band": "R$ 150 a R$ 400",
-      "views": 106,
+      "views": 111,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4724,7 +4724,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 383,
+      "views": 392,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4741,7 +4741,7 @@
       "price": 249.99,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 3,
+      "views": 5,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4775,7 +4775,7 @@
       "price": 1329.67,
       "discount_percent": 51,
       "price_band": "Acima de R$ 400",
-      "views": 45,
+      "views": 47,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4792,7 +4792,7 @@
       "price": 94.99,
       "discount_percent": 76,
       "price_band": "R$ 50 a R$ 150",
-      "views": 7,
+      "views": 8,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4809,7 +4809,7 @@
       "price": 784.99,
       "discount_percent": 35,
       "price_band": "Acima de R$ 400",
-      "views": 54,
+      "views": 63,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4826,7 +4826,7 @@
       "price": 139.9,
       "discount_percent": 61,
       "price_band": "R$ 50 a R$ 150",
-      "views": 15,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": "Bebê Reborn Bonecas Realista De Silicone Menina 48 Cm por R$ 139,90 (-61% OFF) #shorts"
@@ -4843,7 +4843,7 @@
       "price": 1899.9,
       "discount_percent": 30,
       "price_band": "Acima de R$ 400",
-      "views": 222,
+      "views": 227,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4860,10 +4860,10 @@
       "price": 189.9,
       "discount_percent": 34,
       "price_band": "R$ 150 a R$ 400",
-      "views": 62,
+      "views": 66,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Mondial Turbo NVT-40-8P-B 40cm 8 Pás 3 Velo por R$ 189,90 (-34% OFF) #shorts"
     },
     "ag4VE_DWDvY": {
       "video_id": "ag4VE_DWDvY",
@@ -4928,10 +4928,10 @@
       "price": 89.98,
       "discount_percent": 78,
       "price_band": "R$ 50 a R$ 150",
-      "views": 8,
+      "views": 9,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Camiseta Puma Small n. 1 Logo Masculina - Branco por R$ 89,98 (-78% OFF) #shorts"
     },
     "XN4eLWbyxOo": {
       "video_id": "XN4eLWbyxOo",
@@ -4945,7 +4945,7 @@
       "price": 588.05,
       "discount_percent": 61,
       "price_band": "Acima de R$ 400",
-      "views": 71,
+      "views": 73,
       "likes": null,
       "comments": null,
       "yt_title": "Caixa de Som LG XBOOM GO XG8T Bluetooth 5.3, 40W, Som Imersivo por R$ 588,05 (-61% OFF) #shorts"
@@ -4962,7 +4962,7 @@
       "price": 124.25,
       "discount_percent": 69,
       "price_band": "R$ 50 a R$ 150",
-      "views": 33,
+      "views": 39,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4996,10 +4996,10 @@
       "price": 26.99,
       "discount_percent": 61,
       "price_band": "Até R$ 50",
-      "views": 42,
+      "views": 43,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco por R$ 26,99 (-61% OFF) #shorts"
     },
     "onRWOJk4F88": {
       "video_id": "onRWOJk4F88",
@@ -5013,7 +5013,7 @@
       "price": 255.55,
       "discount_percent": 34,
       "price_band": "R$ 150 a R$ 400",
-      "views": 24,
+      "views": 27,
       "likes": null,
       "comments": null,
       "yt_title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático por R$ 255,55 (-34% OFF) #shorts"
@@ -5064,7 +5064,7 @@
       "price": 40.99,
       "discount_percent": 74,
       "price_band": "Até R$ 50",
-      "views": null,
+      "views": 8,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5098,7 +5098,7 @@
       "price": 69.99,
       "discount_percent": 48,
       "price_band": "R$ 50 a R$ 150",
-      "views": null,
+      "views": 7,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5115,6 +5115,74 @@
       "price": 33.2,
       "discount_percent": 34,
       "price_band": "Até R$ 50",
+      "views": 14,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "Hr-OWiszcrc": {
+      "video_id": "Hr-OWiszcrc",
+      "deal_id": "queue_1d0c1032f050_428",
+      "youtube_url": "https://youtube.com/shorts/Hr-OWiszcrc",
+      "uploaded_at": "2026-12-26T16:02:19+00:00",
+      "title": "Mini Ventilador Soprador Ar Potente Turbo 130000rpm Assoprador Elétrico Sem Fio Recarregável USB-C 3 Níveis Jato Forte Portátil Multiuso Limpeza Teclado Carro Acende Churrasqueira Davely",
+      "store": "Mercado Livre",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Ferramentas",
+      "price": 46.9,
+      "discount_percent": 51,
+      "price_band": "Até R$ 50",
+      "views": 30,
+      "likes": null,
+      "comments": null,
+      "yt_title": "Mini Ventilador Soprador Ar Potente Turbo 130000rpm Assoprador por R$ 46,90 (-51% OFF) #shorts"
+    },
+    "33AvIqc7Nhs": {
+      "video_id": "33AvIqc7Nhs",
+      "deal_id": "queue_ed485d04701e_426",
+      "youtube_url": "https://youtube.com/shorts/33AvIqc7Nhs",
+      "uploaded_at": "2026-12-26T16:04:04+00:00",
+      "title": "TP-Link Deco X50 (2 un.) Roteador Mesh Wi-Fi 6 AX3000 Dual Band, Cobertura de até 400 m², Conexão para até 150 Dispositivos, 3 Portas Gigabit por Unidade e Mesh Gerenciado por IA",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 605.2,
+      "discount_percent": 60,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "GTg1plSdUmg": {
+      "video_id": "GTg1plSdUmg",
+      "deal_id": "queue_7cf3c3558752_430",
+      "youtube_url": "https://youtube.com/shorts/GTg1plSdUmg",
+      "uploaded_at": "2026-12-27T01:02:30+00:00",
+      "title": "Filamento Petg 1,75mm 1kg Para Impressora 3d - Preto",
+      "store": "Mercado Livre",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 57.9,
+      "discount_percent": 71,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "P3xyVJReWP4": {
+      "video_id": "P3xyVJReWP4",
+      "deal_id": "queue_d7fe7688ef82_424",
+      "youtube_url": "https://youtube.com/shorts/P3xyVJReWP4",
+      "uploaded_at": "2026-12-27T01:04:07+00:00",
+      "title": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 54.14,
+      "discount_percent": 40,
+      "price_band": "R$ 50 a R$ 150",
       "views": null,
       "likes": null,
       "comments": null,
@@ -5132,7 +5200,7 @@
       "price": 38.79,
       "discount_percent": 96,
       "price_band": "Até R$ 50",
-      "views": 24,
+      "views": 46,
       "likes": null,
       "comments": null,
       "yt_title": "Protetor Solar Facial Neutrogena Sun Fresh Derm Care, Sem Cor, por R$ 38,79 na Amazon #shorts"
@@ -5149,7 +5217,7 @@
       "price": 118.32,
       "discount_percent": 32,
       "price_band": "R$ 50 a R$ 150",
-      "views": 725,
+      "views": 760,
       "likes": null,
       "comments": null,
       "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"

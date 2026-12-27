@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "26/12/2026 12:56 BRT",
-  "updated_at_iso": "2026-12-26T12:56:45.463738-03:00",
+  "updated_at_brt": "27/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-27T07:01:06.077334-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 58,
-  "last_7d_clicks": 58,
-  "unique_offers_clicked": 29,
+  "total_clicks": 64,
+  "last_7d_clicks": 64,
+  "unique_offers_clicked": 31,
   "top_offers": [
     {
       "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -14,12 +14,12 @@
       "store": "Mercado Livre",
       "category": "Ofertas em Destaque",
       "price": 99.1,
-      "clicks": 9,
+      "clicks": 10,
       "by_day": {
         "2026-12-25": 8,
-        "2026-12-26": 1
+        "2026-12-26": 2
       },
-      "last_click_at": "2026-12-26T11:30:06.196Z"
+      "last_click_at": "2026-12-26T16:03:25.722Z"
     },
     {
       "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
@@ -28,11 +28,24 @@
       "store": "Mercado Livre",
       "category": "Ofertas em Destaque",
       "price": 114.9,
-      "clicks": 6,
+      "clicks": 5,
       "by_day": {
-        "2026-12-26": 6
+        "2026-12-26": 5
       },
       "last_click_at": "2026-12-26T14:04:00.167Z"
+    },
+    {
+      "slug": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
+      "deal_id": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
+      "title": "Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo",
+      "store": "Mercado Livre",
+      "category": "Casa, Cozinha e Ferramentas",
+      "price": 169.9,
+      "clicks": 5,
+      "by_day": {
+        "2026-12-26": 5
+      },
+      "last_click_at": "2026-12-26T17:10:02.810Z"
     },
     {
       "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
@@ -323,25 +336,12 @@
         "2026-12-25": 1
       },
       "last_click_at": "2026-12-25T18:20:39.129Z"
-    },
-    {
-      "slug": "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad",
-      "deal_id": "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad",
-      "title": "Pedivela Single 170mm 34d Coroa Única Alumínio Ponta Quadrad",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 33.42,
-      "clicks": 1,
-      "by_day": {
-        "2026-12-25": 1
-      },
-      "last_click_at": "2026-12-25T21:15:08.104Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 51
+      "clicks": 57
     },
     {
       "store": "Magazine Luiza",
@@ -359,7 +359,11 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 37
+      "clicks": 38
+    },
+    {
+      "category": "Casa, Cozinha e Ferramentas",
+      "clicks": 10
     },
     {
       "category": "Eletrônicos e Tecnologia",
@@ -368,10 +372,6 @@
     {
       "category": "Games e Consoles",
       "clicks": 7
-    },
-    {
-      "category": "Casa, Cozinha e Ferramentas",
-      "clicks": 5
     }
   ],
   "by_day": [
@@ -389,12 +389,17 @@
     },
     {
       "date": "2026-12-26",
-      "clicks": 22
+      "clicks": 27
+    },
+    {
+      "date": "2026-12-27",
+      "clicks": 1
     }
   ],
   "clicks_by_slug": {
-    "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 9,
-    "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 6,
+    "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
+    "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
+    "parafusadeira-furadeira-de-impacto-the-black-tools-profissional": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
     "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
@@ -420,6 +425,7 @@
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
+    "sanduicheira-grill-eletrico-antiaderente-goo-go-750w-preto": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1
   }

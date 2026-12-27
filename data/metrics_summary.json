@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "26/12/2026 12:56 BRT",
-  "today_brt": "2026-12-26",
+  "generated_at_brt": "27/12/2026 07:01 BRT",
+  "today_brt": "2026-12-27",
   "summary": {
-    "total_deals": 433,
-    "today_deals": 9,
-    "last_7d_deals": 81,
-    "days_tracked": 34,
+    "total_deals": 443,
+    "today_deals": 0,
+    "last_7d_deals": 82,
+    "days_tracked": 35,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 321,
-      "Amazon": 70,
+      "Mercado Livre": 328,
+      "Amazon": 73,
       "Shopee": 10,
       "Outras": 15
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 433,
-      "YouTube": 266,
-      "Instagram": 234,
-      "TikTok": 294
+      "Telegram": 443,
+      "YouTube": 270,
+      "Instagram": 238,
+      "TikTok": 298
     }
   },
   "magalu": {
@@ -42,12 +42,12 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "26/12/2026 12:56 BRT",
+      "updated_at_brt": "27/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 271,
-      "videos_with_views": 253,
-      "total_views": 11819,
-      "avg_views": 46.7,
+      "total_videos": 275,
+      "videos_with_views": 257,
+      "total_views": 12068,
+      "avg_views": 47.0,
       "median_views": 29.0,
       "top_videos": [
         {
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 725,
+          "views": 760,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 383,
+          "views": 392,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 288,
+          "views": 326,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -181,7 +181,7 @@
           "price": 1899.9,
           "discount_percent": 30,
           "price_band": "Acima de R$ 400",
-          "views": 222,
+          "views": 227,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -225,106 +225,106 @@
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 47,
-          "total_views": 3159,
-          "best_views": 725,
+          "videos": 48,
+          "total_views": 3250,
+          "best_views": 760,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 67.2
+          "avg_views": 67.7
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
-          "videos": 18,
-          "total_views": 851,
+          "videos": 19,
+          "total_views": 861,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 47.3
+          "avg_views": 45.3
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 41,
-          "total_views": 1797,
-          "best_views": 141,
+          "total_views": 1819,
+          "best_views": 143,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 43.8
+          "avg_views": 44.4
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 147,
-          "total_views": 6012,
-          "best_views": 383,
+          "videos": 149,
+          "total_views": 6138,
+          "best_views": 392,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 40.9
+          "avg_views": 41.2
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1033,
-          "avg_views": 93.9
+          "total_views": 1077,
+          "avg_views": 97.9
         },
         {
           "store": "Shopee",
           "videos": 3,
-          "total_views": 275,
-          "avg_views": 91.7
+          "total_views": 277,
+          "avg_views": 92.3
         },
         {
           "store": "Mercado Livre",
-          "videos": 193,
-          "total_views": 8933,
+          "videos": 196,
+          "total_views": 9076,
           "avg_views": 46.3
         },
         {
           "store": "Amazon",
-          "videos": 35,
-          "total_views": 1324,
-          "avg_views": 37.8
+          "videos": 36,
+          "total_views": 1371,
+          "avg_views": 38.1
+        },
+        {
+          "store": "Netshoes",
+          "videos": 7,
+          "total_views": 171,
+          "avg_views": 24.4
         },
         {
           "store": "Outras",
           "videos": 4,
           "total_views": 96,
           "avg_views": 24.0
-        },
-        {
-          "store": "Netshoes",
-          "videos": 7,
-          "total_views": 158,
-          "avg_views": 22.6
         }
       ],
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 29,
-          "total_views": 1058,
-          "avg_views": 36.5
+          "videos": 32,
+          "total_views": 1134,
+          "avg_views": 35.4
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 89,
-          "total_views": 4357,
+          "videos": 90,
+          "total_views": 4413,
           "avg_views": 49.0
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 91,
-          "total_views": 3939,
-          "avg_views": 43.3
+          "total_views": 4007,
+          "avg_views": 44.0
         },
         {
           "band": "Acima de R$ 400",
           "videos": 40,
-          "total_views": 2369,
-          "avg_views": 59.2
+          "total_views": 2418,
+          "avg_views": 60.5
         },
         {
           "band": "Sem preço",
@@ -335,13 +335,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "26/12/2026 12:56 BRT",
+      "updated_at_brt": "27/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 58,
-      "last_7d_clicks": 58,
-      "unique_offers_clicked": 29,
+      "total_clicks": 64,
+      "last_7d_clicks": 64,
+      "unique_offers_clicked": 31,
       "top_offers": [
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -350,12 +350,12 @@
           "store": "Mercado Livre",
           "category": "Ofertas em Destaque",
           "price": 99.1,
-          "clicks": 9,
+          "clicks": 10,
           "by_day": {
             "2026-12-25": 8,
-            "2026-12-26": 1
+            "2026-12-26": 2
           },
-          "last_click_at": "2026-12-26T11:30:06.196Z"
+          "last_click_at": "2026-12-26T16:03:25.722Z"
         },
         {
           "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
@@ -364,11 +364,24 @@
           "store": "Mercado Livre",
           "category": "Ofertas em Destaque",
           "price": 114.9,
-          "clicks": 6,
+          "clicks": 5,
           "by_day": {
-            "2026-12-26": 6
+            "2026-12-26": 5
           },
           "last_click_at": "2026-12-26T14:04:00.167Z"
+        },
+        {
+          "slug": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
+          "deal_id": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
+          "title": "Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo",
+          "store": "Mercado Livre",
+          "category": "Casa, Cozinha e Ferramentas",
+          "price": 169.9,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-26": 5
+          },
+          "last_click_at": "2026-12-26T17:10:02.810Z"
         },
         {
           "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
@@ -462,25 +475,12 @@
             "2026-12-26": 2
           },
           "last_click_at": "2026-12-26T11:46:04.498Z"
-        },
-        {
-          "slug": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
-          "deal_id": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
-          "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 69.99,
-          "clicks": 2,
-          "by_day": {
-            "2026-12-26": 2
-          },
-          "last_click_at": "2026-12-26T11:46:43.589Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 51
+          "clicks": 57
         },
         {
           "store": "Magazine Luiza",
@@ -498,7 +498,11 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 37
+          "clicks": 38
+        },
+        {
+          "category": "Casa, Cozinha e Ferramentas",
+          "clicks": 10
         },
         {
           "category": "Eletrônicos e Tecnologia",
@@ -507,35 +511,11 @@
         {
           "category": "Games e Consoles",
           "clicks": 7
-        },
-        {
-          "category": "Casa, Cozinha e Ferramentas",
-          "clicks": 5
         }
       ]
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-20",
-      "label": "20/12",
-      "total": 9,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 8,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 1
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 9,
-        "Instagram": 9,
-        "TikTok": 9
-      }
-    },
     {
       "date": "2026-12-21",
       "label": "21/12",
@@ -639,21 +619,41 @@
     {
       "date": "2026-12-26",
       "label": "26/12",
-      "total": 9,
+      "total": 19,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 7,
-        "Amazon": 2,
+        "Mercado Livre": 14,
+        "Amazon": 5,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 19,
+        "YouTube": 6,
+        "Instagram": 6,
+        "TikTok": 6
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "label": "27/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
