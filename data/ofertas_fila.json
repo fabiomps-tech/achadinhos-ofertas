@@ -4359,5 +4359,67 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_955684-MLA122881419257_122026-O.webp",
     "added_at": "2026-12-27T06:08:38-03:00",
     "vendidos": 50000
+  },
+  {
+    "title": "Basike Fone de Ouvido Bluetooth 6.0, Headphone Bluetooth com ANC, Som Hi-Fi",
+    "source": "Amazon",
+    "price": 151.43,
+    "original_price": 218.0,
+    "discount_percent": 31,
+    "url": "https://www.amazon.com.br/dp/B0HJ7H2PGD",
+    "image_url": "https://m.media-amazon.com/images/I/61youhPtM2L._AC_SL1500_.jpg",
+    "added_at": "2026-12-27T14:01:51-03:00"
+  },
+  {
+    "title": "Pré Treino Pre Workout DIABO VERDE Pote 300g Sabor Energético-FTW",
+    "source": "Mercado Livre",
+    "price": 66.21,
+    "original_price": 77.9,
+    "discount_percent": 15,
+    "url": "https://www.mercadolivre.com.br/pre-treino-pre-workout-diabo-verde-pote-300g-sabor-energetico-ftw/p/MLB41680227",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_622301-MLA99985090447_112025-O.webp",
+    "added_at": "2026-12-27T14:01:57-03:00"
+  },
+  {
+    "title": "Buba Garrafinha De Aluminio Animal Fun Leão Colorido",
+    "source": "Amazon",
+    "price": 33.8,
+    "original_price": 70.9,
+    "discount_percent": 52,
+    "url": "https://www.amazon.com.br/dp/B08JXHPBTX",
+    "image_url": "https://m.media-amazon.com/images/I/41Z-lBJNJJL._AC_SL1000_.jpg",
+    "added_at": "2026-12-27T14:02:30-03:00"
+  },
+  {
+    "title": "Camisa Nike Dri-FIT Academy Masculina - Preto",
+    "source": "Netshoes",
+    "price": 139.99,
+    "original_price": 399.99,
+    "discount_percent": 65,
+    "url": "https://www.netshoes.com.br/p/camisa-nike-drifit-academy-masculina-JD8-9841-006",
+    "image_url": "assets/produtos/netshoes-jd8-9841-006.jpg",
+    "added_at": "2026-12-27T14:03:41-03:00"
+  },
+  {
+    "title": "Carregador Super Rápido 25w Para Samsung Galaxy S24 S23 S22 S21 S20 Fe Ultra Motorola M22 M31 M32 M62 M63 M64 G15 Xiaomi Redmi Note 12 13 14 15 LG - Super Fast Cabo Blindado Tipo Usb C -Dtimp",
+    "source": "Mercado Livre",
+    "price": 29.49,
+    "original_price": 78.9,
+    "discount_percent": 63,
+    "url": "https://www.mercadolivre.com.br/carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21-s20-fe-ultra-motorola-m22-m31-m32-m62-m63-m64-g15-xiaomi-redmi-note-12-13-14-15-lg-super-fast-cabo-blindado-tipo-usb-c-dtimp/p/MLB47889235",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_923598-MLA113044313715_062026-O.webp",
+    "added_at": "2026-12-27T14:06:41-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
+    "source": "Mercado Livre",
+    "price": 85.02,
+    "original_price": 143.9,
+    "discount_percent": 41,
+    "url": "https://www.mercadolivre.com.br/locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473ml/p/MLB21361292",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_721850-MLA120005044179_102026-O.webp",
+    "added_at": "2026-12-27T14:06:48-03:00",
+    "vendidos": 500000
   }
 ]
