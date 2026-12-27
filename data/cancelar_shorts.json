@@ -683,5 +683,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-27T13:07:40+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_d7fe7688ef82_424",
+    "num": 425,
+    "produto": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
+    "preco_video": 54.14,
+    "preco_atual": 55.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T17:07:24+00:00",
+    "status": "ok"
   }
 ]
