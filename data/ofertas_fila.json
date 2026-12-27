@@ -4421,5 +4421,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_721850-MLA120005044179_102026-O.webp",
     "added_at": "2026-12-27T14:06:48-03:00",
     "vendidos": 500000
+  },
+  {
+    "title": "Café Orfeu Japy em Grãos 250g",
+    "source": "Amazon",
+    "price": 40.85,
+    "original_price": 48.7,
+    "discount_percent": 16,
+    "url": "https://www.amazon.com.br/dp/B0CPQZ2H47",
+    "image_url": "https://m.media-amazon.com/images/I/51dBAG69t4L._AC_SL1000_.jpg",
+    "added_at": "2026-12-27T17:42:37-03:00"
+  },
+  {
+    "title": "WAP Ventilador de Mesa e Parede 50cm FLOW TURBO, com Tecnologia Silenciosa e Econômica, 8 Pás e 3 Velocidades, 180W 220V",
+    "source": "Amazon",
+    "price": 167.31,
+    "original_price": 279.9,
+    "discount_percent": 40,
+    "url": "https://www.amazon.com.br/dp/B0BT52CP9B",
+    "image_url": "https://m.media-amazon.com/images/I/8194vs7pwxL._AC_SL1500_.jpg",
+    "added_at": "2026-12-27T17:42:50-03:00"
+  },
+  {
+    "title": "Parafusadeira Furadeira 48v Profissional 2 Baterias Sem Fio",
+    "source": "Mercado Livre",
+    "price": 129.99,
+    "original_price": 299.9,
+    "discount_percent": 57,
+    "url": "https://www.mercadolivre.com.br/parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio/up/MLBU3584842699",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_951617-MLB110943565198_052026-O-parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio.webp",
+    "added_at": "2026-12-27T17:49:37-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "Pista Caminhão Dinossauro Carrinhos Garage Brinquedo Cor T-Rex Azul",
+    "source": "Mercado Livre",
+    "price": 74.99,
+    "original_price": 309.0,
+    "discount_percent": 76,
+    "url": "https://www.mercadolivre.com.br/pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-azul/p/MLB69284361",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_963379-MLA110403398404_052026-O.webp",
+    "added_at": "2026-12-27T17:49:45-03:00",
+    "vendidos": 10000
   }
 ]
