@@ -659,5 +659,29 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-26T21:08:44+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_ed485d04701e_426",
+    "num": 427,
+    "produto": "TP-Link Deco X50 (2 un.) Roteador Mesh Wi-Fi 6 AX3000 Dual Band, Cobertura de até 400 m², Conexão para até 150 Dispositivos, 3 Portas Gigabit por Unidade e Mesh Gerenciado por IA",
+    "preco_video": 605.2,
+    "preco_atual": 605.21,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T13:07:31+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_7cf3c3558752_430",
+    "num": 431,
+    "produto": "Filamento Petg 1,75mm 1kg Para Impressora 3d - Preto",
+    "preco_video": 57.9,
+    "preco_atual": 57.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T13:07:40+00:00",
+    "status": "ok"
   }
 ]
