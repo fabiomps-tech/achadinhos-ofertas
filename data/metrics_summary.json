@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "27/12/2026 07:01 BRT",
+  "generated_at_brt": "27/12/2026 13:41 BRT",
   "today_brt": "2026-12-27",
   "summary": {
-    "total_deals": 443,
-    "today_deals": 0,
-    "last_7d_deals": 82,
+    "total_deals": 445,
+    "today_deals": 2,
+    "last_7d_deals": 84,
     "days_tracked": 35,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 328,
-      "Amazon": 73,
+      "Mercado Livre": 329,
+      "Amazon": 74,
       "Shopee": 10,
       "Outras": 15
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 443,
-      "YouTube": 270,
-      "Instagram": 238,
-      "TikTok": 298
+      "Telegram": 445,
+      "YouTube": 274,
+      "Instagram": 242,
+      "TikTok": 302
     }
   },
   "magalu": {
@@ -42,12 +42,12 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "27/12/2026 07:01 BRT",
+      "updated_at_brt": "27/12/2026 13:41 BRT",
       "source_mode": "public_watch",
-      "total_videos": 275,
-      "videos_with_views": 257,
-      "total_views": 12068,
-      "avg_views": 47.0,
+      "total_videos": 279,
+      "videos_with_views": 259,
+      "total_views": 12105,
+      "avg_views": 46.7,
       "median_views": 29.0,
       "top_videos": [
         {
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 760,
+          "views": 762,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 392,
+          "views": 393,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 326,
+          "views": 343,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -226,27 +226,27 @@
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
           "videos": 48,
-          "total_views": 3250,
-          "best_views": 760,
+          "total_views": 3263,
+          "best_views": 762,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 67.7
+          "avg_views": 68.0
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 19,
-          "total_views": 861,
+          "total_views": 862,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 45.3
+          "avg_views": 45.4
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 41,
-          "total_views": 1819,
+          "total_views": 1821,
           "best_views": 143,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
@@ -255,20 +255,20 @@
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 149,
-          "total_views": 6138,
-          "best_views": 392,
+          "videos": 151,
+          "total_views": 6159,
+          "best_views": 393,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 41.2
+          "avg_views": 40.8
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1077,
-          "avg_views": 97.9
+          "total_views": 1082,
+          "avg_views": 98.4
         },
         {
           "store": "Shopee",
@@ -278,21 +278,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 196,
-          "total_views": 9076,
-          "avg_views": 46.3
+          "videos": 197,
+          "total_views": 9108,
+          "avg_views": 46.2
         },
         {
           "store": "Amazon",
-          "videos": 36,
-          "total_views": 1371,
-          "avg_views": 38.1
+          "videos": 37,
+          "total_views": 1369,
+          "avg_views": 37.0
         },
         {
           "store": "Netshoes",
           "videos": 7,
-          "total_views": 171,
-          "avg_views": 24.4
+          "total_views": 173,
+          "avg_views": 24.7
         },
         {
           "store": "Outras",
@@ -305,26 +305,26 @@
         {
           "band": "Até R$ 50",
           "videos": 32,
-          "total_views": 1134,
-          "avg_views": 35.4
+          "total_views": 1135,
+          "avg_views": 35.5
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 90,
-          "total_views": 4413,
-          "avg_views": 49.0
+          "videos": 91,
+          "total_views": 4420,
+          "avg_views": 48.6
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 91,
-          "total_views": 4007,
-          "avg_views": 44.0
+          "total_views": 4029,
+          "avg_views": 44.3
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 40,
-          "total_views": 2418,
-          "avg_views": 60.5
+          "videos": 41,
+          "total_views": 2425,
+          "avg_views": 59.1
         },
         {
           "band": "Sem preço",
@@ -335,13 +335,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "27/12/2026 07:01 BRT",
+      "updated_at_brt": "27/12/2026 13:41 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 64,
-      "last_7d_clicks": 64,
-      "unique_offers_clicked": 31,
+      "total_clicks": 68,
+      "last_7d_clicks": 68,
+      "unique_offers_clicked": 33,
       "top_offers": [
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -480,7 +480,7 @@
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 57
+          "clicks": 59
         },
         {
           "store": "Magazine Luiza",
@@ -488,7 +488,7 @@
         },
         {
           "store": "Amazon",
-          "clicks": 1
+          "clicks": 3
         },
         {
           "store": "Netshoes",
@@ -498,7 +498,7 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 38
+          "clicks": 40
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
@@ -510,7 +510,7 @@
         },
         {
           "category": "Games e Consoles",
-          "clicks": 7
+          "clicks": 9
         }
       ]
     }
@@ -631,29 +631,29 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 19,
-        "YouTube": 6,
-        "Instagram": 6,
-        "TikTok": 6
+        "YouTube": 9,
+        "Instagram": 9,
+        "TikTok": 9
       }
     },
     {
       "date": "2026-12-27",
       "label": "27/12",
-      "total": 0,
+      "total": 2,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 0,
-        "Amazon": 0,
+        "Mercado Livre": 1,
+        "Amazon": 1,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 0,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 2,
+        "YouTube": 1,
+        "Instagram": 1,
+        "TikTok": 1
       }
     }
   ]
