@@ -695,5 +695,41 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-27T17:07:24+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_f581b4a07524_435",
+    "num": 436,
+    "produto": "Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais Clareia a pele 50g",
+    "preco_video": 28.11,
+    "preco_atual": 28.11,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T21:12:50+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_4d525bb9aa66_434",
+    "num": 435,
+    "produto": "Mixer Multifuncional 3 em 1 Oster Black, OMIX500, 127V",
+    "preco_video": 135.28,
+    "preco_atual": 135.28,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T21:13:20+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_aeefa6c4366a_436",
+    "num": 437,
+    "produto": "Power Bank 20000mah Carregador Portátil Turbo Rápido 22.5w Display Digital Preto",
+    "preco_video": 96.77,
+    "preco_atual": 96.77,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-27T21:13:40+00:00",
+    "status": "ok"
   }
 ]
