@@ -743,5 +743,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-28T13:07:24+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_05f14478773b_439",
+    "num": 440,
+    "produto": "Buba Garrafinha De Aluminio Animal Fun Leão Colorido",
+    "preco_video": 33.8,
+    "preco_atual": 33.8,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-28T17:07:24+00:00",
+    "status": "ok"
   }
 ]
