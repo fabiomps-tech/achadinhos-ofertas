@@ -4505,5 +4505,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_961264-MLA95713213402_102025-O.webp",
     "added_at": "2026-12-27T18:11:36-03:00",
     "vendidos": 50000
+  },
+  {
+    "title": "Ventilador Coluna Turbo 6p 40cm Preto 127v Ventisol",
+    "source": "Mercado Livre",
+    "price": 146.9,
+    "original_price": 255.97,
+    "discount_percent": 43,
+    "url": "https://www.mercadolivre.com.br/ventilador-coluna-turbo-6p-40cm-preto-127v-ventisol/up/MLBU5307125747",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_862896-MLB117132268330_102026-O-ventilador-coluna-turbo-6p-40cm-preto-127v-ventisol.webp",
+    "added_at": "2026-12-28T06:00:43-03:00"
+  },
+  {
+    "title": "Gin Tanqueray London Dry, 750ml",
+    "source": "Amazon",
+    "price": 76.92,
+    "original_price": 142.9,
+    "discount_percent": 46,
+    "url": "https://www.amazon.com.br/dp/B006I1M8ZU",
+    "image_url": "https://m.media-amazon.com/images/I/71IsSlovFZL._AC_SL1500_.jpg",
+    "added_at": "2026-12-28T06:00:51-03:00"
+  },
+  {
+    "title": "Chinelo Unissex Top Havaianas Liso",
+    "source": "Mercado Livre",
+    "price": 28.78,
+    "original_price": 59.97,
+    "discount_percent": 52,
+    "url": "https://www.mercadolivre.com.br/chinelo-unissex-top-havaianas-liso/p/MLB44923446",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_740930-MLA100107121067_122025-O.webp",
+    "added_at": "2026-12-28T06:06:17-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1",
+    "source": "Mercado Livre",
+    "price": 139.9,
+    "original_price": 207.0,
+    "discount_percent": 32,
+    "url": "https://www.mercadolivre.com.br/aspirador-de-po-vertical-e-portatil-wap-high-speed-plus-1350w-3-em-1/p/MLB22511808",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_887734-MLA99375017938_112025-O.webp",
+    "added_at": "2026-12-28T06:06:24-03:00",
+    "vendidos": 100000
   }
 ]
