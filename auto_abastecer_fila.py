@@ -41,11 +41,19 @@ MIN_DISCOUNT_PCT = fila_ml.MIN_DISCOUNT_PCT
 MIN_PRICE = fila_ml.MIN_PRICE
 MAX_PRICE = fila_ml.MAX_PRICE
 
-ML_OFFERS_URLS = fila_ml.ML_BUSCAS_ALVO
+ML_VERAO_URLS = [
+    "https://lista.mercadolivre.com.br/ventilador_Discount_15-100",
+    "https://lista.mercadolivre.com.br/protetor-solar_Discount_15-100",
+    "https://lista.mercadolivre.com.br/caixa-termica-cooler_Discount_15-100",
+    "https://lista.mercadolivre.com.br/piscina-inflavel_Discount_15-100",
+]
+
+ML_OFFERS_URLS = list(fila_ml.ML_BUSCAS_ALVO) + (ML_VERAO_URLS if fila_ml.is_temporada_verao() else [])
 
 MAGALU_OFFERS_URLS = [
     "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
     "https://www.magazineluiza.com.br/busca/ventilador+climatizador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/piscina+caixa+termica+cooler/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+ferramentas/?filters=entity---magazineluiza",
 ]
@@ -150,7 +158,7 @@ def _score_candidate(title: str, price: float, discount_pct: int, posicao: int =
     return fila_ml.pontuar(title, price, discount_pct, posicao, vendidos, _familias_recentes())
 
 
-def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 15) -> list[dict]:
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 20) -> list[dict]:
     """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
     candidates: list[dict] = []
     seen_urls: set[str] = set()

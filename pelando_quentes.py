@@ -246,6 +246,8 @@ def filtrar_e_ordenar(
 
         seen_urls.add(clean_url)
         score = min(int(temp), 2000)
+        if fila_ml.is_temporada_verao() and fila_ml.is_verao(title):
+            score += 120
         if fila_ml.familia(title) in familias_rec:
             score -= 500
 
@@ -362,6 +364,8 @@ def coletar_candidatos_hardmob(
 
         seen_urls.add(clean_url)
         score = max(100, 350 - pos * 10)
+        if fila_ml.is_temporada_verao() and fila_ml.is_verao(clean_title):
+            score += 80
         if fila_ml.familia(clean_title) in familias_rec:
             score -= 500
 

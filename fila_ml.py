@@ -49,6 +49,19 @@ ALTA_COMISSAO = [
     "ventilador", "climatizador", "circulador de ar", "ar condicionado portatil",
 ]
 
+# Sazonalidade de verão (dezembro a fevereiro): dá prioridade extra na pontuação sem furar bloqueios nem repetição
+VERAO_MESES = frozenset({12, 1, 2})
+VERAO_TERMOS = [
+    "ventilador", "climatizador", "ar condicionado", "circulador de ar", "umidificador",
+    "piscina", "boia", "cadeira de praia", "guarda-sol", "guarda sol", "ombrelone",
+    "barraca", "caixa termica", "cooler", "bolsa termica", "churrasqueira", "esteira de praia",
+    "oculos de sol", "copo termico", "garrafa termica", "stanley", "contigo", "squeeze",
+    "purificador", "bebedouro", "maquina de gelo", "sorveteira",
+    "protetor solar", "bloqueador solar", "bronzeador", "pos sol", "repelente", "agua termal",
+    "chinelo", "havaianas", "sandalia", "rasteirinha", "bermuda", "sunga", "biquini",
+    "maio", "bone", "chapeu", "camisa uv", "protecao uv",
+]
+
 # Categorias com alto giro/views comprovados no canal e ticket médio forte
 PRIORIDADE = [
     "purificador", "bebedouro", "filtro de agua",
@@ -137,6 +150,16 @@ def is_alta_comissao(title: str) -> bool:
     return any(w in t for w in ALTA_COMISSAO)
 
 
+def is_temporada_verao(hoje: datetime | None = None) -> bool:
+    dt = hoje or datetime.now(BRT)
+    return dt.month in VERAO_MESES
+
+
+def is_verao(title: str) -> bool:
+    t = norm(title)
+    return any(re.search(rf"(?<![a-z]){re.escape(w)}(?![a-z])", t) for w in VERAO_TERMOS)
+
+
 def is_prioridade(title: str) -> bool:
     t = norm(title)
     return is_alta_comissao(t) or any(w in t for w in PRIORIDADE)
@@ -184,6 +207,8 @@ def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendi
     if vendidos >= 100:
         nota += min(75, round(15 * math.log10(vendidos / 100)) + 15)
     nota += min(int(estimar_comissao_brl(title, price) / 4), 10)
+    if is_temporada_verao() and is_verao(title):
+        nota += 35
     if familias_recentes and familia(title) in familias_recentes:
         nota -= 80  # varia a vitrine: nada de patinete todo dia
     return nota
