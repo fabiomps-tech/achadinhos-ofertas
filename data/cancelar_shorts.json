@@ -755,5 +755,29 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-28T17:07:24+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_6480000a3d04_444",
+    "num": 445,
+    "produto": "WAP Ventilador de Mesa e Parede 50cm FLOW TURBO, com Tecnologia Silenciosa e Econômica, 8 Pás e 3 Velocidades, 180W 220V",
+    "preco_video": 167.31,
+    "preco_atual": 167.31,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-28T21:07:39+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_b764471b13ce_456",
+    "num": 457,
+    "produto": "Smartwatch Samsung Galaxy Watch9 44mm Bluetooth com GPS, Wi-Fi e NFC Preto",
+    "preco_video": 1499.75,
+    "preco_atual": 1499.0,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 1499.00 (vídeo mostra R$ 1499.75)",
+    "conferido_em": "2026-12-28T21:07:45+00:00",
+    "status": "ok"
   }
 ]
