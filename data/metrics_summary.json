@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "27/12/2026 13:41 BRT",
-  "today_brt": "2026-12-27",
+  "generated_at_brt": "28/12/2026 07:01 BRT",
+  "today_brt": "2026-12-28",
   "summary": {
-    "total_deals": 445,
-    "today_deals": 2,
-    "last_7d_deals": 84,
-    "days_tracked": 35,
+    "total_deals": 459,
+    "today_deals": 0,
+    "last_7d_deals": 89,
+    "days_tracked": 36,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 329,
-      "Amazon": 74,
+      "Mercado Livre": 338,
+      "Amazon": 78,
       "Shopee": 10,
-      "Outras": 15
+      "Outras": 16
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 445,
-      "YouTube": 274,
-      "Instagram": 242,
-      "TikTok": 302
+      "Telegram": 459,
+      "YouTube": 276,
+      "Instagram": 244,
+      "TikTok": 304
     }
   },
   "magalu": {
@@ -42,12 +42,12 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "27/12/2026 13:41 BRT",
+      "updated_at_brt": "28/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 279,
-      "videos_with_views": 259,
-      "total_views": 12105,
-      "avg_views": 46.7,
+      "total_videos": 281,
+      "videos_with_views": 263,
+      "total_views": 12356,
+      "avg_views": 47.0,
       "median_views": 29.0,
       "top_videos": [
         {
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 762,
+          "views": 768,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 393,
+          "views": 398,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 343,
+          "views": 371,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -226,49 +226,49 @@
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
           "videos": 48,
-          "total_views": 3263,
-          "best_views": 762,
+          "total_views": 3291,
+          "best_views": 768,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 68.0
+          "avg_views": 68.6
         },
         {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 19,
-          "total_views": 862,
+          "total_views": 864,
           "best_views": 162,
           "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
           "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 45.4
+          "avg_views": 45.5
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 41,
-          "total_views": 1821,
+          "videos": 42,
+          "total_views": 1843,
           "best_views": 143,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 44.4
+          "avg_views": 43.9
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 151,
-          "total_views": 6159,
-          "best_views": 393,
+          "videos": 154,
+          "total_views": 6358,
+          "best_views": 398,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 40.8
+          "avg_views": 41.3
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1082,
-          "avg_views": 98.4
+          "total_views": 1089,
+          "avg_views": 99.0
         },
         {
           "store": "Shopee",
@@ -278,21 +278,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 197,
-          "total_views": 9108,
-          "avg_views": 46.2
+          "videos": 199,
+          "total_views": 9263,
+          "avg_views": 46.5
         },
         {
           "store": "Amazon",
-          "videos": 37,
-          "total_views": 1369,
-          "avg_views": 37.0
+          "videos": 39,
+          "total_views": 1448,
+          "avg_views": 37.1
         },
         {
           "store": "Netshoes",
           "videos": 7,
-          "total_views": 173,
-          "avg_views": 24.7
+          "total_views": 183,
+          "avg_views": 26.1
         },
         {
           "store": "Outras",
@@ -304,27 +304,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 32,
-          "total_views": 1135,
-          "avg_views": 35.5
+          "videos": 33,
+          "total_views": 1211,
+          "avg_views": 36.7
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 91,
-          "total_views": 4420,
-          "avg_views": 48.6
+          "videos": 94,
+          "total_views": 4515,
+          "avg_views": 48.0
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 91,
-          "total_views": 4029,
-          "avg_views": 44.3
+          "total_views": 4069,
+          "avg_views": 44.7
         },
         {
           "band": "Acima de R$ 400",
           "videos": 41,
-          "total_views": 2425,
-          "avg_views": 59.1
+          "total_views": 2465,
+          "avg_views": 60.1
         },
         {
           "band": "Sem preço",
@@ -335,14 +335,40 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "27/12/2026 13:41 BRT",
+      "updated_at_brt": "28/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 68,
-      "last_7d_clicks": 68,
-      "unique_offers_clicked": 33,
+      "total_clicks": 118,
+      "last_7d_clicks": 118,
+      "unique_offers_clicked": 43,
       "top_offers": [
+        {
+          "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
+          "deal_id": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
+          "title": "Carregador Super Rápido 25w Para Samsung Galaxy S24 S23 S22 S21 S20 Fe Ultra Motorola M22 M31 M32 M62 M63 M64 G15 Xiaomi Redmi Note 12 13 14",
+          "store": "Mercado Livre",
+          "category": "Eletrônicos e Tecnologia",
+          "price": 29.49,
+          "clicks": 12,
+          "by_day": {
+            "2026-12-27": 12
+          },
+          "last_click_at": "2026-12-27T21:22:48.099Z"
+        },
+        {
+          "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+          "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+          "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 85.02,
+          "clicks": 12,
+          "by_day": {
+            "2026-12-27": 12
+          },
+          "last_click_at": "2026-12-27T21:22:49.502Z"
+        },
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
           "deal_id": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -356,6 +382,19 @@
             "2026-12-26": 2
           },
           "last_click_at": "2026-12-26T16:03:25.722Z"
+        },
+        {
+          "slug": "camisa-nike-dri-fit-academy-masculina-preto",
+          "deal_id": "camisa-nike-dri-fit-academy-masculina-preto",
+          "title": "Camisa Nike Dri-FIT Academy Masculina - Preto",
+          "store": "Netshoes",
+          "category": "Ofertas em Destaque",
+          "price": 139.99,
+          "clicks": 9,
+          "by_day": {
+            "2026-12-27": 9
+          },
+          "last_click_at": "2026-12-27T21:18:11.893Z"
         },
         {
           "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
@@ -397,90 +436,53 @@
           "last_click_at": "2026-12-26T15:51:29.577Z"
         },
         {
-          "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-          "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-          "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
+          "slug": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
+          "deal_id": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
+          "title": "Kit 8 Camisas Sandrini Dry- Fit Masculina Caminhada Academia",
           "store": "Mercado Livre",
           "category": "Ofertas em Destaque",
-          "price": 2563.83,
-          "clicks": 3,
+          "price": 109.99,
+          "clicks": 4,
           "by_day": {
-            "2026-12-25": 3
+            "2026-12-27": 4
           },
-          "last_click_at": "2026-12-25T12:41:32.647Z"
+          "last_click_at": "2026-12-27T21:27:21.086Z"
         },
         {
-          "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-          "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-          "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
-          "store": "Magazine Luiza",
+          "slug": "parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio",
+          "deal_id": "parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio",
+          "title": "Parafusadeira Furadeira 48v Profissional 2 Baterias Sem Fio",
+          "store": "Mercado Livre",
           "category": "Casa, Cozinha e Ferramentas",
-          "price": 118.32,
-          "clicks": 3,
+          "price": 129.99,
+          "clicks": 4,
           "by_day": {
-            "2026-12-24": 1,
-            "2026-12-25": 2
+            "2026-12-27": 4
           },
-          "last_click_at": "2026-12-25T23:14:56.959Z"
+          "last_click_at": "2026-12-28T00:07:34.323Z"
         },
         {
-          "slug": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
-          "deal_id": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
-          "title": "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul",
+          "slug": "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a",
+          "deal_id": "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a",
+          "title": "Pista Caminhão Dinossauro Carrinhos Garage Brinquedo Cor T-Rex Azul",
           "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 1363.99,
-          "clicks": 2,
+          "category": "Ofertas em Destaque",
+          "price": 74.99,
+          "clicks": 4,
           "by_day": {
-            "2026-12-25": 2
+            "2026-12-27": 4
           },
-          "last_click_at": "2026-12-25T21:16:02.523Z"
-        },
-        {
-          "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
-          "deal_id": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
-          "title": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 1329.67,
-          "clicks": 2,
-          "by_day": {
-            "2026-12-23": 2
-          },
-          "last_click_at": "2026-12-23T20:00:13.491Z"
-        },
-        {
-          "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 26.99,
-          "clicks": 2,
-          "by_day": {
-            "2026-12-25": 1,
-            "2026-12-26": 1
-          },
-          "last_click_at": "2026-12-26T11:30:33.530Z"
-        },
-        {
-          "slug": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
-          "deal_id": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
-          "title": "Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh",
-          "store": "Mercado Livre",
-          "category": "Games e Consoles",
-          "price": 40.99,
-          "clicks": 2,
-          "by_day": {
-            "2026-12-26": 2
-          },
-          "last_click_at": "2026-12-26T11:46:04.498Z"
+          "last_click_at": "2026-12-28T00:07:51.457Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 59
+          "clicks": 100
+        },
+        {
+          "store": "Netshoes",
+          "clicks": 10
         },
         {
           "store": "Magazine Luiza",
@@ -489,53 +491,29 @@
         {
           "store": "Amazon",
           "clicks": 3
-        },
-        {
-          "store": "Netshoes",
-          "clicks": 1
         }
       ],
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 40
-        },
-        {
-          "category": "Casa, Cozinha e Ferramentas",
-          "clicks": 10
+          "clicks": 70
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 9
+          "clicks": 24
+        },
+        {
+          "category": "Casa, Cozinha e Ferramentas",
+          "clicks": 14
         },
         {
           "category": "Games e Consoles",
-          "clicks": 9
+          "clicks": 10
         }
       ]
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-21",
-      "label": "21/12",
-      "total": 9,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 8,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 1
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 6,
-        "Instagram": 6,
-        "TikTok": 6
-      }
-    },
     {
       "date": "2026-12-22",
       "label": "22/12",
@@ -639,21 +617,41 @@
     {
       "date": "2026-12-27",
       "label": "27/12",
-      "total": 2,
+      "total": 16,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 1,
-        "Amazon": 1,
+        "Mercado Livre": 10,
+        "Amazon": 5,
+        "Shopee": 0,
+        "Outras": 1
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 16,
+        "YouTube": 3,
+        "Instagram": 3,
+        "TikTok": 3
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "label": "28/12",
+      "total": 0,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 2,
-        "YouTube": 1,
-        "Instagram": 1,
-        "TikTok": 1
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
