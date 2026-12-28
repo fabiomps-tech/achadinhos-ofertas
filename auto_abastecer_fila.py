@@ -1111,6 +1111,17 @@ def run(
                 print(f"  + [ML] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
         added = pelando_picked + hardmob_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
+        added.sort(
+            key=lambda d: (
+                fila_ml.pontuar(
+                    str(d.get("title") or ""),
+                    float(d.get("price") or 0),
+                    int(d.get("discount_percent") or 0),
+                )
+                + (25 if fila_ml.is_prioridade(str(d.get("title") or "")) else 0)
+            ),
+            reverse=True,
+        )
 
     if not added:
         print("Nenhuma oferta nova qualificada encontrada nesta rodada.")
