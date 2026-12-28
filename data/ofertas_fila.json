@@ -4589,5 +4589,37 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_685944-MLA122193606052_122026-O.webp",
     "added_at": "2026-12-28T10:06:05-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "Soprador de Ar Portátil Woosh Recarregável, Para Limpeza e Acender Churrasqueira",
+    "source": "Mercado Livre",
+    "price": 44.49,
+    "original_price": 99.99,
+    "discount_percent": 56,
+    "url": "https://www.mercadolivre.com.br/soprador-de-ar-portatil-woosh-recarregavel-para-limpeza-e-acender-churrasqueira/p/MLB81507084",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_944216-MLA124283237333_122026-O.webp",
+    "added_at": "2026-12-28T12:50:23-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Garrafa Térmica 950ml Com Alça Aço Inox 304 Boca Larga",
+    "source": "Mercado Livre",
+    "price": 69.99,
+    "original_price": 98.0,
+    "discount_percent": 29,
+    "url": "https://www.mercadolivre.com.br/garrafa-termica-950ml-com-alca-aco-inox-304-boca-larga/up/MLBU3047437654",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_989532-MLB108616592523_032026-O-garrafa-termica-950ml-com-alca-aco-inox-304-boca-larga.webp",
+    "added_at": "2026-12-28T12:40:57-03:00"
+  },
+  {
+    "title": "Kit 3 Bermuda Masculina Tactel Com Elastano Academia Treino",
+    "source": "Mercado Livre",
+    "price": 78.89,
+    "original_price": 129.9,
+    "discount_percent": 39,
+    "url": "https://www.mercadolivre.com.br/kit-3-bermuda-masculina-tactel-com-elastano-academia-treino/up/MLBU3427878714",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_713651-MLB111248297628_052026-O-kit-3-bermuda-masculina-tactel-com-elastano-academia-treino.webp",
+    "added_at": "2026-12-28T12:50:30-03:00",
+    "vendidos": 50000
   }
 ]
