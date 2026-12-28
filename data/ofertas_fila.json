@@ -4547,5 +4547,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_887734-MLA99375017938_112025-O.webp",
     "added_at": "2026-12-28T06:06:24-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "Kit 4 Camisas Camiseta Básica Lisa 100% Algodão Premium 30.1",
+    "source": "Mercado Livre",
+    "price": 67.14,
+    "original_price": 78.99,
+    "discount_percent": 15,
+    "url": "https://produto.mercadolivre.com.br/MLB-6518149746-kit-4-camisas-camiseta-basica-lisa-100-algodo-premium-301-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_980352-MLB108725206644_032026-O-kit-4-camisas-camiseta-basica-lisa-100-algodo-premium-301.webp",
+    "added_at": "2026-12-28T10:00:40-03:00"
+  },
+  {
+    "title": "Smartwatch Samsung Galaxy Watch9 44mm Bluetooth com GPS, Wi-Fi e NFC Preto",
+    "source": "Mercado Livre",
+    "price": 1499.75,
+    "original_price": 3599.0,
+    "discount_percent": 58,
+    "url": "https://www.mercadolivre.com.br/smartwatch-samsung-galaxy-watch9-44mm-bluetooth-com-gps-wi-fi-e-nfc-preto/p/MLB75730256",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_783863-MLA115662683113_082026-O.webp",
+    "added_at": "2026-12-28T10:00:54-03:00"
+  },
+  {
+    "title": "Modulo Taramps 400 Rms Ts-400 Ts400x4 T400 4 Canais V6",
+    "source": "Mercado Livre",
+    "price": 155.79,
+    "original_price": 299.0,
+    "discount_percent": 48,
+    "url": "https://www.mercadolivre.com.br/modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6/p/MLB24783436",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_727270-MLA116319031959_082026-O.webp",
+    "added_at": "2026-12-28T10:05:57-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Máscara De Equilibrio Do Ph Amend Essencial Acidificante",
+    "source": "Mercado Livre",
+    "price": 34.99,
+    "original_price": 78.0,
+    "discount_percent": 55,
+    "url": "https://www.mercadolivre.com.br/mascara-de-equilibrio-do-ph-amend-essencial-acidificante/p/MLB42456000",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_685944-MLA122193606052_122026-O.webp",
+    "added_at": "2026-12-28T10:06:05-03:00",
+    "vendidos": 100000
   }
 ]
