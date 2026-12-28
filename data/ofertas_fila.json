@@ -4757,5 +4757,57 @@
     "url": "https://www.mercadolivre.com.br/esmerilhadeira-lixadeira-angular-412-11000rpm-820w-tssaper-cor-azul-turquesa-frequencia-60-hz/p/MLB18621522",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_987461-MLA99963192783_112025-O.webp",
     "added_at": "2026-12-28T17:02:04-03:00"
+  },
+  {
+    "title": "Calça Jeans Wide Leg Feminina Pantalona Larga Cintura Alta",
+    "source": "Mercado Livre",
+    "price": 51.95,
+    "original_price": 109.99,
+    "discount_percent": 53,
+    "url": "https://produto.mercadolivre.com.br/MLB-3392296475-calca-jeans-wide-leg-feminina-pantalona-larga-cintura-alta-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_643223-MLB108256614970_032026-O-calca-jeans-wide-leg-feminina-pantalona-larga-cintura-alta.webp",
+    "added_at": "2026-12-28T19:07:20-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Chiclete Trident X Gamers Acid Berry - Caixa Com 6 Unid De 48,3g",
+    "source": "Amazon",
+    "price": 51.75,
+    "original_price": 83.94,
+    "discount_percent": 38,
+    "url": "https://www.amazon.com.br/dp/B0DXR1M87B",
+    "image_url": "https://m.media-amazon.com/images/I/71xWKCzfEuL._AC_SL1500_.jpg",
+    "added_at": "2026-12-28T19:01:33-03:00"
+  },
+  {
+    "title": "Kit Cobre Leito Colcha King 3 Peças Boutis Dupla Face Porta Travesseiro Aba Americana - Sofia Rose",
+    "source": "Mercado Livre",
+    "price": 119.89,
+    "original_price": 187.9,
+    "discount_percent": 36,
+    "url": "https://www.mercadolivre.com.br/kit-cobre-leito-colcha-king-3-pecas-boutis-dupla-face-porta-travesseiro-aba-americana-sofia-rose/p/MLB65806827",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_600929-MLA107442530491_022026-O.webp",
+    "added_at": "2026-12-28T19:07:11-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "KIT SHAMPOO V-FLOC CERA TOK FINAL REVITALIZADOR INTENSE 240ML VONIXX PRETINHO VINTEX",
+    "source": "Amazon",
+    "price": 82.38,
+    "original_price": 102.79,
+    "discount_percent": 20,
+    "url": "https://www.amazon.com.br/dp/B0F9Z3D8TZ",
+    "image_url": "https://m.media-amazon.com/images/I/71ZSd8p1KZL._AC_SL1200_.jpg",
+    "added_at": "2026-12-28T19:00:44-03:00"
+  },
+  {
+    "title": "Prince of Persia™: The Lost Crown - Standard Edition, Nintendo Switch (Code In Box)",
+    "source": "Amazon",
+    "price": 124.6,
+    "original_price": 149.16,
+    "discount_percent": 16,
+    "url": "https://www.amazon.com.br/dp/B0DPGSZC46",
+    "image_url": "https://m.media-amazon.com/images/I/81mGzuul1xL._AC_SL1500_.jpg",
+    "added_at": "2026-12-28T19:01:01-03:00"
   }
 ]
