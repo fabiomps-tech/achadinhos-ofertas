@@ -731,5 +731,17 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-27T21:13:40+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_e2518008a635_446",
+    "num": 447,
+    "produto": "Pista Caminhão Dinossauro Carrinhos Garage Brinquedo Cor T-Rex Azul",
+    "preco_video": 74.99,
+    "preco_atual": 74.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-28T13:07:24+00:00",
+    "status": "ok"
   }
 ]
