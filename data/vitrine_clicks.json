@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "28/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-28T07:01:07.992081-03:00",
+  "updated_at_brt": "28/12/2026 17:24 BRT",
+  "updated_at_iso": "2026-12-28T17:24:03.831593-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 118,
-  "last_7d_clicks": 118,
-  "unique_offers_clicked": 43,
+  "total_clicks": 128,
+  "last_7d_clicks": 128,
+  "unique_offers_clicked": 50,
   "top_offers": [
     {
       "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -100,6 +100,35 @@
       "last_click_at": "2026-12-26T15:51:29.577Z"
     },
     {
+      "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+      "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
+      "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 26.99,
+      "clicks": 4,
+      "by_day": {
+        "2026-12-25": 1,
+        "2026-12-26": 1,
+        "2026-12-28": 2
+      },
+      "last_click_at": "2026-12-28T18:27:41.442Z"
+    },
+    {
+      "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
+      "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
+      "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 2563.83,
+      "clicks": 4,
+      "by_day": {
+        "2026-12-25": 3,
+        "2026-12-28": 1
+      },
+      "last_click_at": "2026-12-28T14:17:27.431Z"
+    },
+    {
       "slug": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
       "deal_id": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
       "title": "Kit 8 Camisas Sandrini Dry- Fit Masculina Caminhada Academia",
@@ -137,19 +166,6 @@
         "2026-12-27": 4
       },
       "last_click_at": "2026-12-28T00:07:51.457Z"
-    },
-    {
-      "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-      "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-      "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 2563.83,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-25": 3
-      },
-      "last_click_at": "2026-12-25T12:41:32.647Z"
     },
     {
       "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
@@ -190,20 +206,6 @@
         "2026-12-23": 2
       },
       "last_click_at": "2026-12-23T20:00:13.491Z"
-    },
-    {
-      "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-      "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-      "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
-      "store": "Mercado Livre",
-      "category": "Eletrônicos e Tecnologia",
-      "price": 26.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-25": 1,
-        "2026-12-26": 1
-      },
-      "last_click_at": "2026-12-26T11:30:33.530Z"
     },
     {
       "slug": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
@@ -341,7 +343,7 @@
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 100
+      "clicks": 110
     },
     {
       "store": "Netshoes",
@@ -359,11 +361,11 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 70
+      "clicks": 77
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 24
+      "clicks": 27
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
@@ -394,6 +396,10 @@
     {
       "date": "2026-12-27",
       "clicks": 55
+    },
+    {
+      "date": "2026-12-28",
+      "clicks": 10
     }
   ],
   "clicks_by_slug": {
@@ -404,14 +410,14 @@
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
     "parafusadeira-furadeira-de-impacto-the-black-tools-profissional": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
+    "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 4,
+    "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 4,
     "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia": 4,
     "parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio": 4,
     "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a": 4,
-    "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
     "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela": 2,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
-    "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 2,
     "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb": 2,
     "haier-ar-condicionado-portatil-12-000-btu-h-frio-gas-r32-desumid": 2,
     "iphone-16e-128-gb-preto-distribuidor-autorizado": 2,
@@ -430,14 +436,21 @@
     "desodorante-corporal-natura-essencial-floral-feminino-100ml": 1,
     "ducha-eletronica-lorenzetti-loren-shower-ultra-7500w-220v-branco": 1,
     "escova-rotativa-mondial-ceramica-tourmaline-ion-3x1-erb-01-rosa": 1,
+    "filamento-petg-1-75mm-1kg-para-impressora-3d-preto": 1,
     "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
     "jogo-de-panelas-antiaderente-ceramica-10-pecas-gas-inducao": 1,
     "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas": 1,
+    "kit-3-bermuda-masculina-tactel-com-elastano-academia-treino": 1,
+    "kit-4-camisas-camiseta-basica-lisa-100-algodao-premium-30-1": 1,
     "liquidificador-mondial-turbo-full-900w-l-900-fb-preto": 1,
+    "mascara-de-equilibrio-do-ph-amend-essencial-acidificante": 1,
+    "modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6": 1,
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
     "power-bank-20000mah-carregador-portatil-turbo-rapido-22-5w-displ": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
+    "shampoo-tonalizante-grecin-control-gx-reduz-grisalho-118ml": 1,
+    "smartwatch-samsung-galaxy-watch9-44mm-bluetooth-com-gps-wi-fi-e": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1
   }
