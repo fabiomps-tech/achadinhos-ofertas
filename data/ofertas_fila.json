@@ -4851,5 +4851,57 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_764049-MLA114244626520_082026-O.webp",
     "added_at": "2026-12-28T21:08:08-03:00",
     "vendidos": 750000
+  },
+  {
+    "title": "Tênis Fila Freestyle 2 Masculino Esportivo Leve Confortável",
+    "source": "Mercado Livre",
+    "price": 139.99,
+    "original_price": 392.46,
+    "discount_percent": 64,
+    "url": "https://produto.mercadolivre.com.br/MLB-4177720415-tnis-fila-freestyle-2-masculino-esportivo-leve-confortavel-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_711114-MLB108433295675_032026-O-tnis-fila-freestyle-2-masculino-esportivo-leve-confortavel.webp",
+    "added_at": "2026-12-29T07:01:37-03:00"
+  },
+  {
+    "title": "Kit de Construção Hot Wheels Brick Shop, Speed Lamborghini Huracan Sterrato, Acabamentos Realistas, Acompanhas Itens para Personalização, para Crianças a Partir de 10 Anos",
+    "source": "Amazon",
+    "price": 90.99,
+    "original_price": 239.99,
+    "discount_percent": 62,
+    "url": "https://www.amazon.com.br/dp/B0G3XB3GJF",
+    "image_url": "https://m.media-amazon.com/images/I/61oBDeGhx7L._AC_SL1000_.jpg",
+    "added_at": "2026-12-29T07:00:57-03:00"
+  },
+  {
+    "title": "Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza",
+    "source": "Mercado Livre",
+    "price": 338.06,
+    "original_price": 483.0,
+    "discount_percent": 30,
+    "url": "https://www.mercadolivre.com.br/aspirador-po-e-agua-soprador-wap-gtw-10-mare-1400w-cor-cinza/p/MLB21672188",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_627568-MLA108247612641_032026-O.webp",
+    "added_at": "2026-12-29T07:05:59-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Smartphone Moto g06 4G Tela 6,9 256GB Câmera 50MP Motorola",
+    "source": "Mercado Livre",
+    "price": 1249.9,
+    "original_price": 1888.0,
+    "discount_percent": 34,
+    "url": "https://www.mercadolivre.com.br/smartphone-moto-g06-4g-tela-69-256gb-camera-50mp-motorola/p/MLB55762050",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_980483-MLA91807112934_092025-O.webp",
+    "added_at": "2026-12-29T07:05:52-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Celular Samsung Galaxy S26 FE 128GB, 8GB RAM Tela 6,7\" - Grafite",
+    "source": "Mercado Livre",
+    "price": 3888.8,
+    "original_price": 5499.0,
+    "discount_percent": 29,
+    "url": "https://www.mercadolivre.com.br/celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-67-grafite/p/MLB78949324",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_778540-MLA117213952535_092026-O.webp",
+    "added_at": "2026-12-29T07:02:00-03:00"
   }
 ]
