@@ -106,14 +106,27 @@ EVITAR = [
     "nutella", "chocolate", "cafe em po", "capsula", "sabao", "detergente", "amaciante",
     "lysoform", "desinfetante", "papel higienico", "fralda", "racao", "shampoo",
     "condicionador", "sabonete", "desodorante", "creme dental",
-    # Moda genérica e têxteis baratos (baixa conversão / baixa comissão)
-    "calca jeans", "camiseta basica", "kit camiseta", "cueca", "calcinha", "meia",
+]
+
+# Avulsos de baixo apelo/comissão: barrados quando vendidos sozinhos sem procura comprovada,
+# mas liberados em formato de kit/conjunto (conversão alta por impulso).
+EVITAR_AVULSO = [
+    "calca jeans", "camiseta basica", "cueca", "calcinha", "meia",
     "fronha", "lencol", "jogo de cama", "toalha de banho", "tapete", "cortina",
     "capa de sofa", "travesseiro",
-    # Básicos avulsos de baixo apelo
     "talheres", "faqueiro", "bule", "porta tempero", "pote hermetico", "varal",
     "cabide", "escorredor",
 ]
+
+# Bônus leve para misturar kits em geral (especialmente compra por impulso até R$ 120)
+KIT_BONUS = 20
+KIT_IMPULSO_MAX_PRICE = 120.0
+KIT_IMPULSO_BONUS = 10
+_KIT_RE = re.compile(
+    r"\b(?:kits?|pack|combo)\b"
+    r"|\b(?:conjunto|jogo)\s+(?:de\s+|com\s+|c/\s*)?(?:\d+|panelas?|potes?|toalhas?|cama|lencol|talheres|ferramentas?)\b"
+    r"|\b(?:c/|com)\s*(?:[2-9]|[1-9]\d)\s*(?:pecas?|un(?:id(?:ades?)?)?|pares?|potes?|camisetas?|cuecas?|meias?|toalhas?|shorts?|bermudas?|cabides?|panos?|fronhas?)\b"
+)
 
 # Rankings de mais vendidos por categoria (posição e quantidade vendida) e, depois, a vitrine de ofertas.
 ML_BUSCAS_ALVO = [
@@ -193,14 +206,25 @@ def familia(title: str) -> str:
     return ""
 
 
+def is_kit(title: str) -> bool:
+    return bool(_KIT_RE.search(norm(title)))
+
+
 def nao_serve(title: str, procura: bool = False) -> bool:
     t = norm(title)
-    bloqueado = any(re.search(rf"(?<![a-z]){re.escape(b)}(?![a-z])", t) for b in BLOQUEADOS)
-    return bloqueado or (not procura and any(b in t for b in EVITAR))
+    if any(re.search(rf"(?<![a-z]){re.escape(b)}s?(?![a-z])", t) for b in BLOQUEADOS):
+        return True
+    if procura:
+        return False
+    if any(b in t for b in EVITAR):
+        return True
+    if not is_kit(title) and any(b in t for b in EVITAR_AVULSO):
+        return True
+    return False
 
 
 def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendidos: int = 0, familias_recentes: set[str] | None = None) -> int:
-    """Nota da oferta: procura primeiro, depois desconto; a comissão só desempata e o preço não conta."""
+    """Nota da oferta: procura primeiro, depois desconto; comissão só desempata e kits ganham bônus leve."""
     nota = min(discount_pct, 60)
     if posicao:
         nota += max(0, 62 - 2 * posicao)
@@ -209,6 +233,10 @@ def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendi
     nota += min(int(estimar_comissao_brl(title, price) / 4), 10)
     if is_temporada_verao() and is_verao(title):
         nota += 35
+    if is_kit(title):
+        nota += KIT_BONUS
+        if 0 < price <= KIT_IMPULSO_MAX_PRICE:
+            nota += KIT_IMPULSO_BONUS
     if familias_recentes and familia(title) in familias_recentes:
         nota -= 80  # varia a vitrine: nada de patinete todo dia
     return nota

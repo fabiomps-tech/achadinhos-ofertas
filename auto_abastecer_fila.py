@@ -7,6 +7,7 @@ Segue todas as regras do projeto (AGENTS.md):
   e evita repetir o mesmo tipo de produto das últimas 10 ofertas. Mais vendido aceita desconto >= 15%.
 - No Magalu, aceita APENAS produtos vendidos e entregues pelo próprio Magazine Luiza
   e salva a foto em assets/produtos/magalu-<codigo>.jpg.
+- Na Shopee, usa só a Affiliate Open API oficial (shopee_api.py), sem abrir o site.
 - Nunca repete produto já existente na fila (código ML/Magalu ou 5 primeiras palavras do título).
 
 Exemplos:
@@ -21,6 +22,7 @@ import re
 import subprocess
 import sys
 import time
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -29,6 +31,7 @@ from playwright.sync_api import BrowserContext, Page
 
 import fila_ml
 import pelando_quentes
+import shopee_api
 from auto_conferir_precos import _extract_jsonld_price, _parse_brl_number
 from browser_local import is_captcha_or_challenge, open_browser_context
 from scraper import preco_antigo_confiavel
@@ -49,7 +52,14 @@ ML_VERAO_URLS = [
     "https://lista.mercadolivre.com.br/piscina-inflavel_Discount_15-100",
 ]
 
-ML_OFFERS_URLS = list(fila_ml.ML_BUSCAS_ALVO) + (ML_VERAO_URLS if fila_ml.is_temporada_verao() else [])
+ML_KITS_URLS = [
+    "https://lista.mercadolivre.com.br/kit-camisetas_Discount_20-100",
+    "https://lista.mercadolivre.com.br/kit-cuecas-meias_Discount_20-100",
+    "https://lista.mercadolivre.com.br/kit-potes-hermeticos_Discount_20-100",
+    "https://lista.mercadolivre.com.br/kit-toalhas-banho_Discount_20-100",
+]
+
+ML_OFFERS_URLS = list(fila_ml.ML_BUSCAS_ALVO) + (ML_VERAO_URLS if fila_ml.is_temporada_verao() else []) + ML_KITS_URLS
 
 MAGALU_OFFERS_URLS = [
     "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
@@ -57,21 +67,13 @@ MAGALU_OFFERS_URLS = [
     "https://www.magazineluiza.com.br/busca/piscina+caixa+termica+cooler/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+ferramentas/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/kit+potes+toalhas+ferramentas/?filters=entity---magazineluiza",
 ]
 
 NETSHOES_OFFERS_URLS = [
     "https://www.netshoes.com.br/lst/ofertas",
     "https://www.netshoes.com.br/busca?nsCat=Natural&q=tenis+corrida&sort=highest-discount",
     "https://www.netshoes.com.br/busca?nsCat=Natural&q=mochila+academia&sort=highest-discount",
-]
-
-SHOPEE_OFFERS_URLS = [
-    "https://shopee.com.br/flash_sale",
-    "https://shopee.com.br/search?keyword=fone%20bluetooth&sortBy=sales",
-    "https://shopee.com.br/search?keyword=garrafa%20termica&sortBy=sales",
-    "https://shopee.com.br/search?keyword=aspirador%20portatil&sortBy=sales",
-    "https://shopee.com.br/search?keyword=smartwatch&sortBy=sales",
-    "https://shopee.com.br/search?keyword=ventilador&sortBy=sales",
 ]
 
 
@@ -83,16 +85,6 @@ def _shopee_code(url: str) -> str:
     if m2:
         return f"{m2.group(1)}_{m2.group(2)}"
     return ""
-
-
-def _shopee_canonical_url(url: str) -> str:
-    m = re.search(r"/product/(\d+)/(\d+)", url or "")
-    if m:
-        return f"https://shopee.com.br/product/{m.group(1)}/{m.group(2)}"
-    m2 = re.search(r"-i\.(\d+)\.(\d+)", url or "")
-    if m2:
-        return f"https://shopee.com.br/product/{m2.group(1)}/{m2.group(2)}"
-    return (url or "").split("#")[0].split("?")[0]
 
 
 def _netshoes_code(url: str) -> str:
@@ -159,7 +151,7 @@ def _score_candidate(title: str, price: float, discount_pct: int, posicao: int =
     return fila_ml.pontuar(title, price, discount_pct, posicao, vendidos, _familias_recentes())
 
 
-def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 20) -> list[dict]:
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 25) -> list[dict]:
     """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
     candidates: list[dict] = []
     seen_urls: set[str] = set()
@@ -674,150 +666,33 @@ def _git_push_fila(added: list[dict]) -> None:
     subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=ROOT, check=False)
 
 
-def _collect_shopee_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
-    """Coleta links candidatos nas páginas de ofertas/busca da Shopee Brasil."""
-    candidates: list[dict] = []
-    seen_codes: set[str] = set()
-    for url in SHOPEE_OFFERS_URLS:
-        page = ctx.new_page()
-        try:
-            page.goto(url, wait_until="domcontentloaded", timeout=50000)
-            page.wait_for_timeout(4000)
-            if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
-                print(f"[Shopee] Aviso: login/CAPTCHA em {url} — pulando.")
-                break
-            items = page.evaluate("""() => {
-                const out = [];
-                const links = document.querySelectorAll('a[href*="-i."], a[href*="/product/"]');
-                for (const a of links) {
-                    const href = a.href || '';
-                    if (!href.includes('shopee.com.br')) continue;
-                    if (!/(-i\\.\\d+\\.\\d+|\\/product\\/\\d+\\/\\d+)/.test(href)) continue;
-                    const card = a.closest('li, [data-sqe="item"], [class*="item"], [class*="card"]') || a;
-                    const txt = (card.innerText || '').trim();
-                    const lines = txt.split('\\n').map(s => s.trim()).filter(Boolean);
-                    const title = lines.find(l => l.length >= 12 && !/^R\\$/.test(l) && !/^\\d+%/.test(l)) || '';
-                    const prices = txt.match(/R\\$\\s*[\\d.]+(?:,\\d{2})?/g) || [];
-                    const discM = txt.match(/-?(\\d+)%\\s*(?:OFF)?/i);
-                    out.push({
-                        title,
-                        url: href.split('#')[0].split('?')[0],
-                        prices,
-                        disc: discM ? discM[1] : '',
-                    });
-                }
-                return out;
-            }""")
-            for it in items:
-                raw_link = str(it.get("url") or "")
-                link = _shopee_canonical_url(raw_link)
-                code = _shopee_code(link)
-                title = str(it.get("title") or "").strip()
-                if not (link and code and title) or code in seen_codes or _is_avoided(title):
-                    continue
-                tkey = _title_key(title)
-                if f"shopee:{code}" in existing or (tkey and f"t:{tkey}" in existing):
-                    continue
-                nums = [v for v in (_parse_brl_number(p) for p in (it.get("prices") or [])) if v]
-                cur = min(nums) if nums else 0.0
-                old = max(nums) if len(nums) >= 2 else 0.0
-                disc = int(it["disc"]) if str(it.get("disc") or "").isdigit() else (
-                    round((1 - cur / old) * 100) if old > cur > 0 else 0
-                )
-                if disc and disc < fila_ml.min_desconto_para(title) - 5:
-                    continue
-                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
-                    continue
-                seen_codes.add(code)
-                candidates.append({
-                    "title": title,
-                    "url": link,
-                    "score": _score_candidate(title, cur or 100.0, disc or 35),
-                })
-        except Exception as exc:
-            print(f"[Shopee] Aviso ao ler {url}: {exc}")
-        finally:
-            try:
-                page.close()
-            except Exception:
-                pass
-    candidates.sort(key=lambda c: c["score"], reverse=True)
+def _collect_shopee_candidates(existing: set[str], familias_da_rodada: set[str] | None = None) -> list[dict]:
+    """Ofertas da API da Shopee ainda fora da fila e de tipos que não apareceram há pouco, melhores primeiro."""
+    evitar = _familias_recentes() | (familias_da_rodada or set())
+    candidates = [
+        o for o in shopee_api.buscar_ofertas()
+        if f"shopee:{_shopee_code(o['url'])}" not in existing
+        and f"t:{_title_key(o['title'])}" not in existing
+        and fila_ml.familia(o["title"]) not in evitar
+    ]
+    candidates.sort(
+        key=lambda o: fila_ml.pontuar(o["title"], o["price"], o["discount_percent"], vendidos=o.get("vendidos", 0)),
+        reverse=True,
+    )
     return candidates
 
 
-def _verify_shopee_product(ctx: BrowserContext, url: str, dry_run: bool = False, procura: bool = False) -> dict | None:
-    """Abre a página do produto na Shopee, valida preço/desconto e salva foto local."""
-    page = ctx.new_page()
+def _verify_shopee_product(url: str, procura: bool = False) -> dict | None:
+    """Confere preço e desconto atuais de um produto da Shopee pela API oficial."""
+    code = _shopee_code(url)
+    if not code:
+        return None
+    loja, item = code.split("_")
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=50000)
-        page.wait_for_timeout(4000)
-        if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
-            return None
-        jsonld_price, jsonld_oos = _extract_jsonld_price(page)
-        if jsonld_oos:
-            return None
-        data = page.evaluate("""() => {
-            const bodyTxt = (document.body.innerText || '').slice(0, 4000);
-            const low = bodyTxt.toLowerCase();
-            if (low.includes('esgotado') || low.includes('produto não encontrado') || low.includes('produto indisponível')) {
-                return { unavailable: true };
-            }
-            const h1 = document.querySelector('h1, [class*="product-title"], span[class*="attM6y"]');
-            const ogTitle = document.querySelector('meta[property="og:title"]');
-            const title = (h1 ? h1.innerText : (ogTitle ? ogTitle.getAttribute('content') : '') || '').trim();
-            const prices = bodyTxt.match(/R\\$\\s*[\\d.]+(?:,\\d{2})?/g) || [];
-            const discM = bodyTxt.match(/(\\d+)%\\s*OFF/i);
-            const ogImg = document.querySelector('meta[property="og:image"]');
-            const prodImg = document.querySelector('img[src*="susercontent.com"]');
-            return {
-                unavailable: false,
-                title,
-                prices: prices.slice(0, 8),
-                disc: discM ? discM[1] : '',
-                imageUrl: (ogImg && ogImg.getAttribute('content')) || (prodImg && prodImg.getAttribute('src')) || '',
-            };
-        }""")
-        if not data or data.get("unavailable"):
-            return None
-        title = re.sub(r"\s*\|\s*Shopee\s+Brasil.*$", "", str(data.get("title") or ""), flags=re.I).strip()
-        nums = [v for v in (_parse_brl_number(p) for p in (data.get("prices") or [])) if v and v >= 5.0]
-        price = jsonld_price or (min(nums) if nums else None)
-        original = max(nums) if len(nums) >= 2 else None
-        if price and (not original or original <= price) and str(data.get("disc") or "").isdigit():
-            d_pct = int(data["disc"])
-            if 10 <= d_pct <= 85:
-                original = round(price / (1.0 - d_pct / 100.0), 2)
-        image_url = str(data.get("imageUrl") or "").strip()
-        if not (title and price and original and image_url):
-            return None
-        if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
-            return None
-        discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
-            return None
-        clean_url = _shopee_canonical_url(page.url or url)
-        code = _shopee_code(clean_url)
-        if not code:
-            return None
-        final_img = image_url if dry_run else _download_product_image(page, image_url, "shopee", code)
-        return {
-            "title": title,
-            "source": "Shopee",
-            "price": round(price, 2),
-            "original_price": round(original, 2),
-            "discount_percent": discount_pct,
-            "url": clean_url,
-            "image_url": final_img,
-            "added_at": datetime.now(BRT).isoformat(timespec="seconds"),
-        }
-    except Exception as exc:
+        return shopee_api.conferir_produto(int(loja), int(item), procura)
+    except shopee_api.ShopeeApiError as exc:
         print(f"[Shopee] Aviso ao verificar {url}: {exc}")
         return None
-    finally:
-        try:
-            page.close()
-        except Exception:
-            pass
 
 
 def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False, procura: bool = True) -> dict | None:
@@ -922,7 +797,7 @@ def _verify_pelando_candidate(ctx: BrowserContext, cand: dict, dry_run: bool) ->
     if loja == "magalu":
         return _verify_magalu_product(ctx, url, dry_run=dry_run, procura=True)
     if loja == "shopee":
-        return _verify_shopee_product(ctx, url, dry_run=dry_run, procura=True)
+        return _verify_shopee_product(url, procura=True)
     if loja == "netshoes":
         return _verify_netshoes_product(ctx, url, dry_run=dry_run, procura=True)
     if loja == "amazon":
@@ -946,7 +821,9 @@ def run(
     existing = _load_existing_keys(fila)
     added: list[dict] = []
 
-    with open_browser_context(headless=headless) as ctx:
+    # A Shopee vem da API: rodada só com ela não abre o navegador
+    usa_navegador = any(n > 0 for n in (n_ml, n_magalu, n_netshoes, n_pelando, n_hardmob))
+    with open_browser_context(headless=headless) if usa_navegador else nullcontext() as ctx:
         # 0. Termômetro Pelando (ofertas bombando, validadas direto na loja para gerar o nosso link)
         pelando_picked: list[dict] = []
         familias_bombando: set[str] = set()
@@ -1062,26 +939,29 @@ def run(
                 magalu_picked.append(prod)
                 print(f"  + [Magalu] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        # 3. Shopee Brasil
+        # 3. Shopee Brasil (Affiliate Open API)
         shopee_picked: list[dict] = []
         if n_shopee > 0:
-            print(f"Buscando até {n_shopee} oferta(s) da Shopee (>= {MIN_DISCOUNT_PCT}% OFF)...")
-            s_cands = _collect_shopee_candidates(ctx, existing)
-            print(f"  -> {len(s_cands)} candidato(s) nas ofertas da Shopee.")
-            for cand in s_cands[:15]:
+            print(f"Buscando até {n_shopee} oferta(s) da Shopee pela API oficial...")
+            familias_shopee = {
+                fila_ml.familia(p["title"])
+                for p in pelando_picked + hardmob_picked + netshoes_picked + magalu_picked
+            }
+            try:
+                s_cands = _collect_shopee_candidates(existing, familias_shopee)
+            except shopee_api.ShopeeApiError as exc:
+                print(f"[Shopee] Sem ofertas nesta rodada: {exc}")
+                s_cands = []
+            print(f"  -> {len(s_cands)} candidato(s) na API da Shopee.")
+            for prod in s_cands:
                 if len(shopee_picked) >= n_shopee:
                     break
-                prod = _verify_shopee_product(ctx, cand["url"], dry_run=dry_run)
-                if not prod:
-                    continue
-                scode = _shopee_code(prod["url"])
+                fam = fila_ml.familia(prod["title"])
                 tkey = _title_key(prod["title"])
-                if (scode and f"shopee:{scode}" in existing) or (tkey and f"t:{tkey}" in existing):
+                if fam in familias_shopee or f"t:{tkey}" in existing:
                     continue
-                if scode:
-                    existing.add(f"shopee:{scode}")
-                if tkey:
-                    existing.add(f"t:{tkey}")
+                familias_shopee.add(fam)
+                existing.update({f"shopee:{_shopee_code(prod['url'])}", f"t:{tkey}"})
                 shopee_picked.append(prod)
                 print(f"  + [Shopee] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 

@@ -39,6 +39,31 @@ class TestProcura(unittest.TestCase):
         self.assertEqual(f.min_desconto_para("Air Fryer", True), 15)
         self.assertEqual(f.min_desconto_para("Air Fryer"), 30)
 
+    def test_kits_liberados_e_bonificados(self):
+        self.assertTrue(f.is_kit("Kit 5 Camisetas Basicas Algodao"))
+        self.assertTrue(f.is_kit("Conjunto 10 Potes Hermeticos"))
+        self.assertTrue(f.is_kit("Jogo de Toalhas 4 Pecas"))
+        self.assertFalse(f.is_kit("Cueca Boxer Lupo Avulsa"))
+        self.assertFalse(f.is_kit("Jogo PS5 Spider-Man"))
+
+        # Avulsos baratos continuam fora sem procura; em formato de kit passam
+        self.assertTrue(f.nao_serve("Cueca Boxer Lupo"))
+        self.assertFalse(f.nao_serve("Kit 5 Cuecas Boxer Lupo"))
+        self.assertTrue(f.nao_serve("Pote Hermetico 500ml"))
+        self.assertFalse(f.nao_serve("Kit 10 Potes Hermeticos"))
+        self.assertFalse(f.nao_serve("Kit 4 Toalhas de Banho"))
+
+        # Bloqueados e acessórios de celular continuam barrados mesmo sendo kit
+        self.assertTrue(f.nao_serve("Kit 6 Cervejas Heineken", procura=True))
+        self.assertTrue(f.nao_serve("Kit Capinha + Pelicula iPhone"))
+
+        # Bônus leve para kits (e extra até R$ 120), sem atropelar um campeão muito mais procurado
+        avulso = f.pontuar("Liquidificador Mondial", 89, 40, 0, 5000)
+        kit_impulso = f.pontuar("Kit 5 Camisetas Algodao", 89, 40, 0, 5000)
+        kit_caro = f.pontuar("Kit 5 Camisetas Algodao", 200, 40, 0, 5000)
+        self.assertGreater(kit_impulso, avulso)
+        self.assertGreater(kit_impulso, kit_caro)
+
 
 if __name__ == "__main__":
     unittest.main()
