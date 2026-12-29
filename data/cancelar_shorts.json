@@ -779,5 +779,18 @@
     "motivo": "preço caiu para R$ 1499.00 (vídeo mostra R$ 1499.75)",
     "conferido_em": "2026-12-28T21:07:45+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_dd1d50645500_452",
+    "num": 453,
+    "produto": "Gin Tanqueray London Dry, 750ml",
+    "preco_video": 76.92,
+    "preco_atual": 87.98,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 14% (de R$ 76.92 para R$ 87.98)",
+    "conferido_em": "2026-12-29T13:07:23+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-29T13:07:48+00:00"
   }
 ]
