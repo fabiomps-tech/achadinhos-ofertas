@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "28/12/2026 17:24 BRT",
-  "today_brt": "2026-12-28",
+  "generated_at_brt": "29/12/2026 07:01 BRT",
+  "today_brt": "2026-12-29",
   "summary": {
-    "total_deals": 468,
-    "today_deals": 9,
-    "last_7d_deals": 98,
-    "days_tracked": 36,
+    "total_deals": 473,
+    "today_deals": 0,
+    "last_7d_deals": 94,
+    "days_tracked": 37,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 347,
-      "Amazon": 78,
+      "Mercado Livre": 351,
+      "Amazon": 79,
       "Shopee": 10,
       "Outras": 16
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 468,
-      "YouTube": 279,
-      "Instagram": 247,
-      "TikTok": 307
+      "Telegram": 473,
+      "YouTube": 284,
+      "Instagram": 252,
+      "TikTok": 312
     }
   },
   "magalu": {
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "28/12/2026 17:24 BRT",
+      "updated_at_brt": "29/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 285,
-      "videos_with_views": 266,
-      "total_views": 12429,
-      "avg_views": 46.7,
-      "median_views": 29.0,
+      "total_videos": 289,
+      "videos_with_views": 269,
+      "total_views": 12542,
+      "avg_views": 46.6,
+      "median_views": 28.0,
       "top_videos": [
         {
           "video_id": "fYifom2kSz0",
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 769,
+          "views": 768,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 404,
+          "views": 410,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 384,
+          "views": 409,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -225,12 +225,12 @@
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Ferramentas",
-          "videos": 49,
-          "total_views": 3306,
-          "best_views": 769,
+          "videos": 50,
+          "total_views": 3343,
+          "best_views": 768,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 67.5
+          "avg_views": 66.9
         },
         {
           "slug": "games",
@@ -245,54 +245,54 @@
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 42,
-          "total_views": 1857,
-          "best_views": 143,
+          "videos": 43,
+          "total_views": 1862,
+          "best_views": 144,
           "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
           "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 44.2
+          "avg_views": 43.3
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 156,
-          "total_views": 6401,
-          "best_views": 404,
+          "videos": 157,
+          "total_views": 6472,
+          "best_views": 410,
           "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
           "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 41.0
+          "avg_views": 41.2
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1090,
-          "avg_views": 99.1
+          "total_views": 1089,
+          "avg_views": 99.0
         },
         {
           "store": "Shopee",
           "videos": 3,
-          "total_views": 277,
-          "avg_views": 92.3
+          "total_views": 278,
+          "avg_views": 92.7
         },
         {
           "store": "Mercado Livre",
-          "videos": 200,
-          "total_views": 9318,
+          "videos": 201,
+          "total_views": 9367,
           "avg_views": 46.6
         },
         {
           "store": "Amazon",
-          "videos": 41,
-          "total_views": 1465,
-          "avg_views": 35.7
+          "videos": 42,
+          "total_views": 1510,
+          "avg_views": 36.0
         },
         {
           "store": "Netshoes",
-          "videos": 7,
-          "total_views": 183,
-          "avg_views": 26.1
+          "videos": 8,
+          "total_views": 202,
+          "avg_views": 25.2
         },
         {
           "store": "Outras",
@@ -305,26 +305,26 @@
         {
           "band": "Até R$ 50",
           "videos": 34,
-          "total_views": 1213,
+          "total_views": 1215,
           "avg_views": 35.7
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 96,
-          "total_views": 4537,
-          "avg_views": 47.3
+          "videos": 97,
+          "total_views": 4571,
+          "avg_views": 47.1
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 91,
-          "total_views": 4094,
-          "avg_views": 45.0
+          "videos": 92,
+          "total_views": 4153,
+          "avg_views": 45.1
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 41,
-          "total_views": 2489,
-          "avg_views": 60.7
+          "videos": 42,
+          "total_views": 2507,
+          "avg_views": 59.7
         },
         {
           "band": "Sem preço",
@@ -335,14 +335,28 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "28/12/2026 17:24 BRT",
+      "updated_at_brt": "29/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 128,
-      "last_7d_clicks": 128,
-      "unique_offers_clicked": 50,
+      "total_clicks": 130,
+      "last_7d_clicks": 130,
+      "unique_offers_clicked": 51,
       "top_offers": [
+        {
+          "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+          "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+          "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 85.02,
+          "clicks": 13,
+          "by_day": {
+            "2026-12-27": 12,
+            "2026-12-29": 1
+          },
+          "last_click_at": "2026-12-29T04:19:43.740Z"
+        },
         {
           "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
           "deal_id": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -355,19 +369,6 @@
             "2026-12-27": 12
           },
           "last_click_at": "2026-12-27T21:22:48.099Z"
-        },
-        {
-          "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
-          "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
-          "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 85.02,
-          "clicks": 12,
-          "by_day": {
-            "2026-12-27": 12
-          },
-          "last_click_at": "2026-12-27T21:22:49.502Z"
         },
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -481,11 +482,11 @@
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 110
+          "clicks": 111
         },
         {
           "store": "Netshoes",
-          "clicks": 10
+          "clicks": 11
         },
         {
           "store": "Magazine Luiza",
@@ -499,7 +500,7 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 77
+          "clicks": 79
         },
         {
           "category": "Eletrônicos e Tecnologia",
@@ -517,26 +518,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-22",
-      "label": "22/12",
-      "total": 9,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 8,
-        "Amazon": 0,
-        "Shopee": 0,
-        "Outras": 1
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 6,
-        "Instagram": 6,
-        "TikTok": 6
-      }
-    },
     {
       "date": "2026-12-23",
       "label": "23/12",
@@ -632,18 +613,38 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 16,
+        "YouTube": 6,
+        "Instagram": 6,
+        "TikTok": 6
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "label": "28/12",
+      "total": 14,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 13,
+        "Amazon": 1,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 14,
         "YouTube": 5,
         "Instagram": 5,
         "TikTok": 5
       }
     },
     {
-      "date": "2026-12-28",
-      "label": "28/12",
-      "total": 9,
+      "date": "2026-12-29",
+      "label": "29/12",
+      "total": 0,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 9,
+        "Mercado Livre": 0,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -651,10 +652,10 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 9,
-        "YouTube": 1,
-        "Instagram": 1,
-        "TikTok": 1
+        "Telegram": 0,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]

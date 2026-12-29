@@ -1,12 +1,26 @@
 {
-  "updated_at_brt": "28/12/2026 17:24 BRT",
-  "updated_at_iso": "2026-12-28T17:24:03.831593-03:00",
+  "updated_at_brt": "29/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-29T07:01:11.053682-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 128,
-  "last_7d_clicks": 128,
-  "unique_offers_clicked": 50,
+  "total_clicks": 130,
+  "last_7d_clicks": 130,
+  "unique_offers_clicked": 51,
   "top_offers": [
+    {
+      "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+      "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
+      "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 85.02,
+      "clicks": 13,
+      "by_day": {
+        "2026-12-27": 12,
+        "2026-12-29": 1
+      },
+      "last_click_at": "2026-12-29T04:19:43.740Z"
+    },
     {
       "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
       "deal_id": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -19,19 +33,6 @@
         "2026-12-27": 12
       },
       "last_click_at": "2026-12-27T21:22:48.099Z"
-    },
-    {
-      "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
-      "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
-      "title": "Loção Hidratante Corporal 3 Ceramidas Hidratação 120h CeraVe 473ml",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 85.02,
-      "clicks": 12,
-      "by_day": {
-        "2026-12-27": 12
-      },
-      "last_click_at": "2026-12-27T21:22:49.502Z"
     },
     {
       "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -343,11 +344,11 @@
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 110
+      "clicks": 111
     },
     {
       "store": "Netshoes",
-      "clicks": 10
+      "clicks": 11
     },
     {
       "store": "Magazine Luiza",
@@ -361,7 +362,7 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 77
+      "clicks": 79
     },
     {
       "category": "Eletrônicos e Tecnologia",
@@ -399,12 +400,16 @@
     },
     {
       "date": "2026-12-28",
-      "clicks": 10
+      "clicks": 11
+    },
+    {
+      "date": "2026-12-29",
+      "clicks": 1
     }
   ],
   "clicks_by_slug": {
+    "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473": 13,
     "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21": 12,
-    "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473": 12,
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
@@ -452,6 +457,7 @@
     "shampoo-tonalizante-grecin-control-gx-reduz-grisalho-118ml": 1,
     "smartwatch-samsung-galaxy-watch9-44mm-bluetooth-com-gps-wi-fi-e": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
-    "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1
+    "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
+    "tenis-puma-turino-ii-branco": 1
   }
 }
