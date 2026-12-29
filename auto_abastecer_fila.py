@@ -20,6 +20,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -1155,19 +1156,30 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true", help="Apenas mostra o que encontraria, sem gravar")
     p.add_argument("--headless", action="store_true", help="Roda navegador sem janela visível")
     p.add_argument("--push", action="store_true", help="Faz commit e push de ofertas_fila.json e imagens ao final")
+    p.add_argument("--retry-empty", type=int, default=0, help="Tentativas extras se a rodada terminar com 0 ofertas (padrão: 0)")
+    p.add_argument("--retry-wait", type=int, default=240, help="Espera em segundos antes de tentar novamente (padrão: 240)")
     args = p.parse_args(argv)
-    return run(
-        args.ml,
-        args.magalu,
-        args.netshoes,
-        args.dry_run,
-        args.headless,
-        args.push,
-        n_shopee=args.shopee,
-        n_pelando=args.pelando,
-        pelando_min_temp=args.pelando_min_temp,
-        n_hardmob=args.hardmob,
-    )
+    for attempt in range(max(0, args.retry_empty) + 1):
+        before_count = len(json.loads(FILA_PATH.read_text(encoding="utf-8-sig"))) if FILA_PATH.exists() else 0
+        rc = run(
+            args.ml,
+            args.magalu,
+            args.netshoes,
+            args.dry_run,
+            args.headless,
+            args.push,
+            n_shopee=args.shopee,
+            n_pelando=args.pelando,
+            pelando_min_temp=args.pelando_min_temp,
+            n_hardmob=args.hardmob,
+        )
+        after_count = len(json.loads(FILA_PATH.read_text(encoding="utf-8-sig"))) if FILA_PATH.exists() else 0
+        if args.dry_run or after_count > before_count or attempt >= max(0, args.retry_empty):
+            return rc
+        wait_s = max(30, args.retry_wait)
+        print(f"\n[Retry {attempt + 1}/{args.retry_empty}] Rodada zerada; aguardando {wait_s}s para tentar novamente...")
+        time.sleep(wait_s)
+    return 0
 
 
 if __name__ == "__main__":
