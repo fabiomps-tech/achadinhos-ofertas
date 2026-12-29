@@ -753,7 +753,9 @@ def _verify_shopee_product(ctx: BrowserContext, url: str, dry_run: bool = False,
         page.wait_for_timeout(4000)
         if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
             return None
-        jsonld_price = _extract_jsonld_price(page)
+        jsonld_price, jsonld_oos = _extract_jsonld_price(page)
+        if jsonld_oos:
+            return None
         data = page.evaluate("""() => {
             const bodyTxt = (document.body.innerText || '').slice(0, 4000);
             const low = bodyTxt.toLowerCase();
