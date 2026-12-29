@@ -4935,5 +4935,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_967872-MLA87279987383_072025-O.webp",
     "added_at": "2026-12-29T09:05:27-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "MONDIAL Ventilador de Mesa 127V, 30cm, 6 pás, Super Power - VSP-30-W",
+    "source": "Amazon",
+    "price": 99.9,
+    "original_price": 134.9,
+    "discount_percent": 26,
+    "url": "https://www.amazon.com.br/dp/B09B16MNQQ",
+    "image_url": "https://m.media-amazon.com/images/I/61BL5923FGL._AC_SL1000_.jpg",
+    "added_at": "2026-12-29T11:02:46-03:00"
+  },
+  {
+    "title": "JBL Go 5 Caixa de Som Bluetooth Portátil à Prova d'Água - Preta",
+    "source": "Amazon",
+    "price": 257.94,
+    "original_price": 359.0,
+    "discount_percent": 28,
+    "url": "https://www.amazon.com.br/dp/B0H1F1VKJT",
+    "image_url": "https://m.media-amazon.com/images/I/71iEBIqbzkL._AC_SL1500_.jpg",
+    "added_at": "2026-12-29T11:01:38-03:00"
+  },
+  {
+    "title": "Pré-treino Evolution 300G Termogênico Melancia - Soldiers Nutrition",
+    "source": "Mercado Livre",
+    "price": 44.9,
+    "original_price": 99.9,
+    "discount_percent": 55,
+    "url": "https://www.mercadolivre.com.br/pre-treino-evolution-300g-termogenico-melancia-soldiers-nutrition/p/MLB29149224",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_874204-MLA99607101834_122025-O.webp",
+    "added_at": "2026-12-29T11:11:23-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Filamento PLA Voolt3D High Speed Premium de 1.75mm e 1kg Verde Velvet",
+    "source": "Mercado Livre",
+    "price": 94.99,
+    "original_price": 119.9,
+    "discount_percent": 21,
+    "url": "https://www.mercadolivre.com.br/filamento-pla-voolt3d-high-speed-premium-de-175mm-e-1kg-verde-velvet/p/MLB23487120",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_647571-MLA116549201715_082026-O.webp",
+    "added_at": "2026-12-29T11:11:16-03:00",
+    "vendidos": 500000
   }
 ]
