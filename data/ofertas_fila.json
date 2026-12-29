@@ -4977,5 +4977,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_647571-MLA116549201715_082026-O.webp",
     "added_at": "2026-12-29T11:11:16-03:00",
     "vendidos": 500000
+  },
+  {
+    "title": "Relógio Casio Masculino Vintage Digital Preto Quadrado F-94WA-8",
+    "source": "Mercado Livre",
+    "price": 95.79,
+    "original_price": 204.99,
+    "discount_percent": 53,
+    "url": "https://www.mercadolivre.com.br/relogio-casio-masculino-vintage-digital-preto-quadrado-f-94wa-8/p/MLB19721941",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_953852-MLA100014330209_122025-O.webp",
+    "added_at": "2026-12-29T13:01:07-03:00"
+  },
+  {
+    "title": "Principia Kit Primeira Rotina C/ Gl-02 + Ah-2 + Ps-01 Fps60",
+    "source": "Mercado Livre",
+    "price": 85.33,
+    "original_price": 162.0,
+    "discount_percent": 47,
+    "url": "https://www.mercadolivre.com.br/principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60/p/MLB43444252",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_805750-MLA101175903019_122025-O.webp",
+    "added_at": "2026-12-29T13:08:07-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "Kit 2 Travesseiros 70x50 Antialérgico Lavável Fibra Siliconada Toque de Pluma de Ganso Oaktex Cor Branco",
+    "source": "Mercado Livre",
+    "price": 35.99,
+    "original_price": 63.2,
+    "discount_percent": 43,
+    "url": "https://www.mercadolivre.com.br/kit-2-travesseiros-70x50-antialergico-lavavel-fibra-siliconada-toque-de-pluma-de-ganso-oaktex-cor-branco/p/MLB43954645",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_774639-MLA100083759943_122025-O.webp",
+    "added_at": "2026-12-29T13:08:15-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "AUSTRALIA Granola Chocolate Belga, com Aveia e Amêndoas, Sem Glúten, 300g",
+    "source": "Amazon",
+    "price": 31.9,
+    "original_price": 44.9,
+    "discount_percent": 29,
+    "url": "https://www.amazon.com.br/dp/B08CJPKF3L",
+    "image_url": "https://m.media-amazon.com/images/I/81ibcX3bvZL._AC_SL1500_.jpg",
+    "added_at": "2026-12-29T13:02:13-03:00"
   }
 ]
