@@ -1,14 +1,14 @@
 {
-  "generated_at_brt": "29/12/2026 07:01 BRT",
+  "generated_at_brt": "29/12/2026 14:36 BRT",
   "today_brt": "2026-12-29",
   "summary": {
-    "total_deals": 473,
-    "today_deals": 0,
-    "last_7d_deals": 94,
+    "total_deals": 479,
+    "today_deals": 6,
+    "last_7d_deals": 100,
     "days_tracked": 37,
     "by_store": {
       "Magazine Luiza": 17,
-      "Mercado Livre": 351,
+      "Mercado Livre": 357,
       "Amazon": 79,
       "Shopee": 10,
       "Outras": 16
@@ -16,10 +16,10 @@
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 473,
-      "YouTube": 284,
-      "Instagram": 252,
-      "TikTok": 312
+      "Telegram": 479,
+      "YouTube": 286,
+      "Instagram": 253,
+      "TikTok": 313
     }
   },
   "magalu": {
@@ -42,9 +42,9 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "29/12/2026 07:01 BRT",
+      "updated_at_brt": "29/12/2026 14:36 BRT",
       "source_mode": "public_watch",
-      "total_videos": 289,
+      "total_videos": 291,
       "videos_with_views": 269,
       "total_views": 12542,
       "avg_views": 46.6,
@@ -335,13 +335,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "29/12/2026 07:01 BRT",
+      "updated_at_brt": "29/12/2026 14:36 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 130,
-      "last_7d_clicks": 130,
-      "unique_offers_clicked": 51,
+      "total_clicks": 144,
+      "last_7d_clicks": 144,
+      "unique_offers_clicked": 60,
       "top_offers": [
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -482,7 +482,7 @@
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 111
+          "clicks": 125
         },
         {
           "store": "Netshoes",
@@ -500,15 +500,15 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 79
+          "clicks": 84
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 27
+          "clicks": 34
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
-          "clicks": 14
+          "clicks": 16
         },
         {
           "category": "Games e Consoles",
@@ -633,18 +633,18 @@
         "Vitrine": 0,
         "Fila": 0,
         "Telegram": 14,
-        "YouTube": 5,
-        "Instagram": 5,
-        "TikTok": 5
+        "YouTube": 7,
+        "Instagram": 6,
+        "TikTok": 6
       }
     },
     {
       "date": "2026-12-29",
       "label": "29/12",
-      "total": 0,
+      "total": 6,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 0,
+        "Mercado Livre": 6,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -652,7 +652,7 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 0,
+        "Telegram": 6,
         "YouTube": 0,
         "Instagram": 0,
         "TikTok": 0

@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "29/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-29T07:01:11.053682-03:00",
+  "updated_at_brt": "29/12/2026 14:36 BRT",
+  "updated_at_iso": "2026-12-29T14:36:08.118849-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 130,
-  "last_7d_clicks": 130,
-  "unique_offers_clicked": 51,
+  "total_clicks": 144,
+  "last_7d_clicks": 144,
+  "unique_offers_clicked": 60,
   "top_offers": [
     {
       "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -169,6 +169,32 @@
       "last_click_at": "2026-12-28T00:07:51.457Z"
     },
     {
+      "slug": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
+      "deal_id": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
+      "title": "Carregador 30w Turbo Para iPhone 8 X Xr 11 12 13 14 Pro Max Fonte Usb C Cor Branca Dtimp",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 44.0,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-29": 3
+      },
+      "last_click_at": "2026-12-29T15:36:58.976Z"
+    },
+    {
+      "slug": "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite",
+      "deal_id": "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite",
+      "title": "Celular Samsung Galaxy S26 FE 128GB, 8GB RAM Tela 6,7\" - Grafite",
+      "store": "Mercado Livre",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 3888.8,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-29": 3
+      },
+      "last_click_at": "2026-12-29T15:39:16.000Z"
+    },
+    {
       "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
       "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
       "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
@@ -287,6 +313,19 @@
       "last_click_at": "2026-12-27T12:04:10.064Z"
     },
     {
+      "slug": "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel",
+      "deal_id": "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel",
+      "title": "Tênis Fila Freestyle 2 Masculino Esportivo Leve Confortável",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 139.99,
+      "clicks": 2,
+      "by_day": {
+        "2026-12-29": 2
+      },
+      "last_click_at": "2026-12-29T14:59:24.164Z"
+    },
+    {
       "slug": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
       "deal_id": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
       "title": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
@@ -299,52 +338,12 @@
         "2026-12-26": 1
       },
       "last_click_at": "2026-12-26T11:29:34.114Z"
-    },
-    {
-      "slug": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
-      "deal_id": "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum",
-      "title": "Ventilador de Teto 120W 6 Pás Silencioso com Controle Remoto Luminária LED 3 Cores de Luz Branco Quente Neutro e Frio Alta Vazão de Ar Ilumi",
-      "store": "Mercado Livre",
-      "category": "Games e Consoles",
-      "price": 46.39,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-24": 1,
-        "2026-12-26": 1
-      },
-      "last_click_at": "2026-12-26T11:39:45.262Z"
-    },
-    {
-      "slug": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
-      "deal_id": "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet",
-      "title": "Aparador de Pelos Mondial Super Groom 10 BG-03 6W Bivolt — Completo",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 118.9,
-      "clicks": 1,
-      "by_day": {
-        "2026-12-25": 1
-      },
-      "last_click_at": "2026-12-25T21:07:22.947Z"
-    },
-    {
-      "slug": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
-      "deal_id": "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f",
-      "title": "Ar Condicionado Split HW LG AI Smart Inverter Voice 12000 BTUs Frio 220V S3-Q12JA31E",
-      "store": "Amazon",
-      "category": "Ofertas em Destaque",
-      "price": 1958.98,
-      "clicks": 1,
-      "by_day": {
-        "2026-12-25": 1
-      },
-      "last_click_at": "2026-12-25T23:41:59.145Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 111
+      "clicks": 125
     },
     {
       "store": "Netshoes",
@@ -362,15 +361,15 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 79
+      "clicks": 84
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 27
+      "clicks": 34
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
-      "clicks": 14
+      "clicks": 16
     },
     {
       "category": "Games e Consoles",
@@ -404,7 +403,7 @@
     },
     {
       "date": "2026-12-29",
-      "clicks": 1
+      "clicks": 15
     }
   ],
   "clicks_by_slug": {
@@ -420,6 +419,8 @@
     "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia": 4,
     "parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio": 4,
     "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a": 4,
+    "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font": 3,
+    "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
     "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela": 2,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
@@ -429,10 +430,12 @@
     "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada": 2,
     "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor": 2,
     "sanduicheira-grill-eletrico-antiaderente-goo-go-750w-preto": 2,
+    "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel": 2,
     "top-puma-original-feminino-alta-sustentacao-academia-fitness": 2,
     "ventilador-de-teto-120w-6-pas-silencioso-com-controle-remoto-lum": 2,
     "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet": 1,
     "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f": 1,
+    "aspirador-po-e-agua-soprador-wap-gtw-10-mare-1400w-cor-cinza": 1,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
     "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
@@ -441,18 +444,23 @@
     "desodorante-corporal-natura-essencial-floral-feminino-100ml": 1,
     "ducha-eletronica-lorenzetti-loren-shower-ultra-7500w-220v-branco": 1,
     "escova-rotativa-mondial-ceramica-tourmaline-ion-3x1-erb-01-rosa": 1,
+    "filamento-3d-petg-branco-premium-resistente-impressora-3d-master": 1,
     "filamento-petg-1-75mm-1kg-para-impressora-3d-preto": 1,
     "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
     "jogo-de-panelas-antiaderente-ceramica-10-pecas-gas-inducao": 1,
     "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas": 1,
+    "kit-2-travesseiros-70x50-antialergico-lavavel-fibra-siliconada-t": 1,
     "kit-3-bermuda-masculina-tactel-com-elastano-academia-treino": 1,
     "kit-4-camisas-camiseta-basica-lisa-100-algodao-premium-30-1": 1,
     "liquidificador-mondial-turbo-full-900w-l-900-fb-preto": 1,
     "mascara-de-equilibrio-do-ph-amend-essencial-acidificante": 1,
+    "mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-e": 1,
     "modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6": 1,
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
     "power-bank-20000mah-carregador-portatil-turbo-rapido-22-5w-displ": 1,
+    "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
+    "relogio-casio-masculino-vintage-digital-preto-quadrado-f-94wa-8": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
     "shampoo-tonalizante-grecin-control-gx-reduz-grisalho-118ml": 1,
     "smartwatch-samsung-galaxy-watch9-44mm-bluetooth-com-gps-wi-fi-e": 1,
