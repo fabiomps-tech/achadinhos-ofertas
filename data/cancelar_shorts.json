@@ -804,5 +804,42 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-29T17:07:33+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_a62ab70c8c0e_458",
+    "num": 459,
+    "produto": "Máscara De Equilibrio Do Ph Amend Essencial Acidificante",
+    "preco_video": 34.99,
+    "preco_atual": 34.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço caiu para R$ 34.90 (vídeo mostra R$ 34.99)",
+    "conferido_em": "2026-12-29T21:16:52+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_343d581513c6_453",
+    "num": 454,
+    "produto": "Chinelo Unissex Top Havaianas Liso",
+    "preco_video": 28.78,
+    "preco_atual": 39.9,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 39% (de R$ 28.78 para R$ 39.90)",
+    "conferido_em": "2026-12-29T21:17:38+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-29T21:18:11+00:00"
+  },
+  {
+    "deal_id": "queue_ea8a96bafa9b_464",
+    "num": 465,
+    "produto": "Pulseira Pandora Rigido",
+    "preco_video": 309.5,
+    "preco_atual": 309.5,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-29T21:18:22+00:00",
+    "status": "ok"
   }
 ]
