@@ -166,7 +166,7 @@ def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: i
     for url in ML_OFFERS_URLS[:max_pages]:
         page = ctx.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=50000)
             page.wait_for_timeout(3000)
             if is_captcha_or_challenge(page):
                 print(f"[ML] Aviso: CAPTCHA em {url} — pulando.")
@@ -237,7 +237,7 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
     """Abre a página do produto no ML e lê título, preço atual, preço original e imagem."""
     page = ctx.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(url, wait_until="domcontentloaded", timeout=50000)
         page.wait_for_timeout(3000)
         if is_captcha_or_challenge(page):
             return None
@@ -308,7 +308,7 @@ def _collect_magalu_candidates(ctx: BrowserContext, existing: set[str]) -> list[
     for url in MAGALU_OFFERS_URLS:
         page = ctx.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=50000)
             page.wait_for_timeout(3500)
             if is_captcha_or_challenge(page):
                 print(f"[Magalu] Aviso: CAPTCHA em {url} — pulando.")
@@ -422,7 +422,7 @@ def _collect_netshoes_candidates(ctx: BrowserContext, existing: set[str]) -> lis
     for url in NETSHOES_OFFERS_URLS:
         page = ctx.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=50000)
             page.wait_for_timeout(3500)
             if is_captcha_or_challenge(page):
                 print(f"[Netshoes] Aviso: CAPTCHA em {url} — pulando.")
@@ -488,7 +488,7 @@ def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool, procu
     """Abre a página do produto na Netshoes e lê título, preço atual, preço original e imagem."""
     page = ctx.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(url, wait_until="domcontentloaded", timeout=50000)
         page.wait_for_timeout(3500)
         if is_captcha_or_challenge(page):
             return None
@@ -572,7 +572,7 @@ def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool, procura
     """Abre a página do produto no Magalu e exige vendido e entregue pelo próprio Magazine Luiza."""
     page = ctx.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(url, wait_until="domcontentloaded", timeout=50000)
         page.wait_for_timeout(3500)
         if is_captcha_or_challenge(page):
             return None
@@ -681,7 +681,7 @@ def _collect_shopee_candidates(ctx: BrowserContext, existing: set[str]) -> list[
     for url in SHOPEE_OFFERS_URLS:
         page = ctx.new_page()
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=50000)
             page.wait_for_timeout(4000)
             if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
                 print(f"[Shopee] Aviso: login/CAPTCHA em {url} — pulando.")
@@ -749,7 +749,7 @@ def _verify_shopee_product(ctx: BrowserContext, url: str, dry_run: bool = False,
     """Abre a página do produto na Shopee, valida preço/desconto e salva foto local."""
     page = ctx.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(url, wait_until="domcontentloaded", timeout=50000)
         page.wait_for_timeout(4000)
         if "/buyer/login" in (page.url or "").lower() or is_captcha_or_challenge(page):
             return None
@@ -822,7 +822,7 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
     """Abre a página do produto na Amazon Brasil, valida preço real e devolve URL limpa /dp/ASIN."""
     page = ctx.new_page()
     try:
-        page.goto(url, wait_until="domcontentloaded", timeout=35000)
+        page.goto(url, wait_until="domcontentloaded", timeout=50000)
         page.wait_for_timeout(3500)
         if is_captcha_or_challenge(page):
             return None
