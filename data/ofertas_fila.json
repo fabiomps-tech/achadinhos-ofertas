@@ -4809,5 +4809,47 @@
     "url": "https://www.amazon.com.br/dp/B0DPGSZC46",
     "image_url": "https://m.media-amazon.com/images/I/81mGzuul1xL._AC_SL1500_.jpg",
     "added_at": "2026-12-28T19:01:01-03:00"
+  },
+  {
+    "title": "Chinelo Feminino Slim Havaianas Liso",
+    "source": "Mercado Livre",
+    "price": 39.99,
+    "original_price": 59.9,
+    "discount_percent": 33,
+    "url": "https://www.mercadolivre.com.br/chinelo-feminino-slim-havaianas-liso/p/MLB45474714",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_671885-MLA81672743644_012025-O.webp",
+    "added_at": "2026-12-28T21:07:58-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Boneco Buzz Pixar, Vintage, 12 polegadas",
+    "source": "Amazon",
+    "price": 115.99,
+    "original_price": 299.99,
+    "discount_percent": 61,
+    "url": "https://www.amazon.com.br/dp/B0GFGDLNXL",
+    "image_url": "https://m.media-amazon.com/images/I/711Bfd7Ml3L._AC_SL1500_.jpg",
+    "added_at": "2026-12-28T21:00:59-03:00"
+  },
+  {
+    "title": "Espada do Poder do He-Man, Masters of the Universe",
+    "source": "Amazon",
+    "price": 139.99,
+    "original_price": 449.99,
+    "discount_percent": 69,
+    "url": "https://www.amazon.com.br/dp/B0FW3Y3LPP",
+    "image_url": "https://m.media-amazon.com/images/I/51LaOf6REVL._AC_SL1500_.jpg",
+    "added_at": "2026-12-28T21:01:07-03:00"
+  },
+  {
+    "title": "Kit 2 Refil De Água Acqua Pure Electrolux Pe12a Pe12b Pe12g Pc01x, Cor Cinza",
+    "source": "Mercado Livre",
+    "price": 156.9,
+    "original_price": 199.99,
+    "discount_percent": 22,
+    "url": "https://www.mercadolivre.com.br/kit-2-refil-de-agua-acqua-pure-electrolux-pe12a-pe12b-pe12g-pc01x-cor-cinza/p/MLB27080589",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_764049-MLA114244626520_082026-O.webp",
+    "added_at": "2026-12-28T21:08:08-03:00",
+    "vendidos": 750000
   }
 ]
