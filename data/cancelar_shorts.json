@@ -792,5 +792,17 @@
     "conferido_em": "2026-12-29T13:07:23+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-29T13:07:48+00:00"
+  },
+  {
+    "deal_id": "queue_6100252f59b5_443",
+    "num": 444,
+    "produto": "Café Orfeu Japy em Grãos 250g",
+    "preco_video": 40.85,
+    "preco_atual": 42.75,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-29T17:07:33+00:00",
+    "status": "ok"
   }
 ]
