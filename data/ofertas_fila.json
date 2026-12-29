@@ -5019,5 +5019,25 @@
     "url": "https://www.amazon.com.br/dp/B08CJPKF3L",
     "image_url": "https://m.media-amazon.com/images/I/81ibcX3bvZL._AC_SL1500_.jpg",
     "added_at": "2026-12-29T13:02:13-03:00"
+  },
+  {
+    "title": "Smartband Samsung Galaxy Fit3 Grafite",
+    "source": "Magazine Luiza",
+    "price": 179.1,
+    "original_price": 499.0,
+    "discount_percent": 64,
+    "url": "https://www.magazineluiza.com.br/smartband-samsung-galaxy-fit3-grafite/p/237271000/te/smba/",
+    "image_url": "assets/produtos/magalu-237271000.jpg",
+    "added_at": "2026-12-29T15:25:56-03:00"
+  },
+  {
+    "title": "Lavadora de Alta Pressão WAP ECO FIT PLUS WL1830, 1600W, 127V",
+    "source": "Amazon",
+    "price": 308.67,
+    "original_price": 499.9,
+    "discount_percent": 38,
+    "url": "https://www.amazon.com.br/dp/B0HGB63BRM",
+    "image_url": "https://m.media-amazon.com/images/I/516q1DvTZFL._AC_SL1000_.jpg",
+    "added_at": "2026-12-29T15:26:22-03:00"
   }
 ]
