@@ -5240,5 +5240,47 @@
     "url": "https://www.amazon.com.br/dp/B0H2CWWK2P",
     "image_url": "https://m.media-amazon.com/images/I/81Y3U-m8KkL._AC_SL1500_.jpg",
     "added_at": "2026-12-30T01:16:28-03:00"
+  },
+  {
+    "title": "Processador AMD Ryzen 5 5500 Boxed 100-100000457BOX AM4 Zen 3 6 Núcleos 12 Threads 3,6GHz Boost 4,2GHz Cache 19MB TDP 65W DDR4 3200 MT/s PCIe 3.0 Desbloqueado Cooler Wraith Stealth Sem Vídeo Integrado",
+    "source": "Mercado Livre",
+    "price": 583.65,
+    "original_price": 1220.0,
+    "discount_percent": 52,
+    "url": "https://www.mercadolivre.com.br/processador-amd-ryzen-5-5500-boxed-100-100000457box-am4-zen-3-6-nucleos-12-threads-36ghz-boost-42ghz-cache-19mb-tdp-65w-ddr4-3200-mts-pcie-30-desbloqueado-cooler-wraith-stealth-sem-video-integrado/p/MLB19444510",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_956174-MLA122186941244_122026-O.webp",
+    "added_at": "2026-12-30T07:13:04-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "Chinelo Olympikus Unissex",
+    "source": "Mercado Livre",
+    "price": 69.99,
+    "original_price": 99.99,
+    "discount_percent": 30,
+    "url": "https://www.mercadolivre.com.br/chinelo-olympikus-unissex/up/MLBU4857451142",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_814043-MLB116144573849_082026-O-chinelo-olympikus-unissex.webp",
+    "added_at": "2026-12-30T07:02:30-03:00"
+  },
+  {
+    "title": "Cafeteira Oster com Jarra Inox 1,2L - 220V",
+    "source": "Amazon",
+    "price": 129.61,
+    "original_price": 329.9,
+    "discount_percent": 61,
+    "url": "https://www.amazon.com.br/dp/B0941752F2",
+    "image_url": "https://m.media-amazon.com/images/I/51vVvDVetDL._AC_SL1000_.jpg",
+    "added_at": "2026-12-30T07:02:19-03:00"
+  },
+  {
+    "title": "Smartphone Motorola Moto G17 4g - 128gb 4gb Ram + 8gb Ram Boost, Camera 50mp Sony Lytia 600, Tela Fhd+ 60hz, Bateria 5200 Mah - Azul",
+    "source": "Mercado Livre",
+    "price": 929.22,
+    "original_price": 1899.0,
+    "discount_percent": 51,
+    "url": "https://www.mercadolivre.com.br/smartphone-motorola-moto-g17-4g-128gb-4gb-ram-8gb-ram-boost-camera-50mp-sony-lytia-600-tela-fhd-60hz-bateria-5200-mah-azul/p/MLB65041642",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_708257-MLA105493089072_012026-O.webp",
+    "added_at": "2026-12-30T07:12:48-03:00",
+    "vendidos": 100000
   }
 ]
