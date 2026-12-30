@@ -1,23 +1,23 @@
-# Roteiros de Atração de Público (2026-12-30 16:01:33)
+# Roteiros de Atração de Público (2026-12-30 22:14:58)
 
-### Roteiro de Atração — Quebra Sol Para Brisa Carro Protetor Solar Para Sol Painel
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 60% de desconto real!"
-- **Corpo (3-12s):** "Quebra Sol Para Brisa Carro Protetor Solar Para Sol Painel saiu de R$ 78,97 por apenas R$ 31,97 na Mercado Livre."
+### Roteiro de Atração — Vonixx Blend 500ml Proteção E Brilho + Flanela Microfibra
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 42% de desconto real!"
+- **Corpo (3-12s):** "Vonixx Blend 500ml Proteção E Brilho + Flanela Microfibra saiu de R$ 78,90 por apenas R$ 45,50 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Quebra Sol Para Brisa Carro Protetor Solar Para Sol Painel por R$ 31,97 (-60% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Vonixx Blend 500ml Proteção E Brilho + Flanela Microfibra por R$ 45,50 (-42% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Bermuda Masculino Olympikus Basic Mesh 7 Oimwt24311
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 33% de desconto real!"
-- **Corpo (3-12s):** "Bermuda Masculino Olympikus Basic Mesh 7 Oimwt24311 saiu de R$ 89,99 por apenas R$ 59,99 na Mercado Livre."
+### Roteiro de Atração — Macaco Hidraulico Tipo Jacare Até 2 Toneladas Elevação 125-300mm 510085 Com Caixa Plástica Sparta
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 31% de desconto real!"
+- **Corpo (3-12s):** "Macaco Hidraulico Tipo Jacare Até 2 Toneladas Elevação 125-300mm 510085 Com Caixa Plástica Sparta saiu de R$ 229,90 por apenas R$ 159,65 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Bermuda Masculino Olympikus Basic Mesh 7 Oimwt24311 por R$ 59,99 (-33% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Macaco Hidraulico Tipo Jacare Até 2 Toneladas Elevação 125-300mm 510085 Com Caixa Plástica Sparta por R$ 159,65 (-31% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Bermuda Masculina Tactel Short Academia Treino Plus Size G3
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 33% de desconto real!"
-- **Corpo (3-12s):** "Bermuda Masculina Tactel Short Academia Treino Plus Size G3 saiu de R$ 54,90 por apenas R$ 36,90 na Mercado Livre."
+### Roteiro de Atração — Kit de 4 pneus Pirelli Cinturato P1 P 195/65R15 91 H
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 30% de desconto real!"
+- **Corpo (3-12s):** "Kit de 4 pneus Pirelli Cinturato P1 P 195/65R15 91 H saiu de R$ 2.999,99 por apenas R$ 2.100,46 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Bermuda Masculina Tactel Short Academia Treino Plus Size G3 por R$ 36,90 (-33% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Kit de 4 pneus Pirelli Cinturato P1 P 195/65R15 91 H por R$ 2.100,46 (-30% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
