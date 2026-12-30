@@ -5534,5 +5534,25 @@
     "url": "https://www.amazon.com.br/dp/B0H3Q1R7P4",
     "image_url": "https://m.media-amazon.com/images/I/81FHlyUWAtL._AC_SL1500_.jpg",
     "added_at": "2026-12-30T18:32:17-03:00"
+  },
+  {
+    "title": "Aperitivo Aperol 750ml",
+    "source": "Amazon",
+    "price": 42.99,
+    "original_price": 71.39,
+    "discount_percent": 40,
+    "url": "https://www.amazon.com.br/dp/B07HM62BR7",
+    "image_url": "https://m.media-amazon.com/images/I/71aVsAhM3lL._AC_SL1500_.jpg",
+    "added_at": "2026-12-30T20:30:40-03:00"
+  },
+  {
+    "title": "Café Gourmet Grãos 100% Arábica 1kg Torra Média Acentuada - Cultivo de Altitude no Sul de Minas Guaxupé - Sabor Equilibrado Aroma Envolvente Graos Selecionados",
+    "source": "Amazon",
+    "price": 77.9,
+    "original_price": 109.9,
+    "discount_percent": 29,
+    "url": "https://www.amazon.com.br/dp/B0DX4J3LFJ",
+    "image_url": "https://m.media-amazon.com/images/I/71pWt-Bx1TL._AC_SL1254_.jpg",
+    "added_at": "2026-12-30T20:31:49-03:00"
   }
 ]
