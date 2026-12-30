@@ -5492,5 +5492,47 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_749887-MLB93844774361_092025-O-camisa-termica-voker-segunda-pele-proteco-solar-uv-dry-fit.webp",
     "added_at": "2026-12-30T16:37:51-03:00",
     "vendidos": 250000
+  },
+  {
+    "title": "Kit de 4 pneus Pirelli Cinturato P1 P 195/65R15 91 H",
+    "source": "Mercado Livre",
+    "price": 2100.46,
+    "original_price": 2999.99,
+    "discount_percent": 30,
+    "url": "https://www.mercadolivre.com.br/kit-de-4-pneus-pirelli-cinturato-p1-p-19565r15-91-h/p/MLB34241176",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_959815-MLA99450365786_112025-O.webp",
+    "added_at": "2026-12-30T18:31:53-03:00"
+  },
+  {
+    "title": "Vonixx Blend 500ml Proteção E Brilho + Flanela Microfibra",
+    "source": "Mercado Livre",
+    "price": 45.5,
+    "original_price": 78.9,
+    "discount_percent": 42,
+    "url": "https://www.mercadolivre.com.br/vonixx-blend-500ml-protecao-e-brilho-flanela-microfibra/p/MLB26380332",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_660778-MLA110508992255_042026-O.webp",
+    "added_at": "2026-12-30T18:52:43-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Macaco Hidraulico Tipo Jacare Até 2 Toneladas Elevação 125-300mm 510085 Com Caixa Plástica Sparta",
+    "source": "Mercado Livre",
+    "price": 159.65,
+    "original_price": 229.9,
+    "discount_percent": 31,
+    "url": "https://www.mercadolivre.com.br/macaco-hidraulico-tipo-jacare-ate-2-toneladas-elevacao-125-300mm-510085-com-caixa-plastica-sparta/p/MLB26987256",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_666959-MLB121646569410_122026-O.webp",
+    "added_at": "2026-12-30T18:52:10-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Smart TV TCL 55 Polegadas QLED 4K T6C WiFi Bluetooth Google TV Tela HVA e HDR10+ 55T6C",
+    "source": "Amazon",
+    "price": 2450.14,
+    "original_price": 3099.0,
+    "discount_percent": 21,
+    "url": "https://www.amazon.com.br/dp/B0H3Q1R7P4",
+    "image_url": "https://m.media-amazon.com/images/I/81FHlyUWAtL._AC_SL1500_.jpg",
+    "added_at": "2026-12-30T18:32:17-03:00"
   }
 ]
