@@ -100,8 +100,13 @@ class Copywriter:
 
     def build_whatsapp_post(self, deal: Deal) -> str:
         """Formata oferta no padrão nativo do WhatsApp (*negrito*, ~riscado~) pronta para copiar e colar."""
+        from voice_script import benefit_for
+
         link = link_do_post(deal, "whatsapp", self.settings.site_url)
         lines = [f"🔥 *OFERTA RELÂMPAGO ({deal.source})*", "", f"📦 *{deal.title}*"]
+        benefit = benefit_for(deal.title)
+        if benefit:
+            lines.append(f"💡 _{benefit}_")
         if deal.original_price and deal.original_price > deal.price > 0:
             savings = deal.original_price - deal.price
             lines.append(f"💸 De: ~{format_brl(deal.original_price)}~")
@@ -116,6 +121,32 @@ class Copywriter:
                 f"🛒 *Pegar oferta:* {link}",
                 f"🌐 *Mais ofertas na vitrine:* {self.settings.site_url}/wa",
                 "⏳ _Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link. (#publi · link de afiliado)_",
+            ]
+        )
+        return "\n".join(lines)
+
+    def build_whatsapp_weekly_digest(self, deals: list[Deal]) -> str:
+        """Gera resumo semanal altamente compartilhável com os destaques do grupo no WhatsApp."""
+        medals = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+        lines = [
+            "🏆 *RESUMÃO DA SEMANA — OS MAIS PROCURADOS!*",
+            "_Se perdeu alguma oferta nos últimos dias, separamos os maiores destaques:_",
+            "",
+        ]
+        for idx, deal in enumerate(deals[:5]):
+            medal = medals[idx] if idx < len(medals) else f"{idx + 1}."
+            link = link_do_post(deal, "whatsapp", self.settings.site_url)
+            price_str = format_brl(deal.price) if deal.price > 0 else "Ver oferta"
+            disc_str = f" (*-{deal.discount_percent}% OFF*)" if deal.discount_percent > 0 else ""
+            lines.append(f"{medal} *{deal.title[:68]}*")
+            lines.append(f"   ✅ {price_str}{disc_str} • {deal.source}")
+            lines.append(f"   👉 {link}")
+            lines.append("")
+
+        lines.extend(
+            [
+                f"📲 *Convidou alguém para economizar?* Mande o link do grupo: {self.settings.site_url}/grupo",
+                "⏳ _Promoções por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link. (#publi · link de afiliado)_",
             ]
         )
         return "\n".join(lines)
