@@ -5166,5 +5166,47 @@
     "url": "https://www.mercadolivre.com.br/camisa-polo-italiana-masculina-malha-trico-casual-reveillon/up/MLBU6427218455",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_695091-MLB122546260788_122026-O-camisa-polo-italiana-masculina-malha-trico-casual-reveillon.webp",
     "added_at": "2026-12-29T19:00:53-03:00"
+  },
+  {
+    "title": "Electrolux Kit 10 Potes Herméticos de Plástico Cinza, 9,15L, Safelock",
+    "source": "Amazon",
+    "price": 87.77,
+    "original_price": 189.9,
+    "discount_percent": 54,
+    "url": "https://www.amazon.com.br/dp/B0GPY3VQKX",
+    "image_url": "https://m.media-amazon.com/images/I/61gzsobCzVL._AC_SL1500_.jpg",
+    "added_at": "2026-12-29T21:01:04-03:00"
+  },
+  {
+    "title": "Kit 10 Potes 1 Litro Transparente Marmita Fitness Bpa Free Tampa Hermética Reutilizável Micro E Freezer Mantimentos ponte lar utilidades",
+    "source": "Mercado Livre",
+    "price": 29.9,
+    "original_price": 55.9,
+    "discount_percent": 47,
+    "url": "https://www.mercadolivre.com.br/kit-10-potes-1-litro-transparente-marmita-fitness-bpa-free-tampa-hermetica-reutilizavel-micro-e-freezer-mantimentos-ponte-lar-utilidades/p/MLB27146487",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_748154-MLA114700023633_072026-O.webp",
+    "added_at": "2026-12-29T21:05:43-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Jogo De Lençol Casal Padrão 3 Pçs 400 Fios C/ Elástico Hotel",
+    "source": "Mercado Livre",
+    "price": 31.39,
+    "original_price": 51.9,
+    "discount_percent": 40,
+    "url": "https://www.mercadolivre.com.br/jogo-de-lencol-casal-padrao-3-pcs-400-fios-c-elastico-hotel/up/MLBU3419246078",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_689391-MLB73256515535_122023-O-jogo-de-lencol-casal-padrao-3-pcs-400-fios-c-elastico-hotel.webp",
+    "added_at": "2026-12-29T21:05:48-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Kit Camiseta Hering C/ 5 Peças Feminina - Mescla",
+    "source": "Netshoes",
+    "price": 119.99,
+    "original_price": 179.99,
+    "discount_percent": 33,
+    "url": "https://www.netshoes.com.br/p/kit-camiseta-hering-c-5-pecas-feminina-ARI-8417-188",
+    "image_url": "assets/produtos/netshoes-ari-8417-188.jpg",
+    "added_at": "2026-12-29T21:02:29-03:00"
   }
 ]
