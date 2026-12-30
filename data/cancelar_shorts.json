@@ -867,5 +867,18 @@
     "conferido_em": "2026-12-30T13:08:04+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-30T13:08:31+00:00"
+  },
+  {
+    "deal_id": "queue_52dd6c5e23f5_485",
+    "num": 486,
+    "produto": "Kit de Construção Hot Wheels Brick Shop, Speed Lamborghini Huracan Sterrato, Acabamentos Realistas, Acompanhas Itens para Personalização, para Crianças a Partir de 10 Anos",
+    "preco_video": 90.99,
+    "preco_atual": 181.85,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 100% (de R$ 90.99 para R$ 181.85)",
+    "conferido_em": "2026-12-30T17:07:47+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-30T17:08:11+00:00"
   }
 ]
