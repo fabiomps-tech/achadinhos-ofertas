@@ -702,18 +702,68 @@ class SiteBuilder:
 </html>
 """
 
-    def _pagina_grupo_html(self) -> str:
+    def _pagina_grupo_html(self, enriched: list[dict] | None = None) -> str:
         """Página dedicada de captura para o Grupo VIP de ofertas no WhatsApp (/grupo)."""
         title = "Grupo Grátis de Ofertas no WhatsApp — Achadinhos e Ofertas Relâmpago"
         desc = "Receba os melhores descontos conferidos do Mercado Livre, Shopee, Magalu e Amazon direto no WhatsApp. Grupo fechado, sem spam e grátis."
         meta = self._social_meta(title, desc, f"{self.base_url}/grupo", "/capa_vitrine.jpg")
         btn_zap = self._botao_grupo("pagina-grupo", "Entrar grátis no grupo agora")
+        btn_zap_rodape = self._botao_grupo("pagina-grupo", "Quero receber ofertas assim no WhatsApp")
         tg_link = (self.settings.channel_invite_link or "").strip()
         tg_html = (
             f'<a class="sec-link" href="{html.escape(tg_link)}" target="_blank" rel="noopener">Prefere o Telegram? Entrar no canal</a>'
             if tg_link
             else ""
         )
+
+        # Seleciona até 3 ofertas recentes com desconto real para dar prova visual imediata.
+        recentes = [
+            d for d in (enriched or [])[:25]
+            if float(d.get("price") or 0) > 0
+        ]
+        recentes.sort(
+            key=lambda d: (
+                1 if str(d.get("image_url") or "").strip() else 0,
+                int(d.get("discount_percent") or 0),
+            ),
+            reverse=True,
+        )
+        amostras = recentes[:3]
+        exemplos_itens: list[str] = []
+        for d in amostras:
+            t_txt = html.escape(str(d.get("title") or "Oferta")[:72])
+            loja_txt = html.escape(str(d.get("source") or ""))
+            preco = float(d.get("price") or 0)
+            orig = float(d.get("original_price") or 0)
+            disc = int(d.get("discount_percent") or 0)
+            img_url = str(d.get("image_url") or "").strip()
+            img_html = (
+                f'<img class="ex-img" src="{html.escape(img_url)}" width="64" height="64" alt="" loading="lazy" referrerpolicy="no-referrer">'
+                if img_url
+                else '<span class="ex-img ex-ph" aria-hidden="true">🔥</span>'
+            )
+            old_html = f'<span class="ex-old">{html.escape(format_brl(orig))}</span> ' if orig > preco > 0 else ""
+            disc_html = f' <span class="ex-off">-{disc}% OFF</span>' if disc > 0 else ""
+            exemplos_itens.append(
+                '<li class="ex-item">'
+                f"{img_html}"
+                '<div class="ex-info">'
+                f'<div class="ex-tit">{t_txt}</div>'
+                f'<div class="ex-meta">{loja_txt}</div>'
+                f'<div class="ex-preco">{old_html}<strong>{html.escape(format_brl(preco))}</strong>{disc_html}</div>'
+                "</div>"
+                "</li>"
+            )
+        exemplos_html = (
+            '<div class="grupo-exemplos">'
+            "<h2>Veja o que acabou de sair hoje no grupo</h2>"
+            f'<ul class="ex-lista">{"".join(exemplos_itens)}</ul>'
+            f'<div class="grupo-cta" style="margin-top:1.1rem">{btn_zap_rodape}</div>'
+            "</div>"
+            if exemplos_itens
+            else ""
+        )
+
         return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -724,26 +774,38 @@ class SiteBuilder:
   <link rel="canonical" href="{html.escape(self.base_url)}/grupo">
 {meta}{self._analytics_head_html()}  <style>
     {BASE_CSS}
-    .grupo-wrap {{ max-width:640px; margin:2rem auto; padding:0 1rem; }}
-    .grupo-card {{ background:var(--papel); border:1px solid var(--linha); border-radius:20px; padding:2rem 1.5rem; text-align:center; box-shadow:0 8px 28px rgba(10,23,51,.08); }}
-    .grupo-logo {{ width:72px; height:72px; border-radius:18px; margin-bottom:1rem; }}
-    .grupo-tag {{ display:inline-block; background:#e7fbf1; color:var(--verde-esc); font-weight:700; font-size:.9rem; padding:.3rem .8rem; border-radius:999px; margin-bottom:.8rem; }}
-    .grupo-card h1 {{ font-family:"Barlow Condensed",Barlow,sans-serif; font-size:2.3rem; line-height:1.05; color:var(--marinho); margin-bottom:.7rem; }}
-    .grupo-sub {{ color:var(--suave); font-size:1.08rem; margin-bottom:1.4rem; }}
-    .grupo-lista {{ list-style:none; text-align:left; max-width:440px; margin:0 auto 1.6rem; display:grid; gap:.65rem; font-weight:600; }}
-    .grupo-lista li {{ background:var(--fundo); padding:.7rem 1rem; border-radius:12px; }}
-    .grupo-cta {{ display:grid; gap:.8rem; justify-items:center; }}
-    .grupo-cta .zap-btn {{ width:100%; max-width:420px; background:var(--verde); color:var(--marinho); }}
+    .grupo-wrap {{ max-width:640px; margin:1.5rem auto 2.5rem; padding:0 1rem; }}
+    .grupo-card {{ background:var(--papel); border:1px solid var(--linha); border-radius:20px; padding:1.8rem 1.35rem; text-align:center; box-shadow:0 8px 28px rgba(10,23,51,.08); }}
+    .grupo-logo {{ width:68px; height:68px; border-radius:16px; margin-bottom:.8rem; }}
+    .grupo-tag {{ display:inline-block; background:#e7fbf1; color:var(--verde-esc); font-weight:700; font-size:.88rem; padding:.3rem .8rem; border-radius:999px; margin-bottom:.7rem; }}
+    .grupo-card h1 {{ font-family:"Barlow Condensed",Barlow,sans-serif; font-size:2.2rem; line-height:1.05; color:var(--marinho); margin-bottom:.6rem; }}
+    .grupo-sub {{ color:var(--suave); font-size:1.05rem; margin-bottom:1.2rem; }}
+    .grupo-lista {{ list-style:none; text-align:left; max-width:440px; margin:0 auto 1.3rem; display:grid; gap:.55rem; font-weight:600; font-size:.96rem; }}
+    .grupo-lista li {{ background:var(--fundo); padding:.65rem .95rem; border-radius:12px; }}
+    .grupo-cta {{ display:grid; gap:.75rem; justify-items:center; }}
+    .grupo-cta .zap-btn {{ width:100%; max-width:440px; background:var(--verde); color:var(--marinho); }}
     .grupo-cta .zap-btn svg {{ color:var(--marinho); }}
     .grupo-cta .zap-btn:hover {{ background:#14bc6d; }}
-    .sec-link {{ color:var(--suave); font-weight:600; text-decoration:underline; font-size:.98rem; }}
-    .grupo-aviso {{ margin-top:1.4rem; font-size:.85rem; color:var(--suave); }}
+    .grupo-exemplos {{ margin-top:1.7rem; padding-top:1.4rem; border-top:1px solid var(--linha); text-align:left; }}
+    .grupo-exemplos h2 {{ font-family:"Barlow Condensed",Barlow,sans-serif; font-size:1.5rem; color:var(--marinho); text-align:center; margin-bottom:.9rem; }}
+    .ex-lista {{ list-style:none; display:grid; gap:.7rem; }}
+    .ex-item {{ display:grid; grid-template-columns:64px minmax(0,1fr); gap:.8rem; align-items:center; background:var(--fundo); padding:.7rem; border-radius:14px; border:1px solid var(--linha); }}
+    .ex-img {{ width:64px; height:64px; border-radius:10px; background:#fff; object-fit:contain; border:1px solid var(--linha); display:block; }}
+    .ex-ph {{ display:grid; place-items:center; font-size:1.5rem; }}
+    .ex-tit {{ font-weight:700; font-size:.95rem; line-height:1.25; color:var(--marinho); }}
+    .ex-meta {{ font-size:.82rem; color:var(--suave); margin:.15rem 0; }}
+    .ex-preco {{ font-size:1rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem; }}
+    .ex-old {{ text-decoration:line-through; color:var(--suave); font-size:.86rem; }}
+    .ex-preco strong {{ color:var(--verde-esc); font-size:1.12rem; }}
+    .ex-off {{ background:var(--laranja); color:var(--marinho); font-weight:700; font-size:.78rem; padding:.1rem .45rem; border-radius:6px; }}
+    .sec-link {{ color:var(--suave); font-weight:600; text-decoration:underline; font-size:.96rem; }}
+    .grupo-aviso {{ margin-top:1.3rem; font-size:.84rem; color:var(--suave); }}
   </style>
 </head>
 <body>
   <main class="grupo-wrap">
     <section class="grupo-card">
-      <img class="grupo-logo" src="/logo_topo.webp" width="72" height="72" alt="Achadinhos e Ofertas Relâmpago">
+      <img class="grupo-logo" src="/logo_topo.webp" width="68" height="68" alt="Achadinhos e Ofertas Relâmpago">
       <div class="grupo-tag">GRÁTIS · GRUPO FECHADO · SEM SPAM</div>
       <h1>Receba achadinhos e ofertas relâmpago antes de acabar</h1>
       <p class="grupo-sub">Selecionamos os maiores descontos reais do Mercado Livre, Shopee, Magalu, Amazon e Netshoes todos os dias.</p>
@@ -754,6 +816,9 @@ class SiteBuilder:
       </ul>
       <div class="grupo-cta">
         {btn_zap}
+      </div>
+      {exemplos_html}
+      <div class="grupo-cta" style="margin-top:1rem">
         <a class="sec-link" href="/">Ver todas as ofertas na vitrine agora</a>
         {tg_html}
       </div>
@@ -1500,7 +1565,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             (self.site_dir / nome / "index.html").unlink(missing_ok=True)
             # Arquivo na raiz (wa.html): o Cloudflare abre /wa direto, sem redirecionar para /wa/.
             (self.site_dir / f"{nome}.html").write_text(self._entrada_whatsapp_html(nome), encoding="utf-8")
-        (self.site_dir / "grupo.html").write_text(self._pagina_grupo_html(), encoding="utf-8")
+        (self.site_dir / "grupo.html").write_text(self._pagina_grupo_html(enriched), encoding="utf-8")
         sitemap_urls.append((f"{self.base_url}/grupo", "weekly", "0.9"))
 
         url_entries = "\n".join(
