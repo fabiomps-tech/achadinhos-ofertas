@@ -5282,5 +5282,57 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_708257-MLA105493089072_012026-O.webp",
     "added_at": "2026-12-30T07:12:48-03:00",
     "vendidos": 100000
+  },
+  {
+    "title": "Ventilador de Mesa 40cm Super Power Mondial Preto - VSP-40-B",
+    "source": "Mercado Livre",
+    "price": 198.71,
+    "original_price": 354.85,
+    "discount_percent": 44,
+    "url": "https://www.mercadolivre.com.br/ventilador-de-mesa-40cm-super-power-mondial-preto-vsp-40-b/p/MLB18623660",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_834759-MLA122423264026_122026-O.webp",
+    "added_at": "2026-12-30T08:37:20-03:00",
+    "vendidos": 250000
+  },
+  {
+    "title": "Fone de Ouvido Gamer com Fio - Quantum 100M2 - Driver de 40mm, Microfone Boom Removível, Compatível com PC e Consoles, JBL QuantumSOUND Signature - Preto",
+    "source": "Mercado Livre",
+    "price": 163.59,
+    "original_price": 399.0,
+    "discount_percent": 59,
+    "url": "https://www.mercadolivre.com.br/fone-de-ouvido-gamer-com-fio-quantum-100m2-driver-de-40mm-microfone-boom-removivel-compativel-com-pc-e-consoles-jbl-quantumsound-signature-preto/p/MLB47044981",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_913023-MLA110131689717_042026-O.webp",
+    "added_at": "2026-12-30T08:37:26-03:00",
+    "vendidos": 100000
+  },
+  {
+    "title": "Tênis Olympikus Proof 3 Masculino - Preto+Chumbo",
+    "source": "Netshoes",
+    "price": 170.99,
+    "original_price": 399.99,
+    "discount_percent": 57,
+    "url": "https://www.netshoes.com.br/p/tenis-olympikus-proof-3-masculino-2I2-4308-793",
+    "image_url": "assets/produtos/netshoes-2i2-4308-793.jpg",
+    "added_at": "2026-12-30T08:33:24-03:00"
+  },
+  {
+    "title": "Tenda Personalizada Gazebo 3x3 Tenda Articulada Sanfonada Reforçada Resistente Eps-2543 Barraca Praia Impermeável Epsilon Azul",
+    "source": "Mercado Livre",
+    "price": 377.95,
+    "original_price": 699.9,
+    "discount_percent": 46,
+    "url": "https://www.mercadolivre.com.br/tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforcada-resistente-eps-2543-barraca-praia-impermeavel-epsilon-azul/p/MLB75829112",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_939410-MLA115238959603_072026-O.webp",
+    "added_at": "2026-12-30T08:31:15-03:00"
+  },
+  {
+    "title": "Relógio Orient MBSS1171 Classic Masculino Quartzo",
+    "source": "Mercado Livre",
+    "price": 281.99,
+    "original_price": 346.82,
+    "discount_percent": 19,
+    "url": "https://www.mercadolivre.com.br/relogio-orient-mbss1171-classic-masculino-quartzo/p/MLB27600130",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_992864-MLA122055328080_122026-O.webp",
+    "added_at": "2026-12-30T08:31:29-03:00"
   }
 ]
