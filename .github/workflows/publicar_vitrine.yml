@@ -39,6 +39,7 @@ jobs:
           RAKUTEN_PUBLISHER_ID: ${{ secrets.RAKUTEN_PUBLISHER_ID || 'Z7lbsXjPEnM' }}
           GOOGLE_SITE_VERIFICATION: ${{ secrets.GOOGLE_SITE_VERIFICATION }}
           GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+          META_PIXEL_ID: ${{ secrets.META_PIXEL_ID }}
           CLICK_TRACKER_URL: ${{ secrets.CLICK_TRACKER_URL }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -401,19 +401,33 @@ class SiteBuilder:
         )
 
     def _analytics_head_html(self) -> str:
+        parts: list[str] = []
         mid = (self.settings.ga4_measurement_id or "").strip()
-        if not mid:
-            return ""
-        mid_safe = html.escape(mid)
-        return (
-            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={mid_safe}"></script>\n'
-            "  <script>\n"
-            "    window.dataLayer = window.dataLayer || [];\n"
-            "    function gtag(){dataLayer.push(arguments);}\n"
-            "    gtag('js', new Date());\n"
-            f"    gtag('config', {json.dumps(mid)});\n"
-            "  </script>\n"
-        )
+        if mid:
+            mid_safe = html.escape(mid)
+            parts.append(
+                f'  <script async src="https://www.googletagmanager.com/gtag/js?id={mid_safe}"></script>\n'
+                "  <script>\n"
+                "    window.dataLayer = window.dataLayer || [];\n"
+                "    function gtag(){dataLayer.push(arguments);}\n"
+                "    gtag('js', new Date());\n"
+                f"    gtag('config', {json.dumps(mid)});\n"
+                "  </script>\n"
+            )
+        pixel_id = re.sub(r"[^0-9]", "", getattr(self.settings, "meta_pixel_id", "") or "")
+        if pixel_id:
+            parts.append(
+                "  <script>\n"
+                "    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?"
+                "n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;"
+                "n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;"
+                "t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}"
+                "(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');\n"
+                f"    fbq('init', {json.dumps(pixel_id)});\n"
+                "    fbq('track', 'PageView');\n"
+                "  </script>\n"
+            )
+        return "".join(parts)
 
     def _click_tracker_script(self) -> str:
         endpoint = (self.settings.click_tracker_url or "").strip()
@@ -425,8 +439,17 @@ class SiteBuilder:
             "    // Rede de origem da visita, lembrada só enquanto a aba está aberta.\n"
             "    function origemVisita() {\n"
             "      var redes = {tk: 'tiktok', tg: 'telegram', yt: 'youtube', ig: 'instagram', fb: 'facebook', wa: 'whatsapp'};\n"
-            "      var m = window.location.pathname.match(/^\\/(tk|tg|yt|ig|fb|wa)\\/?$/);\n"
-            "      var o = m ? redes[m[1]] : '';\n"
+            "      var o = '';\n"
+            "      try {\n"
+            "        var qs = new URLSearchParams(window.location.search);\n"
+            "        var raw = (qs.get('origem') || qs.get('utm_source') || '').toLowerCase().trim();\n"
+            "        if (raw) {\n"
+            "          var clean = raw.replace(/[^a-z0-9_-]/g, '').slice(0, 30);\n"
+            "          o = redes[clean] || clean;\n"
+            "        }\n"
+            "      } catch (e) {}\n"
+            "      var m = !o ? window.location.pathname.match(/^\\/(tk|tg|yt|ig|fb|wa)\\/?$/) : null;\n"
+            "      if (m) o = redes[m[1]];\n"
             "      try { if (!o) o = sessionStorage.getItem('origem') || ''; } catch (e) {}\n"
             "      if (!o && document.referrer) {\n"
             "        try {\n"
@@ -505,6 +528,9 @@ class SiteBuilder:
             "        origem: ORIGEM,\n"
             "        ts: new Date().toISOString()\n"
             "      };\n"
+            "      if (payload.deal_id === 'grupo-whatsapp' && typeof window.fbq === 'function') {\n"
+            "        try { window.fbq('track', 'Lead', {content_name: 'Grupo WhatsApp'}); } catch (e) {}\n"
+            "      }\n"
             "      if (typeof window.gtag === 'function') {\n"
             "        try {\n"
             "          window.gtag('event', 'deal_click', {\n"

@@ -127,8 +127,27 @@ class TestGrowthImprovements(unittest.TestCase):
         html_txt = grupo_path.read_text(encoding="utf-8")
         self.assertIn('data-cta-loc="pagina-grupo"', html_txt)
         self.assertIn("chat.whatsapp.com/ExemploGrupo", html_txt)
+        self.assertIn("qs.get('origem') || qs.get('utm_source')", html_txt)
+        self.assertNotIn("fbevents.js", html_txt)
         sitemap_txt = (self.site_dir / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("/grupo</loc>", sitemap_txt)
+
+    def test_meta_pixel_optional_on_grupo_page(self) -> None:
+        settings_px = Settings(
+            site_url="https://vitrineachadinhos.pages.dev",
+            channel_invite_link="https://t.me/+exemplo",
+            whatsapp_group_link="https://chat.whatsapp.com/ExemploGrupo",
+            meta_pixel_id="1234567890",
+            dry_run=True,
+            db_path=self.settings.db_path,
+            output_dir=self.settings.output_dir,
+        )
+        sb = SiteBuilder(settings_px, site_dir=self.site_dir)
+        sb.build([])
+        html_txt = (self.site_dir / "grupo.html").read_text(encoding="utf-8")
+        self.assertIn("fbevents.js", html_txt)
+        self.assertIn('fbq(\'init\', "1234567890")', html_txt)
+        self.assertIn("fbq('track', 'Lead'", html_txt)
 
     def test_whatsapp_copy_includes_benefit_and_weekly_digest(self) -> None:
         cw = Copywriter(self.settings)
