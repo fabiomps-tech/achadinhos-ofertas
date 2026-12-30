@@ -1,23 +1,23 @@
-# Roteiros de Atração de Público (2026-12-30 02:12:15)
+# Roteiros de Atração de Público (2026-12-30 11:01:29)
 
-### Roteiro de Atração — KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 32% de desconto real!"
-- **Corpo (3-12s):** "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco saiu de R$ 450,00 por apenas R$ 305,84 na Mercado Livre."
+### Roteiro de Atração — Processador AMD Ryzen 5 5500 Boxed 100-100000457BOX AM4 Zen 3 6 Núcleos 12 Threads 3,6GHz Boost 4,2GHz Cache 19MB TDP 65W DDR4 3200 MT/s PCIe 3.0 Desbloqueado Cooler Wraith Stealth Sem Vídeo Integrado
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 52% de desconto real!"
+- **Corpo (3-12s):** "Processador AMD Ryzen 5 5500 Boxed 100-100000457BOX AM4 Zen 3 6 Núcleos 12 Threads 3,6GHz Boost 4,2GHz Cache 19MB TDP 65W DDR4 3200 MT/s PCIe 3.0 Desbloqueado Cooler Wraith Stealth Sem Vídeo Integrado saiu de R$ 1.220,00 por apenas R$ 583,65 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco por R$ 305,84 (-32% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Processador AMD Ryzen 5 5500 Boxed 100-100000457BOX AM4 Zen 3 6 Núcleos 12 Threads 3,6GHz Boost 4,2GHz Cache 19MB TDP 65W DDR4 3200 MT/s PCIe 3.0 Desbloqueado Cooler Wraith Stealth Sem Vídeo Integrado por R$ 583,65 (-52% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Kit De Perfuração Com 3 Brocas Escalonadas Açotitânio 3-32
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 30% de desconto real!"
-- **Corpo (3-12s):** "Kit De Perfuração Com 3 Brocas Escalonadas Açotitânio 3-32 saiu de R$ 42,24 por apenas R$ 29,56 na Mercado Livre."
+### Roteiro de Atração — Smartphone Motorola Moto G17 4g - 128gb 4gb Ram + 8gb Ram Boost, Camera 50mp Sony Lytia 600, Tela Fhd+ 60hz, Bateria 5200 Mah - Azul
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 51% de desconto real!"
+- **Corpo (3-12s):** "Smartphone Motorola Moto G17 4g - 128gb 4gb Ram + 8gb Ram Boost, Camera 50mp Sony Lytia 600, Tela Fhd+ 60hz, Bateria 5200 Mah - Azul saiu de R$ 1.899,00 por apenas R$ 929,22 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Kit De Perfuração Com 3 Brocas Escalonadas Açotitânio 3-32 por R$ 29,56 (-30% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Smartphone Motorola Moto G17 4g - 128gb 4gb Ram + 8gb Ram Boost, Camera 50mp Sony Lytia 600, Tela Fhd+ 60hz, Bateria 5200 Mah - Azul por R$ 929,22 (-51% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza
+### Roteiro de Atração — Chinelo Olympikus Unissex
 - **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 30% de desconto real!"
-- **Corpo (3-12s):** "Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza saiu de R$ 483,00 por apenas R$ 338,06 na Mercado Livre."
+- **Corpo (3-12s):** "Chinelo Olympikus Unissex saiu de R$ 99,99 por apenas R$ 69,99 na Mercado Livre."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Aspirador Pó E Água Soprador Wap Gtw 10 Maré 1400w Cor Cinza por R$ 338,06 (-30% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Chinelo Olympikus Unissex por R$ 69,99 (-30% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
