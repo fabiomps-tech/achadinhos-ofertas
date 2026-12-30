@@ -841,5 +841,31 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-29T21:18:22+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_272fab1eea21_457",
+    "num": 458,
+    "produto": "Modulo Taramps 400 Rms Ts-400 Ts400x4 T400 4 Canais V6",
+    "preco_video": 155.79,
+    "preco_atual": 165.79,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 6% (de R$ 155.79 para R$ 165.79)",
+    "conferido_em": "2026-12-30T13:07:25+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-30T13:07:57+00:00"
+  },
+  {
+    "deal_id": "queue_998275be2a1e_480",
+    "num": 481,
+    "produto": "Chinelo Feminino Slim Havaianas Liso",
+    "preco_video": 39.99,
+    "preco_atual": 42.99,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 8% (de R$ 39.99 para R$ 42.99)",
+    "conferido_em": "2026-12-30T13:08:04+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-30T13:08:31+00:00"
   }
 ]
