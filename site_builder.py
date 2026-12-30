@@ -21,9 +21,178 @@ from copywriter import format_brl
 
 CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
     (
+        "verao-lazer",
+        "Verão, Praia e Lazer",
+        (
+            "ventilador",
+            "climatizador",
+            "circulador",
+            "ar condicionado",
+            "ar-condicionado",
+            "guarda sol",
+            "guarda-sol",
+            "cadeira de praia",
+            "cooler",
+            "camping",
+            "barraca",
+            "bicicleta",
+            "patinete",
+            "piscina",
+            "vara de pesca",
+            "molinete",
+        ),
+    ),
+    (
+        "ferramentas",
+        "Ferramentas e Automotivo",
+        (
+            "parafusadeira",
+            "furadeira",
+            "lavadora de alta",
+            "lavadora alta",
+            "lava jato",
+            "karcher",
+            "wap",
+            "ferramenta",
+            "sparta",
+            "trena",
+            "serra",
+            "jogo de chaves",
+            "maleta de ferramentas",
+            "calibrador",
+            "compressor",
+            "auxiliar de partida",
+            "soprador",
+        ),
+    ),
+    (
+        "beleza",
+        "Beleza e Cuidados",
+        (
+            "cerave",
+            "hidratante",
+            "protetor solar",
+            "serum",
+            "perfume",
+            "colonia",
+            "desodorante",
+            "body splash",
+            "shampoo",
+            "condicionador",
+            "oleo capilar",
+            "elseve",
+            "chapinha",
+            "prancha",
+            "secador",
+            "escova secadora",
+            "modelador",
+            "babyliss",
+            "barbeador",
+            "aparador",
+            "oneblade",
+            "depilador",
+            "maquiagem",
+            "creme",
+            "escova eletrica",
+        ),
+    ),
+    (
+        "moda-esporte",
+        "Moda, Tênis e Esporte",
+        (
+            "nike",
+            "adidas",
+            "puma",
+            "tenis",
+            "sneaker",
+            "camisa",
+            "camiseta",
+            "dry-fit",
+            "dry fit",
+            "bermuda",
+            "calca",
+            "mochila",
+            "bolsa",
+            "chinelo",
+            "meia",
+            "cueca",
+            "barra fixa",
+            "halter",
+            "anilha",
+            "esteira",
+            "massageador",
+            "pistola",
+            "tapete de yoga",
+        ),
+    ),
+    (
+        "casa",
+        "Casa, Cozinha e Utilidades",
+        (
+            "airfryer",
+            "air fryer",
+            "fritadeira",
+            "cafeteira",
+            "espresso",
+            "dolce gusto",
+            "nespresso",
+            "aspirador",
+            "extratora",
+            "mop",
+            "panela",
+            "frigideira",
+            "cozinha",
+            "jogo de jantar",
+            "aparelho de jantar",
+            "talheres",
+            "liquidificador",
+            "mixer",
+            "processador",
+            "batedeira",
+            "purificador",
+            "filtro de agua",
+            "bebedouro",
+            "pote",
+            "marmita",
+            "garrafa",
+            "copo termico",
+            "stanley",
+            "luminaria",
+            "organizador",
+            "balanca",
+            "colchao",
+            "travesseiro",
+            "lencol",
+            "edredom",
+            "cobertor",
+            "toalha",
+        ),
+    ),
+    (
         "games",
         "Games e Consoles",
-        ("ps5", "playstation", "dualsense", "xbox", "nintendo", "controle", "gamer", "jogo", "headset"),
+        (
+            "ps5",
+            "ps4",
+            "playstation",
+            "dualsense",
+            "xbox",
+            "nintendo",
+            "switch",
+            "console",
+            "gamer",
+            "headset gamer",
+            "controle sem fio",
+            "jogo ps5",
+            "jogo ps4",
+            "jogo xbox",
+            "jogo switch",
+            "jogo nintendo",
+            "brinquedo",
+            "lego",
+            "boneca",
+            "pista",
+        ),
     ),
     (
         "eletronicos",
@@ -33,9 +202,13 @@ CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
             "smartphone",
             "motorola",
             "samsung",
+            "galaxy",
             "iphone",
+            "redmi",
+            "xiaomi",
             "fone",
             "bluetooth",
+            "headset",
             "smartwatch",
             "relogio",
             "garmin",
@@ -45,6 +218,7 @@ CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
             "echo",
             "alexa",
             "kindle",
+            "fire tv",
             "tv",
             "tablet",
             "pen drive",
@@ -53,33 +227,12 @@ CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
             "cabo",
             "power bank",
             "caixa de som",
-        ),
-    ),
-    (
-        "casa",
-        "Casa, Cozinha e Ferramentas",
-        (
-            "airfryer",
-            "air fryer",
-            "fritadeira",
-            "ventilador",
-            "cafeteira",
-            "ferramenta",
-            "sparta",
-            "furadeira",
-            "parafusadeira",
-            "aspirador",
-            "panela",
-            "cozinha",
-            "liquidificador",
-            "pote",
-            "marmita",
-            "garrafa",
-            "luminaria",
-            "organizador",
-            "escova eletrica",
-            "balanca",
-            "chaves",
+            "jbl",
+            "soundbar",
+            "camera",
+            "impressora",
+            "mouse",
+            "teclado",
         ),
     ),
 ]
@@ -520,6 +673,69 @@ class SiteBuilder:
   <script>try {{ sessionStorage.setItem('origem', 'whatsapp'); }} catch (e) {{}} location.replace('/');</script>
 </head>
 <body><p><a href="/">Ver as ofertas da vitrine</a></p></body>
+</html>
+"""
+
+    def _pagina_grupo_html(self) -> str:
+        """Página dedicada de captura para o Grupo VIP de ofertas no WhatsApp (/grupo)."""
+        title = "Grupo Grátis de Ofertas no WhatsApp — Achadinhos e Ofertas Relâmpago"
+        desc = "Receba os melhores descontos conferidos do Mercado Livre, Shopee, Magalu e Amazon direto no WhatsApp. Grupo fechado, sem spam e grátis."
+        meta = self._social_meta(title, desc, f"{self.base_url}/grupo", "/capa_vitrine.jpg")
+        btn_zap = self._botao_grupo("pagina-grupo", "Entrar grátis no grupo agora")
+        tg_link = (self.settings.channel_invite_link or "").strip()
+        tg_html = (
+            f'<a class="sec-link" href="{html.escape(tg_link)}" target="_blank" rel="noopener">Prefere o Telegram? Entrar no canal</a>'
+            if tg_link
+            else ""
+        )
+        return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="{html.escape(self.base_url)}/grupo">
+{meta}{self._analytics_head_html()}  <style>
+    {BASE_CSS}
+    .grupo-wrap {{ max-width:640px; margin:2rem auto; padding:0 1rem; }}
+    .grupo-card {{ background:var(--papel); border:1px solid var(--linha); border-radius:20px; padding:2rem 1.5rem; text-align:center; box-shadow:0 8px 28px rgba(10,23,51,.08); }}
+    .grupo-logo {{ width:72px; height:72px; border-radius:18px; margin-bottom:1rem; }}
+    .grupo-tag {{ display:inline-block; background:#e7fbf1; color:var(--verde-esc); font-weight:700; font-size:.9rem; padding:.3rem .8rem; border-radius:999px; margin-bottom:.8rem; }}
+    .grupo-card h1 {{ font-family:"Barlow Condensed",Barlow,sans-serif; font-size:2.3rem; line-height:1.05; color:var(--marinho); margin-bottom:.7rem; }}
+    .grupo-sub {{ color:var(--suave); font-size:1.08rem; margin-bottom:1.4rem; }}
+    .grupo-lista {{ list-style:none; text-align:left; max-width:440px; margin:0 auto 1.6rem; display:grid; gap:.65rem; font-weight:600; }}
+    .grupo-lista li {{ background:var(--fundo); padding:.7rem 1rem; border-radius:12px; }}
+    .grupo-cta {{ display:grid; gap:.8rem; justify-items:center; }}
+    .grupo-cta .zap-btn {{ width:100%; max-width:420px; background:var(--verde); color:var(--marinho); }}
+    .grupo-cta .zap-btn svg {{ color:var(--marinho); }}
+    .grupo-cta .zap-btn:hover {{ background:#14bc6d; }}
+    .sec-link {{ color:var(--suave); font-weight:600; text-decoration:underline; font-size:.98rem; }}
+    .grupo-aviso {{ margin-top:1.4rem; font-size:.85rem; color:var(--suave); }}
+  </style>
+</head>
+<body>
+  <main class="grupo-wrap">
+    <section class="grupo-card">
+      <img class="grupo-logo" src="/logo_topo.webp" width="72" height="72" alt="Achadinhos e Ofertas Relâmpago">
+      <div class="grupo-tag">GRÁTIS · GRUPO FECHADO · SEM SPAM</div>
+      <h1>Receba achadinhos e ofertas relâmpago antes de acabar</h1>
+      <p class="grupo-sub">Selecionamos os maiores descontos reais do Mercado Livre, Shopee, Magalu, Amazon e Netshoes todos os dias.</p>
+      <ul class="grupo-lista">
+        <li>✅ Só ofertas conferidas e produtos bem avaliados</li>
+        <li>🔕 Grupo silencioso (só administradores enviam ofertas)</li>
+        <li>🚪 100% gratuito — entre agora e saia quando quiser</li>
+      </ul>
+      <div class="grupo-cta">
+        {btn_zap}
+        <a class="sec-link" href="/">Ver todas as ofertas na vitrine agora</a>
+        {tg_html}
+      </div>
+      <p class="grupo-aviso">Links de afiliado (#publi). Promoções por tempo limitado: o preço pode mudar a qualquer momento.</p>
+    </section>
+  </main>
+{self._click_tracker_script()}
+</body>
 </html>
 """
 
@@ -1258,6 +1474,8 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             (self.site_dir / nome / "index.html").unlink(missing_ok=True)
             # Arquivo na raiz (wa.html): o Cloudflare abre /wa direto, sem redirecionar para /wa/.
             (self.site_dir / f"{nome}.html").write_text(self._entrada_whatsapp_html(nome), encoding="utf-8")
+        (self.site_dir / "grupo.html").write_text(self._pagina_grupo_html(), encoding="utf-8")
+        sitemap_urls.append((f"{self.base_url}/grupo", "weekly", "0.9"))
 
         url_entries = "\n".join(
             f"  <url>\n    <loc>{html.escape(u)}</loc>\n    <lastmod>{iso_today}</lastmod>\n"

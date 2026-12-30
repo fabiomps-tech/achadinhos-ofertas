@@ -19,7 +19,8 @@ from media_generator import (
     generate_sfx_wavs,
     get_store_palette,
 )
-from scraper import Deal
+from scraper import Deal, achadinho_num
+from voice_script import spoken_name, store_phrase
 
 W, H = 1080, 1920
 
@@ -68,8 +69,10 @@ def _render_item_slide(
     draw = ImageDraw.Draw(img)
 
     # Top rank pill
+    num = achadinho_num(deal.deal_id)
+    num_tag = f" · Nº {num}" if num else ""
     _draw_rounded(draw, (90, 150, W - 90, 255), 52, fill=accent_rgb)
-    _draw_centered_text(draw, f"TOP #{rank} · {deal.source.upper()}", 176, _load_font(48, bold=True), (15, 23, 42))
+    _draw_centered_text(draw, f"TOP #{rank}{num_tag} · {deal.source.upper()}", 176, _load_font(44, bold=True), (15, 23, 42))
 
     # White product card
     card_box = (90, 300, W - 90, 1020)
@@ -113,7 +116,7 @@ def _render_item_slide(
 def _render_cta_slide(site_url: str, accent_rgb: tuple[int, int, int], top_rgb: tuple[int, int, int], bot_rgb: tuple[int, int, int]) -> Image.Image:
     img = _gradient_bg(top_rgb, bot_rgb)
     draw = ImageDraw.Draw(img)
-    _draw_centered_text(draw, "TODOS OS 3 LINKS", 460, _load_font(78, bold=True), (255, 255, 255))
+    _draw_centered_text(draw, "OS 3 LINKS + GRUPO VIP", 460, _load_font(74, bold=True), (255, 255, 255))
     _draw_centered_text(draw, "ESTÃO NO LINK NA BIO!", 565, _load_font(74, bold=True), accent_rgb)
 
     _draw_rounded(draw, (80, 760, W - 80, 1020), 44, fill=accent_rgb)
@@ -125,6 +128,68 @@ def _render_cta_slide(site_url: str, accent_rgb: tuple[int, int, int], top_rgb: 
     _draw_centered_text(draw, "Confira o valor atual no link.", 1220, _load_font(40, bold=False), (226, 232, 240))
     _draw_centered_text(draw, "#publi · Links de afiliado", 1360, _load_font(34, bold=False), (148, 163, 184))
     return img
+
+
+def build_top3_package(deals: list[Deal], settings: Settings, tema: str = "Achadinhos de Hoje") -> dict[str, str]:
+    """Monta roteiro, título do YouTube, descrição e legenda limpa do TikTok para um Short Top 3."""
+    if len(deals) != 3:
+        raise ValueError("build_top3_package exige exatamente 3 deals.")
+
+    max_disc = max(int(d.discount_percent or 0) for d in deals)
+    headline = f"3 {tema.upper()} QUE BAIXARAM HOJE"
+    subheadline = f"Até {max_disc}% OFF conferidos agora" if max_disc > 0 else "Ofertas conferidas hoje"
+
+    n3, n2, n1 = (spoken_name(deals[2].title, 4), spoken_name(deals[1].title, 4), spoken_name(deals[0].title, 4))
+    p3, p2, p1 = (int(round(deals[2].price or 0)), int(round(deals[1].price or 0)), int(round(deals[0].price or 0)))
+    nums = [achadinho_num(d.deal_id) for d in deals]
+    nums_txt = ", ".join(f"nº {n}" for n in nums if n)
+    nums_hint = f" Procure {nums_txt}." if nums_txt else ""
+
+    voice_script = (
+        f"Top 3 {tema.lower()} que baixaram de preço! "
+        f"Número 3: {n3} por {p3} reais {store_phrase(deals[2].source)}. "
+        f"Número 2: {n2} por {p2} reais {store_phrase(deals[1].source)}. "
+        f"E em primeiro lugar: {n1} por {p1} reais {store_phrase(deals[0].source)}! "
+        "Os preços podem mudar a qualquer momento. "
+        "Os 3 links e o grupo de ofertas estão no link na bio!"
+    )
+
+    disc_part = f" até {max_disc}% OFF" if max_disc > 0 else ""
+    yt_title = f"Top 3 {tema}{disc_part}! ({n1[:26]}) #shorts"[:95].strip()
+
+    linhas_itens = []
+    for rank, d in ((1, deals[0]), (2, deals[1]), (3, deals[2])):
+        num = achadinho_num(d.deal_id)
+        num_str = f" (nº {num})" if num else ""
+        linhas_itens.append(f"#{rank}{num_str} {d.title[:65]} — {format_brl(d.price)} ({d.source})")
+
+    yt_desc = (
+        f"🏆 Top 3 {tema}\n"
+        + "\n".join(linhas_itens)
+        + f"\n\n🔗 Os links com desconto e o grupo de ofertas estão na VITRINE: toque no link do perfil do canal.{nums_hint}\n"
+        + f"🌐 Vitrine: {settings.site_url}\n"
+        + f"📲 Reserva: ofertas no Telegram {settings.channel_invite_link}\n"
+        + "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n\n"
+        + "#shorts #achadinhos #ofertas #promocao #publi"
+    )
+
+    # Regra de 22/12: sem URL externa na legenda do TikTok.
+    tiktok_caption = (
+        f"🏆 Top 3 {tema}{disc_part}!\n"
+        + "\n".join(linhas_itens)
+        + f"\n\n🔗 O link com desconto está na vitrine: link na bio!{nums_hint}\n"
+        + "⏳ Promoção por tempo limitado — o preço pode mudar a qualquer momento. Confira o valor atual no link.\n"
+        + "#achadinhos #ofertas #promocao #publi"
+    )
+
+    return {
+        "headline": headline,
+        "subheadline": subheadline,
+        "voice_script": voice_script,
+        "youtube_title": yt_title,
+        "youtube_description": yt_desc,
+        "tiktok_caption": tiktok_caption,
+    }
 
 
 def render_top3_short(

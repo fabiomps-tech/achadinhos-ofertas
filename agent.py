@@ -21,7 +21,7 @@ from database import DealDatabase
 from instagram_client import InstagramClient
 from link_curto import link_do_post
 from scraper import Deal, DealHunter, achadinho_num
-from voice_script import store_phrase
+from voice_script import build_youtube_title, store_phrase
 from site_builder import SiteBuilder, slugify
 from telegram_client import TelegramClient
 
@@ -952,13 +952,12 @@ class AffiliateAgent:
                     "#shorts #publi #linkdeafiliado"
                 )
             else:
-                disc_tag = f" (-{deal.discount_percent}% OFF)" if deal.discount_percent > 0 else f" {store_phrase(deal.source)}"
                 disc_store_tag = (
                     f" (-{deal.discount_percent}% OFF {store_phrase(deal.source)})"
                     if deal.discount_percent > 0
                     else f" {store_phrase(deal.source)}"
                 )
-                yt_title = f"{deal.title[:62]} por {format_brl(deal.price)}{disc_tag}"
+                yt_title = build_youtube_title(deal)
                 yt_desc = (
                     f"🔥 {deal.title}\n"
                     f"💰 Por {format_brl(deal.price)}{disc_store_tag}\n\n"

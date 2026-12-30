@@ -27,6 +27,35 @@ HOOKS = (
     "Baixou o preço: {nome}!",
 )
 
+# Ganchos orientados a dor/benefício (primeiros 2s do vídeo e título do YouTube Shorts).
+HOOKS_BY_TYPE: tuple[tuple[tuple[str, ...], str], ...] = (
+    (("ventilador", "climatizador", "circulador", "ar condicionado"), "Chega de passar calor!"),
+    (("lavadora de alta", "lavadora alta", "lava jato", "karcher", "wap"), "Limpeza pesada sem esforço!"),
+    (("copo termico", "copo stanley", "quencher", "garrafa", "squeeze", "caneca termica"), "Bebida gelada o dia inteiro!"),
+    (("air fryer", "airfryer", "fritadeira"), "Comida crocante quase sem óleo!"),
+    (("parafusadeira", "furadeira", "chave", "ferramenta", "maleta", "sparta", "trena", "serra"), "Resolva consertos em casa!"),
+    (("guarda sol", "guarda-sol", "cadeira de praia", "cooler", "barraca", "camping"), "Vai curtir o verão gastando menos?"),
+    (("serum", "hidratante", "cerave", "protetor solar", "creme", "shampoo", "oleo capilar", "elseve", "maquiagem"), "O queridinho de cuidados baixou!"),
+    (("perfume", "colonia", "desodorante", "body splash"), "Cheiro marcante gastando bem menos!"),
+    (("fone", "headphone", "earbuds", "tws", "airdots"), "Som sem fio por preço de achadinho!"),
+    (("caixa de som", "jbl", "soundbar"), "Som potente que baixou de preço!"),
+    (("carregador", "power bank", "cabo usb", "fonte turbo"), "Nunca mais fique sem bateria!"),
+    (("smartwatch", "relogio inteligente", "mi band", "smart band"), "Smartwatch bom por bem menos!"),
+    (("panela", "frigideira", "prato", "copos", "xicara", "jogo de jantar", "aparelho de jantar", "talheres", "pote", "marmita"), "Renove a cozinha gastando pouco!"),
+    (("cafeteira", "espresso", "dolce gusto", "nespresso"), "Café de cafeteria em casa!"),
+    (("liquidificador", "mixer", "processador", "batedeira"), "Mais praticidade na cozinha!"),
+    (("aspirador", "robo aspirador", "mop", "extratora", "vassoura", "organizador"), "Casa limpa em metade do tempo!"),
+    (("purificador", "filtro de agua", "bebedouro"), "Água gelada e filtrada todo dia!"),
+    (("tenis", "camiseta", "camisa", "mochila", "chinelo", "calca", "bermuda", "bolsa", "meia", "cueca"), "Original de marca com desconto!"),
+    (("bicicleta", "patinete", "barra fixa", "halter", "anilha", "massageador", "pistola", "esteira"), "Treino e saúde sem gastar muito!"),
+    (("colchao", "travesseiro", "lencol", "edredom", "cobertor", "toalha"), "Mais conforto gastando menos!"),
+    (("camera", "fechadura", "lampada", "echo", "alexa", "kindle", "fire tv"), "Casa mais segura e inteligente!"),
+    (("celular", "smartphone", "galaxy", "iphone", "motorola", "redmi", "xiaomi", "poco "), "Olha o preço desse celular!"),
+    (("boneca", "brinquedo", "lego", "carrinho", "pelucia", "pista", "cama elastica"), "Presente garantido gastando pouco!"),
+    (("chapinha", "prancha", "secador", "escova secadora", "modelador", "babyliss"), "Cabelo arrumado gastando pouco!"),
+    (("barbeador", "aparador", "oneblade", "depilador"), "Barba feita em casa sem gastar!"),
+)
+
 # (palavras-chave sem acento, benefício falado)
 BENEFITS: tuple[tuple[tuple[str, ...], str], ...] = (
     (("lavadora de alta", "lavadora alta", "karcher", "wap ousada"), "Lava carro, quintal e calçada sem esforço."),
@@ -129,11 +158,64 @@ def benefit_for(title: str) -> str:
     return ""
 
 
+def hook_for(title: str) -> str:
+    """Retorna gancho de dor/benefício para o tipo de produto, ou string vazia."""
+    n = _norm(title)
+    for keys, phrase in HOOKS_BY_TYPE:
+        if any(k in n for k in keys):
+            return phrase
+    return ""
+
+
+def cta_variant(deal_id: str, title: str = "") -> str:
+    """Teste A/B do CTA final: 'A' = link na bio clássico; 'B' = grupo no link na bio."""
+    if (os.getenv("CTA_AB") or "on").strip().lower() in {"off", "0", "false", "nao", "não"}:
+        return "A"
+    # Usa um bit diferente do voice_variant para não correlacionar voz com CTA.
+    return "A" if ((_seed(str(deal_id or ""), "" if deal_id else title) >> 1) % 2 == 0) else "B"
+
+
+def build_youtube_title(deal) -> str:
+    """Gera título curto orientado a dor/benefício para YouTube Shorts (<= 95 chars)."""
+    nome = spoken_name(deal.title, max_words=5)
+    pain_hook = hook_for(deal.title)
+    discount = int(getattr(deal, "discount_percent", 0) or 0)
+    price = float(getattr(deal, "price", 0) or 0)
+
+    if not pain_hook:
+        if discount >= 50:
+            pain_hook = "Desconto absurdo!"
+        elif discount >= 35:
+            pain_hook = "Baixou muito!"
+        else:
+            pain_hook = "Achadinho:"
+
+    price_str = f"R$ {price:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") if price > 0 else ""
+    disc_str = f" (-{discount}% OFF)" if discount > 0 else ""
+    suffix = " #shorts"
+
+    if price_str:
+        candidate = f"{pain_hook} {nome} por {price_str}{disc_str}{suffix}"
+        if len(candidate) > 95:
+            candidate = f"{pain_hook} {nome} por {price_str}{suffix}"
+        if len(candidate) > 95:
+            max_nome = max(12, 95 - len(f"{pain_hook}  por {price_str}{suffix}"))
+            candidate = f"{pain_hook} {nome[:max_nome].strip()} por {price_str}{suffix}"
+    else:
+        candidate = f"{pain_hook} {nome}{disc_str}{suffix}"
+
+    return candidate[:95].strip()
+
+
 def build_script(deal) -> str:
     """Roteiro completo da narração de um Short."""
     nome = spoken_name(deal.title)
     seed = _seed(str(deal.deal_id or ""), deal.title)
-    hook = HOOKS[seed % len(HOOKS)].format(nome=nome)
+    pain_hook = hook_for(deal.title)
+    if pain_hook:
+        hook = f"{pain_hook} {nome}!"
+    else:
+        hook = HOOKS[seed % len(HOOKS)].format(nome=nome)
     parts = [hook]
     benefit = benefit_for(deal.title)
     if benefit:
@@ -149,8 +231,15 @@ def build_script(deal) -> str:
         parts.append(f"Oferta {loja}!")
     parts.append("O preço pode mudar a qualquer momento.")
     num = achadinho_num(deal.deal_id)
+    use_group_cta = cta_variant(str(deal.deal_id or ""), deal.title) == "B"
     if num:
-        parts.append(f"Procure o {num} no link na bio!")
+        if use_group_cta:
+            parts.append(f"Procure o {num} ou entre no grupo pelo link na bio!")
+        else:
+            parts.append(f"Procure o {num} no link na bio!")
     else:
-        parts.append("O link está na bio!")
+        if use_group_cta:
+            parts.append("Entre no grupo de ofertas pelo link na bio!")
+        else:
+            parts.append("O link está na bio!")
     return " ".join(parts)
