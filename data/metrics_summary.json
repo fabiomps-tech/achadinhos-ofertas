@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "30/12/2026 07:01 BRT",
+  "generated_at_brt": "30/12/2026 14:20 BRT",
   "today_brt": "2026-12-30",
   "summary": {
-    "total_deals": 509,
-    "today_deals": 12,
-    "last_7d_deals": 122,
+    "total_deals": 524,
+    "today_deals": 27,
+    "last_7d_deals": 137,
     "days_tracked": 38,
     "by_store": {
       "Magazine Luiza": 18,
-      "Mercado Livre": 386,
+      "Mercado Livre": 400,
       "Amazon": 79,
       "Shopee": 10,
-      "Outras": 16
+      "Outras": 17
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 509,
-      "YouTube": 288,
-      "Instagram": 255,
-      "TikTok": 315
+      "Telegram": 524,
+      "YouTube": 290,
+      "Instagram": 257,
+      "TikTok": 317
     }
   },
   "magalu": {
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "30/12/2026 07:01 BRT",
+      "updated_at_brt": "30/12/2026 14:20 BRT",
       "source_mode": "public_watch",
-      "total_videos": 294,
-      "videos_with_views": 274,
-      "total_views": 12891,
+      "total_videos": 298,
+      "videos_with_views": 275,
+      "total_views": 12930,
       "avg_views": 47.0,
-      "median_views": 28.5,
+      "median_views": 29.0,
       "top_videos": [
         {
           "video_id": "fYifom2kSz0",
@@ -79,7 +79,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 432,
+          "views": 435,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 425,
+          "views": 426,
           "likes": null,
           "comments": null,
           "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -181,7 +181,7 @@
           "price": 1899.9,
           "discount_percent": 30,
           "price_band": "Acima de R$ 400",
-          "views": 229,
+          "views": 230,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -226,11 +226,11 @@
           "slug": "verao-lazer",
           "category": "Verão, Praia e Lazer",
           "videos": 33,
-          "total_views": 3448,
+          "total_views": 3462,
           "best_views": 769,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 104.5
+          "avg_views": 104.9
         },
         {
           "slug": "ferramentas",
@@ -246,17 +246,17 @@
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 53,
-          "total_views": 2409,
+          "total_views": 2432,
           "best_views": 267,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 45.5
+          "avg_views": 45.9
         },
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Utilidades",
           "videos": 52,
-          "total_views": 2309,
+          "total_views": 2311,
           "best_views": 238,
           "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
@@ -265,18 +265,18 @@
         {
           "slug": "beleza",
           "category": "Beleza e Cuidados",
-          "videos": 17,
+          "videos": 18,
           "total_views": 680,
           "best_views": 264,
           "best_title": "Uomini Spirit Desodorante Colônia 100ml",
           "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
-          "avg_views": 40.0
+          "avg_views": 37.8
         },
         {
           "slug": "moda-esporte",
           "category": "Moda, Tênis e Esporte",
           "videos": 34,
-          "total_views": 1229,
+          "total_views": 1228,
           "best_views": 246,
           "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
           "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
@@ -296,7 +296,7 @@
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
           "videos": 56,
-          "total_views": 1562,
+          "total_views": 1563,
           "best_views": 86,
           "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
           "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
@@ -307,8 +307,8 @@
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1092,
-          "avg_views": 99.3
+          "total_views": 1093,
+          "avg_views": 99.4
         },
         {
           "store": "Shopee",
@@ -318,21 +318,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 205,
-          "total_views": 9629,
-          "avg_views": 47.0
+          "videos": 206,
+          "total_views": 9666,
+          "avg_views": 46.9
         },
         {
           "store": "Amazon",
           "videos": 43,
-          "total_views": 1579,
-          "avg_views": 36.7
+          "total_views": 1582,
+          "avg_views": 36.8
         },
         {
           "store": "Netshoes",
           "videos": 8,
-          "total_views": 217,
-          "avg_views": 27.1
+          "total_views": 215,
+          "avg_views": 26.9
         },
         {
           "store": "Outras",
@@ -344,27 +344,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 38,
-          "total_views": 1413,
-          "avg_views": 37.2
+          "videos": 39,
+          "total_views": 1435,
+          "avg_views": 36.8
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 97,
-          "total_views": 4593,
-          "avg_views": 47.4
+          "total_views": 4591,
+          "avg_views": 47.3
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 93,
-          "total_views": 4239,
-          "avg_views": 45.6
+          "total_views": 4249,
+          "avg_views": 45.7
         },
         {
           "band": "Acima de R$ 400",
           "videos": 42,
-          "total_views": 2550,
-          "avg_views": 60.7
+          "total_views": 2559,
+          "avg_views": 60.9
         },
         {
           "band": "Sem preço",
@@ -375,13 +375,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "30/12/2026 07:01 BRT",
+      "updated_at_brt": "30/12/2026 14:20 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 157,
-      "last_7d_clicks": 155,
-      "unique_offers_clicked": 65,
+      "total_clicks": 171,
+      "last_7d_clicks": 169,
+      "unique_offers_clicked": 71,
       "top_offers": [
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -438,6 +438,19 @@
           "last_click_at": "2026-12-27T21:18:11.893Z"
         },
         {
+          "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
+          "deal_id": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
+          "title": "Kit 10 Potes 750ml Com Tampa Trava Plástico Transparente Para Mantimentos E Alimentos Marmita Organizador De Cozinha Geladeira E Freezer Jog",
+          "store": "Mercado Livre",
+          "category": "Casa, Cozinha e Utilidades",
+          "price": 31.99,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-30": 5
+          },
+          "last_click_at": "2026-12-30T16:19:25.219Z"
+        },
+        {
           "slug": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
           "deal_id": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
           "title": "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco",
@@ -477,6 +490,19 @@
           "last_click_at": "2026-12-26T17:10:02.810Z"
         },
         {
+          "slug": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
+          "deal_id": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
+          "title": "Tenda Personalizada Gazebo 3x3 Tenda Articulada Sanfonada Reforçada Resistente Eps-2543 Barraca Praia Impermeável Epsilon Azul",
+          "store": "Mercado Livre",
+          "category": "Verão, Praia e Lazer",
+          "price": 377.95,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-30": 5
+          },
+          "last_click_at": "2026-12-30T16:19:25.583Z"
+        },
+        {
           "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
           "deal_id": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
           "title": "Tênis Sneaker Sandrini Spryte Masculino Urbano Casual",
@@ -488,41 +514,12 @@
             "2026-12-26": 5
           },
           "last_click_at": "2026-12-26T15:51:29.577Z"
-        },
-        {
-          "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
-          "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
-          "store": "Mercado Livre",
-          "category": "Eletrônicos e Tecnologia",
-          "price": 26.99,
-          "clicks": 4,
-          "by_day": {
-            "2026-12-25": 1,
-            "2026-12-26": 1,
-            "2026-12-28": 2
-          },
-          "last_click_at": "2026-12-28T18:27:41.442Z"
-        },
-        {
-          "slug": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-          "deal_id": "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams",
-          "title": "Impressora 3d Fdm Aberta A1 Bambu Lab Sem AMS",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 2563.83,
-          "clicks": 4,
-          "by_day": {
-            "2026-12-25": 3,
-            "2026-12-28": 1
-          },
-          "last_click_at": "2026-12-28T14:17:27.431Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 132
+          "clicks": 146
         },
         {
           "store": "Netshoes",
@@ -553,6 +550,22 @@
         {
           "category": "Games e Consoles",
           "clicks": 10
+        },
+        {
+          "category": "Verão, Praia e Lazer",
+          "clicks": 6
+        },
+        {
+          "category": "Casa, Cozinha e Utilidades",
+          "clicks": 5
+        },
+        {
+          "category": "Moda, Tênis e Esporte",
+          "clicks": 2
+        },
+        {
+          "category": "Beleza e Cuidados",
+          "clicks": 1
         }
       ]
     }
@@ -681,21 +694,21 @@
     {
       "date": "2026-12-30",
       "label": "30/12",
-      "total": 12,
+      "total": 27,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 12,
+        "Mercado Livre": 26,
         "Amazon": 0,
         "Shopee": 0,
-        "Outras": 0
+        "Outras": 1
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 12,
-        "YouTube": 0,
-        "Instagram": 0,
-        "TikTok": 0
+        "Telegram": 27,
+        "YouTube": 2,
+        "Instagram": 2,
+        "TikTok": 2
       }
     }
   ]

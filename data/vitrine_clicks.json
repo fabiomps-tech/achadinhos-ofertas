@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "30/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-30T07:01:12.851224-03:00",
+  "updated_at_brt": "30/12/2026 14:20 BRT",
+  "updated_at_iso": "2026-12-30T14:20:53.703736-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 157,
-  "last_7d_clicks": 155,
-  "unique_offers_clicked": 65,
+  "total_clicks": 171,
+  "last_7d_clicks": 169,
+  "unique_offers_clicked": 71,
   "top_offers": [
     {
       "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -62,6 +62,19 @@
       "last_click_at": "2026-12-27T21:18:11.893Z"
     },
     {
+      "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
+      "deal_id": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
+      "title": "Kit 10 Potes 750ml Com Tampa Trava Plástico Transparente Para Mantimentos E Alimentos Marmita Organizador De Cozinha Geladeira E Freezer Jog",
+      "store": "Mercado Livre",
+      "category": "Casa, Cozinha e Utilidades",
+      "price": 31.99,
+      "clicks": 5,
+      "by_day": {
+        "2026-12-30": 5
+      },
+      "last_click_at": "2026-12-30T16:19:25.219Z"
+    },
+    {
       "slug": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
       "deal_id": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
       "title": "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco",
@@ -99,6 +112,19 @@
         "2026-12-26": 5
       },
       "last_click_at": "2026-12-26T17:10:02.810Z"
+    },
+    {
+      "slug": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
+      "deal_id": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
+      "title": "Tenda Personalizada Gazebo 3x3 Tenda Articulada Sanfonada Reforçada Resistente Eps-2543 Barraca Praia Impermeável Epsilon Azul",
+      "store": "Mercado Livre",
+      "category": "Verão, Praia e Lazer",
+      "price": 377.95,
+      "clicks": 5,
+      "by_day": {
+        "2026-12-30": 5
+      },
+      "last_click_at": "2026-12-30T16:19:25.583Z"
     },
     {
       "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
@@ -311,38 +337,12 @@
         "2026-12-27": 2
       },
       "last_click_at": "2026-12-27T21:28:04.671Z"
-    },
-    {
-      "slug": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
-      "deal_id": "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada",
-      "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 69.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-26": 2
-      },
-      "last_click_at": "2026-12-26T11:46:43.589Z"
-    },
-    {
-      "slug": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
-      "deal_id": "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor",
-      "title": "Patinete Infantil 3 Rodas Com Led Som E Cesta Menino Menina Cor Rosa",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 78.9,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-25": 2
-      },
-      "last_click_at": "2026-12-25T15:49:24.996Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 132
+      "clicks": 146
     },
     {
       "store": "Netshoes",
@@ -373,6 +373,22 @@
     {
       "category": "Games e Consoles",
       "clicks": 10
+    },
+    {
+      "category": "Verão, Praia e Lazer",
+      "clicks": 6
+    },
+    {
+      "category": "Casa, Cozinha e Utilidades",
+      "clicks": 5
+    },
+    {
+      "category": "Moda, Tênis e Esporte",
+      "clicks": 2
+    },
+    {
+      "category": "Beleza e Cuidados",
+      "clicks": 1
     }
   ],
   "by_day": [
@@ -406,7 +422,7 @@
     },
     {
       "date": "2026-12-30",
-      "clicks": 1
+      "clicks": 15
     }
   ],
   "clicks_by_slug": {
@@ -414,9 +430,11 @@
     "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21": 12,
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
+    "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma": 5,
     "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco": 5,
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
     "parafusadeira-furadeira-de-impacto-the-black-tools-profissional": 5,
+    "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
     "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 4,
     "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 4,
@@ -442,6 +460,8 @@
     "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet": 1,
     "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f": 1,
     "aspirador-po-e-agua-soprador-wap-gtw-10-mare-1400w-cor-cinza": 1,
+    "bermuda-masculina-tactel-short-academia-treino-plus-size-g3": 1,
+    "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311": 1,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
     "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
@@ -468,12 +488,14 @@
     "power-bank-20000mah-carregador-portatil-turbo-rapido-22-5w-displ": 1,
     "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
+    "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel": 1,
     "relogio-casio-masculino-vintage-digital-preto-quadrado-f-94wa-8": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
     "shampoo-tonalizante-grecin-control-gx-reduz-grisalho-118ml": 1,
     "smartwatch-samsung-galaxy-watch9-44mm-bluetooth-com-gps-wi-fi-e": 1,
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
-    "tenis-puma-turino-ii-branco": 1
+    "tenis-puma-turino-ii-branco": 1,
+    "ventilador-de-mesa-40cm-super-power-mondial-preto-vsp-40-b": 1
   }
 }
