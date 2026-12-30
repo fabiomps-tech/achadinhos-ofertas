@@ -112,6 +112,7 @@ class Settings:
     site_url: str = "https://vitrineachadinhos.pages.dev"
     google_site_verification: str = ""
     ga4_measurement_id: str = ""
+    meta_pixel_id: str = ""
     click_tracker_url: str = ""
     click_tracker_token: str = ""
     bluesky_handle: str = ""
@@ -181,6 +182,7 @@ class Settings:
             site_url=os.getenv("SITE_URL", "https://vitrineachadinhos.pages.dev").strip().rstrip("/"),
             google_site_verification=os.getenv("GOOGLE_SITE_VERIFICATION", "").strip(),
             ga4_measurement_id="".join(os.getenv("GA4_MEASUREMENT_ID", "").split()),
+            meta_pixel_id="".join(os.getenv("META_PIXEL_ID", "").split()),
             click_tracker_url="".join((os.getenv("CLICK_TRACKER_URL") or DEFAULT_CLICK_TRACKER_URL).split()).rstrip("/"),
             click_tracker_token="".join(os.getenv("CLICK_TRACKER_TOKEN", "").split()),
             bluesky_handle=os.getenv("BLUESKY_HANDLE", "").strip(),
