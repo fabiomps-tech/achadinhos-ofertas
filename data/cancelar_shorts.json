@@ -880,5 +880,41 @@
     "conferido_em": "2026-12-30T17:07:47+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-30T17:08:11+00:00"
+  },
+  {
+    "deal_id": "queue_bad058915d13_518",
+    "num": 519,
+    "produto": "Garrafa Térmica 800ml Inox Bico Duplo Canudo Alça Esporte",
+    "preco_video": 44.99,
+    "preco_atual": 44.99,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-30T21:08:29+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_32e07fe7c3d9_523",
+    "num": 524,
+    "produto": "Cafeteira Oster com Jarra Inox 1,2L - 220V",
+    "preco_video": 129.61,
+    "preco_atual": 129.61,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-30T21:09:05+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_8b0cac0772e4_514",
+    "num": 515,
+    "produto": "Electrolux Kit 10 Potes Herméticos de Plástico Cinza, 9,15L, Safelock",
+    "preco_video": 87.77,
+    "preco_atual": 87.77,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-30T21:09:33+00:00",
+    "status": "ok"
   }
 ]
