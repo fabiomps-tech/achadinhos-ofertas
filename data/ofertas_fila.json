@@ -5208,5 +5208,37 @@
     "url": "https://www.netshoes.com.br/p/kit-camiseta-hering-c-5-pecas-feminina-ARI-8417-188",
     "image_url": "assets/produtos/netshoes-ari-8417-188.jpg",
     "added_at": "2026-12-29T21:02:29-03:00"
+  },
+  {
+    "title": "Garrafa Térmica 800ml Inox Bico Duplo Canudo Alça Esporte",
+    "source": "Mercado Livre",
+    "price": 44.99,
+    "original_price": 99.99,
+    "discount_percent": 55,
+    "url": "https://www.mercadolivre.com.br/garrafa-termica-800ml-inox-bico-duplo-canudo-alca-esporte/up/MLBU4840018742",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_774036-MLB116796134441_082026-O-garrafa-termica-800ml-inox-bico-duplo-canudo-alca-esporte.webp",
+    "added_at": "2026-12-30T01:22:47-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "Kit 3 Bermuda Masculina Importada Seda Secagem Rápida",
+    "source": "Mercado Livre",
+    "price": 88.71,
+    "original_price": 121.53,
+    "discount_percent": 27,
+    "url": "https://produto.mercadolivre.com.br/MLB-3896678839-kit-3-bermuda-masculina-importada-seda-secagem-rapida-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_672676-MLB96555670802_112025-O-kit-3-bermuda-masculina-importada-seda-secagem-rapida.webp",
+    "added_at": "2026-12-30T01:22:53-03:00",
+    "vendidos": 50000
+  },
+  {
+    "title": "QBuen Esteira Ergométrica Eletrica Bivolt Silenciosa com Bluetooth e LED, 2.5HP Motor <45dB, Inclinação 1°/6°, Amortecimento de Impacto, Velocidade 1-10km/h, Capacidade 120kg, Dobrável com Rodinhas",
+    "source": "Amazon",
+    "price": 949.99,
+    "original_price": 1263.48,
+    "discount_percent": 25,
+    "url": "https://www.amazon.com.br/dp/B0H2CWWK2P",
+    "image_url": "https://m.media-amazon.com/images/I/81Y3U-m8KkL._AC_SL1500_.jpg",
+    "added_at": "2026-12-30T01:16:28-03:00"
   }
 ]
