@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "29/12/2026 14:36 BRT",
-  "updated_at_iso": "2026-12-29T14:36:08.118849-03:00",
+  "updated_at_brt": "30/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-30T07:01:12.851224-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 144,
-  "last_7d_clicks": 144,
-  "unique_offers_clicked": 60,
+  "total_clicks": 157,
+  "last_7d_clicks": 155,
+  "unique_offers_clicked": 65,
   "top_offers": [
     {
       "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -60,6 +60,19 @@
         "2026-12-27": 9
       },
       "last_click_at": "2026-12-27T21:18:11.893Z"
+    },
+    {
+      "slug": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
+      "deal_id": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
+      "title": "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 305.84,
+      "clicks": 5,
+      "by_day": {
+        "2026-12-29": 5
+      },
+      "last_click_at": "2026-12-29T22:44:14.501Z"
     },
     {
       "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
@@ -195,6 +208,32 @@
       "last_click_at": "2026-12-29T15:39:16.000Z"
     },
     {
+      "slug": "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto",
+      "deal_id": "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto",
+      "title": "Kit Camiseta Hering Slim Masculina 5 Peças - Branco+Preto",
+      "store": "Netshoes",
+      "category": "Ofertas em Destaque",
+      "price": 119.69,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-29": 3
+      },
+      "last_click_at": "2026-12-29T22:44:14.803Z"
+    },
+    {
+      "slug": "smartband-samsung-galaxy-fit3-grafite",
+      "deal_id": "smartband-samsung-galaxy-fit3-grafite",
+      "title": "Smartband Samsung Galaxy Fit3 Grafite",
+      "store": "Magazine Luiza",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 179.1,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-29": 3
+      },
+      "last_click_at": "2026-12-29T19:03:42.436Z"
+    },
+    {
       "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
       "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
       "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
@@ -298,60 +337,20 @@
         "2026-12-25": 2
       },
       "last_click_at": "2026-12-25T15:49:24.996Z"
-    },
-    {
-      "slug": "sanduicheira-grill-eletrico-antiaderente-goo-go-750w-preto",
-      "deal_id": "sanduicheira-grill-eletrico-antiaderente-goo-go-750w-preto",
-      "title": "Sanduicheira Grill Elétrico Antiaderente Goo&Go 750W Preto",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 58.19,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-27": 2
-      },
-      "last_click_at": "2026-12-27T12:04:10.064Z"
-    },
-    {
-      "slug": "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel",
-      "deal_id": "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel",
-      "title": "Tênis Fila Freestyle 2 Masculino Esportivo Leve Confortável",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 139.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-29": 2
-      },
-      "last_click_at": "2026-12-29T14:59:24.164Z"
-    },
-    {
-      "slug": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
-      "deal_id": "top-puma-original-feminino-alta-sustentacao-academia-fitness",
-      "title": "Top Puma Original Feminino Alta Sustentação Academia Fitness",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 45.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-25": 1,
-        "2026-12-26": 1
-      },
-      "last_click_at": "2026-12-26T11:29:34.114Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 125
+      "clicks": 132
     },
     {
       "store": "Netshoes",
-      "clicks": 11
+      "clicks": 14
     },
     {
       "store": "Magazine Luiza",
-      "clicks": 5
+      "clicks": 8
     },
     {
       "store": "Amazon",
@@ -361,15 +360,15 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 84
+      "clicks": 92
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 34
+      "clicks": 38
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
-      "clicks": 16
+      "clicks": 17
     },
     {
       "category": "Games e Consoles",
@@ -403,7 +402,11 @@
     },
     {
       "date": "2026-12-29",
-      "clicks": 15
+      "clicks": 27
+    },
+    {
+      "date": "2026-12-30",
+      "clicks": 1
     }
   ],
   "clicks_by_slug": {
@@ -411,6 +414,7 @@
     "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21": 12,
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
+    "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco": 5,
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
     "parafusadeira-furadeira-de-impacto-the-black-tools-profissional": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
@@ -421,6 +425,8 @@
     "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a": 4,
     "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font": 3,
     "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite": 3,
+    "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto": 3,
+    "smartband-samsung-galaxy-fit3-grafite": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
     "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela": 2,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
@@ -447,6 +453,7 @@
     "filamento-3d-petg-branco-premium-resistente-impressora-3d-master": 1,
     "filamento-petg-1-75mm-1kg-para-impressora-3d-preto": 1,
     "fone-de-ouvido-bluetooth-dapon-h02d-modo-sem-fio-e-p2-3-5mm-dobr": 1,
+    "garrafa-termica-800ml-inox-bico-duplo-canudo-alca-esporte": 1,
     "jogo-de-panelas-antiaderente-ceramica-10-pecas-gas-inducao": 1,
     "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas": 1,
     "kit-2-travesseiros-70x50-antialergico-lavavel-fibra-siliconada-t": 1,
@@ -454,6 +461,7 @@
     "kit-4-camisas-camiseta-basica-lisa-100-algodao-premium-30-1": 1,
     "liquidificador-mondial-turbo-full-900w-l-900-fb-preto": 1,
     "mascara-de-equilibrio-do-ph-amend-essencial-acidificante": 1,
+    "microfone-mads-com-fio-preto-warrior-ph690": 1,
     "mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-e": 1,
     "modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6": 1,
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,

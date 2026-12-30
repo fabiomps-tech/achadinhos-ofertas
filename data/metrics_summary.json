@@ -1,14 +1,14 @@
 {
-  "generated_at_brt": "29/12/2026 14:36 BRT",
-  "today_brt": "2026-12-29",
+  "generated_at_brt": "30/12/2026 07:01 BRT",
+  "today_brt": "2026-12-30",
   "summary": {
-    "total_deals": 479,
-    "today_deals": 6,
-    "last_7d_deals": 100,
-    "days_tracked": 37,
+    "total_deals": 509,
+    "today_deals": 12,
+    "last_7d_deals": 122,
+    "days_tracked": 38,
     "by_store": {
-      "Magazine Luiza": 17,
-      "Mercado Livre": 357,
+      "Magazine Luiza": 18,
+      "Mercado Livre": 386,
       "Amazon": 79,
       "Shopee": 10,
       "Outras": 16
@@ -16,25 +16,25 @@
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 479,
-      "YouTube": 286,
-      "Instagram": 253,
-      "TikTok": 313
+      "Telegram": 509,
+      "YouTube": 288,
+      "Instagram": 255,
+      "TikTok": 315
     }
   },
   "magalu": {
     "slug_configured": false,
     "priority_rank": 1,
-    "total": 17,
+    "total": 18,
     "today": 0,
-    "last_7d": 3,
-    "monetized": 17,
+    "last_7d": 2,
+    "monetized": 18,
     "monetized_pct": 100,
     "videos": 17,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 17,
+      "Telegram": 18,
       "YouTube": 17,
       "Instagram": 6,
       "TikTok": 16
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "29/12/2026 14:36 BRT",
+      "updated_at_brt": "30/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 291,
-      "videos_with_views": 269,
-      "total_views": 12542,
-      "avg_views": 46.6,
-      "median_views": 28.0,
+      "total_videos": 294,
+      "videos_with_views": 274,
+      "total_views": 12891,
+      "avg_views": 47.0,
+      "median_views": 28.5,
       "top_videos": [
         {
           "video_id": "fYifom2kSz0",
@@ -57,32 +57,15 @@
           "uploaded_at": "2026-12-25T18:39:00+00:00",
           "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "store": "Magazine Luiza",
-          "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
+          "category_slug": "verao-lazer",
+          "category_label": "Verão, Praia e Lazer",
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 768,
+          "views": 769,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
-        },
-        {
-          "video_id": "8QoK6LG2aYA",
-          "deal_id": "queue_0a09b961d9ae_369",
-          "youtube_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "uploaded_at": "2026-12-23T11:01:42+00:00",
-          "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
-          "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
-          "price": 623.48,
-          "discount_percent": 48,
-          "price_band": "Acima de R$ 400",
-          "views": 410,
-          "likes": null,
-          "comments": null,
-          "yt_title": ""
         },
         {
           "video_id": "DxtL2dhoygQ",
@@ -91,15 +74,32 @@
           "uploaded_at": "2026-12-22T16:05:39+00:00",
           "title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "verao-lazer",
+          "category_label": "Verão, Praia e Lazer",
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 409,
+          "views": 432,
           "likes": null,
           "comments": null,
           "yt_title": ""
+        },
+        {
+          "video_id": "8QoK6LG2aYA",
+          "deal_id": "queue_0a09b961d9ae_369",
+          "youtube_url": "https://youtube.com/shorts/8QoK6LG2aYA",
+          "uploaded_at": "2026-12-23T11:01:42+00:00",
+          "title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
+          "store": "Mercado Livre",
+          "category_slug": "verao-lazer",
+          "category_label": "Verão, Praia e Lazer",
+          "price": 623.48,
+          "discount_percent": 48,
+          "price_band": "Acima de R$ 400",
+          "views": 425,
+          "likes": null,
+          "comments": null,
+          "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
         },
         {
           "video_id": "6LM7HCjPTbQ",
@@ -108,8 +108,8 @@
           "uploaded_at": "2026-11-24T12:19:41.774835+00:00",
           "title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "eletronicos",
+          "category_label": "Eletrônicos e Tecnologia",
           "price": 198.05,
           "discount_percent": 33,
           "price_band": "R$ 150 a R$ 400",
@@ -125,8 +125,8 @@
           "uploaded_at": "2026-11-25T12:18:19.664714+00:00",
           "title": "Uomini Spirit Desodorante Colônia 100ml",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "beleza",
+          "category_label": "Beleza e Cuidados",
           "price": 94.9,
           "discount_percent": 54,
           "price_band": "R$ 50 a R$ 150",
@@ -142,8 +142,8 @@
           "uploaded_at": "2026-12-03T09:27:43.159963+00:00",
           "title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "moda-esporte",
+          "category_label": "Moda, Tênis e Esporte",
           "price": 97.21,
           "discount_percent": 58,
           "price_band": "R$ 50 a R$ 150",
@@ -159,8 +159,8 @@
           "uploaded_at": "2026-12-03T15:50:02.800731+00:00",
           "title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "casa",
+          "category_label": "Casa, Cozinha e Utilidades",
           "price": 103.53,
           "discount_percent": 42,
           "price_band": "R$ 50 a R$ 150",
@@ -176,12 +176,12 @@
           "uploaded_at": "2026-12-24T00:05:04+00:00",
           "title": "AR CONDICIONADO SPLIT HI WALL - INVERTER R-32 - ECO II - ELGIN - 9.000 BTUS - FRIO - 220V MONOFÁSICO",
           "store": "Amazon",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "verao-lazer",
+          "category_label": "Verão, Praia e Lazer",
           "price": 1899.9,
           "discount_percent": 30,
           "price_band": "Acima de R$ 400",
-          "views": 227,
+          "views": 229,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -193,8 +193,8 @@
           "uploaded_at": "2026-12-03T17:33:15.606714+00:00",
           "title": "Massageador Pistola Elétrica Profissional Muscular Portátil",
           "store": "Mercado Livre",
-          "category_slug": "ofertas-gerais",
-          "category_label": "Ofertas em Destaque",
+          "category_slug": "moda-esporte",
+          "category_label": "Moda, Tênis e Esporte",
           "price": 29.6,
           "discount_percent": 62,
           "price_band": "Até R$ 50",
@@ -211,7 +211,7 @@
           "title": "Liquidificador Turbo, Mondial, 1100W - L-1100 BI",
           "store": "Mercado Livre",
           "category_slug": "casa",
-          "category_label": "Casa, Cozinha e Ferramentas",
+          "category_label": "Casa, Cozinha e Utilidades",
           "price": 127.16,
           "discount_percent": 52,
           "price_band": "R$ 50 a R$ 150",
@@ -223,52 +223,92 @@
       ],
       "by_category": [
         {
-          "slug": "casa",
-          "category": "Casa, Cozinha e Ferramentas",
-          "videos": 50,
-          "total_views": 3343,
-          "best_views": 768,
+          "slug": "verao-lazer",
+          "category": "Verão, Praia e Lazer",
+          "videos": 33,
+          "total_views": 3448,
+          "best_views": 769,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 66.9
+          "avg_views": 104.5
         },
         {
-          "slug": "games",
-          "category": "Games e Consoles",
+          "slug": "ferramentas",
+          "category": "Ferramentas e Automotivo",
           "videos": 19,
-          "total_views": 865,
-          "best_views": 162,
-          "best_title": "Jogo de Panelas Indução Antiaderente Cerâmica 10 Peças Baunilha",
-          "best_url": "https://youtube.com/shorts/-cQHWKb0GdA",
-          "avg_views": 45.5
+          "total_views": 916,
+          "best_views": 120,
+          "best_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W",
+          "best_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
+          "avg_views": 48.2
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 43,
-          "total_views": 1862,
-          "best_views": 144,
-          "best_title": "Caixa de Som Bluetooth INOVA TWS IPX6 Portátil com Rádio FM",
-          "best_url": "https://youtube.com/shorts/alLjY5bPdiQ",
-          "avg_views": 43.3
+          "videos": 53,
+          "total_views": 2409,
+          "best_views": 267,
+          "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
+          "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
+          "avg_views": 45.5
+        },
+        {
+          "slug": "casa",
+          "category": "Casa, Cozinha e Utilidades",
+          "videos": 52,
+          "total_views": 2309,
+          "best_views": 238,
+          "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
+          "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
+          "avg_views": 44.4
+        },
+        {
+          "slug": "beleza",
+          "category": "Beleza e Cuidados",
+          "videos": 17,
+          "total_views": 680,
+          "best_views": 264,
+          "best_title": "Uomini Spirit Desodorante Colônia 100ml",
+          "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
+          "avg_views": 40.0
+        },
+        {
+          "slug": "moda-esporte",
+          "category": "Moda, Tênis e Esporte",
+          "videos": 34,
+          "total_views": 1229,
+          "best_views": 246,
+          "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
+          "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
+          "avg_views": 36.1
+        },
+        {
+          "slug": "games",
+          "category": "Games e Consoles",
+          "videos": 10,
+          "total_views": 338,
+          "best_views": 59,
+          "best_title": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
+          "best_url": "https://youtube.com/shorts/P3xyVJReWP4",
+          "avg_views": 33.8
         },
         {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 157,
-          "total_views": 6472,
-          "best_views": 410,
-          "best_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única",
-          "best_url": "https://youtube.com/shorts/8QoK6LG2aYA",
-          "avg_views": 41.2
+          "videos": 56,
+          "total_views": 1562,
+          "best_views": 86,
+          "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
+          "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
+          "avg_views": 27.9
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1089,
-          "avg_views": 99.0
+          "total_views": 1092,
+          "avg_views": 99.3
         },
         {
           "store": "Shopee",
@@ -278,21 +318,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 201,
-          "total_views": 9367,
-          "avg_views": 46.6
+          "videos": 205,
+          "total_views": 9629,
+          "avg_views": 47.0
         },
         {
           "store": "Amazon",
-          "videos": 42,
-          "total_views": 1510,
-          "avg_views": 36.0
+          "videos": 43,
+          "total_views": 1579,
+          "avg_views": 36.7
         },
         {
           "store": "Netshoes",
           "videos": 8,
-          "total_views": 202,
-          "avg_views": 25.2
+          "total_views": 217,
+          "avg_views": 27.1
         },
         {
           "store": "Outras",
@@ -304,27 +344,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 34,
-          "total_views": 1215,
-          "avg_views": 35.7
+          "videos": 38,
+          "total_views": 1413,
+          "avg_views": 37.2
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 97,
-          "total_views": 4571,
-          "avg_views": 47.1
+          "total_views": 4593,
+          "avg_views": 47.4
         },
         {
           "band": "R$ 150 a R$ 400",
-          "videos": 92,
-          "total_views": 4153,
-          "avg_views": 45.1
+          "videos": 93,
+          "total_views": 4239,
+          "avg_views": 45.6
         },
         {
           "band": "Acima de R$ 400",
           "videos": 42,
-          "total_views": 2507,
-          "avg_views": 59.7
+          "total_views": 2550,
+          "avg_views": 60.7
         },
         {
           "band": "Sem preço",
@@ -335,13 +375,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "29/12/2026 14:36 BRT",
+      "updated_at_brt": "30/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 144,
-      "last_7d_clicks": 144,
-      "unique_offers_clicked": 60,
+      "total_clicks": 157,
+      "last_7d_clicks": 155,
+      "unique_offers_clicked": 65,
       "top_offers": [
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -396,6 +436,19 @@
             "2026-12-27": 9
           },
           "last_click_at": "2026-12-27T21:18:11.893Z"
+        },
+        {
+          "slug": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
+          "deal_id": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
+          "title": "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 305.84,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-29": 5
+          },
+          "last_click_at": "2026-12-29T22:44:14.501Z"
         },
         {
           "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
@@ -464,33 +517,20 @@
             "2026-12-28": 1
           },
           "last_click_at": "2026-12-28T14:17:27.431Z"
-        },
-        {
-          "slug": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
-          "deal_id": "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia",
-          "title": "Kit 8 Camisas Sandrini Dry- Fit Masculina Caminhada Academia",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 109.99,
-          "clicks": 4,
-          "by_day": {
-            "2026-12-27": 4
-          },
-          "last_click_at": "2026-12-27T21:27:21.086Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 125
+          "clicks": 132
         },
         {
           "store": "Netshoes",
-          "clicks": 11
+          "clicks": 14
         },
         {
           "store": "Magazine Luiza",
-          "clicks": 5
+          "clicks": 8
         },
         {
           "store": "Amazon",
@@ -500,15 +540,15 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 84
+          "clicks": 92
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 34
+          "clicks": 38
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
-          "clicks": 16
+          "clicks": 17
         },
         {
           "category": "Games e Consoles",
@@ -518,26 +558,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-23",
-      "label": "23/12",
-      "total": 8,
-      "stores": {
-        "Magazine Luiza": 2,
-        "Mercado Livre": 2,
-        "Amazon": 2,
-        "Shopee": 0,
-        "Outras": 2
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 8,
-        "YouTube": 8,
-        "Instagram": 4,
-        "TikTok": 7
-      }
-    },
     {
       "date": "2026-12-24",
       "label": "24/12",
@@ -641,10 +661,10 @@
     {
       "date": "2026-12-29",
       "label": "29/12",
-      "total": 6,
+      "total": 24,
       "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 6,
+        "Magazine Luiza": 1,
+        "Mercado Livre": 23,
         "Amazon": 0,
         "Shopee": 0,
         "Outras": 0
@@ -652,7 +672,27 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 6,
+        "Telegram": 24,
+        "YouTube": 2,
+        "Instagram": 2,
+        "TikTok": 2
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "label": "30/12",
+      "total": 12,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 12,
+        "Amazon": 0,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 12,
         "YouTube": 0,
         "Instagram": 0,
         "TikTok": 0
