@@ -98,7 +98,7 @@ BLOQUEADOS = [
     # Compra de supermercado / mercearia: vende muito, mas rende centavos e ninguém assiste ao vídeo
     "papel higienico", "papel toalha", "amaciante", "sabao", "detergente", "desinfetante", "percarbonato",
     "agua sanitaria", "cif", "lysoform", "fralda", "racao", "pilha", "capsula",
-    "cafe em po", "cafe em graos", "cafe gourmet", "cafe torrado", "cafe soluvel",
+    "cafe em po", "cafe em graos", "cafe gourmet", "cafe torrado", "cafe soluvel", "cafe especial",
     "azeite", "arroz", "feijao", "macarrao", "leite em po", "achocolatado",
     "energetico", "red bull",
     # Produtos digitais / cartões-presente
@@ -113,6 +113,7 @@ BLOQUEADOS = [
     "b550m", "b650m", "b760m", "h610m", "a520m", "x670", "z790",
     # Miniaturas/colecionáveis nichados e peças automotivas pesadas
     "miniatura", "diecast", "burago", "bburago", "action figure", "funko",
+    "1/43", "1:43", "1/64", "1:64", "1/24", "1:24", "1/18", "1:18",
     "pneu", "macaco hidraulico", "oleo de motor", "pastilha de freio", "amortecedor", "bateria automotiva",
 ]
 

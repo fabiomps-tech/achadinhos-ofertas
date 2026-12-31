@@ -42,6 +42,8 @@ class TestProcura(unittest.TestCase):
             "Café Gourmet Grãos 100% Arábica 1kg Torra Média",
             "Carrinho Miniatura Burago F1 1:43 Red Bull Rb20",
             "Bburago 1:43 Race Formula Mercedes W16 w/Helmet (2025) Antonelli #12",
+            "1/43 F-1 2025 MERCEDES - AMG W16#63 RUSSELL COM PILOTO",
+            "Café Especial Orfeu Varietais Acauã Grãos 250g",
             "Kit de 4 pneus Pirelli Cinturato P1 195/65R15",
             "Macaco Hidraulico Tipo Jacare Até 2 Toneladas",
             "Processador AMD Ryzen 5 5600 AM4",

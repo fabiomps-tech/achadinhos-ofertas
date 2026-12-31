@@ -1264,8 +1264,8 @@ def run(
                 shopee_picked.append(prod)
                 print(f"  + [Shopee] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        # 4. Mercado Livre (se Magalu não atingiu a meta, completa com ML)
-        ml_target = n_ml + max(0, n_magalu - len(magalu_picked))
+        # 4. Mercado Livre (só raspa listagens do ML quando --ml > 0; se Magalu não atingiu a meta, completa com ML)
+        ml_target = (n_ml + max(0, n_magalu - len(magalu_picked))) if n_ml > 0 else 0
         ml_picked: list[dict] = []
         ml_cands: list[dict] = []
         if ml_target > 0:
@@ -1297,7 +1297,9 @@ def run(
 
         # Garante pelo menos 1 produto atrativo/âncora por rodada (evita rodada só com itens muito nichados)
         if added and not any(fila_ml.is_atrativo(str(d.get("title") or "")) for d in added):
-            if ml_target > 0 and not ml_cands:
+            if n_ml <= 0:
+                print("[Atrativo] --ml 0 ativo; pulando busca âncora nas listagens do ML.")
+            elif ml_target > 0 and not ml_cands:
                 print("[Atrativo] ML sem candidatos nesta rodada (possível CAPTCHA); pulando busca âncora extra.")
             else:
                 print("[Atrativo] Rodada sem item âncora; buscando 1 oferta atrativa no Mercado Livre...")
