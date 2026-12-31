@@ -108,9 +108,11 @@ def _validar_historico_preco(
     prod: dict,
     db: DealDatabase | None,
     fila_hist: dict[str, list[price_check.PricePoint]],
+    use_external: bool = True,
 ) -> bool:
-    """Rejeita oferta marcada como 'falsa' pelo histórico de preços e grava a observação atual."""
+    """Rejeita oferta marcada como 'falsa' pelo histórico local ou Zoom/Buscapé e grava a observação."""
     url = str(prod.get("url") or "").strip()
+    title = str(prod.get("title") or "").strip()
     price = float(prod.get("price") or 0)
     orig = prod.get("original_price")
     anchor = float(orig) if orig else None
@@ -126,12 +128,34 @@ def _validar_historico_preco(
             pass
     points.extend(fila_hist.get(pkey, []))
 
+    local_conclusive = False
     if points:
         verdict = price_check.evaluate_discount(price, anchor, points)
         if verdict.kind == "falsa":
             motivo = "; ".join(verdict.reasons) if verdict.reasons else "preço igual ao normal"
-            print(f"[Anti-Fraude] Rejeitado pelo histórico ({motivo}): {str(prod.get('title') or '')[:55]}")
+            print(f"[Anti-Fraude] Rejeitado pelo histórico local ({motivo}): {title[:55]}")
             return False
+        local_conclusive = verdict.kind != "inconclusivo"
+
+    if use_external and not local_conclusive and title:
+        try:
+            ext = price_check.fetch_zoom_buscape_history(title, price, timeout=8, retries=1)
+        except Exception:
+            ext = None
+        if ext and ext.points:
+            ext_verdict = price_check.evaluate_discount(price, anchor, ext.points)
+            if ext_verdict.kind == "falsa":
+                motivo = "; ".join(ext_verdict.reasons) if ext_verdict.reasons else "preço igual ao normal"
+                print(
+                    f"[Anti-Fraude {ext.source}] Rejeitado ({motivo} | match: {ext.matched_name[:40]}): "
+                    f"{title[:55]}"
+                )
+                return False
+            if ext_verdict.kind in ("real", "meia"):
+                print(
+                    f"[Histórico {ext.source}] {ext_verdict.label} ({ext_verdict.period_text}): "
+                    f"{title[:55]}"
+                )
 
     if db is not None:
         try:

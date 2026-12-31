@@ -221,6 +221,9 @@ _VARIANT_WORDS = {
     "max", "pro", "ultra", "lite", "mini", "plus", "black", "gold",
     "intense", "sport", "studio", "se", "fe",
 }
+_IMITATION_WORDS = {
+    "estilo", "tipo", "similar", "compativel", "replica", "inspirado", "generico",
+}
 _GENERIC_WORDS = {
     "capilar", "antiqueda", "facial", "corporal", "desodorante", "colonia",
     "creme", "serum", "locao", "hidratante", "tonico", "shampoo", "sabonete",
@@ -341,6 +344,8 @@ def select_best_catalog_hit(deal_title: str, deal_price: float, hits: list[dict]
             continue
 
         cand_tokens = set(_normalize_tokens(cand_name))
+        if (cand_tokens & _IMITATION_WORDS) - deal_token_set:
+            continue
         extra_variants = (cand_tokens & _VARIANT_WORDS) - deal_variants
         if extra_variants:
             continue
