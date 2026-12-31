@@ -1,53 +1,53 @@
 {
-  "generated_at_brt": "31/12/2026 07:01 BRT",
+  "generated_at_brt": "31/12/2026 14:33 BRT",
   "today_brt": "2026-12-31",
   "summary": {
-    "total_deals": 554,
-    "today_deals": 12,
-    "last_7d_deals": 146,
+    "total_deals": 569,
+    "today_deals": 27,
+    "last_7d_deals": 161,
     "days_tracked": 39,
     "by_store": {
-      "Magazine Luiza": 18,
-      "Mercado Livre": 412,
-      "Amazon": 93,
+      "Magazine Luiza": 19,
+      "Mercado Livre": 421,
+      "Amazon": 98,
       "Shopee": 10,
       "Outras": 21
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 554,
-      "YouTube": 297,
-      "Instagram": 262,
-      "TikTok": 324
+      "Telegram": 569,
+      "YouTube": 301,
+      "Instagram": 266,
+      "TikTok": 328
     }
   },
   "magalu": {
     "slug_configured": false,
     "priority_rank": 1,
-    "total": 18,
-    "today": 0,
-    "last_7d": 1,
-    "monetized": 18,
+    "total": 19,
+    "today": 1,
+    "last_7d": 2,
+    "monetized": 19,
     "monetized_pct": 100,
-    "videos": 17,
+    "videos": 18,
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 18,
-      "YouTube": 17,
-      "Instagram": 6,
-      "TikTok": 16
+      "Telegram": 19,
+      "YouTube": 18,
+      "Instagram": 7,
+      "TikTok": 17
     }
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "31/12/2026 07:01 BRT",
+      "updated_at_brt": "31/12/2026 14:33 BRT",
       "source_mode": "public_watch",
-      "total_videos": 302,
-      "videos_with_views": 278,
-      "total_views": 13062,
-      "avg_views": 47.0,
+      "total_videos": 306,
+      "videos_with_views": 279,
+      "total_views": 13086,
+      "avg_views": 46.9,
       "median_views": 28.0,
       "top_videos": [
         {
@@ -79,7 +79,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 471,
+          "views": 472,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -226,51 +226,51 @@
           "slug": "verao-lazer",
           "category": "Verão, Praia e Lazer",
           "videos": 33,
-          "total_views": 3527,
+          "total_views": 3528,
           "best_views": 772,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
           "avg_views": 106.9
         },
         {
+          "slug": "eletronicos",
+          "category": "Eletrônicos e Tecnologia",
+          "videos": 53,
+          "total_views": 2463,
+          "best_views": 267,
+          "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
+          "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
+          "avg_views": 46.5
+        },
+        {
           "slug": "ferramentas",
           "category": "Ferramentas e Automotivo",
-          "videos": 19,
+          "videos": 20,
           "total_views": 916,
           "best_views": 120,
           "best_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W",
           "best_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
-          "avg_views": 48.2
-        },
-        {
-          "slug": "eletronicos",
-          "category": "Eletrônicos e Tecnologia",
-          "videos": 53,
-          "total_views": 2459,
-          "best_views": 267,
-          "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
-          "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 46.4
+          "avg_views": 45.8
         },
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Utilidades",
           "videos": 55,
-          "total_views": 2333,
+          "total_views": 2350,
           "best_views": 238,
           "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-          "avg_views": 42.4
+          "avg_views": 42.7
         },
         {
           "slug": "beleza",
           "category": "Beleza e Cuidados",
           "videos": 18,
-          "total_views": 683,
+          "total_views": 684,
           "best_views": 264,
           "best_title": "Uomini Spirit Desodorante Colônia 100ml",
           "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
-          "avg_views": 37.9
+          "avg_views": 38.0
         },
         {
           "slug": "moda-esporte",
@@ -286,11 +286,11 @@
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 10,
-          "total_views": 338,
-          "best_views": 59,
+          "total_views": 339,
+          "best_views": 60,
           "best_title": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
           "best_url": "https://youtube.com/shorts/P3xyVJReWP4",
-          "avg_views": 33.8
+          "avg_views": 33.9
         },
         {
           "slug": "ofertas-gerais",
@@ -319,14 +319,14 @@
         {
           "store": "Mercado Livre",
           "videos": 207,
-          "total_views": 9769,
+          "total_views": 9778,
           "avg_views": 47.2
         },
         {
           "store": "Amazon",
-          "videos": 45,
-          "total_views": 1601,
-          "avg_views": 35.6
+          "videos": 46,
+          "total_views": 1616,
+          "avg_views": 35.1
         },
         {
           "store": "Netshoes",
@@ -344,20 +344,20 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 40,
-          "total_views": 1473,
-          "avg_views": 36.8
+          "videos": 41,
+          "total_views": 1479,
+          "avg_views": 36.1
         },
         {
           "band": "R$ 50 a R$ 150",
           "videos": 99,
-          "total_views": 4615,
-          "avg_views": 46.6
+          "total_views": 4632,
+          "avg_views": 46.8
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 93,
-          "total_views": 4299,
+          "total_views": 4300,
           "avg_views": 46.2
         },
         {
@@ -375,13 +375,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "31/12/2026 07:01 BRT",
+      "updated_at_brt": "31/12/2026 14:33 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 202,
-      "last_7d_clicks": 192,
-      "unique_offers_clicked": 79,
+      "total_clicks": 225,
+      "last_7d_clicks": 215,
+      "unique_offers_clicked": 88,
       "top_offers": [
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -451,6 +451,19 @@
           "last_click_at": "2026-12-30T22:33:56.877Z"
         },
         {
+          "slug": "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth",
+          "deal_id": "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth",
+          "title": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+          "store": "Magazine Luiza",
+          "category": "Eletrônicos e Tecnologia",
+          "price": 1079.1,
+          "clicks": 7,
+          "by_day": {
+            "2026-12-31": 7
+          },
+          "last_click_at": "2026-12-31T11:30:09.053Z"
+        },
+        {
           "slug": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
           "deal_id": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
           "title": "Tecepo Chave De Impacto 400n.m Sem Escova Com 2 Baterias 4ah",
@@ -501,33 +514,20 @@
             "2026-12-29": 5
           },
           "last_click_at": "2026-12-29T22:44:14.501Z"
-        },
-        {
-          "slug": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
-          "deal_id": "lavadora-lava-jato-portatil-pressao-2-baterias-maleta",
-          "title": "Lavadora Lava Jato Portátil Pressão 2 Baterias + Maleta",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 114.9,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-26": 5
-          },
-          "last_click_at": "2026-12-26T14:04:00.167Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 177
+          "clicks": 193
+        },
+        {
+          "store": "Magazine Luiza",
+          "clicks": 15
         },
         {
           "store": "Netshoes",
           "clicks": 14
-        },
-        {
-          "store": "Magazine Luiza",
-          "clicks": 8
         },
         {
           "store": "Amazon",
@@ -537,11 +537,11 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 101
+          "clicks": 110
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 39
+          "clicks": 46
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
@@ -553,6 +553,10 @@
         },
         {
           "category": "Moda, Tênis e Esporte",
+          "clicks": 13
+        },
+        {
+          "category": "Verão, Praia e Lazer",
           "clicks": 11
         },
         {
@@ -560,16 +564,12 @@
           "clicks": 10
         },
         {
-          "category": "Verão, Praia e Lazer",
-          "clicks": 7
-        },
-        {
           "category": "Beleza e Cuidados",
           "clicks": 3
         },
         {
           "category": "Ferramentas e Automotivo",
-          "clicks": 1
+          "clicks": 2
         }
       ]
     }
@@ -698,21 +698,21 @@
     {
       "date": "2026-12-31",
       "label": "31/12",
-      "total": 12,
+      "total": 27,
       "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 0,
-        "Amazon": 12,
+        "Magazine Luiza": 1,
+        "Mercado Livre": 9,
+        "Amazon": 17,
         "Shopee": 0,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 12,
-        "YouTube": 3,
-        "Instagram": 2,
-        "TikTok": 3
+        "Telegram": 27,
+        "YouTube": 7,
+        "Instagram": 6,
+        "TikTok": 7
       }
     }
   ]

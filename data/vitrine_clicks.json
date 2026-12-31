@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "31/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-31T07:01:13.600298-03:00",
+  "updated_at_brt": "31/12/2026 14:33 BRT",
+  "updated_at_iso": "2026-12-31T14:33:38.698681-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 202,
-  "last_7d_clicks": 192,
-  "unique_offers_clicked": 79,
+  "total_clicks": 225,
+  "last_7d_clicks": 215,
+  "unique_offers_clicked": 88,
   "top_offers": [
     {
       "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -73,6 +73,19 @@
         "2026-12-30": 7
       },
       "last_click_at": "2026-12-30T22:33:56.877Z"
+    },
+    {
+      "slug": "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth",
+      "deal_id": "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth",
+      "title": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+      "store": "Magazine Luiza",
+      "category": "Eletrônicos e Tecnologia",
+      "price": 1079.1,
+      "clicks": 7,
+      "by_day": {
+        "2026-12-31": 7
+      },
+      "last_click_at": "2026-12-31T11:30:09.053Z"
     },
     {
       "slug": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
@@ -273,6 +286,19 @@
       "last_click_at": "2026-12-30T18:15:04.905Z"
     },
     {
+      "slug": "blusa-feminina-muscle-tee-malha-algodao-classica-casual-chic",
+      "deal_id": "blusa-feminina-muscle-tee-malha-algodao-classica-casual-chic",
+      "title": "Blusa Feminina Muscle Tee Malha Algodão Clássica Casual Chic",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 27.93,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-31": 3
+      },
+      "last_click_at": "2026-12-31T12:38:26.364Z"
+    },
+    {
       "slug": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
       "deal_id": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
       "title": "Carregador 30w Turbo Para iPhone 8 X Xr 11 12 13 14 Pro Max Fonte Usb C Cor Branca Dtimp",
@@ -299,57 +325,31 @@
       "last_click_at": "2026-12-29T15:39:16.000Z"
     },
     {
-      "slug": "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto",
-      "deal_id": "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto",
-      "title": "Kit Camiseta Hering Slim Masculina 5 Peças - Branco+Preto",
-      "store": "Netshoes",
-      "category": "Ofertas em Destaque",
-      "price": 119.69,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-29": 3
-      },
-      "last_click_at": "2026-12-29T22:44:14.803Z"
-    },
-    {
-      "slug": "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel",
-      "deal_id": "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel",
-      "title": "Quebra Sol Para Brisa Carro Protetor Solar Para Sol Painel",
+      "slug": "compressor-de-ar-portatil-verunto-ver-b15-com-tela-digital-para",
+      "deal_id": "compressor-de-ar-portatil-verunto-ver-b15-com-tela-digital-para",
+      "title": "Compressor de Ar Portátil VERUNTO VER-B15 com Tela Digital para Carro, Moto e Bicicleta",
       "store": "Mercado Livre",
-      "category": "Beleza e Cuidados",
-      "price": 31.97,
+      "category": "Verão, Praia e Lazer",
+      "price": 64.99,
       "clicks": 3,
       "by_day": {
-        "2026-12-30": 3
+        "2026-12-31": 3
       },
-      "last_click_at": "2026-12-30T18:15:04.643Z"
-    },
-    {
-      "slug": "smartband-samsung-galaxy-fit3-grafite",
-      "deal_id": "smartband-samsung-galaxy-fit3-grafite",
-      "title": "Smartband Samsung Galaxy Fit3 Grafite",
-      "store": "Magazine Luiza",
-      "category": "Eletrônicos e Tecnologia",
-      "price": 179.1,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-29": 3
-      },
-      "last_click_at": "2026-12-29T19:03:42.436Z"
+      "last_click_at": "2026-12-31T15:05:45.739Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 177
+      "clicks": 193
+    },
+    {
+      "store": "Magazine Luiza",
+      "clicks": 15
     },
     {
       "store": "Netshoes",
       "clicks": 14
-    },
-    {
-      "store": "Magazine Luiza",
-      "clicks": 8
     },
     {
       "store": "Amazon",
@@ -359,11 +359,11 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 101
+      "clicks": 110
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 39
+      "clicks": 46
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
@@ -375,6 +375,10 @@
     },
     {
       "category": "Moda, Tênis e Esporte",
+      "clicks": 13
+    },
+    {
+      "category": "Verão, Praia e Lazer",
       "clicks": 11
     },
     {
@@ -382,16 +386,12 @@
       "clicks": 10
     },
     {
-      "category": "Verão, Praia e Lazer",
-      "clicks": 7
-    },
-    {
       "category": "Beleza e Cuidados",
       "clicks": 3
     },
     {
       "category": "Ferramentas e Automotivo",
-      "clicks": 1
+      "clicks": 2
     }
   ],
   "by_day": [
@@ -426,6 +426,10 @@
     {
       "date": "2026-12-30",
       "clicks": 46
+    },
+    {
+      "date": "2026-12-31",
+      "clicks": 23
     }
   ],
   "clicks_by_slug": {
@@ -434,6 +438,7 @@
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
     "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha": 7,
+    "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth": 7,
     "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah": 6,
     "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit": 5,
     "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma": 5,
@@ -449,10 +454,14 @@
     "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a": 4,
     "bermuda-masculina-tactel-short-academia-treino-plus-size-g3": 3,
     "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311": 3,
+    "blusa-feminina-muscle-tee-malha-algodao-classica-casual-chic": 3,
     "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font": 3,
     "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite": 3,
+    "compressor-de-ar-portatil-verunto-ver-b15-com-tela-digital-para": 3,
     "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto": 3,
+    "porta-medalhas-corrida-de-rua-masculino-suporte-medalhas": 3,
     "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel": 3,
+    "shorts-esportivo-masculino-slim-fit-com-elastano-poliamida": 3,
     "smartband-samsung-galaxy-fit3-grafite": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
     "vonixx-blend-500ml-protecao-e-brilho-flanela-microfibra": 3,
@@ -473,7 +482,9 @@
     "batedeira-mondial-pratica-b-44-b": 1,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
     "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
+    "calca-masculina-sarja-premium-esporte-fino-bolso-faca-lycra": 1,
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
+    "camisa-gola-polo-masculina-pique-premium-algodao-confortavel": 1,
     "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera": 1,
     "controle-mine-pro-bluetooth-preto-warrior-js0093": 1,
     "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
@@ -495,6 +506,8 @@
     "mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-e": 1,
     "modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6": 1,
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
+    "piscina-inflavel-1000l-redonda-azul-sun-way-1-68m-x-51cm": 1,
+    "pistola-fixacao-finca-pino-acao-direta-pregos-epi-maleta-pinador": 1,
     "power-bank-20000mah-carregador-portatil-turbo-rapido-22-5w-displ": 1,
     "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,

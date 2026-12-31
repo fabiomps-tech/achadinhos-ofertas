@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "31/12/2026 07:01 BRT",
-  "updated_at_iso": "2026-12-31T07:01:13.070600-03:00",
+  "updated_at_brt": "31/12/2026 14:33 BRT",
+  "updated_at_iso": "2026-12-31T14:33:38.303086-03:00",
   "source_mode": "public_watch",
-  "total_videos": 302,
-  "videos_with_views": 278,
-  "total_views": 13062,
-  "avg_views": 47.0,
+  "total_videos": 306,
+  "videos_with_views": 279,
+  "total_views": 13086,
+  "avg_views": 46.9,
   "median_views": 28.0,
   "top_videos": [
     {
@@ -37,7 +37,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 471,
+      "views": 472,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -224,7 +224,7 @@
       "price": 29.95,
       "discount_percent": 69,
       "price_band": "Até R$ 50",
-      "views": 156,
+      "views": 158,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -363,7 +363,7 @@
       "views": 112,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT por R$ 299,83 (-49% OFF) #shorts"
     },
     {
       "video_id": "5KtHiI7vpBw",
@@ -439,51 +439,51 @@
       "slug": "verao-lazer",
       "category": "Verão, Praia e Lazer",
       "videos": 33,
-      "total_views": 3527,
+      "total_views": 3528,
       "best_views": 772,
       "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
       "best_url": "https://youtube.com/shorts/fYifom2kSz0",
       "avg_views": 106.9
     },
     {
+      "slug": "eletronicos",
+      "category": "Eletrônicos e Tecnologia",
+      "videos": 53,
+      "total_views": 2463,
+      "best_views": 267,
+      "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
+      "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
+      "avg_views": 46.5
+    },
+    {
       "slug": "ferramentas",
       "category": "Ferramentas e Automotivo",
-      "videos": 19,
+      "videos": 20,
       "total_views": 916,
       "best_views": 120,
       "best_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W",
       "best_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
-      "avg_views": 48.2
-    },
-    {
-      "slug": "eletronicos",
-      "category": "Eletrônicos e Tecnologia",
-      "videos": 53,
-      "total_views": 2459,
-      "best_views": 267,
-      "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
-      "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 46.4
+      "avg_views": 45.8
     },
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Utilidades",
       "videos": 55,
-      "total_views": 2333,
+      "total_views": 2350,
       "best_views": 238,
       "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
       "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-      "avg_views": 42.4
+      "avg_views": 42.7
     },
     {
       "slug": "beleza",
       "category": "Beleza e Cuidados",
       "videos": 18,
-      "total_views": 683,
+      "total_views": 684,
       "best_views": 264,
       "best_title": "Uomini Spirit Desodorante Colônia 100ml",
       "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
-      "avg_views": 37.9
+      "avg_views": 38.0
     },
     {
       "slug": "moda-esporte",
@@ -499,11 +499,11 @@
       "slug": "games",
       "category": "Games e Consoles",
       "videos": 10,
-      "total_views": 338,
-      "best_views": 59,
+      "total_views": 339,
+      "best_views": 60,
       "best_title": "Hot Wheels Action Pista de Acrobacia Clássica, Mattel, Modelos Sortidos, FTH79",
       "best_url": "https://youtube.com/shorts/P3xyVJReWP4",
-      "avg_views": 33.8
+      "avg_views": 33.9
     },
     {
       "slug": "ofertas-gerais",
@@ -532,14 +532,14 @@
     {
       "store": "Mercado Livre",
       "videos": 207,
-      "total_views": 9769,
+      "total_views": 9778,
       "avg_views": 47.2
     },
     {
       "store": "Amazon",
-      "videos": 45,
-      "total_views": 1601,
-      "avg_views": 35.6
+      "videos": 46,
+      "total_views": 1616,
+      "avg_views": 35.1
     },
     {
       "store": "Netshoes",
@@ -557,20 +557,20 @@
   "by_price_band": [
     {
       "band": "Até R$ 50",
-      "videos": 40,
-      "total_views": 1473,
-      "avg_views": 36.8
+      "videos": 41,
+      "total_views": 1479,
+      "avg_views": 36.1
     },
     {
       "band": "R$ 50 a R$ 150",
       "videos": 99,
-      "total_views": 4615,
-      "avg_views": 46.6
+      "total_views": 4632,
+      "avg_views": 46.8
     },
     {
       "band": "R$ 150 a R$ 400",
       "videos": 93,
-      "total_views": 4299,
+      "total_views": 4300,
       "avg_views": 46.2
     },
     {
@@ -3710,7 +3710,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 54,
+      "views": 56,
       "likes": null,
       "comments": null,
       "yt_title": "Câmera de Segurança Mercusys MC510 Wi-Fi 2K 3MP Externa por R$ 135,92 (-43% OFF) #shorts"
@@ -4648,7 +4648,7 @@
       "views": 78,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Teto Arno Ultimate Bivolt Branco 3 Pás com Contr por R$ 669,90 (-52% OFF) #shorts"
     },
     "3vuVHjnNGvU": {
       "video_id": "3vuVHjnNGvU",
@@ -4713,7 +4713,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 471,
+      "views": 472,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4750,7 +4750,7 @@
       "views": 112,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT por R$ 299,83 (-49% OFF) #shorts"
     },
     "8QoK6LG2aYA": {
       "video_id": "8QoK6LG2aYA",
@@ -5223,7 +5223,7 @@
       "price": 54.14,
       "discount_percent": 40,
       "price_band": "R$ 50 a R$ 150",
-      "views": 59,
+      "views": 60,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5512,7 +5512,7 @@
       "price": 29.95,
       "discount_percent": 69,
       "price_band": "Até R$ 50",
-      "views": 156,
+      "views": 158,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5563,7 +5563,7 @@
       "price": 44.99,
       "discount_percent": 55,
       "price_band": "Até R$ 50",
-      "views": 9,
+      "views": 12,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5580,7 +5580,7 @@
       "price": 129.61,
       "discount_percent": 61,
       "price_band": "R$ 50 a R$ 150",
-      "views": 4,
+      "views": 7,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5597,7 +5597,7 @@
       "price": 31.97,
       "discount_percent": 60,
       "price_band": "Até R$ 50",
-      "views": 3,
+      "views": 4,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5614,7 +5614,7 @@
       "price": 87.77,
       "discount_percent": 54,
       "price_band": "R$ 50 a R$ 150",
-      "views": 8,
+      "views": 19,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5648,7 +5648,7 @@
       "price": 44.55,
       "discount_percent": 35,
       "price_band": "Até R$ 50",
-      "views": null,
+      "views": 0,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5682,6 +5682,74 @@
       "price": 139.99,
       "discount_percent": 69,
       "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "UCWFDwq_T7I": {
+      "video_id": "UCWFDwq_T7I",
+      "deal_id": "queue_da5bd0363661_555",
+      "youtube_url": "https://youtube.com/shorts/UCWFDwq_T7I",
+      "uploaded_at": "2026-12-31T11:02:16+00:00",
+      "title": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+      "store": "Magazine Luiza",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 1079.1,
+      "discount_percent": 64,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "Ame7fmCqqu4": {
+      "video_id": "Ame7fmCqqu4",
+      "deal_id": "queue_698f499a4f5d_481",
+      "youtube_url": "https://youtube.com/shorts/Ame7fmCqqu4",
+      "uploaded_at": "2026-12-31T11:04:58+00:00",
+      "title": "Boneco Buzz Pixar, Vintage, 12 polegadas",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 115.99,
+      "discount_percent": 61,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "zmIFOPLQsSA": {
+      "video_id": "zmIFOPLQsSA",
+      "deal_id": "queue_6fcaa8d6cf27_573",
+      "youtube_url": "https://youtube.com/shorts/zmIFOPLQsSA",
+      "uploaded_at": "2026-12-31T16:02:23+00:00",
+      "title": "Ventilador Torre Silencioso Sem Hélice Controle Remoto Display LED 5 Velocidades 4 Modos Oscilação 90° Ar Refrescante Verão Portátil Para Quarto Sala Escritório",
+      "store": "Mercado Livre",
+      "category_slug": "verao-lazer",
+      "category_label": "Verão, Praia e Lazer",
+      "price": 409.88,
+      "discount_percent": 61,
+      "price_band": "Acima de R$ 400",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "JbV0nBEffiM": {
+      "video_id": "JbV0nBEffiM",
+      "deal_id": "queue_b52a126761a1_553",
+      "youtube_url": "https://youtube.com/shorts/JbV0nBEffiM",
+      "uploaded_at": "2026-12-31T16:03:43+00:00",
+      "title": "Placa mãe LGA 1700 - Gigabyte B760M Aorus Elite DDR5 (Micro ATX)",
+      "store": "Amazon",
+      "category_slug": "ofertas-gerais",
+      "category_label": "Ofertas em Destaque",
+      "price": 664.05,
+      "discount_percent": 58,
+      "price_band": "Acima de R$ 400",
       "views": null,
       "likes": null,
       "comments": null,
