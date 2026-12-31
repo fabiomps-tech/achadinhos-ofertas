@@ -148,3 +148,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 - `site_builder.py` (`_painel_json`) publica `/painel.json` na vitrine, lido de `data/ofertas_fila.json` e `data/social_log.json`: data de entrada, foto e vídeo do YouTube de cada nº. O painel lê esse arquivo e, se ele falhar, segue mostrando os cliques.
 - Produtos no painel: nº, data na vitrine, vídeo, de onde veio cada clique, aberturas da página e vendas daquele nº. Dá para ordenar.
 - `/fb` = links do Facebook para a vitrine; `/o/<nº>/fb` = link direto do produto nos posts do Facebook (origem `post-facebook`). `/o/<nº>/cond` = grupo de WhatsApp do condomínio (origem `post-condominio`, mesma etiqueta de afiliado do `wa`). Cliques suspeitos de robô (rede de servidor, fora do Brasil, sem idioma, repetidos em 2 s ou pré-carregados pelo aplicativo) ficam na coluna `cliques.suspeito` e fora dos totais do painel e do `/stats`; nunca gravar IP.
+
+## Atualização 31/12/2026: "Mais clicados da semana" na vitrine (pedido do Fabio)
+- Primeira faixa da home: até 6 produtos mais clicados nos últimos 7 dias, na ordem do painel (sem cliques suspeitos nem do botão do grupo; mínimo de 2 cliques por produto e 3 produtos na faixa).
+- `GET /mais-clicados` do painel é público e devolve só os nº em ordem, nunca as quantidades. A vitrine lê isso a cada publicação (`click_analytics.fetch_top_clicked`); se o painel falhar, a faixa some e o resto sai normal.

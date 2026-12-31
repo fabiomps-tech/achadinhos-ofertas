@@ -15,6 +15,7 @@ from pathlib import Path
 
 from affiliate import AffiliateConverter
 from bluesky_client import BlueskyClient
+from click_analytics import fetch_top_clicked
 from config import Settings
 from copywriter import Copywriter, format_brl
 from database import DealDatabase
@@ -1438,7 +1439,7 @@ class AffiliateAgent:
         ]
         if not deals_payload:
             deals_payload = self.db.get_recent_deals(limit=50)
-        index_path = self.site_builder.build(deals_payload)
+        index_path = self.site_builder.build(deals_payload, mais_clicados=fetch_top_clicked(self.settings.click_tracker_url))
         return index_path, len(deals_payload)
 
     def run_daemon(self) -> None:

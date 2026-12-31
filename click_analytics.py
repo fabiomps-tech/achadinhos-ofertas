@@ -52,6 +52,19 @@ def fetch_worker_clicks(
     return [o for o in offers if isinstance(o, dict)]
 
 
+def fetch_top_clicked(tracker_url: str = "", timeout: int = 10) -> list[int]:
+    """Nº dos achadinhos mais clicados nos últimos 7 dias, em ordem. Lista vazia se o painel falhar."""
+    base = "".join((tracker_url or DEFAULT_CLICK_TRACKER_URL).split()).rstrip("/")
+    base = base.removesuffix("/stats").removesuffix("/track")
+    try:
+        resp = requests.get(f"{base}/mais-clicados", headers={"User-Agent": "AchadinhosClickSync/1.0"}, timeout=timeout)
+        resp.raise_for_status()
+        return [int(n) for n in resp.json()["nums"]]
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        print(f"[Vitrine] Mais clicados indisponível, seção omitida: {exc}", flush=True)
+        return []
+
+
 def load_csv_clicks(csv_path: Path) -> list[dict[str, Any]]:
     """Lê cliques exportados manualmente (ex.: GA4/planilha) de data/clicks_import.csv."""
     if not csv_path.exists():

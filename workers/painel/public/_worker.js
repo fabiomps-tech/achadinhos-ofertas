@@ -2,6 +2,7 @@
  * Painel de cliques da vitrine (Cloudflare Pages + D1, plano gratuito).
  *   POST /track      clique em oferta ou visita à vitrine (nem IP, nem navegador são gravados; só operadora e país, para separar robô de gente)
  *   GET  /stats      total por produto, para o relatório diário (Bearer STATS_TOKEN)
+ *   GET  /mais-clicados  nº dos produtos mais clicados em 7 dias, em ordem e sem quantidades (público, usado pela vitrine)
  *   POST /vendas     vendas lidas nas lojas pelo robô do PC (Bearer STATS_TOKEN)
  *   /api/*           login e números do painel (cookie de sessão)
  * A senha é transformada no navegador (PBKDF2) e nunca chega aqui em texto puro.
@@ -114,6 +115,15 @@ async function stats(req, env) {
   }
   const offers = [...m.values()].map(({ last, ...o }) => ({ ...o, last_click_at: new Date(last).toISOString() })).sort((a, b) => b.clicks - a.clicks);
   return json({ ok: true, updated_at: new Date().toISOString(), total_clicks: offers.reduce((s, o) => s + o.clicks, 0), offers });
+}
+
+/** Mesma conta do painel em "7 dias". Só a ordem é pública: quantos cliques cada produto teve fica atrás da senha. */
+async function maisClicados(env) {
+  const { results } = await env.DB.prepare(
+    "SELECT MAX(deal_id) deal_id, COUNT(*) n, MAX(ts) ts FROM cliques WHERE loja<>'WhatsApp' AND COALESCE(suspeito,'')='' AND dia >= ? GROUP BY slug HAVING n >= 2 ORDER BY n DESC, ts DESC LIMIT 30"
+  ).bind(dia(Date.now() - 6 * DIA_MS)).all();
+  const nums = [...new Set(results.map((r) => numero(r.deal_id)).filter(Boolean))];
+  return json({ ok: true, nums }, 200, { "Cache-Control": "public, max-age=300" });
 }
 
 const lerConfig = async (env, k) => (await env.DB.prepare("SELECT valor FROM config WHERE chave=?").bind(k).first())?.valor;
@@ -244,6 +254,7 @@ export default {
       }
       if (url.pathname === "/vendas") return req.method === "POST" ? await vendas(req, env) : json({ ok: false }, 405);
       if (url.pathname === "/stats" && req.method === "GET") return await stats(req, env);
+      if (url.pathname === "/mais-clicados" && req.method === "GET") return await maisClicados(env);
       if (url.pathname.startsWith("/api/")) return await api(req, env, url);
     } catch (e) {
       console.error(e);

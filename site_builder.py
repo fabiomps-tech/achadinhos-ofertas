@@ -1349,7 +1349,20 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
             urls.append(canonical)
         return urls
 
-    def build(self, deals: list[dict]) -> Path:
+    def _mais_clicados_html(self, enriched: list[dict], nums: list[int] | None) -> str:
+        """Faixa do topo da home com os mais clicados dos últimos 7 dias, na ordem do painel."""
+        por_num = {achadinho_num(str(d.get("deal_id") or "")): d for d in enriched}
+        escolhidos = [por_num[n] for n in nums or [] if n in por_num][:6]
+        if len(escolhidos) < 3:
+            return ""
+        return (
+            '<section class="spotlight clicados-spotlight" aria-label="Ofertas mais clicadas nos últimos 7 dias">'
+            '<h2 class="spotlight-title">Mais clicados da semana</h2>'
+            f'<div class="tira">{"".join(self._render_card(d) for d in escolhidos)}</div>'
+            "</section>"
+        )
+
+    def build(self, deals: list[dict], mais_clicados: list[int] | None = None) -> Path:
         self.site_dir.mkdir(parents=True, exist_ok=True)
         self._copy_product_images()
         self._copy_visual_files()
@@ -1480,6 +1493,7 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   {self._topo_html("h1", busca_viva=True)}
   <main class="corpo">
     <p class="head-note">Links de afiliado (#publi). Promoção por tempo limitado: o preço pode mudar a qualquer momento. Atualizado {updated_at}.</p>
+    {self._mais_clicados_html(enriched, mais_clicados)}
     {video_spotlight_html}
     {self._render_category_nav(categories)}
     <div class="colunas"><div id="lista">
