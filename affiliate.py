@@ -202,3 +202,81 @@ class AffiliateConverter:
         affiliate_url = f"https://click.linksynergy.com/deeplink?{urlencode(params)}"
         return AffiliateLinkResult(url, affiliate_url, "Netshoes", True)
 
+
+# Faixas padrão de cupom do divulgador no Parceiro Magalu ("valor_minimo:desconto_reais").
+# Pode ser sobrescrito no .env com MAGALU_COUPON_TIERS ou desligado com MAGALU_AUTO_COUPON=off.
+DEFAULT_MAGALU_COUPON_TIERS = (
+    "499.90:10,999.90:20,1499.90:30,1999.90:40,2499.90:50,"
+    "2999.90:60,3499.90:70,3999.90:80,4499.90:90,4999.90:100"
+)
+_COUPON_OPT_OUT = {"nenhum", "none", "sem", "-"}
+
+
+def _clean_magalu_slug(raw_slug: str) -> str:
+    raw = (raw_slug or "").strip()
+    if "://" in raw:
+        raw = urlparse(raw).path
+    slug = raw.strip("/").split("/")[0] if raw.strip("/") else ""
+    return re.sub(r"[^a-zA-Z0-9]", "", slug)
+
+
+def magalu_coupon_for_price(price: float, store_slug: str, tiers_raw: str = "") -> tuple[str, str]:
+    """Retorna (codigo_cupom, observacao) do Parceiro Magalu para a faixa de preço, ou ('', '')."""
+    slug = _clean_magalu_slug(store_slug)
+    if not slug or price <= 0:
+        return "", ""
+
+    tiers: list[tuple[float, int]] = []
+    for part in (tiers_raw or DEFAULT_MAGALU_COUPON_TIERS).split(","):
+        if ":" not in part:
+            continue
+        min_s, disc_s = part.split(":", 1)
+        try:
+            min_val = float(min_s.strip().replace(",", "."))
+            disc_val = int(float(disc_s.strip().replace(",", ".")))
+        except ValueError:
+            continue
+        if min_val > 0 and disc_val > 0:
+            tiers.append((min_val, disc_val))
+
+    tiers.sort(key=lambda t: t[0], reverse=True)
+    for min_val, disc_val in tiers:
+        if price >= min_val:
+            code = f"{disc_val}{slug.upper()}"
+            note = f"R$ {disc_val} OFF na loja Magalu · vendido e entregue pelo Magalu"
+            return code, note
+    return "", ""
+
+
+def resolve_deal_coupon(
+    source: str,
+    url: str,
+    price: float,
+    settings: Settings,
+    explicit_coupon: str = "",
+    explicit_note: str = "",
+) -> tuple[str, str]:
+    """Usa o cupom manual da oferta ou, se vazio e elegível, o cupom automático do Parceiro Magalu."""
+    raw = (explicit_coupon or "").strip()
+    if raw.lower() in _COUPON_OPT_OUT:
+        return "", ""
+    if raw:
+        return raw, (explicit_note or "").strip()
+
+    if not settings.magalu_auto_coupon or not settings.magalu_store_slug:
+        return "", ""
+
+    src_l = (source or "").lower()
+    url_l = (url or "").lower()
+    is_magalu = (
+        "magalu" in src_l
+        or "magazine" in src_l
+        or "magazineluiza.com" in url_l
+        or "magazinevoce.com" in url_l
+    )
+    if not is_magalu:
+        return "", ""
+
+    return magalu_coupon_for_price(price, settings.magalu_store_slug, settings.magalu_coupon_tiers)
+
+

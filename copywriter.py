@@ -42,6 +42,12 @@ class Copywriter:
         elif deal.price > 0:
             lines.append(f"✅ <b>Por: {format_brl(deal.price)}</b>")
 
+        coupon = (getattr(deal, "coupon", "") or "").strip()
+        coupon_note = (getattr(deal, "coupon_note", "") or "").strip()
+        if coupon:
+            note_html = f" ({html.escape(coupon_note)})" if coupon_note else ""
+            lines.append(f"🎟️ Cupom: <code>{html.escape(coupon)}</code>{note_html}")
+
         lines.extend(
             [
                 f"🏬 Loja: {store}",
@@ -115,6 +121,11 @@ class Copywriter:
             )
         elif deal.price > 0:
             lines.append(f"✅ *Por: {format_brl(deal.price)}*")
+        coupon = (getattr(deal, "coupon", "") or "").strip()
+        coupon_note = (getattr(deal, "coupon_note", "") or "").strip()
+        if coupon:
+            note_txt = f" ({coupon_note})" if coupon_note else ""
+            lines.append(f"🎟️ *Cupom:* `{coupon}`{note_txt}")
         lines.extend(
             [
                 "",

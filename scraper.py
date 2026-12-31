@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from affiliate import resolve_deal_coupon
 from config import Settings
 
 
@@ -47,6 +48,8 @@ class Deal:
     affiliate_url: str = ""
     monetized: bool = False
     added_at: str = ""
+    coupon: str = ""
+    coupon_note: str = ""
 
 
 def achadinho_num(deal_id: str) -> int | None:
@@ -204,10 +207,19 @@ class DealHunter:
                 item.get("deal_id")
                 or f"queue_{hashlib.md5(url.encode('utf-8')).hexdigest()[:12]}_{idx}"
             )
+            source = str(item.get("source", "Oferta"))
+            coupon, coupon_note = resolve_deal_coupon(
+                source=source,
+                url=url,
+                price=price,
+                settings=self.settings,
+                explicit_coupon=str(item.get("coupon") or item.get("cupom") or ""),
+                explicit_note=str(item.get("coupon_note") or item.get("cupom_obs") or ""),
+            )
             deals.append(
                 Deal(
                     deal_id=deal_id,
-                    source=str(item.get("source", "Oferta")),
+                    source=source,
                     title=title,
                     price=price,
                     original_price=original_price,
@@ -215,6 +227,8 @@ class DealHunter:
                     url=url,
                     image_url=str(item.get("image_url", "")).strip(),
                     added_at=added_at,
+                    coupon=coupon,
+                    coupon_note=coupon_note,
                 )
             )
         return deals
