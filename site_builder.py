@@ -318,6 +318,16 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid v
 .price { font-family:"Barlow Condensed",Barlow,sans-serif; font-size:1.95rem; line-height:1.1; font-weight:700; }
 .old-price { color:var(--suave); text-decoration:line-through; font-size:.95rem; }
 .badge { color:var(--verde-esc); font-weight:700; }
+.cupom-row { flex-basis:100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin-top:.3rem; }
+.cupom-pill { display:inline-flex; align-items:center; gap:.35rem; background:#fff6ec; border:1.5px dashed var(--laranja); color:var(--marinho); border-radius:8px; padding:.22rem .55rem; font-size:.88rem; font-weight:700; }
+.cupom-pill code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92rem; letter-spacing:.03em; }
+.cupom-copy { border:0; background:var(--marinho); color:#fff; border-radius:6px; padding:.18rem .5rem; font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; }
+.cupom-copy:hover { background:#17284f; }
+.cupom-obs { font-size:.82rem; color:var(--suave); }
+.cupom-detail { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem .7rem; background:#fff6ec; border:2px dashed var(--laranja); border-radius:10px; padding:.7rem .9rem; margin:.75rem 0 .25rem; color:var(--marinho); }
+.cupom-detail code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:1.1rem; font-weight:700; letter-spacing:.04em; }
+.cupom-detail .cupom-copy { padding:.35rem .8rem; font-size:.88rem; }
+.cupom-detail .cupom-obs { flex-basis:100%; font-size:.88rem; color:var(--suave); }
 .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; background:var(--verde); color:var(--marinho); text-align:center; text-decoration:none; padding:.5rem 1.2rem; border-radius:10px; font-weight:700; border:0; font-family:inherit; font-size:1rem; cursor:pointer; }
 .btn:hover { background:#0fbf6d; }
 .mais { display:flex; margin:1rem auto 0; background:var(--marinho); color:#fff; }
@@ -905,11 +915,20 @@ class SiteBuilder:
       <a class="tg-btn" href="https://t.me/agente_ofertas_br_bot" target="_blank" rel="noopener">Pedir um produto ao robô</a>
     </aside>"""
 
-    # Mostra "há 3 h" / "há 2 dias" a partir da hora em que a oferta entrou.
+    # Mostra "há 3 h" / "há 2 dias" a partir da hora em que a oferta entrou e copia cupons ao clicar.
     TEMPO_SCRIPT = """  <script>
     document.querySelectorAll('[data-ts]').forEach(function (e) {
       var h = Math.floor((Date.now() - Date.parse(e.dataset.ts)) / 36e5);
       if (h >= 0) e.textContent = h < 1 ? 'agora há pouco' : h < 24 ? 'há ' + h + ' h' : h < 48 ? 'há 1 dia' : 'há ' + Math.floor(h / 24) + ' dias';
+    });
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('[data-copy-coupon]');
+      if (!btn) return;
+      var code = btn.dataset.copyCoupon || '';
+      if (navigator.clipboard && code) navigator.clipboard.writeText(code).catch(function () {});
+      var orig = btn.textContent;
+      btn.textContent = 'Copiado!';
+      setTimeout(function () { btn.textContent = orig; }, 1800);
     });
   </script>"""
 
@@ -977,7 +996,24 @@ class SiteBuilder:
         badge = f'<span class="badge">{discount}% OFF</span>' if discount > 0 else ""
         num = achadinho_num(str(d.get("deal_id") or ""))
         num_html = f'<span class="num">nº {num}</span>' if num else ""
-        search_key = f"{title.lower()} nº {num} n{num} #{num} {num}" if num else title.lower()
+        coupon = str(d.get("coupon") or d.get("cupom") or "").strip()
+        coupon_note = str(d.get("coupon_note") or d.get("cupom_obs") or "").strip()
+        coupon_html = ""
+        if coupon:
+            c_safe = html.escape(coupon)
+            obs_html = f'<span class="cupom-obs">{html.escape(coupon_note)}</span>' if coupon_note else ""
+            coupon_html = (
+                f'<div class="cupom-row">'
+                f'<span class="cupom-pill">🎟️ Cupom: <code>{c_safe}</code>'
+                f'<button type="button" class="cupom-copy" data-copy-coupon="{c_safe}">Copiar</button></span>'
+                f"{obs_html}</div>"
+            )
+        search_parts = [title.lower()]
+        if num:
+            search_parts.append(f"nº {num} n{num} #{num} {num}")
+        if coupon:
+            search_parts.append(f"cupom {html.escape(coupon.lower())}")
+        search_key = " ".join(search_parts)
         video_badge = '<span class="badge-video">Visto no Vídeo</span>' if d.get("featured_video") else ""
         ts = str(d.get("added_at") or "").strip()
         quando = f'<span class="quando" data-ts="{html.escape(ts)}"></span>' if ts else ""
@@ -1003,6 +1039,7 @@ class SiteBuilder:
             <span class="price">{price_html}</span>
             {old_price_html}
             {badge}
+            {coupon_html}
           </div>
           <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {SiteBuilder._track_attrs(d, "card")}>{SiteBuilder._store_cta(source_raw)}</a>
         </article>
@@ -1103,6 +1140,18 @@ class SiteBuilder:
             if orig and float(orig) > price > 0
             else ""
         )
+        coupon = str(deal.get("coupon") or deal.get("cupom") or "").strip()
+        coupon_note = str(deal.get("coupon_note") or deal.get("cupom_obs") or "").strip()
+        coupon_detail_html = ""
+        if coupon:
+            c_safe = html.escape(coupon)
+            obs_html = f'<span class="cupom-obs">{html.escape(coupon_note)}</span>' if coupon_note else ""
+            coupon_detail_html = (
+                f'<div class="cupom-detail">'
+                f'<span>🎟️ Use o cupom:</span> <code>{c_safe}</code> '
+                f'<button type="button" class="cupom-copy" data-copy-coupon="{c_safe}">Copiar cupom</button>'
+                f"{obs_html}</div>"
+            )
 
         social_meta = self._social_meta(
             title=f"{deal['title']} — {price_str}",
@@ -1135,6 +1184,7 @@ class SiteBuilder:
         <h1>{title}</h1>
         <div class="pricing"><span class="price">{price_str}</span>{old_html}{f'<span class="badge">{discount}% OFF</span>' if discount > 0 else ''}</div>
         {savings_html}
+        {coupon_detail_html}
         <a class="btn" href="{aff_url}" target="_blank" rel="nofollow sponsored noopener" {self._track_attrs(deal, "detail")}>{self._store_cta(str(deal.get("source", "")))}</a>
         <p>Promoção por tempo limitado. O preço e o estoque são da loja e podem mudar a qualquer momento. Atualizado em {updated_at}.</p>
       </div>

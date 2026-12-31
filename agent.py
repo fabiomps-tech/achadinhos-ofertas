@@ -574,10 +574,16 @@ class AffiliateAgent:
 
         keys: set[str] = set()
         url = url or ""
-        for pat in (r"MLB-?(\d{6,})", r"/p/([A-Za-z0-9]{5,})/", r"/dp/([A-Z0-9]{10})"):
+        for pat in (
+            r"MLB-?(\d{6,})",
+            r"/p/([A-Za-z0-9]{5,})/",
+            r"/dp/([A-Z0-9]{10})",
+            r"/product/(\d+/\d+)",
+            r"-i\.(\d+\.\d+)",
+        ):
             m = re.search(pat, url)
             if m:
-                keys.add("code:" + m.group(1).lower())
+                keys.add("code:" + m.group(1).replace("/", ".").lower())
         norm = unicodedata.normalize("NFKD", title or "").encode("ascii", "ignore").decode().lower()
         words = re.findall(r"[a-z0-9]+", norm)
         if len(words) >= 3:
@@ -1425,6 +1431,8 @@ class AffiliateAgent:
                 "image_url": d.image_url,
                 "featured_video": d.deal_id in recent_video_ids,
                 "added_at": str(getattr(d, "added_at", "") or ""),
+                "coupon": str(getattr(d, "coupon", "") or ""),
+                "coupon_note": str(getattr(d, "coupon_note", "") or ""),
             }
             for d in queue_deals
         ]

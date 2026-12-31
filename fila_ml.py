@@ -223,14 +223,26 @@ def nao_serve(title: str, procura: bool = False) -> bool:
     return False
 
 
+def is_atrativo(title: str) -> bool:
+    """Retorna True se o produto pertence às categorias âncora de alto apelo geral."""
+    t = norm(title)
+    return any(p in t for p in PRIORIDADE) or is_verao(title)
+
+
 def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendidos: int = 0, familias_recentes: set[str] | None = None) -> int:
-    """Nota da oferta: procura primeiro, depois desconto; comissão só desempata e kits ganham bônus leve."""
+    """Nota da oferta: procura primeiro (forçando mais vendidos), depois desconto e itens âncora."""
     nota = min(discount_pct, 60)
     if posicao:
         nota += max(0, 62 - 2 * posicao)
+        if posicao <= 10:
+            nota += 25  # bônus extra para Top 10 mais vendidos
     if vendidos >= 100:
         nota += min(75, round(15 * math.log10(vendidos / 100)) + 15)
+        if vendidos >= 1000:
+            nota += 20  # bônus extra para campeões de vendas (+1.000 vendidos)
     nota += min(int(estimar_comissao_brl(title, price) / 4), 10)
+    if is_atrativo(title):
+        nota += 30
     if is_temporada_verao() and is_verao(title):
         nota += 35
     if is_kit(title):
@@ -242,9 +254,11 @@ def pontuar(title: str, price: float, discount_pct: int, posicao: int = 0, vendi
     return nota
 
 
-def min_desconto_para(title: str, procura: bool = False) -> int:
+def min_desconto_para(title: str, procura: bool = False, loja: str = "") -> int:
     if procura:
         return MIN_DISCOUNT_MAIS_VENDIDO
+    if loja.strip().lower() in {"magalu", "magazine luiza", "netshoes"}:
+        return 20 if is_atrativo(title) else 25
     return MIN_DISCOUNT_ALTA_COMISSAO if is_alta_comissao(title) else MIN_DISCOUNT_PCT
 
 
