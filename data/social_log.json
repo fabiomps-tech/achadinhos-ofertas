@@ -1649,5 +1649,19 @@
       "scheduled_for": "",
       "uploaded_at": "2026-12-31T16:04:41+00:00"
     }
+  },
+  "queue_0536ba68e2f9_579": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/767mYtUcjgk",
+      "scheduled_for": "2027-01-01T00:30:00Z",
+      "uploaded_at": "2026-12-31T21:59:51+00:00"
+    }
+  },
+  "queue_afd68a0e6124_556": {
+    "youtube": {
+      "url": "https://youtube.com/shorts/foXDHJQ_Jpo",
+      "scheduled_for": "2027-01-01T19:30:00Z",
+      "uploaded_at": "2026-12-31T22:00:44+00:00"
+    }
   }
 }
