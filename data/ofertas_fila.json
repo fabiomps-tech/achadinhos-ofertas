@@ -5576,5 +5576,25 @@
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_877834-MLA99469550350_112025-O.webp",
     "added_at": "2026-12-30T20:43:51-03:00",
     "vendidos": 250000
+  },
+  {
+    "title": "Placa mãe LGA 1700 - Gigabyte B760M Aorus Elite DDR5 (Micro ATX)",
+    "source": "Amazon",
+    "price": 664.05,
+    "original_price": 1576.99,
+    "discount_percent": 58,
+    "url": "https://www.amazon.com.br/dp/B0C482RTVV",
+    "image_url": "https://m.media-amazon.com/images/I/71cutxYuuSL._AC_SL1000_.jpg",
+    "added_at": "2026-12-31T06:31:43-03:00"
+  },
+  {
+    "title": "Carrinho Miniatura Burago F1 1:43 Red Bull Rb20 Perez #11",
+    "source": "Amazon",
+    "price": 50.25,
+    "original_price": 60.8,
+    "discount_percent": 17,
+    "url": "https://www.amazon.com.br/dp/B0DMFRXS53",
+    "image_url": "https://m.media-amazon.com/images/I/61TTS+EPp+L._AC_SL1500_.jpg",
+    "added_at": "2026-12-31T06:32:01-03:00"
   }
 ]
