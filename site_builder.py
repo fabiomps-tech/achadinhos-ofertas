@@ -1361,38 +1361,6 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
                 "</section>"
             )
 
-        gift_keywords = (
-            "patinete", "boneca", "brinquedo", "carro eletrico", "perfume", "fone",
-            "smartwatch", "relogio", "headset", "caixa de som", "copo termico",
-            "garrafa", "kit ", "escova secadora", "cafeteira", "air fryer", "airfryer",
-            "sanduicheira", "mouse", "controle", "ps5", "jogo",
-        )
-        gift_deals = [
-            d for d in enriched
-            if 40.0 <= float(d.get("price") or 0) <= 350.0
-            and any(
-                kw in unicodedata.normalize("NFKD", str(d.get("title") or "")).encode("ascii", "ignore").decode("ascii").lower()
-                for kw in gift_keywords
-            )
-        ]
-        gift_deals.sort(
-            key=lambda d: (
-                1 if 80.0 <= float(d.get("price") or 0) <= 350.0 else 0,
-                int(d.get("discount_percent") or 0),
-                -int(d.get("order_idx") or 0),
-            ),
-            reverse=True,
-        )
-        christmas_spotlight_html = ""
-        if gift_deals:
-            gift_cards = "".join(self._render_card(d) for d in gift_deals[:6])
-            christmas_spotlight_html = (
-                '<section class="spotlight christmas-spotlight" aria-label="Presentes de Natal em Oferta">'
-                '<h2 class="spotlight-title">Presentes de Natal até R$ 350</h2>'
-                f'<div class="tira">{gift_cards}</div>'
-                "</section>"
-            )
-
         cards_html = [self._render_card(d) for d in enriched]
         botao_convite = self._botao_grupo("lista", "Entrar no grupo")
         convite_html = (
@@ -1463,7 +1431,6 @@ do TikTok, em "Segurança" > "Gerenciar permissões de apps".</p>
   <main class="corpo">
     <p class="head-note">Links de afiliado (#publi). Promoção por tempo limitado: o preço pode mudar a qualquer momento. Atualizado {updated_at}.</p>
     {video_spotlight_html}
-    {christmas_spotlight_html}
     {self._render_category_nav(categories)}
     <div class="colunas"><div id="lista">
       <div class="controls-bar" role="group" aria-label="Filtrar por loja">
