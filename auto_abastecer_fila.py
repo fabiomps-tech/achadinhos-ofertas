@@ -167,22 +167,44 @@ ML_OFFERS_URLS = (
     + ML_VITRINE_URLS
 )
 
-MAGALU_OFFERS_URLS = [
-    "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
-    "https://www.magazineluiza.com.br/busca/ventilador+climatizador/?filters=entity---magazineluiza",
-    "https://www.magazineluiza.com.br/busca/piscina+caixa+termica+cooler/?filters=entity---magazineluiza",
-    "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador+passadeira+vapor/?filters=entity---magazineluiza",
-    "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+ferramentas/?filters=entity---magazineluiza",
-    "https://www.magazineluiza.com.br/busca/kit+potes+toalhas+ferramentas/?filters=entity---magazineluiza",
+MAGALU_VITRINE_URL = "https://www.magazineluiza.com.br/selecao/ofertasdodia/"
+
+# Buscas 1P (vendido e entregue pelo Magalu) com 1 produto por URL (juntar vários termos com + zera a busca)
+MAGALU_BUSCAS_URLS = [
+    "https://www.magazineluiza.com.br/busca/ventilador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/air+fryer/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/aspirador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/purificador+de+agua/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/liquidificador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/cafeteira/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/panela+de+pressao/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/passadeira+a+vapor/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/parafusadeira/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/caixa+termica/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/smartwatch/?filters=entity---magazineluiza",
 ]
+
+MAGALU_OFFERS_URLS = [MAGALU_VITRINE_URL] + MAGALU_BUSCAS_URLS
 
 AMAZON_EM_ALTA_URLS = [
     "https://www.amazon.com.br/gp/movers-and-shakers/",
 ]
 
+# Mais Vendidos da Amazon por departamento (usado no resgate quando a rodada fica abaixo do mínimo)
+AMAZON_BESTSELLERS_URLS = [
+    "https://www.amazon.com.br/gp/bestsellers/kitchen/",
+    "https://www.amazon.com.br/gp/bestsellers/home/",
+    "https://www.amazon.com.br/gp/bestsellers/hi/",
+    "https://www.amazon.com.br/gp/bestsellers/electronics/",
+    "https://www.amazon.com.br/gp/bestsellers/sports/",
+]
+
 NETSHOES_OFFERS_URLS = [
     "https://www.netshoes.com.br/lst/ofertas",
     "https://www.netshoes.com.br/busca?nsCat=Natural&q=tenis+corrida&sort=highest-discount",
+    "https://www.netshoes.com.br/busca?nsCat=Natural&q=tenis+casual&sort=highest-discount",
+    "https://www.netshoes.com.br/busca?nsCat=Natural&q=camiseta+esportiva&sort=highest-discount",
     "https://www.netshoes.com.br/busca?nsCat=Natural&q=mochila+academia&sort=highest-discount",
 ]
 
@@ -445,10 +467,11 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
 
 
 def _collect_magalu_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
-    """Coleta links candidatos nas páginas de ofertas do Magazine Luiza."""
+    """Coleta links candidatos na vitrine Ofertas do Dia + 3 buscas 1P em rodízio do Magazine Luiza."""
     candidates: list[dict] = []
     seen_codes: set[str] = set()
-    for url in MAGALU_OFFERS_URLS:
+    urls_rodada = [MAGALU_VITRINE_URL] + _selecionar_urls_ml_rodada(MAGALU_BUSCAS_URLS, max_pages=3)
+    for url in urls_rodada:
         page = ctx.new_page()
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=50000)
@@ -881,17 +904,22 @@ def _verify_shopee_product(url: str, procura: bool = False) -> dict | None:
         return None
 
 
-def _collect_amazon_em_alta_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
-    """Coleta candidatos da vitrine 'Em Alta' (Movers & Shakers) da Amazon Brasil."""
+def _collect_amazon_em_alta_candidates(
+    ctx: BrowserContext,
+    existing: set[str],
+    urls: list[str] | None = None,
+    label: str = "Amazon Em Alta",
+) -> list[dict]:
+    """Coleta candidatos das vitrines 'Em Alta' ou 'Mais Vendidos' da Amazon Brasil."""
     candidates: list[dict] = []
     seen_asins: set[str] = set()
-    for url in AMAZON_EM_ALTA_URLS:
+    for url in (urls or AMAZON_EM_ALTA_URLS):
         page = ctx.new_page()
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=45000)
             page.wait_for_timeout(3500)
             if is_captcha_or_challenge(page):
-                print(f"[Amazon Em Alta] Aviso: CAPTCHA em {url} — pulando.")
+                print(f"[{label}] Aviso: CAPTCHA em {url} — pulando.")
                 break
             page.evaluate("window.scrollBy(0, 900)")
             page.wait_for_timeout(1200)
@@ -944,7 +972,7 @@ def _collect_amazon_em_alta_candidates(ctx: BrowserContext, existing: set[str]) 
                     "score": _score_candidate(title, cur or 150.0, 30, posicao=5),
                 })
         except Exception as exc:
-            print(f"[Amazon Em Alta] Aviso ao ler {url}: {exc}")
+            print(f"[{label}] Aviso ao ler {url}: {exc}")
         finally:
             try:
                 page.close()
@@ -1351,9 +1379,10 @@ def run(
         fila_hist = _build_fila_price_history(fila)
         added = [d for d in added if _validar_historico_preco(d, db, fila_hist)]
 
-        # 5. Complementação automática para atingir o mínimo de itens por rodada (ex.: --min-itens 4)
-        if min_itens > 0 and len(added) < min_itens:
-            print(f"[Mínimo] Rodada com {len(added)}/{min_itens} itens; buscando complementação nas fontes disponíveis...")
+        # 5. Complementação automática para atingir o mínimo de itens por rodada (e nunca zerar)
+        target_min = max(1, min_itens) if usa_navegador else min_itens
+        if target_min > 0 and len(added) < target_min:
+            print(f"[Mínimo] Rodada com {len(added)}/{target_min} itens; buscando complementação nas fontes disponíveis...")
             familias_usadas = {fila_ml.familia(str(d.get("title") or "")) for d in added} - {""}
 
             def _try_add(prod: dict | None, tag: str) -> bool:
@@ -1381,55 +1410,101 @@ def run(
                 )
                 return True
 
-            # Prioriza sobras na ordem: ML -> Magalu -> Shopee -> Netshoes -> Pelando -> HardMOB
+            # Prioriza sobras na ordem: ML -> Magalu -> Shopee -> Netshoes -> Pelando -> Amazon Em Alta -> HardMOB
             for cand in ml_cands[:45]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_ml_product(ctx, cand["url"], cand.get("posicao", 0), cand.get("vendidos", 0)), "ML")
 
             for cand in m_cands[:25]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_magalu_product(ctx, cand["url"], dry_run=dry_run), "Magalu")
 
             for prod in s_cands:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(prod["title"]) in familias_usadas:
                     continue
                 _try_add(prod, "Shopee")
 
             for cand in n_cands[:25]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_netshoes_product(ctx, cand["url"], dry_run=dry_run), "Netshoes")
 
             for cand in p_cands[:35]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_pelando_candidate(ctx, cand, dry_run=dry_run), "Pelando")
 
             for cand in a_cands[:20]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_amazon_product(ctx, cand["url"], dry_run=dry_run, procura=True), "Amazon Em Alta")
 
             for cand in h_cands[:25]:
-                if len(added) >= min_itens:
+                if len(added) >= target_min:
                     break
                 if fila_ml.familia(cand["title"]) in familias_usadas:
                     continue
                 _try_add(_verify_pelando_candidate(ctx, cand, dry_run=dry_run), "HardMOB")
+
+            # Rede de segurança anti-zero (mesmo sem ML):
+            # Camada 1: Amazon Mais Vendidos (2 departamentos em rodízio)
+            if len(added) < target_min and ctx is not None:
+                bs_urls = _selecionar_urls_ml_rodada(AMAZON_BESTSELLERS_URLS, max_pages=2)
+                print(f"[Resgate 1/3] Buscando em Amazon Mais Vendidos ({len(bs_urls)} departamentos)...")
+                bs_cands = _collect_amazon_em_alta_candidates(ctx, existing, urls=bs_urls, label="Amazon Mais Vendidos")
+                print(f"  -> {len(bs_cands)} candidato(s) na Amazon Mais Vendidos.")
+                for cand in bs_cands[:20]:
+                    if len(added) >= target_min:
+                        break
+                    if fila_ml.familia(cand["title"]) in familias_usadas:
+                        continue
+                    _try_add(_verify_amazon_product(ctx, cand["url"], dry_run=dry_run, procura=True), "Amazon Mais Vendidos")
+
+            # Camada 2: Pelando morno (temp >= 30°) para horários de manhã cedo
+            if len(added) < target_min and ctx is not None and pelando_min_temp > 30:
+                print("[Resgate 2/3] Buscando ofertas recentes no Pelando (temp >= 30°)...")
+                p_morno = pelando_quentes.coletar_candidatos_pelando(
+                    existing_keys=existing,
+                    familias_recentes=_familias_recentes() | familias_usadas,
+                    min_temp=30,
+                )
+                print(f"  -> {len(p_morno)} candidato(s) no Pelando 30°+.")
+                for cand in p_morno[:20]:
+                    if len(added) >= target_min:
+                        break
+                    if fila_ml.familia(cand["title"]) in familias_usadas:
+                        continue
+                    _try_add(_verify_pelando_candidate(ctx, cand, dry_run=dry_run), "Pelando 30°+")
+
+            # Camada 3: Reserva Magalu 1P / Netshoes aceitando desconto real >= 15%
+            if len(added) < target_min and ctx is not None:
+                print("[Resgate 3/3] Conferindo reserva Magalu 1P e Netshoes (>= 15% OFF)...")
+                for cand in m_cands[:25]:
+                    if len(added) >= target_min:
+                        break
+                    if fila_ml.familia(cand["title"]) in familias_usadas:
+                        continue
+                    _try_add(_verify_magalu_product(ctx, cand["url"], dry_run=dry_run, procura=True), "Magalu Reserva")
+                for cand in n_cands[:25]:
+                    if len(added) >= target_min:
+                        break
+                    if fila_ml.familia(cand["title"]) in familias_usadas:
+                        continue
+                    _try_add(_verify_netshoes_product(ctx, cand["url"], dry_run=dry_run, procura=True), "Netshoes Reserva")
 
         added.sort(
             key=lambda d: (
