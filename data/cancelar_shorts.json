@@ -941,5 +941,43 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-31T13:07:40+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_acb91db1d663_482",
+    "num": 483,
+    "produto": "Espada do Poder do He-Man, Masters of the Universe",
+    "preco_video": 139.99,
+    "preco_atual": 360.05,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 157% (de R$ 139.99 para R$ 360.05)",
+    "conferido_em": "2026-12-31T21:07:29+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-31T21:07:50+00:00"
+  },
+  {
+    "deal_id": "queue_da5bd0363661_555",
+    "num": 556,
+    "produto": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+    "preco_video": 1079.1,
+    "preco_atual": 1079.1,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-31T21:07:57+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_698f499a4f5d_481",
+    "num": 482,
+    "produto": "Boneco Buzz Pixar, Vintage, 12 polegadas",
+    "preco_video": 115.99,
+    "preco_atual": 227.05,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 96% (de R$ 115.99 para R$ 227.05)",
+    "conferido_em": "2026-12-31T21:08:04+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-31T21:08:26+00:00"
   }
 ]
