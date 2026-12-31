@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "30/12/2026 14:20 BRT",
-  "today_brt": "2026-12-30",
+  "generated_at_brt": "31/12/2026 07:01 BRT",
+  "today_brt": "2026-12-31",
   "summary": {
-    "total_deals": 524,
-    "today_deals": 27,
-    "last_7d_deals": 137,
-    "days_tracked": 38,
+    "total_deals": 554,
+    "today_deals": 12,
+    "last_7d_deals": 146,
+    "days_tracked": 39,
     "by_store": {
       "Magazine Luiza": 18,
-      "Mercado Livre": 400,
-      "Amazon": 79,
+      "Mercado Livre": 412,
+      "Amazon": 93,
       "Shopee": 10,
-      "Outras": 17
+      "Outras": 21
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 524,
-      "YouTube": 290,
-      "Instagram": 257,
-      "TikTok": 317
+      "Telegram": 554,
+      "YouTube": 297,
+      "Instagram": 262,
+      "TikTok": 324
     }
   },
   "magalu": {
@@ -27,7 +27,7 @@
     "priority_rank": 1,
     "total": 18,
     "today": 0,
-    "last_7d": 2,
+    "last_7d": 1,
     "monetized": 18,
     "monetized_pct": 100,
     "videos": 17,
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "30/12/2026 14:20 BRT",
+      "updated_at_brt": "31/12/2026 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 298,
-      "videos_with_views": 275,
-      "total_views": 12930,
+      "total_videos": 302,
+      "videos_with_views": 278,
+      "total_views": 13062,
       "avg_views": 47.0,
-      "median_views": 29.0,
+      "median_views": 28.0,
       "top_videos": [
         {
           "video_id": "fYifom2kSz0",
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 769,
+          "views": 772,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 435,
+          "views": 471,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 426,
+          "views": 436,
           "likes": null,
           "comments": null,
           "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -226,11 +226,11 @@
           "slug": "verao-lazer",
           "category": "Verão, Praia e Lazer",
           "videos": 33,
-          "total_views": 3462,
-          "best_views": 769,
+          "total_views": 3527,
+          "best_views": 772,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 104.9
+          "avg_views": 106.9
         },
         {
           "slug": "ferramentas",
@@ -246,41 +246,41 @@
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 53,
-          "total_views": 2432,
+          "total_views": 2459,
           "best_views": 267,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 45.9
+          "avg_views": 46.4
         },
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Utilidades",
-          "videos": 52,
-          "total_views": 2311,
+          "videos": 55,
+          "total_views": 2333,
           "best_views": 238,
           "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-          "avg_views": 44.4
+          "avg_views": 42.4
         },
         {
           "slug": "beleza",
           "category": "Beleza e Cuidados",
           "videos": 18,
-          "total_views": 680,
+          "total_views": 683,
           "best_views": 264,
           "best_title": "Uomini Spirit Desodorante Colônia 100ml",
           "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
-          "avg_views": 37.8
+          "avg_views": 37.9
         },
         {
           "slug": "moda-esporte",
           "category": "Moda, Tênis e Esporte",
           "videos": 34,
-          "total_views": 1228,
+          "total_views": 1233,
           "best_views": 246,
           "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
           "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
-          "avg_views": 36.1
+          "avg_views": 36.3
         },
         {
           "slug": "games",
@@ -296,19 +296,19 @@
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
           "videos": 56,
-          "total_views": 1563,
+          "total_views": 1573,
           "best_views": 86,
           "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
           "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
-          "avg_views": 27.9
+          "avg_views": 28.1
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 11,
-          "total_views": 1093,
-          "avg_views": 99.4
+          "total_views": 1096,
+          "avg_views": 99.6
         },
         {
           "store": "Shopee",
@@ -318,21 +318,21 @@
         },
         {
           "store": "Mercado Livre",
-          "videos": 206,
-          "total_views": 9666,
-          "avg_views": 46.9
+          "videos": 207,
+          "total_views": 9769,
+          "avg_views": 47.2
         },
         {
           "store": "Amazon",
-          "videos": 43,
-          "total_views": 1582,
-          "avg_views": 36.8
+          "videos": 45,
+          "total_views": 1601,
+          "avg_views": 35.6
         },
         {
           "store": "Netshoes",
           "videos": 8,
-          "total_views": 215,
-          "avg_views": 26.9
+          "total_views": 222,
+          "avg_views": 27.8
         },
         {
           "store": "Outras",
@@ -344,27 +344,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 39,
-          "total_views": 1435,
+          "videos": 40,
+          "total_views": 1473,
           "avg_views": 36.8
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 97,
-          "total_views": 4591,
-          "avg_views": 47.3
+          "videos": 99,
+          "total_views": 4615,
+          "avg_views": 46.6
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 93,
-          "total_views": 4249,
-          "avg_views": 45.7
+          "total_views": 4299,
+          "avg_views": 46.2
         },
         {
           "band": "Acima de R$ 400",
           "videos": 42,
-          "total_views": 2559,
-          "avg_views": 60.9
+          "total_views": 2579,
+          "avg_views": 61.4
         },
         {
           "band": "Sem preço",
@@ -375,13 +375,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "30/12/2026 14:20 BRT",
+      "updated_at_brt": "31/12/2026 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 171,
-      "last_7d_clicks": 169,
-      "unique_offers_clicked": 71,
+      "total_clicks": 202,
+      "last_7d_clicks": 192,
+      "unique_offers_clicked": 79,
       "top_offers": [
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -438,6 +438,45 @@
           "last_click_at": "2026-12-27T21:18:11.893Z"
         },
         {
+          "slug": "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha",
+          "deal_id": "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha",
+          "title": "Organizador Multiuso Com 2 Andares Bambu Prateleira Cozinha",
+          "store": "Mercado Livre",
+          "category": "Casa, Cozinha e Utilidades",
+          "price": 46.9,
+          "clicks": 7,
+          "by_day": {
+            "2026-12-30": 7
+          },
+          "last_click_at": "2026-12-30T22:33:56.877Z"
+        },
+        {
+          "slug": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
+          "deal_id": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
+          "title": "Tecepo Chave De Impacto 400n.m Sem Escova Com 2 Baterias 4ah",
+          "store": "Mercado Livre",
+          "category": "Ofertas em Destaque",
+          "price": 299.5,
+          "clicks": 6,
+          "by_day": {
+            "2026-12-30": 6
+          },
+          "last_click_at": "2026-12-30T20:40:48.578Z"
+        },
+        {
+          "slug": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
+          "deal_id": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
+          "title": "Camisa Térmica Voker Segunda Pele Proteção Solar Uv Dry Fit",
+          "store": "Mercado Livre",
+          "category": "Moda, Tênis e Esporte",
+          "price": 38.9,
+          "clicks": 5,
+          "by_day": {
+            "2026-12-30": 5
+          },
+          "last_click_at": "2026-12-30T20:40:26.008Z"
+        },
+        {
           "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
           "deal_id": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
           "title": "Kit 10 Potes 750ml Com Tampa Trava Plástico Transparente Para Mantimentos E Alimentos Marmita Organizador De Cozinha Geladeira E Freezer Jog",
@@ -475,51 +514,12 @@
             "2026-12-26": 5
           },
           "last_click_at": "2026-12-26T14:04:00.167Z"
-        },
-        {
-          "slug": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
-          "deal_id": "parafusadeira-furadeira-de-impacto-the-black-tools-profissional",
-          "title": "Parafusadeira Furadeira De Impacto The Black Tools Profissional TB-21PX 2 Baterias Com Maleta 60Hz Amarelo",
-          "store": "Mercado Livre",
-          "category": "Casa, Cozinha e Ferramentas",
-          "price": 169.9,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-26": 5
-          },
-          "last_click_at": "2026-12-26T17:10:02.810Z"
-        },
-        {
-          "slug": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
-          "deal_id": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
-          "title": "Tenda Personalizada Gazebo 3x3 Tenda Articulada Sanfonada Reforçada Resistente Eps-2543 Barraca Praia Impermeável Epsilon Azul",
-          "store": "Mercado Livre",
-          "category": "Verão, Praia e Lazer",
-          "price": 377.95,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-30": 5
-          },
-          "last_click_at": "2026-12-30T16:19:25.583Z"
-        },
-        {
-          "slug": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
-          "deal_id": "tenis-sneaker-sandrini-spryte-masculino-urbano-casual",
-          "title": "Tênis Sneaker Sandrini Spryte Masculino Urbano Casual",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 78.99,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-26": 5
-          },
-          "last_click_at": "2026-12-26T15:51:29.577Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 146
+          "clicks": 177
         },
         {
           "store": "Netshoes",
@@ -537,15 +537,23 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 92
+          "clicks": 101
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 38
+          "clicks": 39
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
           "clicks": 17
+        },
+        {
+          "category": "Casa, Cozinha e Utilidades",
+          "clicks": 13
+        },
+        {
+          "category": "Moda, Tênis e Esporte",
+          "clicks": 11
         },
         {
           "category": "Games e Consoles",
@@ -553,44 +561,20 @@
         },
         {
           "category": "Verão, Praia e Lazer",
-          "clicks": 6
-        },
-        {
-          "category": "Casa, Cozinha e Utilidades",
-          "clicks": 5
-        },
-        {
-          "category": "Moda, Tênis e Esporte",
-          "clicks": 2
+          "clicks": 7
         },
         {
           "category": "Beleza e Cuidados",
+          "clicks": 3
+        },
+        {
+          "category": "Ferramentas e Automotivo",
           "clicks": 1
         }
       ]
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-24",
-      "label": "24/12",
-      "total": 21,
-      "stores": {
-        "Magazine Luiza": 1,
-        "Mercado Livre": 11,
-        "Amazon": 6,
-        "Shopee": 0,
-        "Outras": 3
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 21,
-        "YouTube": 9,
-        "Instagram": 8,
-        "TikTok": 8
-      }
-    },
     {
       "date": "2026-12-25",
       "label": "25/12",
@@ -694,21 +678,41 @@
     {
       "date": "2026-12-30",
       "label": "30/12",
-      "total": 27,
+      "total": 45,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 26,
-        "Amazon": 0,
+        "Mercado Livre": 38,
+        "Amazon": 2,
         "Shopee": 0,
-        "Outras": 1
+        "Outras": 5
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 27,
-        "YouTube": 2,
+        "Telegram": 45,
+        "YouTube": 6,
+        "Instagram": 5,
+        "TikTok": 6
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "label": "31/12",
+      "total": 12,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 12,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 12,
+        "YouTube": 3,
         "Instagram": 2,
-        "TikTok": 2
+        "TikTok": 3
       }
     }
   ]

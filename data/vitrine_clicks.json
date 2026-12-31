@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "30/12/2026 14:20 BRT",
-  "updated_at_iso": "2026-12-30T14:20:53.703736-03:00",
+  "updated_at_brt": "31/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-31T07:01:13.600298-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 171,
-  "last_7d_clicks": 169,
-  "unique_offers_clicked": 71,
+  "total_clicks": 202,
+  "last_7d_clicks": 192,
+  "unique_offers_clicked": 79,
   "top_offers": [
     {
       "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -60,6 +60,45 @@
         "2026-12-27": 9
       },
       "last_click_at": "2026-12-27T21:18:11.893Z"
+    },
+    {
+      "slug": "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha",
+      "deal_id": "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha",
+      "title": "Organizador Multiuso Com 2 Andares Bambu Prateleira Cozinha",
+      "store": "Mercado Livre",
+      "category": "Casa, Cozinha e Utilidades",
+      "price": 46.9,
+      "clicks": 7,
+      "by_day": {
+        "2026-12-30": 7
+      },
+      "last_click_at": "2026-12-30T22:33:56.877Z"
+    },
+    {
+      "slug": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
+      "deal_id": "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah",
+      "title": "Tecepo Chave De Impacto 400n.m Sem Escova Com 2 Baterias 4ah",
+      "store": "Mercado Livre",
+      "category": "Ofertas em Destaque",
+      "price": 299.5,
+      "clicks": 6,
+      "by_day": {
+        "2026-12-30": 6
+      },
+      "last_click_at": "2026-12-30T20:40:48.578Z"
+    },
+    {
+      "slug": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
+      "deal_id": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
+      "title": "Camisa Térmica Voker Segunda Pele Proteção Solar Uv Dry Fit",
+      "store": "Mercado Livre",
+      "category": "Moda, Tênis e Esporte",
+      "price": 38.9,
+      "clicks": 5,
+      "by_day": {
+        "2026-12-30": 5
+      },
+      "last_click_at": "2026-12-30T20:40:26.008Z"
     },
     {
       "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
@@ -208,6 +247,32 @@
       "last_click_at": "2026-12-28T00:07:51.457Z"
     },
     {
+      "slug": "bermuda-masculina-tactel-short-academia-treino-plus-size-g3",
+      "deal_id": "bermuda-masculina-tactel-short-academia-treino-plus-size-g3",
+      "title": "Bermuda Masculina Tactel Short Academia Treino Plus Size G3",
+      "store": "Mercado Livre",
+      "category": "Moda, Tênis e Esporte",
+      "price": 36.9,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-30": 3
+      },
+      "last_click_at": "2026-12-30T18:15:04.399Z"
+    },
+    {
+      "slug": "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311",
+      "deal_id": "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311",
+      "title": "Bermuda Masculino Olympikus Basic Mesh 7 Oimwt24311",
+      "store": "Mercado Livre",
+      "category": "Moda, Tênis e Esporte",
+      "price": 59.99,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-30": 3
+      },
+      "last_click_at": "2026-12-30T18:15:04.905Z"
+    },
+    {
       "slug": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
       "deal_id": "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font",
       "title": "Carregador 30w Turbo Para iPhone 8 X Xr 11 12 13 14 Pro Max Fonte Usb C Cor Branca Dtimp",
@@ -247,6 +312,19 @@
       "last_click_at": "2026-12-29T22:44:14.803Z"
     },
     {
+      "slug": "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel",
+      "deal_id": "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel",
+      "title": "Quebra Sol Para Brisa Carro Protetor Solar Para Sol Painel",
+      "store": "Mercado Livre",
+      "category": "Beleza e Cuidados",
+      "price": 31.97,
+      "clicks": 3,
+      "by_day": {
+        "2026-12-30": 3
+      },
+      "last_click_at": "2026-12-30T18:15:04.643Z"
+    },
+    {
       "slug": "smartband-samsung-galaxy-fit3-grafite",
       "deal_id": "smartband-samsung-galaxy-fit3-grafite",
       "title": "Smartband Samsung Galaxy Fit3 Grafite",
@@ -258,91 +336,12 @@
         "2026-12-29": 3
       },
       "last_click_at": "2026-12-29T19:03:42.436Z"
-    },
-    {
-      "slug": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-      "deal_id": "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades",
-      "title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
-      "store": "Magazine Luiza",
-      "category": "Casa, Cozinha e Ferramentas",
-      "price": 118.32,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-24": 1,
-        "2026-12-25": 2
-      },
-      "last_click_at": "2026-12-25T23:14:56.959Z"
-    },
-    {
-      "slug": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
-      "deal_id": "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela",
-      "title": "Celular Samsung Galaxy A17 Com Ia, 256gb, 8gb Ram, Câm De 50mp, Tela De 6.7 , Nfc, Ip54 - Azul",
-      "store": "Mercado Livre",
-      "category": "Eletrônicos e Tecnologia",
-      "price": 1363.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-25": 2
-      },
-      "last_click_at": "2026-12-25T21:16:02.523Z"
-    },
-    {
-      "slug": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
-      "deal_id": "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto",
-      "title": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Preto",
-      "store": "Mercado Livre",
-      "category": "Eletrônicos e Tecnologia",
-      "price": 1329.67,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-23": 2
-      },
-      "last_click_at": "2026-12-23T20:00:13.491Z"
-    },
-    {
-      "slug": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
-      "deal_id": "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb",
-      "title": "Fone De Ouvido Para Capacete Moto Bluetooth Motoboy Headset Rgb Sem Fio Comunicador Woosh",
-      "store": "Mercado Livre",
-      "category": "Games e Consoles",
-      "price": 40.99,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-26": 2
-      },
-      "last_click_at": "2026-12-26T11:46:04.498Z"
-    },
-    {
-      "slug": "haier-ar-condicionado-portatil-12-000-btu-h-frio-gas-r32-desumid",
-      "deal_id": "haier-ar-condicionado-portatil-12-000-btu-h-frio-gas-r32-desumid",
-      "title": "Haier Ar Condicionado Portátil 12.000 BTU/h Frio Gás R32 Desumidificação 3 Velocidades Controle Remoto HMPF-12FC1NBP Branco 127V",
-      "store": "Amazon",
-      "category": "Games e Consoles",
-      "price": 1611.29,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-27": 2
-      },
-      "last_click_at": "2026-12-27T15:57:27.076Z"
-    },
-    {
-      "slug": "iphone-16e-128-gb-preto-distribuidor-autorizado",
-      "deal_id": "iphone-16e-128-gb-preto-distribuidor-autorizado",
-      "title": "iPhone 16e (128 GB) - Preto - Distribuidor Autorizado",
-      "store": "Mercado Livre",
-      "category": "Eletrônicos e Tecnologia",
-      "price": 3231.95,
-      "clicks": 2,
-      "by_day": {
-        "2026-12-27": 2
-      },
-      "last_click_at": "2026-12-27T21:28:04.671Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 146
+      "clicks": 177
     },
     {
       "store": "Netshoes",
@@ -360,15 +359,23 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 92
+      "clicks": 101
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 38
+      "clicks": 39
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
       "clicks": 17
+    },
+    {
+      "category": "Casa, Cozinha e Utilidades",
+      "clicks": 13
+    },
+    {
+      "category": "Moda, Tênis e Esporte",
+      "clicks": 11
     },
     {
       "category": "Games e Consoles",
@@ -376,18 +383,14 @@
     },
     {
       "category": "Verão, Praia e Lazer",
-      "clicks": 6
-    },
-    {
-      "category": "Casa, Cozinha e Utilidades",
-      "clicks": 5
-    },
-    {
-      "category": "Moda, Tênis e Esporte",
-      "clicks": 2
+      "clicks": 7
     },
     {
       "category": "Beleza e Cuidados",
+      "clicks": 3
+    },
+    {
+      "category": "Ferramentas e Automotivo",
       "clicks": 1
     }
   ],
@@ -422,7 +425,7 @@
     },
     {
       "date": "2026-12-30",
-      "clicks": 15
+      "clicks": 46
     }
   ],
   "clicks_by_slug": {
@@ -430,6 +433,9 @@
     "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21": 12,
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
+    "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha": 7,
+    "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah": 6,
+    "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit": 5,
     "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma": 5,
     "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco": 5,
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
@@ -441,11 +447,15 @@
     "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia": 4,
     "parafusadeira-furadeira-48v-profissional-2-baterias-sem-fio": 4,
     "pista-caminhao-dinossauro-carrinhos-garage-brinquedo-cor-t-rex-a": 4,
+    "bermuda-masculina-tactel-short-academia-treino-plus-size-g3": 3,
+    "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311": 3,
     "carregador-30w-turbo-para-iphone-8-x-xr-11-12-13-14-pro-max-font": 3,
     "celular-samsung-galaxy-s26-fe-128gb-8gb-ram-tela-6-7-grafite": 3,
     "kit-camiseta-hering-slim-masculina-5-pecas-branco-preto": 3,
+    "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel": 3,
     "smartband-samsung-galaxy-fit3-grafite": 3,
     "ventilador-mondial-super-power-vsp-30-b-30cm-6-pas-3-velocidades": 3,
+    "vonixx-blend-500ml-protecao-e-brilho-flanela-microfibra": 3,
     "celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cam-de-50mp-tela": 2,
     "celular-smartphone-samsung-a07-4g-dual-chip-256gb-8gb-ram-preto": 2,
     "fone-de-ouvido-para-capacete-moto-bluetooth-motoboy-headset-rgb": 2,
@@ -460,12 +470,12 @@
     "aparador-de-pelos-mondial-super-groom-10-bg-03-6w-bivolt-complet": 1,
     "ar-condicionado-split-hw-lg-ai-smart-inverter-voice-12000-btus-f": 1,
     "aspirador-po-e-agua-soprador-wap-gtw-10-mare-1400w-cor-cinza": 1,
-    "bermuda-masculina-tactel-short-academia-treino-plus-size-g3": 1,
-    "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311": 1,
+    "batedeira-mondial-pratica-b-44-b": 1,
     "bicicleta-infantil-com-rodinhas-aro-16-branco-e-azul": 1,
     "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
     "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera": 1,
+    "controle-mine-pro-bluetooth-preto-warrior-js0093": 1,
     "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
     "desodorante-corporal-natura-essencial-floral-feminino-100ml": 1,
     "ducha-eletronica-lorenzetti-loren-shower-ultra-7500w-220v-branco": 1,
@@ -488,7 +498,7 @@
     "power-bank-20000mah-carregador-portatil-turbo-rapido-22-5w-displ": 1,
     "principia-kit-primeira-rotina-c-gl-02-ah-2-ps-01-fps60": 1,
     "projetor-portatil-4k-hd-android-11-0-smart-wifi-5g-bluetooth": 1,
-    "quebra-sol-para-brisa-carro-protetor-solar-para-sol-painel": 1,
+    "purificador-de-agua-gelada-fria-e-natural-motor-compressor-reser": 1,
     "relogio-casio-masculino-vintage-digital-preto-quadrado-f-94wa-8": 1,
     "relogio-mondaine-masculino-prata-fundo-azul-analogico-social-e-c": 1,
     "shampoo-tonalizante-grecin-control-gx-reduz-grisalho-118ml": 1,
@@ -496,6 +506,7 @@
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
     "tenis-puma-turino-ii-branco": 1,
-    "ventilador-de-mesa-40cm-super-power-mondial-preto-vsp-40-b": 1
+    "ventilador-de-mesa-40cm-super-power-mondial-preto-vsp-40-b": 1,
+    "ventilador-de-teto-economico-6-pas-maxnova-bocal-com-controle-re": 1
   }
 }

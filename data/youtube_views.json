@@ -1,12 +1,12 @@
 {
-  "updated_at_brt": "30/12/2026 14:20 BRT",
-  "updated_at_iso": "2026-12-30T14:20:53.287988-03:00",
+  "updated_at_brt": "31/12/2026 07:01 BRT",
+  "updated_at_iso": "2026-12-31T07:01:13.070600-03:00",
   "source_mode": "public_watch",
-  "total_videos": 298,
-  "videos_with_views": 275,
-  "total_views": 12930,
+  "total_videos": 302,
+  "videos_with_views": 278,
+  "total_views": 13062,
   "avg_views": 47.0,
-  "median_views": 29.0,
+  "median_views": 28.0,
   "top_videos": [
     {
       "video_id": "fYifom2kSz0",
@@ -20,7 +20,7 @@
       "price": 118.32,
       "discount_percent": 32,
       "price_band": "R$ 50 a R$ 150",
-      "views": 769,
+      "views": 772,
       "likes": null,
       "comments": null,
       "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -37,7 +37,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 435,
+      "views": 471,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -54,7 +54,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 426,
+      "views": 436,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -213,6 +213,23 @@
       "yt_title": "Ventiladore De Teto Arno Ultimate Bivolt Branco por R$ 656,10 (-53% OFF) #shorts"
     },
     {
+      "video_id": "DkqFghmbnW0",
+      "deal_id": "queue_7a1d05a11b16_504",
+      "youtube_url": "https://youtube.com/shorts/DkqFghmbnW0",
+      "uploaded_at": "2026-12-29T22:18:15+00:00",
+      "title": "Microfone Mads Com Fio Preto Warrior - Ph690",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 29.95,
+      "discount_percent": 69,
+      "price_band": "Até R$ 50",
+      "views": 156,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    {
       "video_id": "alLjY5bPdiQ",
       "deal_id": "queue_3dbfdaf97eab_29",
       "youtube_url": "https://youtube.com/shorts/alLjY5bPdiQ",
@@ -241,27 +258,10 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": 135,
+      "views": 141,
       "likes": null,
       "comments": null,
       "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
-    },
-    {
-      "video_id": "DkqFghmbnW0",
-      "deal_id": "queue_7a1d05a11b16_504",
-      "youtube_url": "https://youtube.com/shorts/DkqFghmbnW0",
-      "uploaded_at": "2026-12-29T22:18:15+00:00",
-      "title": "Microfone Mads Com Fio Preto Warrior - Ph690",
-      "store": "Mercado Livre",
-      "category_slug": "eletronicos",
-      "category_label": "Eletrônicos e Tecnologia",
-      "price": 29.95,
-      "discount_percent": 69,
-      "price_band": "Até R$ 50",
-      "views": 131,
-      "likes": null,
-      "comments": null,
-      "yt_title": ""
     },
     {
       "video_id": "iaoNdj5Swn8",
@@ -377,7 +377,7 @@
       "price": 165.92,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 111,
+      "views": 112,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
@@ -439,11 +439,11 @@
       "slug": "verao-lazer",
       "category": "Verão, Praia e Lazer",
       "videos": 33,
-      "total_views": 3462,
-      "best_views": 769,
+      "total_views": 3527,
+      "best_views": 772,
       "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
       "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-      "avg_views": 104.9
+      "avg_views": 106.9
     },
     {
       "slug": "ferramentas",
@@ -459,41 +459,41 @@
       "slug": "eletronicos",
       "category": "Eletrônicos e Tecnologia",
       "videos": 53,
-      "total_views": 2432,
+      "total_views": 2459,
       "best_views": 267,
       "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
       "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-      "avg_views": 45.9
+      "avg_views": 46.4
     },
     {
       "slug": "casa",
       "category": "Casa, Cozinha e Utilidades",
-      "videos": 52,
-      "total_views": 2311,
+      "videos": 55,
+      "total_views": 2333,
       "best_views": 238,
       "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
       "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-      "avg_views": 44.4
+      "avg_views": 42.4
     },
     {
       "slug": "beleza",
       "category": "Beleza e Cuidados",
       "videos": 18,
-      "total_views": 680,
+      "total_views": 683,
       "best_views": 264,
       "best_title": "Uomini Spirit Desodorante Colônia 100ml",
       "best_url": "https://youtube.com/shorts/p31Ot0b4FVI",
-      "avg_views": 37.8
+      "avg_views": 37.9
     },
     {
       "slug": "moda-esporte",
       "category": "Moda, Tênis e Esporte",
       "videos": 34,
-      "total_views": 1228,
+      "total_views": 1233,
       "best_views": 246,
       "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
       "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
-      "avg_views": 36.1
+      "avg_views": 36.3
     },
     {
       "slug": "games",
@@ -509,19 +509,19 @@
       "slug": "ofertas-gerais",
       "category": "Ofertas em Destaque",
       "videos": 56,
-      "total_views": 1563,
+      "total_views": 1573,
       "best_views": 86,
       "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
       "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
-      "avg_views": 27.9
+      "avg_views": 28.1
     }
   ],
   "by_store": [
     {
       "store": "Magazine Luiza",
       "videos": 11,
-      "total_views": 1093,
-      "avg_views": 99.4
+      "total_views": 1096,
+      "avg_views": 99.6
     },
     {
       "store": "Shopee",
@@ -531,21 +531,21 @@
     },
     {
       "store": "Mercado Livre",
-      "videos": 206,
-      "total_views": 9666,
-      "avg_views": 46.9
+      "videos": 207,
+      "total_views": 9769,
+      "avg_views": 47.2
     },
     {
       "store": "Amazon",
-      "videos": 43,
-      "total_views": 1582,
-      "avg_views": 36.8
+      "videos": 45,
+      "total_views": 1601,
+      "avg_views": 35.6
     },
     {
       "store": "Netshoes",
       "videos": 8,
-      "total_views": 215,
-      "avg_views": 26.9
+      "total_views": 222,
+      "avg_views": 27.8
     },
     {
       "store": "Outras",
@@ -557,27 +557,27 @@
   "by_price_band": [
     {
       "band": "Até R$ 50",
-      "videos": 39,
-      "total_views": 1435,
+      "videos": 40,
+      "total_views": 1473,
       "avg_views": 36.8
     },
     {
       "band": "R$ 50 a R$ 150",
-      "videos": 97,
-      "total_views": 4591,
-      "avg_views": 47.3
+      "videos": 99,
+      "total_views": 4615,
+      "avg_views": 46.6
     },
     {
       "band": "R$ 150 a R$ 400",
       "videos": 93,
-      "total_views": 4249,
-      "avg_views": 45.7
+      "total_views": 4299,
+      "avg_views": 46.2
     },
     {
       "band": "Acima de R$ 400",
       "videos": 42,
-      "total_views": 2559,
-      "avg_views": 60.9
+      "total_views": 2579,
+      "avg_views": 61.4
     },
     {
       "band": "Sem preço",
@@ -1534,7 +1534,7 @@
       "price": 71.9,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 13,
+      "views": 14,
       "likes": null,
       "comments": null,
       "yt_title": "Flash Limp MOP6088 Fit Mop Lava e Seca por R$ 71,90 (-55% OFF) #shorts"
@@ -2367,7 +2367,7 @@
       "price": 306.21,
       "discount_percent": 37,
       "price_band": "R$ 150 a R$ 400",
-      "views": 17,
+      "views": 18,
       "likes": null,
       "comments": null,
       "yt_title": "Cooktop 4 Bocas Atlas Agile Up Mesa de Vidro Mega Chama Bivolt por R$ 306,21 (-37% OFF) #shorts"
@@ -2945,7 +2945,7 @@
       "price": 549.9,
       "discount_percent": 38,
       "price_band": "Acima de R$ 400",
-      "views": 65,
+      "views": 66,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 20 Infantil Feminina XGT Mariinha com Cesta por R$ 549,90 (-38% OFF) #shorts"
@@ -3234,7 +3234,7 @@
       "price": 125.28,
       "discount_percent": 55,
       "price_band": "R$ 50 a R$ 150",
-      "views": 23,
+      "views": 24,
       "likes": null,
       "comments": null,
       "yt_title": "Piscina Inflável Fun Redonda 1400L com Kit Reparo Mor por R$ 125,28 (-55% OFF) #shorts"
@@ -3421,7 +3421,7 @@
       "price": 29.21,
       "discount_percent": 0,
       "price_band": "Até R$ 50",
-      "views": 14,
+      "views": 15,
       "likes": null,
       "comments": null,
       "yt_title": "Pilha Alcalina AA Elgin 16 Unidades 1.5V (Mais Vendido) por R$ 29,21 (-0% OFF) #shorts"
@@ -3710,7 +3710,7 @@
       "price": 135.92,
       "discount_percent": 43,
       "price_band": "R$ 50 a R$ 150",
-      "views": 52,
+      "views": 54,
       "likes": null,
       "comments": null,
       "yt_title": "Câmera de Segurança Mercusys MC510 Wi-Fi 2K 3MP Externa por R$ 135,92 (-43% OFF) #shorts"
@@ -3931,7 +3931,7 @@
       "price": 165.92,
       "discount_percent": 38,
       "price_band": "R$ 150 a R$ 400",
-      "views": 111,
+      "views": 112,
       "likes": null,
       "comments": null,
       "yt_title": "Ventilador de Mesa Ventisol Turbo 50cm 10 Pás Silencioso por R$ 165,92 (-38% OFF) #shorts"
@@ -4444,7 +4444,7 @@
       "views": 24,
       "likes": null,
       "comments": null,
-      "yt_title": ""
+      "yt_title": "Foston Patinete Bateria 10,4ah Xiaomi Freego Tcb por R$ 652,52 (-31% OFF) #shorts"
     },
     "zn5rttY42_0": {
       "video_id": "zn5rttY42_0",
@@ -4611,7 +4611,7 @@
       "price": 367.99,
       "discount_percent": 39,
       "price_band": "R$ 150 a R$ 400",
-      "views": 24,
+      "views": 25,
       "likes": null,
       "comments": null,
       "yt_title": "Patinete Bandeirante Skatenet Max Led 3 Rodas 120kg Preto por R$ 367,99 (-39% OFF) #shorts"
@@ -4628,7 +4628,7 @@
       "price": 629.9,
       "discount_percent": 55,
       "price_band": "Acima de R$ 400",
-      "views": 135,
+      "views": 141,
       "likes": null,
       "comments": null,
       "yt_title": "Climatizador Potente Symphony Sumo 40i Casa &amp; Lazer Wt Cor Cin por R$ 629,90 (-55% OFF) #shorts"
@@ -4679,7 +4679,7 @@
       "price": 389.99,
       "discount_percent": 35,
       "price_band": "R$ 150 a R$ 400",
-      "views": 26,
+      "views": 28,
       "likes": null,
       "comments": null,
       "yt_title": "Patinete Skatenet Max com Led Ajustável Pink Bandeirante infan por R$ 389,99 (-35% OFF) #shorts"
@@ -4696,7 +4696,7 @@
       "price": 206.9,
       "discount_percent": 51,
       "price_band": "R$ 150 a R$ 400",
-      "views": 21,
+      "views": 22,
       "likes": null,
       "comments": null,
       "yt_title": "Patinete Juvenil Reforçado Radical Com Guidão Regulável por R$ 206,90 (-51% OFF) #shorts"
@@ -4713,7 +4713,7 @@
       "price": 393.3,
       "discount_percent": 44,
       "price_band": "R$ 150 a R$ 400",
-      "views": 435,
+      "views": 471,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -4764,7 +4764,7 @@
       "price": 623.48,
       "discount_percent": 48,
       "price_band": "Acima de R$ 400",
-      "views": 426,
+      "views": 436,
       "likes": null,
       "comments": null,
       "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -4849,7 +4849,7 @@
       "price": 784.99,
       "discount_percent": 35,
       "price_band": "Acima de R$ 400",
-      "views": 74,
+      "views": 76,
       "likes": null,
       "comments": null,
       "yt_title": "Bota Couro Timberland Boot Direct Attach 6 Pro Masculina - Mar por R$ 784,99 (-35% OFF) #shorts"
@@ -5189,7 +5189,7 @@
       "price": 605.2,
       "discount_percent": 60,
       "price_band": "Acima de R$ 400",
-      "views": 9,
+      "views": 10,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5240,7 +5240,7 @@
       "price": 28.11,
       "discount_percent": 53,
       "price_band": "Até R$ 50",
-      "views": 44,
+      "views": 43,
       "likes": null,
       "comments": null,
       "yt_title": "Hidrabene Protetor facial Solar FPS 70 Toque Seco Antissinais  por R$ 28,11 (-53% OFF) #shorts"
@@ -5342,7 +5342,7 @@
       "price": 139.99,
       "discount_percent": 65,
       "price_band": "R$ 50 a R$ 150",
-      "views": 22,
+      "views": 27,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5359,7 +5359,7 @@
       "price": 167.31,
       "discount_percent": 40,
       "price_band": "R$ 150 a R$ 400",
-      "views": 80,
+      "views": 83,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5427,7 +5427,7 @@
       "price": 40.85,
       "discount_percent": 16,
       "price_band": "Até R$ 50",
-      "views": 8,
+      "views": 9,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5478,7 +5478,7 @@
       "price": 309.5,
       "discount_percent": 50,
       "price_band": "R$ 150 a R$ 400",
-      "views": 4,
+      "views": 9,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5512,7 +5512,7 @@
       "price": 29.95,
       "discount_percent": 69,
       "price_band": "Até R$ 50",
-      "views": 131,
+      "views": 156,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5539,13 +5539,13 @@
       "deal_id": "queue_52dd6c5e23f5_485",
       "youtube_url": "https://youtube.com/shorts/LxPKTvdr4BI",
       "uploaded_at": "2026-12-30T02:15:34+00:00",
-      "title": "queue_52dd6c5e23f5_485",
-      "store": "Outras",
+      "title": "Kit de Construção Hot Wheels Brick Shop, Speed Lamborghini Huracan Sterrato, Acabamentos Realistas, Acompanhas Itens para Personalização, para Crianças a Partir de 10 Anos",
+      "store": "Amazon",
       "category_slug": "ofertas-gerais",
       "category_label": "Ofertas em Destaque",
-      "price": 0.0,
-      "discount_percent": 0,
-      "price_band": "Sem preço",
+      "price": 90.99,
+      "discount_percent": 62,
+      "price_band": "R$ 50 a R$ 150",
       "views": null,
       "likes": null,
       "comments": null,
@@ -5563,7 +5563,7 @@
       "price": 44.99,
       "discount_percent": 55,
       "price_band": "Até R$ 50",
-      "views": null,
+      "views": 9,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5573,14 +5573,14 @@
       "deal_id": "queue_32e07fe7c3d9_523",
       "youtube_url": "https://youtube.com/shorts/IL-mCSgyo_g",
       "uploaded_at": "2026-12-30T11:05:53+00:00",
-      "title": "queue_32e07fe7c3d9_523",
-      "store": "Outras",
-      "category_slug": "ofertas-gerais",
-      "category_label": "Ofertas em Destaque",
-      "price": 0.0,
-      "discount_percent": 0,
-      "price_band": "Sem preço",
-      "views": null,
+      "title": "Cafeteira Oster com Jarra Inox 1,2L - 220V",
+      "store": "Amazon",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Utilidades",
+      "price": 129.61,
+      "discount_percent": 61,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 4,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5597,7 +5597,7 @@
       "price": 31.97,
       "discount_percent": 60,
       "price_band": "Até R$ 50",
-      "views": 0,
+      "views": 3,
       "likes": null,
       "comments": null,
       "yt_title": ""
@@ -5607,13 +5607,81 @@
       "deal_id": "queue_8b0cac0772e4_514",
       "youtube_url": "https://youtube.com/shorts/dWu63LZQYFs",
       "uploaded_at": "2026-12-30T16:04:20+00:00",
-      "title": "queue_8b0cac0772e4_514",
-      "store": "Outras",
+      "title": "Electrolux Kit 10 Potes Herméticos de Plástico Cinza, 9,15L, Safelock",
+      "store": "Amazon",
+      "category_slug": "casa",
+      "category_label": "Casa, Cozinha e Utilidades",
+      "price": 87.77,
+      "discount_percent": 54,
+      "price_band": "R$ 50 a R$ 150",
+      "views": 8,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "VMwHgqlIMK4": {
+      "video_id": "VMwHgqlIMK4",
+      "deal_id": "queue_bc0ae34bffa9_539",
+      "youtube_url": "https://youtube.com/shorts/VMwHgqlIMK4",
+      "uploaded_at": "2026-12-30T22:15:56+00:00",
+      "title": "Controle Mine Pro Bluetooth Preto Warrior - Js0093",
+      "store": "Mercado Livre",
+      "category_slug": "eletronicos",
+      "category_label": "Eletrônicos e Tecnologia",
+      "price": 49.5,
+      "discount_percent": 75,
+      "price_band": "Até R$ 50",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "B0sz6yj3YwU": {
+      "video_id": "B0sz6yj3YwU",
+      "deal_id": "queue_a97e7002a89d_535",
+      "youtube_url": "https://youtube.com/shorts/B0sz6yj3YwU",
+      "uploaded_at": "2026-12-30T22:16:42+00:00",
+      "title": "Vonder, Bolsa Em Lona Para Ferramentas Bl 005.",
+      "store": "Amazon",
+      "category_slug": "ferramentas",
+      "category_label": "Ferramentas e Automotivo",
+      "price": 44.55,
+      "discount_percent": 35,
+      "price_band": "Até R$ 50",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "2kq8HSkuAdY": {
+      "video_id": "2kq8HSkuAdY",
+      "deal_id": "queue_8797aaa8740d_511",
+      "youtube_url": "https://youtube.com/shorts/2kq8HSkuAdY",
+      "uploaded_at": "2026-12-31T01:56:43+00:00",
+      "title": "Kit Camiseta Hering Slim Masculina 5 Peças - Branco+Preto",
+      "store": "Netshoes",
+      "category_slug": "moda-esporte",
+      "category_label": "Moda, Tênis e Esporte",
+      "price": 119.69,
+      "discount_percent": 34,
+      "price_band": "R$ 50 a R$ 150",
+      "views": null,
+      "likes": null,
+      "comments": null,
+      "yt_title": ""
+    },
+    "5G5w1JlO7w0": {
+      "video_id": "5G5w1JlO7w0",
+      "deal_id": "queue_acb91db1d663_482",
+      "youtube_url": "https://youtube.com/shorts/5G5w1JlO7w0",
+      "uploaded_at": "2026-12-31T01:58:16+00:00",
+      "title": "Espada do Poder do He-Man, Masters of the Universe",
+      "store": "Amazon",
       "category_slug": "ofertas-gerais",
       "category_label": "Ofertas em Destaque",
-      "price": 0.0,
-      "discount_percent": 0,
-      "price_band": "Sem preço",
+      "price": 139.99,
+      "discount_percent": 69,
+      "price_band": "R$ 50 a R$ 150",
       "views": null,
       "likes": null,
       "comments": null,
@@ -5648,7 +5716,7 @@
       "price": 118.32,
       "discount_percent": 32,
       "price_band": "R$ 50 a R$ 150",
-      "views": 769,
+      "views": 772,
       "likes": null,
       "comments": null,
       "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
