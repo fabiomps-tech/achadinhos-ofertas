@@ -916,5 +916,30 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2026-12-30T21:09:33+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_bc0ae34bffa9_539",
+    "num": 540,
+    "produto": "Controle Mine Pro Bluetooth Preto Warrior - Js0093",
+    "preco_video": 49.5,
+    "preco_atual": 192.7,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 289% (de R$ 49.50 para R$ 192.70)",
+    "conferido_em": "2026-12-31T13:07:13+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2026-12-31T13:07:34+00:00"
+  },
+  {
+    "deal_id": "queue_a97e7002a89d_535",
+    "num": 536,
+    "produto": "Vonder, Bolsa Em Lona Para Ferramentas Bl 005.",
+    "preco_video": 44.55,
+    "preco_atual": 44.55,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2026-12-31T13:07:40+00:00",
+    "status": "ok"
   }
 ]
