@@ -42,6 +42,10 @@ class Copywriter:
         elif deal.price > 0:
             lines.append(f"✅ <b>Por: {format_brl(deal.price)}</b>")
 
+        badge = (getattr(deal, "price_badge", "") or "").strip()
+        if badge:
+            lines.append(f"🏆 <b>{html.escape(badge)}!</b>")
+
         coupon = (getattr(deal, "coupon", "") or "").strip()
         coupon_note = (getattr(deal, "coupon_note", "") or "").strip()
         if coupon:
@@ -121,6 +125,9 @@ class Copywriter:
             )
         elif deal.price > 0:
             lines.append(f"✅ *Por: {format_brl(deal.price)}*")
+        badge = (getattr(deal, "price_badge", "") or "").strip()
+        if badge:
+            lines.append(f"🏆 *{badge}!*")
         coupon = (getattr(deal, "coupon", "") or "").strip()
         coupon_note = (getattr(deal, "coupon_note", "") or "").strip()
         if coupon:

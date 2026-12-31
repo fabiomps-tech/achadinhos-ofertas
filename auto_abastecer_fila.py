@@ -137,12 +137,21 @@ def _validar_historico_preco(
             return False
         local_conclusive = verdict.kind != "inconclusivo"
 
+    all_points: list[price_check.PricePoint] = list(points)
     if use_external and not local_conclusive and title:
         try:
             ext = price_check.fetch_zoom_buscape_history(title, price, timeout=8, retries=1)
         except Exception:
             ext = None
         if ext and ext.points:
+            all_points.extend(ext.points)
+            # Persiste os pontos do Zoom/Buscapé no banco local para formar histórico anual de 6-12 meses
+            if db is not None:
+                for pt in ext.points:
+                    try:
+                        db.record_price(pkey, pt.price, None, source=ext.source, observed_at=pt.observed_at)
+                    except Exception:
+                        break
             ext_verdict = price_check.evaluate_discount(price, anchor, ext.points)
             if ext_verdict.kind == "falsa":
                 motivo = "; ".join(ext_verdict.reasons) if ext_verdict.reasons else "preço igual ao normal"
@@ -156,6 +165,12 @@ def _validar_historico_preco(
                     f"[Histórico {ext.source}] {ext_verdict.label} ({ext_verdict.period_text}): "
                     f"{title[:55]}"
                 )
+
+    # Avaliação anual (até 365 dias) SOMENTE para destacar ofertas muito expressivas (nunca exclui)
+    badge = price_check.evaluate_highlight_badge(price, all_points)
+    if badge:
+        prod["price_badge"] = badge
+        print(f"[Destaque Histórico] {badge}: {title[:55]}")
 
     if db is not None:
         try:
@@ -1539,6 +1554,7 @@ def run(
                     vendidos=int(d.get("vendidos") or 0),
                 )
                 + (40 if fila_ml.is_atrativo(str(d.get("title") or "")) else 0)
+                + (50 if d.get("price_badge") else 0)
             ),
             reverse=True,
         )

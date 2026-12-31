@@ -248,6 +248,7 @@ def _build_deal(settings: Settings, num: int, item: dict[str, Any], channel: str
         coupon=coupon,
         coupon_note=coupon_note,
         image_url=str(item.get("image_url") or item.get("image") or "").strip(),
+        price_badge=str(item.get("price_badge") or "").strip(),
     )
 
 

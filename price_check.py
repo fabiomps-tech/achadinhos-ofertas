@@ -25,7 +25,8 @@ from scraper import Deal
 # Regras do veredito (ajuste aqui se quiser ser mais ou menos rigoroso)
 MIN_POINTS = 3            # mínimo de preços anteriores observados
 MIN_SPAN_DAYS = 7         # o histórico precisa cobrir pelo menos esta janela
-WINDOW_DAYS = 90          # só olha os últimos N dias
+WINDOW_DAYS = 90          # só olha os últimos N dias para o veredito anti-fraude
+ANNUAL_WINDOW_DAYS = 365  # janela anual (somente para destaque positivo, nunca para excluir)
 EXCLUDE_RECENT_HOURS = 24  # ignora o próprio preço de hoje na comparação
 REAL_BELOW_LOWEST = 0.98  # "real": pelo menos 2% abaixo do menor preço já visto...
 REAL_BELOW_MEDIAN = 0.85  # ...ou pelo menos 15% abaixo do preço normal (mediana)
@@ -117,11 +118,12 @@ def evaluate_discount(
     anchor_price: float | None,
     history: list[PricePoint],
     now: datetime | None = None,
+    window_days: int = WINDOW_DAYS,
 ) -> Verdict:
     """Compara o preço de hoje (e o "De R$") com o histórico observado antes de hoje."""
     now = _as_utc(now or datetime.now(timezone.utc))
     cutoff = now - timedelta(hours=EXCLUDE_RECENT_HOURS)
-    window_start = now - timedelta(days=WINDOW_DAYS)
+    window_start = now - timedelta(days=window_days)
     before = sorted(
         (p for p in history if window_start <= _as_utc(p.observed_at) <= cutoff and p.price > 0),
         key=lambda p: _as_utc(p.observed_at),
@@ -169,6 +171,26 @@ def evaluate_discount(
     verdict.reasons.append(f"Caiu {round((1 - current_price / typical) * 100)}% do normal, "
                            "mas já esteve mais barato.")
     return verdict
+
+
+def evaluate_highlight_badge(
+    current_price: float,
+    history: list[PricePoint],
+    now: datetime | None = None,
+    window_days: int = ANNUAL_WINDOW_DAYS,
+) -> str:
+    """Avalia até 1 ano de histórico SOMENTE para destacar ofertas muito expressivas (nunca exclui)."""
+    if current_price <= 0 or not history:
+        return ""
+    verdict = evaluate_discount(current_price, None, history, now=now, window_days=window_days)
+    if verdict.kind != "real":
+        return ""
+    if verdict.lowest_before and current_price <= verdict.lowest_before * REAL_BELOW_LOWEST:
+        return f"Menor preço {verdict.period_text}"
+    if verdict.typical_before and current_price <= verdict.typical_before * REAL_BELOW_MEDIAN:
+        pct = round((1.0 - current_price / verdict.typical_before) * 100)
+        return f"{pct}% abaixo do preço normal ({verdict.period_text})"
+    return ""
 
 
 def load_manual_check(path: Path) -> ManualCheck:

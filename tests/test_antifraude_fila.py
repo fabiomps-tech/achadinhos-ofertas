@@ -141,3 +141,40 @@ def test_validar_historico_consulta_zoom_quando_sem_local(tmp_path: Path, monkey
         "url": "https://www.amazon.com.br/dp/B099999998",
     }
     assert aaf._validar_historico_preco(real, db, {}) is True
+    assert real.get("price_badge") == "Menor preço em 35 dias"
+    # Os 40 pontos do Zoom também ficam gravados no banco local para formar histórico anual
+    assert len(db.get_price_history(price_check.product_key(real["url"]))) >= 4
+
+
+def test_destaque_anual_365_dias_sem_excluir() -> None:
+    from config import Settings
+    from copywriter import Copywriter
+    from scraper import Deal
+
+    now = datetime(2026, 12, 31, 15, 0, tzinfo=timezone.utc)
+    hist_ano = [
+        price_check.PricePoint(now - timedelta(days=340), 399.0),
+        price_check.PricePoint(now - timedelta(days=200), 369.0),
+        price_check.PricePoint(now - timedelta(days=90), 349.0),
+        price_check.PricePoint(now - timedelta(days=20), 359.0),
+    ]
+    badge = price_check.evaluate_highlight_badge(299.0, hist_ano, now=now)
+    assert badge == "Menor preço em 1 ano"
+
+    # Preço normal não gera selo (mas nunca exclui)
+    assert price_check.evaluate_highlight_badge(360.0, hist_ano, now=now) == ""
+
+    # Copywriter exibe o selo no WhatsApp e Telegram
+    cw = Copywriter(Settings())
+    deal = Deal(
+        deal_id="queue_1",
+        source="Amazon",
+        title="Air Fryer Mondial 4L",
+        price=299.0,
+        original_price=449.0,
+        discount_percent=33,
+        url="https://www.amazon.com.br/dp/B000000001",
+        price_badge=badge,
+    )
+    assert "🏆 *Menor preço em 1 ano!*" in cw.build_whatsapp_post(deal)
+    assert "🏆 <b>Menor preço em 1 ano!</b>" in cw.build_telegram_post(deal)

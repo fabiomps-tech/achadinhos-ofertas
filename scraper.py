@@ -50,6 +50,7 @@ class Deal:
     added_at: str = ""
     coupon: str = ""
     coupon_note: str = ""
+    price_badge: str = ""
 
 
 def achadinho_num(deal_id: str) -> int | None:
