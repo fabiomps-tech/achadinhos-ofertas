@@ -261,11 +261,33 @@ def _score_candidate(title: str, price: float, discount_pct: int, posicao: int =
     return fila_ml.pontuar(title, price, discount_pct, posicao, vendidos, _familias_recentes())
 
 
-def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = 25) -> list[dict]:
-    """Coleta links candidatos nas páginas de ofertas do Mercado Livre."""
+ML_MAX_PAGES_PER_RUN = 4
+ML_PAGE_PAUSE_S = 4.0
+
+
+def _selecionar_urls_ml_rodada(
+    urls: list[str],
+    max_pages: int = ML_MAX_PAGES_PER_RUN,
+    agora: datetime | None = None,
+) -> list[str]:
+    """Seleciona um recorte rotativo de páginas do ML por rodada para evitar rajadas."""
+    if not urls or max_pages <= 0:
+        return []
+    qtd = min(max_pages, len(urls))
+    dt = agora or datetime.now(BRT)
+    slot = dt.toordinal() * 12 + (dt.hour // 2)
+    inicio = (slot * qtd) % len(urls)
+    return [urls[(inicio + i) % len(urls)] for i in range(qtd)]
+
+
+def _collect_ml_candidates(ctx: BrowserContext, existing: set[str], max_pages: int = ML_MAX_PAGES_PER_RUN) -> list[dict]:
+    """Coleta links candidatos nas páginas de ofertas do Mercado Livre em rodízio leve."""
     candidates: list[dict] = []
     seen_urls: set[str] = set()
-    for url in ML_OFFERS_URLS[:max_pages]:
+    urls_rodada = _selecionar_urls_ml_rodada(ML_OFFERS_URLS, max_pages=max_pages)
+    for idx, url in enumerate(urls_rodada):
+        if idx > 0:
+            time.sleep(ML_PAGE_PAUSE_S)
         page = ctx.new_page()
         try:
             page.goto(url, wait_until="domcontentloaded", timeout=50000)
