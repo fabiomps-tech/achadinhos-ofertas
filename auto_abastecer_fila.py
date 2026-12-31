@@ -31,9 +31,12 @@ from playwright.sync_api import BrowserContext, Page
 
 import fila_ml
 import pelando_quentes
+import price_check
 import shopee_api
 from auto_conferir_precos import _extract_jsonld_price, _parse_brl_number
 from browser_local import is_captcha_or_challenge, open_browser_context
+from config import Settings
+from database import DealDatabase
 from scraper import preco_antigo_confiavel
 
 ROOT = Path(__file__).resolve().parent
@@ -44,6 +47,98 @@ BRT = timezone(timedelta(hours=-3))
 MIN_DISCOUNT_PCT = fila_ml.MIN_DISCOUNT_PCT
 MIN_PRICE = fila_ml.MIN_PRICE
 MAX_PRICE = fila_ml.MAX_PRICE
+MAX_DESCONTO_NAO_OFICIAL = 60  # acima disso sem loja oficial / mais vendido / Pelando costuma ser "De" inflado
+MIN_NOTA_AVALIACAO = 4.5
+MIN_QTD_AVALIACOES = 50
+
+
+def _desconto_suspeito(discount_pct: int, confiavel: bool) -> bool:
+    """True quando o desconto passa de 60% sem validação externa, loja oficial ou alta procura."""
+    return discount_pct > MAX_DESCONTO_NAO_OFICIAL and not confiavel
+
+
+def _avaliacao_reprovada(nota: float | None, avaliacoes: int | None, procura: bool = False) -> bool:
+    """Reprova anúncios com nota baixa (< 4.5) ou poucas avaliações (< 50) no garimpo automático."""
+    if procura:
+        return False
+    if nota is not None and nota > 0 and nota < MIN_NOTA_AVALIACAO:
+        return True
+    if avaliacoes is not None and avaliacoes > 0 and avaliacoes < MIN_QTD_AVALIACOES:
+        return True
+    return False
+
+
+def _parse_int_digits(raw: Any) -> int | None:
+    s = re.sub(r"[^\d]", "", str(raw or ""))
+    return int(s) if s else None
+
+
+def _parse_rating(raw: Any) -> float | None:
+    m = re.search(r"(\d(?:[.,]\d)?)", str(raw or ""))
+    if not m:
+        return None
+    try:
+        val = float(m.group(1).replace(",", "."))
+        return val if 0 < val <= 5.0 else None
+    except ValueError:
+        return None
+
+
+def _build_fila_price_history(fila: list[dict]) -> dict[str, list[price_check.PricePoint]]:
+    """Extrai pontos de preço anteriores já registrados em ofertas_fila.json por product_key."""
+    hist: dict[str, list[price_check.PricePoint]] = {}
+    for item in fila:
+        url = str(item.get("url") or "").strip()
+        price = float(item.get("price") or 0)
+        ts_raw = str(item.get("added_at") or "").strip()
+        if not (url and price > 0 and ts_raw):
+            continue
+        try:
+            dt = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=BRT)
+        except ValueError:
+            continue
+        pkey = price_check.product_key(url)
+        hist.setdefault(pkey, []).append(price_check.PricePoint(dt, price))
+    return hist
+
+
+def _validar_historico_preco(
+    prod: dict,
+    db: DealDatabase | None,
+    fila_hist: dict[str, list[price_check.PricePoint]],
+) -> bool:
+    """Rejeita oferta marcada como 'falsa' pelo histórico de preços e grava a observação atual."""
+    url = str(prod.get("url") or "").strip()
+    price = float(prod.get("price") or 0)
+    orig = prod.get("original_price")
+    anchor = float(orig) if orig else None
+    if not (url and price > 0):
+        return True
+
+    pkey = price_check.product_key(url)
+    points: list[price_check.PricePoint] = []
+    if db is not None:
+        try:
+            points.extend(db.get_price_history(pkey))
+        except Exception:
+            pass
+    points.extend(fila_hist.get(pkey, []))
+
+    if points:
+        verdict = price_check.evaluate_discount(price, anchor, points)
+        if verdict.kind == "falsa":
+            motivo = "; ".join(verdict.reasons) if verdict.reasons else "preço igual ao normal"
+            print(f"[Anti-Fraude] Rejeitado pelo histórico ({motivo}): {str(prod.get('title') or '')[:55]}")
+            return False
+
+    if db is not None:
+        try:
+            db.record_price(pkey, price, anchor, source=str(prod.get("source") or ""))
+        except Exception:
+            pass
+    return True
 
 ML_VERAO_URLS = [
     "https://lista.mercadolivre.com.br/ventilador_Discount_15-100",
@@ -59,15 +154,30 @@ ML_KITS_URLS = [
     "https://lista.mercadolivre.com.br/kit-toalhas-banho_Discount_20-100",
 ]
 
-ML_OFFERS_URLS = list(fila_ml.ML_BUSCAS_ALVO) + (ML_VERAO_URLS if fila_ml.is_temporada_verao() else []) + ML_KITS_URLS
+# Destaques recorrentes das vitrines de impulso dos grandes varejistas (raio-X 31/12/2026)
+ML_VITRINE_URLS = [
+    "https://lista.mercadolivre.com.br/passadeira-a-vapor_Discount_20-100",
+    "https://lista.mercadolivre.com.br/aspirador-portatil-sem-fio_Discount_20-100",
+]
+
+ML_OFFERS_URLS = (
+    list(fila_ml.ML_BUSCAS_ALVO)
+    + (ML_VERAO_URLS if fila_ml.is_temporada_verao() else [])
+    + ML_KITS_URLS
+    + ML_VITRINE_URLS
+)
 
 MAGALU_OFFERS_URLS = [
     "https://www.magazineluiza.com.br/selecao/ofertasdodia/",
     "https://www.magazineluiza.com.br/busca/ventilador+climatizador/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/piscina+caixa+termica+cooler/?filters=entity---magazineluiza",
-    "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador/?filters=entity---magazineluiza",
+    "https://www.magazineluiza.com.br/busca/purificador+air+fryer+aspirador+passadeira+vapor/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/lavadora+alta+pressao+ferramentas/?filters=entity---magazineluiza",
     "https://www.magazineluiza.com.br/busca/kit+potes+toalhas+ferramentas/?filters=entity---magazineluiza",
+]
+
+AMAZON_EM_ALTA_URLS = [
+    "https://www.amazon.com.br/gp/movers-and-shakers/",
 ]
 
 NETSHOES_OFFERS_URLS = [
@@ -248,6 +358,11 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
             const oldCents = oldWrap ? oldWrap.querySelector('.andes-money-amount__cents') : null;
             const ogImg = document.querySelector('meta[property="og:image"]');
             const galImg = document.querySelector('.ui-pdp-gallery__figure img');
+            const ratingEl = document.querySelector('.ui-pdp-review__rating');
+            const revEl = document.querySelector('.ui-pdp-review__amount');
+            const sellerTxt = (
+                (document.querySelector('.ui-pdp-seller__header__title, .ui-pdp-seller__label-sold, .ui-pdp-official-store-link') || {}).innerText || ''
+            ).toLowerCase();
             return {
                 unavailable: false,
                 title,
@@ -255,6 +370,9 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
                 curTxt: curFrac ? (curFrac.innerText.trim() + ',' + (curCents ? curCents.innerText.trim() : '00')) : '',
                 oldTxt: oldFrac ? (oldFrac.innerText.trim() + ',' + (oldCents ? oldCents.innerText.trim() : '00')) : '',
                 imageUrl: (ogImg && ogImg.getAttribute('content')) || (galImg && galImg.getAttribute('src')) || '',
+                ratingTxt: ratingEl ? ratingEl.innerText.trim() : '',
+                reviewsTxt: revEl ? revEl.innerText.trim() : '',
+                officialStore: sellerTxt.includes('loja oficial') || !!document.querySelector('.ui-pdp-official-store-link'),
             };
         }""")
         if not data or data.get("unavailable"):
@@ -265,10 +383,21 @@ def _verify_ml_product(ctx: BrowserContext, url: str, posicao: int = 0, vendidos
         image_url = str(data.get("imageUrl") or "").strip()
         if not (title and price and original and image_url):
             return None
+        if not preco_antigo_confiavel(title, price, original):
+            return None
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
         tem_proc = procura or fila_ml.tem_procura(posicao, vendidos)
+        official = bool(data.get("officialStore"))
+        if _desconto_suspeito(discount_pct, confiavel=(tem_proc or official)):
+            print(f"[ML] Desconto suspeito ({discount_pct}% OFF sem loja oficial/alta procura), pulando: {title[:50]}")
+            return None
+        nota = _parse_rating(data.get("ratingTxt"))
+        avaliacoes = _parse_int_digits(data.get("reviewsTxt"))
+        if _avaliacao_reprovada(nota, avaliacoes, procura=procura):
+            print(f"[ML] Avaliação baixa/insuficiente (nota={nota}, aval={avaliacoes}), pulando: {title[:50]}")
+            return None
         if discount_pct < fila_ml.min_desconto_para(title, tem_proc) or _is_avoided(title, tem_proc):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
@@ -336,7 +465,7 @@ def _collect_magalu_candidates(ctx: BrowserContext, existing: set[str]) -> list[
                 cur = _parse_brl_number(it.get("cur")) or 0.0
                 old = _parse_brl_number(it.get("old")) or 0.0
                 disc = round((1 - cur / old) * 100) if old > cur > 0 else 0
-                if old > 0 and disc < fila_ml.min_desconto_para(title) - 5:
+                if old > 0 and disc < fila_ml.min_desconto_para(title, loja="magalu") - 5:
                     continue
                 if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
                     continue
@@ -381,7 +510,7 @@ def _download_product_image(page: Page, image_url: str, prefix: str, code: str) 
     safe_code = re.sub(r"[^a-zA-Z0-9_-]", "", code).lower()
     dest = ASSETS_DIR / f"{prefix}-{safe_code}.jpg"
     headers = {
-        "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+        "Accept": "image/jpeg,image/png,image/webp,*/*;q=0.8",
         "Referer": page.url or "https://www.magazineluiza.com.br/",
     }
     try:
@@ -392,16 +521,51 @@ def _download_product_image(page: Page, image_url: str, prefix: str, code: str) 
             return f"assets/produtos/{prefix}-{safe_code}.jpg"
     except Exception:
         pass
-    # Fallback: captura a foto diretamente do elemento visível já carregado na página
+    # Fallback 1: captura a foto principal pelos seletores específicos da galeria
+    selectors = [
+        'img[data-testid="image-selected"]',
+        '[data-testid="image-selected"] img',
+        '[data-testid="image-selected-thumbnail"] img',
+        'img[src*="static.netshoes.com.br"]',
+        'img[src*="susercontent.com"]',
+    ]
+    for sel in selectors:
+        try:
+            img_el = page.locator(sel).first
+            if img_el.count() > 0:
+                img_el.scroll_into_view_if_needed(timeout=4000)
+                shot = img_el.screenshot(type="jpeg", quality=92, timeout=8000)
+                if _is_valid_image_bytes(shot):
+                    dest.write_bytes(shot)
+                    return f"assets/produtos/{prefix}-{safe_code}.jpg"
+        except Exception:
+            continue
+    # Fallback 2: encontra a maior imagem visível do produto na página (evita ícones/logos)
     try:
-        img_el = page.locator(
-            'img[data-testid="image-selected"], [data-testid="image-selected-thumbnail"] img, img[src*="mlcdn.com.br"], img[src*="static.netshoes.com.br"], img[src*="susercontent.com"]'
-        ).first
-        if img_el.count() > 0:
-            shot = img_el.screenshot(type="jpeg", quality=92, timeout=8000)
-            if _is_valid_image_bytes(shot):
-                dest.write_bytes(shot)
-                return f"assets/produtos/{prefix}-{safe_code}.jpg"
+        best_src = page.evaluate("""() => {
+            let best = null;
+            let bestArea = 0;
+            for (const img of document.querySelectorAll('img')) {
+                const rect = img.getBoundingClientRect();
+                const w = Math.max(img.naturalWidth || 0, rect.width || 0);
+                const h = Math.max(img.naturalHeight || 0, rect.height || 0);
+                if (w < 250 || h < 250) continue;
+                const area = w * h;
+                if (area > bestArea && img.src) {
+                    bestArea = area;
+                    best = img.src;
+                }
+            }
+            return best;
+        }""")
+        if best_src:
+            img_el = page.locator(f'img[src="{best_src}"]').first
+            if img_el.count() > 0:
+                img_el.scroll_into_view_if_needed(timeout=4000)
+                shot = img_el.screenshot(type="jpeg", quality=92, timeout=8000)
+                if _is_valid_image_bytes(shot):
+                    dest.write_bytes(shot)
+                    return f"assets/produtos/{prefix}-{safe_code}.jpg"
     except Exception:
         pass
     return image_url
@@ -455,7 +619,7 @@ def _collect_netshoes_candidates(ctx: BrowserContext, existing: set[str]) -> lis
                 disc = int(it["disc"]) if str(it.get("disc") or "").isdigit() else (
                     round((1 - cur / old) * 100) if old > cur > 0 else 0
                 )
-                if disc and disc < fila_ml.min_desconto_para(title) - 5:
+                if disc and disc < fila_ml.min_desconto_para(title, loja="netshoes") - 5:
                     continue
                 if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
                     continue
@@ -527,7 +691,7 @@ def _verify_netshoes_product(ctx: BrowserContext, url: str, dry_run: bool, procu
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
+        if discount_pct < fila_ml.min_desconto_para(title, procura, loja="netshoes") or _is_avoided(title, procura):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         code = _netshoes_code(clean_url) or clean_url.rstrip("/").split("/")[-1][:16]
@@ -615,7 +779,7 @@ def _verify_magalu_product(ctx: BrowserContext, url: str, dry_run: bool, procura
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
-        if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
+        if discount_pct < fila_ml.min_desconto_para(title, procura, loja="magalu") or _is_avoided(title, procura):
             return None
         clean_url = page.url.split("#")[0].split("?")[0]
         code = _magalu_code(clean_url)
@@ -695,6 +859,79 @@ def _verify_shopee_product(url: str, procura: bool = False) -> dict | None:
         return None
 
 
+def _collect_amazon_em_alta_candidates(ctx: BrowserContext, existing: set[str]) -> list[dict]:
+    """Coleta candidatos da vitrine 'Em Alta' (Movers & Shakers) da Amazon Brasil."""
+    candidates: list[dict] = []
+    seen_asins: set[str] = set()
+    for url in AMAZON_EM_ALTA_URLS:
+        page = ctx.new_page()
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            page.wait_for_timeout(3500)
+            if is_captcha_or_challenge(page):
+                print(f"[Amazon Em Alta] Aviso: CAPTCHA em {url} — pulando.")
+                break
+            page.evaluate("window.scrollBy(0, 900)")
+            page.wait_for_timeout(1200)
+            items = page.evaluate("""() => {
+                const out = [];
+                const seen = new Set();
+                const links = document.querySelectorAll('a[href*="/dp/"]');
+                for (const a of links) {
+                    const m = (a.href || '').match(/\\/dp\\/([A-Z0-9]{10})/i);
+                    if (!m) continue;
+                    const asin = m[1].toUpperCase();
+                    if (seen.has(asin)) continue;
+                    const card = a.closest('#gridItemRoot, .zg-grid-general-faceout, .p13n-sc-uncoverable-faceout, li') || a.parentElement;
+                    const txt = (card ? card.innerText : a.innerText || '').trim();
+                    const img = card ? card.querySelector('img[alt]') : a.querySelector('img[alt]');
+                    const titleEl = card ? card.querySelector('.p13n-sc-truncate-desktop-type2, [class*="Title"], span.a-truncate-full') : null;
+                    const lines = txt.split('\\n').map(s => s.trim()).filter(s => s.length > 14 && !/^R\\$|^\\d+%|^oferta|^patrocinado/i.test(s));
+                    let title = (titleEl ? titleEl.innerText : '') || (img ? img.getAttribute('alt') : '') || lines[0] || '';
+                    title = title.trim().split('\\n')[0];
+                    if (!title || title.length < 6) continue;
+                    seen.add(asin);
+                    const priceM = txt.match(/R\\$\\s*([\\d.]+,\\d{2})/);
+                    out.push({
+                        asin,
+                        title: title.slice(0, 140),
+                        url: 'https://www.amazon.com.br/dp/' + asin,
+                        cur: priceM ? priceM[1] : '',
+                    });
+                }
+                return out.slice(0, 40);
+            }""")
+            for it in items:
+                asin = str(it.get("asin") or "").upper()
+                title = str(it.get("title") or "").strip()
+                link = str(it.get("url") or "")
+                if not (asin and title and link) or asin in seen_asins:
+                    continue
+                if _is_avoided(title, procura=False):
+                    continue
+                tkey = _title_key(title)
+                if f"amazon:{asin}" in existing or (tkey and f"t:{tkey}" in existing):
+                    continue
+                cur = _parse_brl_number(it.get("cur")) or 0.0
+                if cur and not (MIN_PRICE <= cur <= MAX_PRICE):
+                    continue
+                seen_asins.add(asin)
+                candidates.append({
+                    "title": title,
+                    "url": link,
+                    "score": _score_candidate(title, cur or 150.0, 30, posicao=5),
+                })
+        except Exception as exc:
+            print(f"[Amazon Em Alta] Aviso ao ler {url}: {exc}")
+        finally:
+            try:
+                page.close()
+            except Exception:
+                pass
+    candidates.sort(key=lambda c: c["score"], reverse=True)
+    return candidates
+
+
 def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False, procura: bool = True) -> dict | None:
     """Abre a página do produto na Amazon Brasil, valida preço real e devolve URL limpa /dp/ASIN."""
     page = ctx.new_page()
@@ -722,6 +959,8 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
             );
             const imgEl = document.querySelector('#landingImage, #imgBlkFront');
             const ogImg = document.querySelector('meta[property="og:image"]');
+            const ratingEl = document.querySelector('#acrPopover .a-icon-alt, [data-hook="rating-out-of-text"]');
+            const revEl = document.querySelector('#acrCustomerReviewText');
             return {
                 unavailable: false,
                 title: t ? t.innerText.trim() : '',
@@ -729,6 +968,8 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
                 oldTxt: oldEl ? oldEl.innerText.trim() : '',
                 imageUrl: (imgEl && (imgEl.getAttribute('data-old-hires') || imgEl.getAttribute('src'))) ||
                           (ogImg && ogImg.getAttribute('content')) || '',
+                ratingTxt: ratingEl ? ratingEl.innerText.trim() : '',
+                reviewsTxt: revEl ? revEl.innerText.trim() : '',
             };
         }""")
         if not data or data.get("unavailable"):
@@ -746,6 +987,11 @@ def _verify_amazon_product(ctx: BrowserContext, url: str, dry_run: bool = False,
         if original <= price or not (MIN_PRICE <= price <= MAX_PRICE):
             return None
         discount_pct = round((1.0 - price / original) * 100)
+        nota = _parse_rating(data.get("ratingTxt"))
+        avaliacoes = _parse_int_digits(data.get("reviewsTxt"))
+        if _avaliacao_reprovada(nota, avaliacoes, procura=procura):
+            print(f"[Amazon] Avaliação baixa/insuficiente (nota={nota}, aval={avaliacoes}), pulando: {title[:50]}")
+            return None
         if discount_pct < fila_ml.min_desconto_para(title, procura) or _is_avoided(title, procura):
             return None
         return {
@@ -793,16 +1039,30 @@ def _verify_pelando_candidate(ctx: BrowserContext, cand: dict, dry_run: bool) ->
     loja = cand.get("loja")
     url = str(cand.get("url") or "")
     if loja == "ml":
-        return _verify_ml_product(ctx, url, procura=True)
-    if loja == "magalu":
-        return _verify_magalu_product(ctx, url, dry_run=dry_run, procura=True)
-    if loja == "shopee":
-        return _verify_shopee_product(url, procura=True)
-    if loja == "netshoes":
-        return _verify_netshoes_product(ctx, url, dry_run=dry_run, procura=True)
-    if loja == "amazon":
-        return _verify_amazon_product(ctx, url, dry_run=dry_run, procura=True)
-    return None
+        prod = _verify_ml_product(ctx, url, procura=True)
+    elif loja == "magalu":
+        prod = _verify_magalu_product(ctx, url, dry_run=dry_run, procura=True)
+    elif loja == "shopee":
+        prod = _verify_shopee_product(url, procura=True)
+    elif loja == "netshoes":
+        prod = _verify_netshoes_product(ctx, url, dry_run=dry_run, procura=True)
+    elif loja == "amazon":
+        prod = _verify_amazon_product(ctx, url, dry_run=dry_run, procura=True)
+    else:
+        return None
+    if not prod:
+        return None
+    atrativo = fila_ml.is_atrativo(prod["title"])
+    if fila_ml.nao_serve(prod["title"], procura=atrativo):
+        print(f"[Pelando/HardMOB] Produto fora do perfil ({prod['title'][:55]}), pulando.")
+        return None
+    if not atrativo and prod["discount_percent"] < 25:
+        print(
+            f"[Pelando/HardMOB] Desconto fraco ({prod['discount_percent']}% OFF) "
+            f"para item fora das categorias âncora, pulando: {prod['title'][:55]}"
+        )
+        return None
+    return prod
 
 
 def run(
@@ -816,16 +1076,24 @@ def run(
     n_pelando: int = 0,
     pelando_min_temp: int = 80,
     n_hardmob: int = 0,
+    n_amazon_em_alta: int = 0,
+    min_itens: int = 0,
 ) -> int:
     fila = json.loads(FILA_PATH.read_text(encoding="utf-8-sig")) if FILA_PATH.exists() else []
     existing = _load_existing_keys(fila)
     added: list[dict] = []
 
     # A Shopee vem da API: rodada só com ela não abre o navegador
-    usa_navegador = any(n > 0 for n in (n_ml, n_magalu, n_netshoes, n_pelando, n_hardmob))
+    usa_navegador = any(n > 0 for n in (n_ml, n_magalu, n_netshoes, n_pelando, n_hardmob, n_amazon_em_alta))
     with open_browser_context(headless=headless) if usa_navegador else nullcontext() as ctx:
         # 0. Termômetro Pelando (ofertas bombando, validadas direto na loja para gerar o nosso link)
         pelando_picked: list[dict] = []
+        p_cands: list[dict] = []
+        h_cands: list[dict] = []
+        a_cands: list[dict] = []
+        n_cands: list[dict] = []
+        m_cands: list[dict] = []
+        s_cands: list[dict] = []
         familias_bombando: set[str] = set()
         if n_pelando > 0:
             print(f"Buscando até {n_pelando} oferta(s) bombando no Pelando (temp >= {pelando_min_temp}°)...")
@@ -893,6 +1161,37 @@ def run(
                     f"  + [HardMOB->{prod['source']}] {prod['title'][:55]} | "
                     f"R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
                 )
+        # 0c. Amazon Em Alta (Movers & Shakers: picos reais de vendas nas últimas 24h)
+        amazon_picked: list[dict] = []
+        if n_amazon_em_alta > 0:
+            print(f"Buscando até {n_amazon_em_alta} oferta(s) na Amazon Em Alta (Movers & Shakers)...")
+            a_cands = _collect_amazon_em_alta_candidates(ctx, existing)
+            print(f"  -> {len(a_cands)} candidato(s) na Amazon Em Alta.")
+            for cand in a_cands[:12]:
+                if len(amazon_picked) >= n_amazon_em_alta:
+                    break
+                fam = fila_ml.familia(cand["title"])
+                if fam and fam in familias_bombando:
+                    continue
+                prod = _verify_amazon_product(ctx, cand["url"], dry_run=dry_run, procura=True)
+                if not prod:
+                    continue
+                asin = _amazon_asin(prod["url"])
+                tkey = _title_key(prod["title"])
+                if (asin and f"amazon:{asin}" in existing) or (tkey and f"t:{tkey}" in existing):
+                    continue
+                if asin:
+                    existing.add(f"amazon:{asin}")
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                if fam:
+                    familias_bombando.add(fam)
+                amazon_picked.append(prod)
+                print(
+                    f"  + [Amazon Em Alta] {prod['title'][:58]} | "
+                    f"R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
+                )
+
         # 1. Netshoes (via Rakuten Advertising MID 43984)
         netshoes_picked: list[dict] = []
         if n_netshoes > 0:
@@ -968,6 +1267,7 @@ def run(
         # 4. Mercado Livre (se Magalu não atingiu a meta, completa com ML)
         ml_target = n_ml + max(0, n_magalu - len(magalu_picked))
         ml_picked: list[dict] = []
+        ml_cands: list[dict] = []
         if ml_target > 0:
             print(f"Buscando até {ml_target} oferta(s) do Mercado Livre (>= {MIN_DISCOUNT_PCT}% OFF)...")
             ml_cands = _collect_ml_candidates(ctx, existing)
@@ -993,15 +1293,129 @@ def run(
                 ml_picked.append(prod)
                 print(f"  + [ML] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
 
-        added = pelando_picked + hardmob_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
+        added = pelando_picked + hardmob_picked + amazon_picked + shopee_picked + netshoes_picked + ml_picked + magalu_picked
+
+        # Garante pelo menos 1 produto atrativo/âncora por rodada (evita rodada só com itens muito nichados)
+        if added and not any(fila_ml.is_atrativo(str(d.get("title") or "")) for d in added):
+            if ml_target > 0 and not ml_cands:
+                print("[Atrativo] ML sem candidatos nesta rodada (possível CAPTCHA); pulando busca âncora extra.")
+            else:
+                print("[Atrativo] Rodada sem item âncora; buscando 1 oferta atrativa no Mercado Livre...")
+                cands_ancora = [
+                    c for c in (ml_cands or _collect_ml_candidates(ctx, existing))
+                    if fila_ml.is_atrativo(str(c.get("title") or ""))
+                ]
+                for cand in cands_ancora[:12]:
+                    prod = _verify_ml_product(ctx, cand["url"], cand.get("posicao", 0), cand.get("vendidos", 0))
+                    if not prod:
+                        continue
+                    mid = fila_ml.mlb_id(prod["url"])
+                    tkey = _title_key(prod["title"])
+                    if (mid and f"ml:{mid}" in existing) or (tkey and f"t:{tkey}" in existing):
+                        continue
+                    if mid:
+                        existing.add(f"ml:{mid}")
+                    if tkey:
+                        existing.add(f"t:{tkey}")
+                    added.append(prod)
+                    print(f"  + [ML Âncora] {prod['title'][:60]} | R$ {prod['price']:.2f} (-{prod['discount_percent']}%)")
+                    break
+        try:
+            db: DealDatabase | None = DealDatabase(Settings.from_env().db_path)
+        except Exception:
+            db = None
+        fila_hist = _build_fila_price_history(fila)
+        added = [d for d in added if _validar_historico_preco(d, db, fila_hist)]
+
+        # 5. Complementação automática para atingir o mínimo de itens por rodada (ex.: --min-itens 4)
+        if min_itens > 0 and len(added) < min_itens:
+            print(f"[Mínimo] Rodada com {len(added)}/{min_itens} itens; buscando complementação nas fontes disponíveis...")
+            familias_usadas = {fila_ml.familia(str(d.get("title") or "")) for d in added} - {""}
+
+            def _try_add(prod: dict | None, tag: str) -> bool:
+                if not prod:
+                    return False
+                pkey = _product_existing_key(prod)
+                tkey = _title_key(prod["title"])
+                if (pkey and pkey in existing) or (tkey and f"t:{tkey}" in existing):
+                    return False
+                if not _validar_historico_preco(prod, db, fila_hist):
+                    return False
+                fam = fila_ml.familia(prod["title"])
+                if fam and fam in familias_usadas:
+                    return False
+                if pkey:
+                    existing.add(pkey)
+                if tkey:
+                    existing.add(f"t:{tkey}")
+                if fam:
+                    familias_usadas.add(fam)
+                added.append(prod)
+                print(
+                    f"  + [Complemento {tag}] {prod['title'][:58]} | "
+                    f"R$ {prod['price']:.2f} (-{prod['discount_percent']}%)"
+                )
+                return True
+
+            # Prioriza sobras na ordem: ML -> Magalu -> Shopee -> Netshoes -> Pelando -> HardMOB
+            for cand in ml_cands[:45]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_ml_product(ctx, cand["url"], cand.get("posicao", 0), cand.get("vendidos", 0)), "ML")
+
+            for cand in m_cands[:25]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_magalu_product(ctx, cand["url"], dry_run=dry_run), "Magalu")
+
+            for prod in s_cands:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(prod["title"]) in familias_usadas:
+                    continue
+                _try_add(prod, "Shopee")
+
+            for cand in n_cands[:25]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_netshoes_product(ctx, cand["url"], dry_run=dry_run), "Netshoes")
+
+            for cand in p_cands[:35]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_pelando_candidate(ctx, cand, dry_run=dry_run), "Pelando")
+
+            for cand in a_cands[:20]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_amazon_product(ctx, cand["url"], dry_run=dry_run, procura=True), "Amazon Em Alta")
+
+            for cand in h_cands[:25]:
+                if len(added) >= min_itens:
+                    break
+                if fila_ml.familia(cand["title"]) in familias_usadas:
+                    continue
+                _try_add(_verify_pelando_candidate(ctx, cand, dry_run=dry_run), "HardMOB")
+
         added.sort(
             key=lambda d: (
                 fila_ml.pontuar(
                     str(d.get("title") or ""),
                     float(d.get("price") or 0),
                     int(d.get("discount_percent") or 0),
+                    vendidos=int(d.get("vendidos") or 0),
                 )
-                + (25 if fila_ml.is_prioridade(str(d.get("title") or "")) else 0)
+                + (40 if fila_ml.is_atrativo(str(d.get("title") or "")) else 0)
             ),
             reverse=True,
         )
@@ -1035,14 +1449,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--pelando", type=int, default=0, help="Quantidade de ofertas bombando do Pelando (padrão: 0)")
     p.add_argument("--pelando-min-temp", type=int, default=80, help="Temperatura mínima no Pelando (padrão: 80)")
     p.add_argument("--hardmob", type=int, default=0, help="Quantidade de ofertas do HardMOB Promoções (padrão: 0)")
+    p.add_argument("--amazon-em-alta", type=int, default=0, help="Quantidade de ofertas da Amazon Em Alta / Movers & Shakers (padrão: 0)")
+    p.add_argument("--min-itens", type=int, default=0, help="Mínimo de ofertas por rodada; completa com sobras das lojas disponíveis (padrão: 0)")
     p.add_argument("--dry-run", action="store_true", help="Apenas mostra o que encontraria, sem gravar")
     p.add_argument("--headless", action="store_true", help="Roda navegador sem janela visível")
     p.add_argument("--push", action="store_true", help="Faz commit e push de ofertas_fila.json e imagens ao final")
     p.add_argument("--retry-empty", type=int, default=0, help="Tentativas extras se a rodada terminar com 0 ofertas (padrão: 0)")
     p.add_argument("--retry-wait", type=int, default=240, help="Espera em segundos antes de tentar novamente (padrão: 240)")
     args = p.parse_args(argv)
+    total_added = 0
+    target_min = max(1, args.min_itens)
     for attempt in range(max(0, args.retry_empty) + 1):
         before_count = len(json.loads(FILA_PATH.read_text(encoding="utf-8-sig"))) if FILA_PATH.exists() else 0
+        remaining_min = max(0, args.min_itens - total_added) if args.min_itens > 0 else 0
         rc = run(
             args.ml,
             args.magalu,
@@ -1054,12 +1473,18 @@ def main(argv: list[str] | None = None) -> int:
             n_pelando=args.pelando,
             pelando_min_temp=args.pelando_min_temp,
             n_hardmob=args.hardmob,
+            n_amazon_em_alta=args.amazon_em_alta,
+            min_itens=remaining_min,
         )
         after_count = len(json.loads(FILA_PATH.read_text(encoding="utf-8-sig"))) if FILA_PATH.exists() else 0
-        if args.dry_run or after_count > before_count or attempt >= max(0, args.retry_empty):
+        total_added += max(0, after_count - before_count)
+        if args.dry_run or total_added >= target_min or attempt >= max(0, args.retry_empty):
             return rc
         wait_s = max(30, args.retry_wait)
-        print(f"\n[Retry {attempt + 1}/{args.retry_empty}] Rodada zerada; aguardando {wait_s}s para tentar novamente...")
+        print(
+            f"\n[Retry {attempt + 1}/{args.retry_empty}] Rodada com {total_added}/{target_min} oferta(s); "
+            f"aguardando {wait_s}s para tentar completar..."
+        )
         time.sleep(wait_s)
     return 0
 

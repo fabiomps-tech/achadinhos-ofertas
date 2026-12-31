@@ -69,6 +69,10 @@ PRIORIDADE = [
     "lavadora de alta pressao", "lavadora alta pressao", "wap", "karcher",
     "air fryer", "fritadeira eletrica", "fritadeira sem oleo",
     "robo aspirador", "aspirador vertical", "aspirador de po",
+    "aspirador portatil", "aspirador automotivo", "soprador portatil", "soprador de ar",
+    "passadeira a vapor", "vaporizador de roupas",
+    "organizador giratorio", "organizador de cozinha", "organizador de geladeira",
+    "potes hermeticos", "cabides de veludo", "kit cabides",
     "jogo de panelas", "panela de pressao eletrica", "panela eletrica", "micro-ondas", "microondas",
     "liquidificador", "sanduicheira", "grill", "mixer", "batedeira", "chuveiro",
     "cafeteira expresso", "nespresso", "dolce gusto", "churrasqueira eletrica",
@@ -82,14 +86,34 @@ PRIORIDADE = [
     "tenis olympikus", "tenis new balance", "tenis fila", "mochila", "mala de viagem",
 ]
 
-# Nunca entram, nem sendo mais vendidos (restritos ou produto digital)
+# Nunca entram, nem sendo mais vendidos (restritos, nicho extremo ou produto digital)
 BLOQUEADOS = [
-    "cerveja", "vinho", "whisky", "vodka", "erotico", "vibrador", "sex shop", "arma", "airsoft", "pistola de pressao",
+    # Bebidas alcoólicas e tabaco
+    "cerveja", "vinho", "whisky", "whiskey", "bourbon", "vodka", "aperol", "aperitivo",
+    "campari", "licor", "gin", "rum", "tequila", "espumante", "champagne", "cachaca",
+    "conhaque", "saque", "cigarro", "vape",
+    # Conteúdo adulto, armas, remédios e suplementos
+    "erotico", "vibrador", "sex shop", "arma", "airsoft", "pistola de pressao",
     "faca tatica", "remedio", "medicamento", "suplemento", "whey", "creatina", "omega", "vitamina",
-    # Compra de supermercado: vende muito, mas rende centavos e ninguém assiste ao vídeo
+    # Compra de supermercado / mercearia: vende muito, mas rende centavos e ninguém assiste ao vídeo
     "papel higienico", "papel toalha", "amaciante", "sabao", "detergente", "desinfetante", "percarbonato",
-    "agua sanitaria", "cif", "lysoform", "fralda", "racao", "pilha", "capsula", "cafe em po",
-    "cigarro", "vape", "gift card", "cartao presente", "(digital)", "razer gold", "recarga",
+    "agua sanitaria", "cif", "lysoform", "fralda", "racao", "pilha", "capsula",
+    "cafe em po", "cafe em graos", "cafe gourmet", "cafe torrado", "cafe soluvel",
+    "azeite", "arroz", "feijao", "macarrao", "leite em po", "achocolatado",
+    "energetico", "red bull",
+    # Produtos digitais / cartões-presente
+    "gift card", "cartao presente", "(digital)", "razer gold", "recarga",
+    # Hardware interno / peças de montar PC (público nichado, péssimo como achadinho geral)
+    "placa mae", "placa-mae", "motherboard", "processador amd", "processador intel",
+    "ryzen", "intel core", "core i3", "core i5", "core i7", "core i9", "athlon", "xeon",
+    "memoria ram", "ddr4", "ddr5", "placa de video", "geforce", "rtx", "gtx", "radeon",
+    "fonte atx", "gabinete gamer", "water cooler", "air cooler", "cooler para processador",
+    "cooler cpu", "ssd nvme", "ssd m.2", "hd interno", "pasta termica",
+    "lga 1700", "lga 1200", "socket am4", "socket am5",
+    "b550m", "b650m", "b760m", "h610m", "a520m", "x670", "z790",
+    # Miniaturas/colecionáveis nichados e peças automotivas pesadas
+    "miniatura", "diecast", "burago", "bburago", "action figure", "funko",
+    "pneu", "macaco hidraulico", "oleo de motor", "pastilha de freio", "amortecedor", "bateria automotiva",
 ]
 
 # Só entram se forem mais vendidos (sem procura comprovada renderam pouco)

@@ -34,8 +34,28 @@ class TestProcura(unittest.TestCase):
         self.assertTrue(f.nao_serve("Smartphone Motorola"))
         self.assertFalse(f.nao_serve("Smartphone Motorola", procura=True))
         self.assertFalse(f.nao_serve("Armário de Cozinha", procura=True))
-        for ruim in ("Whey Protein 1kg", "Xbox Gift Card R$ 100 (Digital)"):
-            self.assertTrue(f.nao_serve(ruim, procura=True))
+        for ruim in (
+            "Whey Protein 1kg",
+            "Xbox Gift Card R$ 100 (Digital)",
+            "Placa mãe LGA 1700 - Gigabyte B760M Aorus Elite DDR5 (Micro ATX)",
+            "Aperitivo Aperol 750ml",
+            "Café Gourmet Grãos 100% Arábica 1kg Torra Média",
+            "Carrinho Miniatura Burago F1 1:43 Red Bull Rb20",
+            "Bburago 1:43 Race Formula Mercedes W16 w/Helmet (2025) Antonelli #12",
+            "Kit de 4 pneus Pirelli Cinturato P1 195/65R15",
+            "Macaco Hidraulico Tipo Jacare Até 2 Toneladas",
+            "Processador AMD Ryzen 5 5600 AM4",
+            "Placa de Video RTX 4060 8GB",
+            "Red Bull Energético Pomelo Sem Açúcar 4 latas",
+        ):
+            self.assertTrue(f.nao_serve(ruim, procura=True), f"Deveria bloquear: {ruim}")
+        # Não dar falso positivo em produtos de cozinha e verão
+        for bom in (
+            "Processador de Alimentos Philips Walita",
+            "Caixa Térmica Cooler Mor 34 Litros",
+            "Ventilador de Mesa Mondial 40cm",
+        ):
+            self.assertFalse(f.nao_serve(bom, procura=True), f"Não deveria bloquear: {bom}")
         self.assertEqual(f.min_desconto_para("Air Fryer", True), 15)
         self.assertEqual(f.min_desconto_para("Air Fryer"), 30)
 
@@ -63,6 +83,19 @@ class TestProcura(unittest.TestCase):
         kit_caro = f.pontuar("Kit 5 Camisetas Algodao", 200, 40, 0, 5000)
         self.assertGreater(kit_impulso, avulso)
         self.assertGreater(kit_impulso, kit_caro)
+
+    def test_destaques_vitrine_prioridade(self):
+        for bom in (
+            "Passadeira a Vapor Oster Portátil 240ml",
+            "Aspirador Automotivo Portátil USB Forte Sucção",
+            "Soprador de Ar Portátil Recarregável",
+            "Organizador Giratório de Bambu com 2 Andares",
+            "Kit 6 Potes Herméticos Vidro 640ml",
+            "Kit 50 Cabides de Veludo Slim Antideslizante",
+        ):
+            self.assertFalse(f.nao_serve(bom), f"Deveria aceitar: {bom}")
+            self.assertTrue(f.is_prioridade(bom), f"Deveria ser prioridade: {bom}")
+            self.assertTrue(f.is_atrativo(bom), f"Deveria ser atrativo: {bom}")
 
 
 if __name__ == "__main__":
