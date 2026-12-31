@@ -5596,5 +5596,35 @@
     "url": "https://www.amazon.com.br/dp/B0DMFRXS53",
     "image_url": "https://m.media-amazon.com/images/I/61TTS+EPp+L._AC_SL1500_.jpg",
     "added_at": "2026-12-31T06:32:01-03:00"
+  },
+  {
+    "title": "Smartwatch Samsung Galaxy Watch8 40mm Grafite 32GB Bluetooth",
+    "source": "Magazine Luiza",
+    "price": 1079.1,
+    "original_price": 2999.0,
+    "discount_percent": 64,
+    "url": "https://www.magazineluiza.com.br/smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth/p/240351900/te/gaw8/",
+    "image_url": "assets/produtos/magalu-240351900.jpg",
+    "added_at": "2026-12-31T07:14:09-03:00"
+  },
+  {
+    "title": "1/43 F-1 2025 MERCEDES - AMG W16#63 RUSSELL COM PILOTO",
+    "source": "Amazon",
+    "price": 72.22,
+    "original_price": 167.6,
+    "discount_percent": 57,
+    "url": "https://www.amazon.com.br/dp/B0G49SHHQC",
+    "image_url": "https://m.media-amazon.com/images/I/61GgNkdUbaL._AC_SL1500_.jpg",
+    "added_at": "2026-12-31T07:15:14-03:00"
+  },
+  {
+    "title": "Café Especial Orfeu Varietais Acauã Grãos 250g",
+    "source": "Amazon",
+    "price": 39.9,
+    "original_price": 48.7,
+    "discount_percent": 18,
+    "url": "https://www.amazon.com.br/dp/B0CPQWZ3C1",
+    "image_url": "https://m.media-amazon.com/images/I/51-vsQ5eYqL._AC_SL1000_.jpg",
+    "added_at": "2026-12-31T07:18:24-03:00"
   }
 ]
