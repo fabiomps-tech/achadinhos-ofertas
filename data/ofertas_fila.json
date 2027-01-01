@@ -6488,5 +6488,46 @@
     "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820lt-mpjtgzqwibr7b1",
     "vendidos": 1000,
     "added_at": "2027-01-01T17:38:45-03:00"
+  },
+  {
+    "title": "Ventilador de Mesa Arno X-TREME 7 Cinza 40cm VE71, 150W, 7 Pás, 3 Velocidades, Oscilação 80º, Power Zone, Modo Noturno Silencioso, 110V",
+    "source": "Amazon",
+    "price": 280.46,
+    "original_price": 474.99,
+    "discount_percent": 41,
+    "url": "https://www.amazon.com.br/dp/B0F8XYY2PL",
+    "image_url": "https://m.media-amazon.com/images/I/71hIRn8rmOL._AC_SL1200_.jpg",
+    "added_at": "2027-01-01T18:39:19-03:00"
+  },
+  {
+    "title": "Furadeira e Parafusadeira Sem Fio 48V com 2 Baterias Recarregáveis, Maleta e Kit de Acessórios, Controle de Torque, Velocidade Variável e LED – Uso Doméstico e Profissional",
+    "source": "Amazon",
+    "price": 104.5,
+    "original_price": 199.99,
+    "discount_percent": 48,
+    "url": "https://www.amazon.com.br/dp/B0GMYQN74L",
+    "image_url": "https://m.media-amazon.com/images/I/71slM4BVCTL._AC_SL1290_.jpg",
+    "added_at": "2027-01-01T18:39:38-03:00"
+  },
+  {
+    "title": "Ventiador De Teto 120w Bivolt 6 Pás Luz Led Integrada Controle Remoto 3 Velocidades Branco 127/220v",
+    "source": "Mercado Livre",
+    "price": 65.56,
+    "original_price": 199.0,
+    "discount_percent": 67,
+    "url": "https://www.mercadolivre.com.br/ventiador-de-teto-120w-bivolt-6-pas-luz-led-integrada-controle-remoto-3-velocidades/p/MLB82347595",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_877552-MLA119665471476_112026-O.webp",
+    "added_at": "2027-01-01T18:35:39-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Hidratante Corporal Neutrogena Norwegian Intensivo, Com Fragrância, 400ml",
+    "source": "Amazon",
+    "price": 56.9,
+    "original_price": 122.99,
+    "discount_percent": 54,
+    "url": "https://www.amazon.com.br/dp/B0B92VQXY8",
+    "image_url": "https://m.media-amazon.com/images/I/513Ld8uf1FL._AC_SL1000_.jpg",
+    "added_at": "2027-01-01T18:31:19-03:00"
   }
 ]
