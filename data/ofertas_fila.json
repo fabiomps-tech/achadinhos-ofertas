@@ -6401,5 +6401,48 @@
     "url": "https://www.mercadolivre.com.br/p/MLB68065971",
     "image_url": "https://http2.mlstatic.com/D_NQ_NP_686101-MLA110480783019_042026-O.webp",
     "added_at": "2027-01-01T14:31:41-03:00"
+  },
+  {
+    "title": "Stanley Garrafa Térmica Quick Flip Frost 710ml",
+    "source": "Amazon",
+    "price": 149.15,
+    "original_price": 269.0,
+    "discount_percent": 45,
+    "url": "https://www.amazon.com.br/dp/B0HF1N8QGR",
+    "image_url": "https://m.media-amazon.com/images/I/51XjLYM-leL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T16:38:30-03:00",
+    "price_badge": "Menor preço em 39 dias"
+  },
+  {
+    "title": "Kit Com 10 Cuecas Box Microfibra + 6 Pares Meia Cano Alto",
+    "source": "Mercado Livre",
+    "price": 58.75,
+    "original_price": 121.16,
+    "discount_percent": 52,
+    "url": "https://produto.mercadolivre.com.br/MLB-4026170709-kit-com-10-cuecas-box-microfibra-6-pares-meia-cano-alto-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_836784-MLB83330633252_042025-O-kit-com-10-cuecas-box-microfibra-6-pares-meia-cano-alto.webp",
+    "added_at": "2027-01-01T16:35:13-03:00",
+    "vendidos": 10000,
+    "price_badge": "Menor preço em 39 dias"
+  },
+  {
+    "title": "Filtro/Refil Original de Água Acqua Pure para Purificador Electrolux PE12A/PE12B/PE12G/PE12V/PE12P",
+    "source": "Amazon",
+    "price": 60.53,
+    "original_price": 80.99,
+    "discount_percent": 25,
+    "url": "https://www.amazon.com.br/dp/B0F256HPZJ",
+    "image_url": "https://m.media-amazon.com/images/I/61Wa-avvnwL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T16:38:45-03:00"
+  },
+  {
+    "title": "Copo Térmico 1,18L em Aço Inoxidável com Canudo, Tampa e Alça, Rosa Claro",
+    "source": "Amazon",
+    "price": 42.74,
+    "original_price": 54.99,
+    "discount_percent": 22,
+    "url": "https://www.amazon.com.br/dp/B0D9GDTM67",
+    "image_url": "https://m.media-amazon.com/images/I/51wQgaR4rUL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T16:39:02-03:00"
   }
 ]
