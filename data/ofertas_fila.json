@@ -6271,5 +6271,47 @@
     "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mumbndp87ldsc7",
     "vendidos": 619,
     "added_at": "2027-01-01T11:15:01-03:00"
+  },
+  {
+    "title": "Cooler Termico Mochila Térmica com Isolamento de 16h, Impermeável (23, Litros)",
+    "source": "Amazon",
+    "price": 75.04,
+    "original_price": 99.99,
+    "discount_percent": 25,
+    "url": "https://www.amazon.com.br/dp/B0GTVGVNLX",
+    "image_url": "https://m.media-amazon.com/images/I/71t1OQfZKhL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T11:37:59-03:00"
+  },
+  {
+    "title": "Bicicleta Ergométrica Bike Spinning Bike Treino em Casa Academia Exercícios Cardio e Emagrecimento Design Confortável e Ajustável Vertical Silenciosa Ideal para Casa Linha Rhead Red High Premium",
+    "source": "Amazon",
+    "price": 427.49,
+    "original_price": 899.0,
+    "discount_percent": 52,
+    "url": "https://www.amazon.com.br/dp/B0GG4WYRNM",
+    "image_url": "https://m.media-amazon.com/images/I/61e-Y4AgNzL._AC_SL1254_.jpg",
+    "added_at": "2027-01-01T11:39:43-03:00",
+    "price_badge": "Menor preço em 39 dias"
+  },
+  {
+    "title": "Controle Gamer Sem Fio Compatível Pc Ps4 Bluetooth Joystick",
+    "source": "Mercado Livre",
+    "price": 52.99,
+    "original_price": 82.88,
+    "discount_percent": 36,
+    "url": "https://www.mercadolivre.com.br/controle-gamer-sem-fio-compativel-pc-ps4-bluetooth-joystick/up/MLBU4385620592",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_923769-MLB117905634363_092026-O-controle-gamer-sem-fio-compativel-pc-ps4-bluetooth-joystick.webp",
+    "added_at": "2027-01-01T11:33:57-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Roku Streaming Stick HD 2025 | Dispositivo de streaming para TV HD/FHD com controle remoto por comando de voz compatível com Alexa, Siri e Google",
+    "source": "Amazon",
+    "price": 249.9,
+    "original_price": 399.9,
+    "discount_percent": 38,
+    "url": "https://www.amazon.com.br/dp/B0FH7LY3R4",
+    "image_url": "https://m.media-amazon.com/images/I/71NIAAVDxML._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T11:39:53-03:00"
   }
 ]
