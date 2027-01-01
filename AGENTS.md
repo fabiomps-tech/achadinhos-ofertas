@@ -160,3 +160,7 @@ Ver também `REGRAS_MIGRACAO_NUVEM.md` (regras fixas de preço, transparência #
 ## Atualização 31/12/2026: "Mais clicados da semana" na vitrine (pedido do Fabio)
 - Primeira faixa da home: até 6 produtos mais clicados nos últimos 7 dias, na ordem do painel (sem cliques suspeitos nem do botão do grupo; mínimo de 2 cliques por produto e 3 produtos na faixa).
 - `GET /mais-clicados` do painel é público e devolve só os nº em ordem, nunca as quantidades. A vitrine lê isso a cada publicação (`click_analytics.fetch_top_clicked`); se o painel falhar, a faixa some e o resto sai normal.
+
+## Atualização 01/01/2027: nunca publicar de madrugada (pedido do Fabio)
+- Regra fixa: **nunca publicar no WhatsApp nem no Telegram durante a madrugada (23:00 às 06:30 BRT)**.
+- `whatsapp_channel.py` e `repostar_mais_clicados.py` bloqueiam envios reais nessa janela (`is_madrugada_brt`) e encerram sem erro, deixando as ofertas pendentes para o primeiro horário da manhã (06:30+). Agentes também não devem disparar publicações manuais de madrugada.

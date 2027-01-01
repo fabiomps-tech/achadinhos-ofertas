@@ -438,6 +438,10 @@ def run(
             print()
         return 0
 
+    if wa.is_madrugada_brt():
+        print("[Madrugada] Repost bloqueado entre 23:00 e 06:30 BRT — aguardando horário comercial.")
+        return 0
+
     sent_nums: set[int] = set()
     active_targets = targets if targets is not None else ["channel", "group"]
     if active_targets:

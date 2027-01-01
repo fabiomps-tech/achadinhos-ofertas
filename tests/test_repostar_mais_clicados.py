@@ -65,6 +65,16 @@ class TestRepostarMaisClicados(unittest.TestCase):
         self.assertIn("nº 443", txt)
         self.assertIn("Ventilador Mondial 40cm", txt)
 
+    def test_is_madrugada_brt(self):
+        import whatsapp_channel as wa
+
+        for h, m in ((23, 0), (0, 15), (4, 20), (6, 29)):
+            dt = datetime(2027, 1, 1, h, m, tzinfo=BRT)
+            self.assertTrue(wa.is_madrugada_brt(dt), f"Deveria bloquear às {h:02d}:{m:02d}")
+        for h, m in ((6, 30), (12, 0), (20, 45), (22, 59)):
+            dt = datetime(2027, 1, 1, h, m, tzinfo=BRT)
+            self.assertFalse(wa.is_madrugada_brt(dt), f"Deveria permitir às {h:02d}:{m:02d}")
+
 
 if __name__ == "__main__":
     unittest.main()
