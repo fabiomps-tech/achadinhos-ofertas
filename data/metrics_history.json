@@ -8328,13 +8328,27 @@
  },
  {
   "date": "2027-01-01",
-  "collected_at": "2027-01-01T10:01:05.342575+00:00",
+  "collected_at": "2027-01-01T17:47:20.546769+00:00",
   "youtube": {
    "ok": true,
    "subscribers": 15,
-   "total_views": 17238,
-   "video_count": 324,
+   "total_views": 17283,
+   "video_count": 326,
    "videos": [
+    {
+     "id": "GgQscLnwatg",
+     "title": "Desconto absurdo! Lovito Vestido Feminino Midi Romântico por R$ 52,90 (-58% OFF) #shorts",
+     "published_at": "2027-01-01T16:30:20Z",
+     "views": 0,
+     "likes": 0
+    },
+    {
+     "id": "zmIFOPLQsSA",
+     "title": "Chega de passar calor! Ventilador Torre Silencioso Sem Hélice por R$ 409,88 (-61% OFF) #shorts",
+     "published_at": "2027-01-01T14:30:31Z",
+     "views": 1,
+     "likes": 0
+    },
     {
      "id": "767mYtUcjgk",
      "title": "Original de marca com desconto! Kit por R$ 98,40 (-61% OFF) #shorts",
@@ -8346,7 +8360,7 @@
      "id": "UCWFDwq_T7I",
      "title": "Smartwatch bom por bem menos! Smartwatch Samsung Galaxy Watch8 Grafite por R$ 1.079,10 #shorts",
      "published_at": "2026-12-31T23:00:34Z",
-     "views": 10,
+     "views": 12,
      "likes": 0
     },
     {
@@ -8367,21 +8381,21 @@
      "id": "Rl3ZlPSS_qU",
      "title": "Resolva consertos em casa! Vonder por R$ 44,55 (-35% OFF) #shorts",
      "published_at": "2026-12-31T16:30:05Z",
-     "views": 22,
+     "views": 31,
      "likes": 0
     },
     {
      "id": "k6c_85s3WbE",
      "title": "Desconto absurdo! Controle Mine Pro Bluetooth Preto por R$ 49,50 (-75% OFF) #shorts",
      "published_at": "2026-12-31T14:30:12Z",
-     "views": 6,
+     "views": 10,
      "likes": 0
     },
     {
      "id": "dWu63LZQYFs",
      "title": "Renove a cozinha gastando pouco! Electrolux Kit Potes Herméticos por R$ 87,77 #shorts",
      "published_at": "2026-12-31T00:30:14Z",
-     "views": 51,
+     "views": 54,
      "likes": 0
     },
     {
@@ -8416,7 +8430,7 @@
      "id": "DkqFghmbnW0",
      "title": "Microfone Mads Com Fio Preto Warrior - Ph690 por R$ 29,95 (-69% OFF) #shorts",
      "published_at": "2026-12-29T23:00:26Z",
-     "views": 167,
+     "views": 169,
      "likes": 1
     },
     {
@@ -8465,7 +8479,7 @@
      "id": "gnzHvLhuCps",
      "title": "Camisa Nike Dri-FIT Academy Masculina - Preto por R$ 139,99 (-65% OFF) #shorts",
      "published_at": "2026-12-28T21:30:36Z",
-     "views": 27,
+     "views": 29,
      "likes": 0
     },
     {
@@ -8563,7 +8577,7 @@
      "id": "7UGoK3Ydhps",
      "title": "Kit 4 Camiseta Dry-fit Sandrini Masculina Academia Caminhada por R$ 69,99 (-48% OFF) #shorts",
      "published_at": "2026-12-26T21:30:08Z",
-     "views": 18,
+     "views": 17,
      "likes": 0
     },
     {
@@ -8605,7 +8619,7 @@
      "id": "onRWOJk4F88",
      "title": "Extratora Portátil sem fio Philco PEX01A Bivolt Automático por R$ 255,55 (-34% OFF) #shorts",
      "published_at": "2026-12-25T23:00:06Z",
-     "views": 36,
+     "views": 39,
      "likes": 0
     },
     {
@@ -8619,7 +8633,7 @@
      "id": "fYifom2kSz0",
      "title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts",
      "published_at": "2026-12-25T18:39:24Z",
-     "views": 774,
+     "views": 775,
      "likes": 10
     },
     {
@@ -8633,7 +8647,7 @@
      "id": "XN4eLWbyxOo",
      "title": "Caixa de Som LG XBOOM GO XG8T Bluetooth 5.3, 40W, Som Imersivo por R$ 588,05 (-61% OFF) #shorts",
      "published_at": "2026-12-25T00:30:16Z",
-     "views": 77,
+     "views": 78,
      "likes": 0
     },
     {
@@ -8670,20 +8684,6 @@
      "published_at": "2026-12-24T14:30:13Z",
      "views": 77,
      "likes": 0
-    },
-    {
-     "id": "A1E9_OOMX5Y",
-     "title": "Camiseta Dri-FIT Nike Park Masculina - Preto+Branco por R$ 94,99 (-76% OFF) #shorts",
-     "published_at": "2026-12-24T14:30:06Z",
-     "views": 12,
-     "likes": 0
-    },
-    {
-     "id": "pt_7k0BYNq0",
-     "title": "Celular Smartphone Samsung A07 4G Dual Chip 256GB 8GB Ram Pret por R$ 1.329,67 (-51% OFF) #shorts",
-     "published_at": "2026-12-24T00:30:36Z",
-     "views": 48,
-     "likes": 2
     }
    ]
   },
@@ -8692,28 +8692,64 @@
    "channel": "achadinhos_ofertas_br_7316",
    "subscribers": 6,
    "posts_read": 20,
-   "views_recent_posts": 20
+   "views_recent_posts": 29
   },
   "bluesky": {
    "ok": true,
    "followers": 2,
-   "posts": 599,
+   "posts": 614,
    "likes_last_100": 0,
    "reposts_last_100": 0
   },
   "vitrine": {
    "ok": true,
-   "pageviews": 2,
-   "visits": 2,
+   "pageviews": 40,
+   "visits": 38,
    "top_pages": [
     [
-     "/ofertas/tenis-asics-revelation-couro-corrida-e-caminhada/",
+     "/grupo",
+     17
+    ],
+    [
+     "/",
+     9
+    ],
+    [
+     "/ofertas/smartband-samsung-galaxy-fit3-grafite/",
+     9
+    ],
+    [
+     "/ofertas/modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6/",
      2
+    ],
+    [
+     "/ofertas/smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth/",
+     2
+    ],
+    [
+     "/ofertas/conjunto-6-pratos-fundos-oxford-ryo-maresia-22-5cm-porcelana/",
+     1
     ]
    ],
    "referrers": [
     [
      "(direto/app)",
+     22
+    ],
+    [
+     "m.facebook.com",
+     9
+    ],
+    [
+     "instagram.com",
+     5
+    ],
+    [
+     "www.google.com",
+     2
+    ],
+    [
+     "vitrineachadinhos.pages.dev",
      2
     ]
    ]
