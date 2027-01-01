@@ -6444,5 +6444,49 @@
     "url": "https://www.amazon.com.br/dp/B0D9GDTM67",
     "image_url": "https://m.media-amazon.com/images/I/51wQgaR4rUL._AC_SL1500_.jpg",
     "added_at": "2027-01-01T16:39:02-03:00"
+  },
+  {
+    "title": "Churrasqueira Elétrica Elgin Bbq Show Chu20 Preta",
+    "source": "Shopee",
+    "price": 119.99,
+    "original_price": 179.09,
+    "discount_percent": 33,
+    "url": "https://shopee.com.br/product/342086228/28187201069",
+    "image_url": "https://down-br.img.susercontent.com/file/sg-11134201-82581-mr08896qedxj8e",
+    "vendidos": 3000,
+    "added_at": "2027-01-01T17:38:45-03:00"
+  },
+  {
+    "title": "Jogo De Taças De Vidro Diamond Cristal 330 ml 6 Peças",
+    "source": "Shopee",
+    "price": 29.99,
+    "original_price": 59.99,
+    "discount_percent": 50,
+    "url": "https://shopee.com.br/product/408653169/48852424107",
+    "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820lg-mr201woae6thda",
+    "vendidos": 90000,
+    "added_at": "2027-01-01T17:38:45-03:00"
+  },
+  {
+    "title": "Carregador Portátil Power Bank i2GO 10000mAh 1 USB-C e 2 USB-A",
+    "source": "Shopee",
+    "price": 69.89,
+    "original_price": 199.9,
+    "discount_percent": 65,
+    "url": "https://shopee.com.br/product/1182069552/22792888058",
+    "image_url": "https://down-br.img.susercontent.com/file/sg-11134201-7rcf5-lsnjkyscvgunf2",
+    "vendidos": 2000,
+    "added_at": "2027-01-01T17:38:45-03:00"
+  },
+  {
+    "title": "Primer Facial Efeito Blur Matte, Disfarça Rugas e Poros Instantaneamente, Revitalift Blur Mágico L'Oréal Paris, 27g",
+    "source": "Shopee",
+    "price": 73.9,
+    "original_price": 124.09,
+    "discount_percent": 40,
+    "url": "https://shopee.com.br/product/1855095856/58262632810",
+    "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820lt-mpjtgzqwibr7b1",
+    "vendidos": 1000,
+    "added_at": "2027-01-01T17:38:45-03:00"
   }
 ]
