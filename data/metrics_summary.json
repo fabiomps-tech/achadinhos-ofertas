@@ -1,32 +1,32 @@
 {
-  "generated_at_brt": "31/12/2026 14:33 BRT",
-  "today_brt": "2026-12-31",
+  "generated_at_brt": "01/01/2027 07:01 BRT",
+  "today_brt": "2027-01-01",
   "summary": {
-    "total_deals": 569,
-    "today_deals": 27,
-    "last_7d_deals": 161,
-    "days_tracked": 39,
+    "total_deals": 599,
+    "today_deals": 12,
+    "last_7d_deals": 175,
+    "days_tracked": 40,
     "by_store": {
       "Magazine Luiza": 19,
-      "Mercado Livre": 421,
-      "Amazon": 98,
-      "Shopee": 10,
+      "Mercado Livre": 439,
+      "Amazon": 107,
+      "Shopee": 13,
       "Outras": 21
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 569,
-      "YouTube": 301,
-      "Instagram": 266,
-      "TikTok": 328
+      "Telegram": 599,
+      "YouTube": 305,
+      "Instagram": 268,
+      "TikTok": 332
     }
   },
   "magalu": {
     "slug_configured": false,
     "priority_rank": 1,
     "total": 19,
-    "today": 1,
+    "today": 0,
     "last_7d": 2,
     "monetized": 19,
     "monetized_pct": 100,
@@ -42,11 +42,11 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "31/12/2026 14:33 BRT",
+      "updated_at_brt": "01/01/2027 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 306,
-      "videos_with_views": 279,
-      "total_views": 13086,
+      "total_videos": 310,
+      "videos_with_views": 282,
+      "total_views": 13214,
       "avg_views": 46.9,
       "median_views": 28.0,
       "top_videos": [
@@ -62,7 +62,7 @@
           "price": 118.32,
           "discount_percent": 32,
           "price_band": "R$ 50 a R$ 150",
-          "views": 772,
+          "views": 774,
           "likes": null,
           "comments": null,
           "yt_title": "Chega de passar calor! Ventilador Mondial Super Power por R$ 118,32 no Pix #shorts"
@@ -79,7 +79,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 472,
+          "views": 491,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -96,7 +96,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 436,
+          "views": 439,
           "likes": null,
           "comments": null,
           "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -181,7 +181,7 @@
           "price": 1899.9,
           "discount_percent": 30,
           "price_band": "Acima de R$ 400",
-          "views": 230,
+          "views": 233,
           "likes": null,
           "comments": null,
           "yt_title": ""
@@ -226,41 +226,41 @@
           "slug": "verao-lazer",
           "category": "Verão, Praia e Lazer",
           "videos": 33,
-          "total_views": 3528,
-          "best_views": 772,
+          "total_views": 3561,
+          "best_views": 774,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 106.9
+          "avg_views": 107.9
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
-          "videos": 53,
-          "total_views": 2463,
+          "videos": 54,
+          "total_views": 2486,
           "best_views": 267,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 46.5
+          "avg_views": 46.0
         },
         {
           "slug": "ferramentas",
           "category": "Ferramentas e Automotivo",
           "videos": 20,
-          "total_views": 916,
-          "best_views": 120,
+          "total_views": 918,
+          "best_views": 121,
           "best_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W",
           "best_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
-          "avg_views": 45.8
+          "avg_views": 45.9
         },
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Utilidades",
           "videos": 55,
-          "total_views": 2350,
+          "total_views": 2400,
           "best_views": 238,
           "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-          "avg_views": 42.7
+          "avg_views": 43.6
         },
         {
           "slug": "beleza",
@@ -275,12 +275,12 @@
         {
           "slug": "moda-esporte",
           "category": "Moda, Tênis e Esporte",
-          "videos": 34,
-          "total_views": 1233,
+          "videos": 36,
+          "total_views": 1250,
           "best_views": 246,
           "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
           "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
-          "avg_views": 36.3
+          "avg_views": 34.7
         },
         {
           "slug": "games",
@@ -296,7 +296,7 @@
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
           "videos": 56,
-          "total_views": 1573,
+          "total_views": 1576,
           "best_views": 86,
           "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
           "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
@@ -305,34 +305,34 @@
       ],
       "by_store": [
         {
-          "store": "Magazine Luiza",
-          "videos": 11,
-          "total_views": 1096,
-          "avg_views": 99.6
-        },
-        {
           "store": "Shopee",
           "videos": 3,
           "total_views": 278,
           "avg_views": 92.7
         },
         {
+          "store": "Magazine Luiza",
+          "videos": 12,
+          "total_views": 1110,
+          "avg_views": 92.5
+        },
+        {
           "store": "Mercado Livre",
-          "videos": 207,
-          "total_views": 9778,
-          "avg_views": 47.2
+          "videos": 208,
+          "total_views": 9839,
+          "avg_views": 47.3
         },
         {
           "store": "Amazon",
           "videos": 46,
-          "total_views": 1616,
-          "avg_views": 35.1
+          "total_views": 1664,
+          "avg_views": 36.2
         },
         {
           "store": "Netshoes",
-          "videos": 8,
-          "total_views": 222,
-          "avg_views": 27.8
+          "videos": 9,
+          "total_views": 227,
+          "avg_views": 25.2
         },
         {
           "store": "Outras",
@@ -345,26 +345,26 @@
         {
           "band": "Até R$ 50",
           "videos": 41,
-          "total_views": 1479,
-          "avg_views": 36.1
+          "total_views": 1498,
+          "avg_views": 36.5
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 99,
-          "total_views": 4632,
-          "avg_views": 46.8
+          "videos": 101,
+          "total_views": 4685,
+          "avg_views": 46.4
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 93,
-          "total_views": 4300,
-          "avg_views": 46.2
+          "total_views": 4333,
+          "avg_views": 46.6
         },
         {
           "band": "Acima de R$ 400",
-          "videos": 42,
-          "total_views": 2579,
-          "avg_views": 61.4
+          "videos": 43,
+          "total_views": 2602,
+          "avg_views": 60.5
         },
         {
           "band": "Sem preço",
@@ -375,14 +375,28 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "31/12/2026 14:33 BRT",
+      "updated_at_brt": "01/01/2027 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 225,
-      "last_7d_clicks": 215,
-      "unique_offers_clicked": 88,
+      "total_clicks": 258,
+      "last_7d_clicks": 222,
+      "unique_offers_clicked": 93,
       "top_offers": [
+        {
+          "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
+          "deal_id": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
+          "title": "Carregador Super Rápido 25w Para Samsung Galaxy S24 S23 S22 S21 S20 Fe Ultra Motorola M22 M31 M32 M62 M63 M64 G15 Xiaomi Redmi Note 12 13 14",
+          "store": "Mercado Livre",
+          "category": "Eletrônicos e Tecnologia",
+          "price": 29.49,
+          "clicks": 14,
+          "by_day": {
+            "2026-12-27": 12,
+            "2026-12-31": 2
+          },
+          "last_click_at": "2026-12-31T22:45:19.914Z"
+        },
         {
           "slug": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
           "deal_id": "locao-hidratante-corporal-3-ceramidas-hidratacao-120h-cerave-473",
@@ -398,17 +412,31 @@
           "last_click_at": "2026-12-29T04:19:43.740Z"
         },
         {
-          "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
-          "deal_id": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
-          "title": "Carregador Super Rápido 25w Para Samsung Galaxy S24 S23 S22 S21 S20 Fe Ultra Motorola M22 M31 M32 M62 M63 M64 G15 Xiaomi Redmi Note 12 13 14",
-          "store": "Mercado Livre",
+          "slug": "smartband-samsung-galaxy-fit3-grafite",
+          "deal_id": "smartband-samsung-galaxy-fit3-grafite",
+          "title": "Smartband Samsung Galaxy Fit3 Grafite",
+          "store": "Magazine Luiza",
           "category": "Eletrônicos e Tecnologia",
-          "price": 29.49,
-          "clicks": 12,
+          "price": 179.1,
+          "clicks": 13,
           "by_day": {
-            "2026-12-27": 12
+            "2026-12-29": 3,
+            "2026-12-31": 10
           },
-          "last_click_at": "2026-12-27T21:22:48.099Z"
+          "last_click_at": "2026-12-31T23:57:19.983Z"
+        },
+        {
+          "slug": "kit-400-pecas-parafusos-e-buchas-p-parede-com-organizador",
+          "deal_id": "kit-400-pecas-parafusos-e-buchas-p-parede-com-organizador",
+          "title": "Kit 400 Peças Parafusos E Buchas P/ Parede Com Organizador",
+          "store": "Mercado Livre",
+          "category": "Casa, Cozinha e Utilidades",
+          "price": 28.07,
+          "clicks": 11,
+          "by_day": {
+            "2026-12-31": 11
+          },
+          "last_click_at": "2026-12-31T22:45:20.501Z"
         },
         {
           "slug": "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re",
@@ -488,42 +516,16 @@
             "2026-12-30": 5
           },
           "last_click_at": "2026-12-30T20:40:26.008Z"
-        },
-        {
-          "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
-          "deal_id": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
-          "title": "Kit 10 Potes 750ml Com Tampa Trava Plástico Transparente Para Mantimentos E Alimentos Marmita Organizador De Cozinha Geladeira E Freezer Jog",
-          "store": "Mercado Livre",
-          "category": "Casa, Cozinha e Utilidades",
-          "price": 31.99,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-30": 5
-          },
-          "last_click_at": "2026-12-30T16:19:25.219Z"
-        },
-        {
-          "slug": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
-          "deal_id": "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco",
-          "title": "KIT 10 Resmas - Papel Sulfite A4 Report 500 Folhas Branco",
-          "store": "Mercado Livre",
-          "category": "Ofertas em Destaque",
-          "price": 305.84,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-29": 5
-          },
-          "last_click_at": "2026-12-29T22:44:14.501Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 193
+          "clicks": 216
         },
         {
           "store": "Magazine Luiza",
-          "clicks": 15
+          "clicks": 25
         },
         {
           "store": "Netshoes",
@@ -537,19 +539,19 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 110
+          "clicks": 113
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 46
+          "clicks": 61
+        },
+        {
+          "category": "Casa, Cozinha e Utilidades",
+          "clicks": 27
         },
         {
           "category": "Casa, Cozinha e Ferramentas",
           "clicks": 17
-        },
-        {
-          "category": "Casa, Cozinha e Utilidades",
-          "clicks": 13
         },
         {
           "category": "Moda, Tênis e Esporte",
@@ -565,7 +567,7 @@
         },
         {
           "category": "Beleza e Cuidados",
-          "clicks": 3
+          "clicks": 4
         },
         {
           "category": "Ferramentas e Automotivo",
@@ -575,26 +577,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-25",
-      "label": "25/12",
-      "total": 16,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 10,
-        "Amazon": 5,
-        "Shopee": 0,
-        "Outras": 1
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 16,
-        "YouTube": 4,
-        "Instagram": 4,
-        "TikTok": 4
-      }
-    },
     {
       "date": "2026-12-26",
       "label": "26/12",
@@ -698,10 +680,10 @@
     {
       "date": "2026-12-31",
       "label": "31/12",
-      "total": 27,
+      "total": 45,
       "stores": {
         "Magazine Luiza": 1,
-        "Mercado Livre": 9,
+        "Mercado Livre": 27,
         "Amazon": 17,
         "Shopee": 0,
         "Outras": 0
@@ -709,10 +691,30 @@
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 27,
-        "YouTube": 7,
-        "Instagram": 6,
-        "TikTok": 7
+        "Telegram": 45,
+        "YouTube": 11,
+        "Instagram": 8,
+        "TikTok": 11
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "label": "01/01",
+      "total": 12,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 9,
+        "Shopee": 3,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 12,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
