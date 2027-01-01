@@ -6313,5 +6313,49 @@
     "url": "https://www.amazon.com.br/dp/B0FH7LY3R4",
     "image_url": "https://m.media-amazon.com/images/I/71NIAAVDxML._AC_SL1500_.jpg",
     "added_at": "2027-01-01T11:39:53-03:00"
+  },
+  {
+    "title": "Ventilador de Teto com Controle, 42\" e Luz LED para Ambientes Internos",
+    "source": "Mercado Livre",
+    "price": 229.99,
+    "original_price": 499.0,
+    "discount_percent": 54,
+    "url": "https://www.mercadolivre.com.br/ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-internos/p/MLB67490678",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_682514-MLA109160110978_042026-O.webp",
+    "added_at": "2027-01-01T12:37:16-03:00",
+    "vendidos": 10000
+  },
+  {
+    "title": "Purificador Electrolux Eletrônico Compacto Efficient Painel Mecânico Bivolt Preto (PE15P) - Bivolt",
+    "source": "Mercado Livre",
+    "price": 589.99,
+    "original_price": 989.9,
+    "discount_percent": 40,
+    "url": "https://www.mercadolivre.com.br/purificador-electrolux-eletronico-compacto-efficient-painel-mecanico-bivolt-preto-pe15p-bivolt/p/MLB41035263",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_601853-MLA99993270993_112025-O.webp",
+    "added_at": "2027-01-01T12:37:23-03:00",
+    "vendidos": 5000
+  },
+  {
+    "title": "Kit 2 Chinelos Estampados Polo Wear",
+    "source": "Mercado Livre",
+    "price": 69.99,
+    "original_price": 99.99,
+    "discount_percent": 30,
+    "url": "https://produto.mercadolivre.com.br/MLB-5292468551-kit-2-chinelos-estampados-polo-wear-_JM",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_695648-MLB118262083275_092026-O-kit-2-chinelos-estampados-polo-wear.webp",
+    "added_at": "2027-01-01T12:31:28-03:00",
+    "price_badge": "Menor preço em 39 dias"
+  },
+  {
+    "title": "Banqueta Plástica Dobrável, Preta, Altura 220 Mm, Vonder",
+    "source": "Amazon",
+    "price": 38.27,
+    "original_price": 78.0,
+    "discount_percent": 51,
+    "url": "https://www.amazon.com.br/dp/B094BQD6PG",
+    "image_url": "https://m.media-amazon.com/images/I/71npFmQVIwL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T12:32:00-03:00",
+    "price_badge": "Menor preço em 39 dias"
   }
 ]
