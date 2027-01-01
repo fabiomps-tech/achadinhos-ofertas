@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "01/01/2027 07:01 BRT",
-  "updated_at_iso": "2027-01-01T07:01:03.214579-03:00",
+  "updated_at_brt": "01/01/2027 14:47 BRT",
+  "updated_at_iso": "2027-01-01T14:47:18.918547-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 258,
-  "last_7d_clicks": 222,
-  "unique_offers_clicked": 93,
+  "total_clicks": 279,
+  "last_7d_clicks": 243,
+  "unique_offers_clicked": 102,
   "top_offers": [
     {
       "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -142,6 +142,19 @@
       "last_click_at": "2026-12-30T20:40:26.008Z"
     },
     {
+      "slug": "controle-gamer-sem-fio-compativel-pc-ps4-bluetooth-joystick",
+      "deal_id": "controle-gamer-sem-fio-compativel-pc-ps4-bluetooth-joystick",
+      "title": "Controle Gamer Sem Fio Compatível Pc Ps4 Bluetooth Joystick",
+      "store": "Mercado Livre",
+      "category": "Games e Consoles",
+      "price": 52.99,
+      "clicks": 5,
+      "by_day": {
+        "2027-01-01": 5
+      },
+      "last_click_at": "2027-01-01T15:48:53.474Z"
+    },
+    {
       "slug": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
       "deal_id": "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma",
       "title": "Kit 10 Potes 750ml Com Tampa Trava Plástico Transparente Para Mantimentos E Alimentos Marmita Organizador De Cozinha Geladeira E Freezer Jog",
@@ -194,6 +207,19 @@
       "last_click_at": "2026-12-26T17:10:02.810Z"
     },
     {
+      "slug": "purificador-electrolux-eletronico-compacto-efficient-painel-meca",
+      "deal_id": "purificador-electrolux-eletronico-compacto-efficient-painel-meca",
+      "title": "Purificador Electrolux Eletrônico Compacto Efficient Painel Mecânico Bivolt Preto (PE15P) - Bivolt",
+      "store": "Mercado Livre",
+      "category": "Casa, Cozinha e Utilidades",
+      "price": 589.99,
+      "clicks": 5,
+      "by_day": {
+        "2027-01-01": 5
+      },
+      "last_click_at": "2027-01-01T16:40:18.614Z"
+    },
+    {
       "slug": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
       "deal_id": "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc",
       "title": "Tenda Personalizada Gazebo 3x3 Tenda Articulada Sanfonada Reforçada Resistente Eps-2543 Barraca Praia Impermeável Epsilon Azul",
@@ -218,6 +244,19 @@
         "2026-12-26": 5
       },
       "last_click_at": "2026-12-26T15:51:29.577Z"
+    },
+    {
+      "slug": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+      "deal_id": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+      "title": "Ventilador de Teto com Controle, 42\" e Luz LED para Ambientes Internos",
+      "store": "Mercado Livre",
+      "category": "Verão, Praia e Lazer",
+      "price": 229.99,
+      "clicks": 5,
+      "by_day": {
+        "2027-01-01": 5
+      },
+      "last_click_at": "2027-01-01T16:40:18.992Z"
     },
     {
       "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
@@ -299,51 +338,12 @@
         "2026-12-31": 3
       },
       "last_click_at": "2026-12-31T23:57:20.287Z"
-    },
-    {
-      "slug": "bermuda-masculina-tactel-short-academia-treino-plus-size-g3",
-      "deal_id": "bermuda-masculina-tactel-short-academia-treino-plus-size-g3",
-      "title": "Bermuda Masculina Tactel Short Academia Treino Plus Size G3",
-      "store": "Mercado Livre",
-      "category": "Moda, Tênis e Esporte",
-      "price": 36.9,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-30": 3
-      },
-      "last_click_at": "2026-12-30T18:15:04.399Z"
-    },
-    {
-      "slug": "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311",
-      "deal_id": "bermuda-masculino-olympikus-basic-mesh-7-oimwt24311",
-      "title": "Bermuda Masculino Olympikus Basic Mesh 7 Oimwt24311",
-      "store": "Mercado Livre",
-      "category": "Moda, Tênis e Esporte",
-      "price": 59.99,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-30": 3
-      },
-      "last_click_at": "2026-12-30T18:15:04.905Z"
-    },
-    {
-      "slug": "blusa-feminina-muscle-tee-malha-algodao-classica-casual-chic",
-      "deal_id": "blusa-feminina-muscle-tee-malha-algodao-classica-casual-chic",
-      "title": "Blusa Feminina Muscle Tee Malha Algodão Clássica Casual Chic",
-      "store": "Mercado Livre",
-      "category": "Ofertas em Destaque",
-      "price": 27.93,
-      "clicks": 3,
-      "by_day": {
-        "2026-12-31": 3
-      },
-      "last_click_at": "2026-12-31T12:38:26.364Z"
     }
   ],
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 216
+      "clicks": 233
     },
     {
       "store": "Magazine Luiza",
@@ -354,6 +354,10 @@
       "clicks": 14
     },
     {
+      "store": "Shopee",
+      "clicks": 4
+    },
+    {
       "store": "Amazon",
       "clicks": 3
     }
@@ -361,7 +365,7 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 113
+      "clicks": 116
     },
     {
       "category": "Eletrônicos e Tecnologia",
@@ -369,31 +373,31 @@
     },
     {
       "category": "Casa, Cozinha e Utilidades",
-      "clicks": 27
+      "clicks": 32
     },
     {
       "category": "Casa, Cozinha e Ferramentas",
       "clicks": 17
     },
     {
-      "category": "Moda, Tênis e Esporte",
-      "clicks": 13
-    },
-    {
       "category": "Verão, Praia e Lazer",
-      "clicks": 11
+      "clicks": 16
     },
     {
       "category": "Games e Consoles",
-      "clicks": 10
+      "clicks": 15
+    },
+    {
+      "category": "Moda, Tênis e Esporte",
+      "clicks": 14
     },
     {
       "category": "Beleza e Cuidados",
-      "clicks": 4
+      "clicks": 5
     },
     {
       "category": "Ferramentas e Automotivo",
-      "clicks": 2
+      "clicks": 3
     }
   ],
   "by_day": [
@@ -432,6 +436,10 @@
     {
       "date": "2026-12-31",
       "clicks": 56
+    },
+    {
+      "date": "2027-01-01",
+      "clicks": 21
     }
   ],
   "clicks_by_slug": {
@@ -445,12 +453,15 @@
     "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth": 7,
     "tecepo-chave-de-impacto-400n-m-sem-escova-com-2-baterias-4ah": 6,
     "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit": 5,
+    "controle-gamer-sem-fio-compativel-pc-ps4-bluetooth-joystick": 5,
     "kit-10-potes-750ml-com-tampa-trava-plastico-transparente-para-ma": 5,
     "kit-10-resmas-papel-sulfite-a4-report-500-folhas-branco": 5,
     "lavadora-lava-jato-portatil-pressao-2-baterias-maleta": 5,
     "parafusadeira-furadeira-de-impacto-the-black-tools-profissional": 5,
+    "purificador-electrolux-eletronico-compacto-efficient-painel-meca": 5,
     "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
+    "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte": 5,
     "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 4,
     "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 4,
     "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia": 4,
@@ -493,6 +504,9 @@
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
     "camisa-gola-polo-masculina-pique-premium-algodao-confortavel": 1,
     "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera": 1,
+    "colchonete-autoinflavel-smart-solteiro-conforto-e-praticidade-gu": 1,
+    "conjunto-6-pratos-fundos-oxford-ryo-maresia-22-5cm-porcelana": 1,
+    "conjunto-de-broca-cortadora-de-furo-para-carpintaria-seis-pecas": 1,
     "controle-mine-pro-bluetooth-preto-warrior-js0093": 1,
     "controle-sem-fio-joystick-redfin-bluetooth-compativel-para-ps4-v": 1,
     "desodorante-corporal-natura-essencial-floral-feminino-100ml": 1,
@@ -504,14 +518,17 @@
     "garrafa-termica-800ml-inox-bico-duplo-canudo-alca-esporte": 1,
     "jogo-de-panelas-antiaderente-ceramica-10-pecas-gas-inducao": 1,
     "jogo-de-tacas-de-vidro-para-sobremesa-transparente-150ml-6-pecas": 1,
+    "kit-2-oleos-extraordinarios-l-oreal-paris-elseve-100ml": 1,
     "kit-2-travesseiros-70x50-antialergico-lavavel-fibra-siliconada-t": 1,
     "kit-3-bermuda-masculina-tactel-com-elastano-academia-treino": 1,
+    "kit-3-camisetas-masculinas-premium-polo-wear-sortido": 1,
     "kit-4-camisas-camiseta-basica-lisa-100-algodao-premium-30-1": 1,
     "liquidificador-mondial-turbo-full-900w-l-900-fb-preto": 1,
     "mascara-de-equilibrio-do-ph-amend-essencial-acidificante": 1,
     "microfone-mads-com-fio-preto-warrior-ph690": 1,
     "mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-e": 1,
     "modulo-taramps-400-rms-ts-400-ts400x4-t400-4-canais-v6": 1,
+    "papel-fotografico-adesivo-a4-branco-glossy-masterprint-130g-com": 1,
     "pedivela-single-170mm-34d-coroa-unica-aluminio-ponta-quadrad": 1,
     "piscina-inflavel-1000l-redonda-azul-sun-way-1-68m-x-51cm": 1,
     "pistola-fixacao-finca-pino-acao-direta-pregos-epi-maleta-pinador": 1,
