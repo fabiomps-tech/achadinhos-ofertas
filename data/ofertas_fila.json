@@ -6096,5 +6096,48 @@
     "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mpmi09aspwchaa",
     "vendidos": 3000,
     "added_at": "2027-01-01T04:47:53-03:00"
+  },
+  {
+    "title": "Lixeira Smart Automática com Sensor Infravermelho Tampa Silenciosa Recarregável USB para Cozinha Banheiro",
+    "source": "Mercado Livre",
+    "price": 59.39,
+    "original_price": 99.99,
+    "discount_percent": 41,
+    "url": "https://www.mercadolivre.com.br/lixeira-smart-automatica-com-sensor-infravermelho-tampa-silenciosa-recarregavel-usb-para-cozinha-banheiro/p/MLB72160006",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_903109-MLA111643871740_062026-O.webp",
+    "added_at": "2027-01-01T06:42:29-03:00",
+    "vendidos": 10000,
+    "price_badge": "Menor preço em 38 dias"
+  },
+  {
+    "title": "Sorveteira Ninja Creami, 7 Opções Diferentes de Sorvete, 220V",
+    "source": "Amazon",
+    "price": 1513.33,
+    "original_price": 2199.0,
+    "discount_percent": 31,
+    "url": "https://www.amazon.com.br/dp/B0DHSVLM3K",
+    "image_url": "https://m.media-amazon.com/images/I/518UKGQrA8L._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T06:51:00-03:00"
+  },
+  {
+    "title": "Aquecedor WAP Air Heat 220V",
+    "source": "Amazon",
+    "price": 47.26,
+    "original_price": 159.9,
+    "discount_percent": 70,
+    "url": "https://www.amazon.com.br/dp/B0BT1ZP796",
+    "image_url": "https://m.media-amazon.com/images/I/711k3IGfssL._AC_SL1500_.jpg",
+    "added_at": "2027-01-01T06:32:07-03:00"
+  },
+  {
+    "title": "Cozedor de Ovos Elétrico Micgeek a Vapor para 7 Ovos com Desligamento Automático",
+    "source": "Mercado Livre",
+    "price": 37.8,
+    "original_price": 51.4,
+    "discount_percent": 26,
+    "url": "https://www.mercadolivre.com.br/cozedor-de-ovos-eletrico-micgeek-a-vapor-para-7-ovos-com-desligamento-automatico/p/MLB77835608",
+    "image_url": "https://http2.mlstatic.com/D_NQ_NP_873330-MLA115104920512_082026-O.webp",
+    "added_at": "2027-01-01T06:42:41-03:00",
+    "vendidos": 50000
   }
 ]
