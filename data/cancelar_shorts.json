@@ -1016,5 +1016,42 @@
     "motivo": "preço igual ou quase igual",
     "conferido_em": "2027-01-01T17:07:22+00:00",
     "status": "ok"
+  },
+  {
+    "deal_id": "queue_9335f42d002a_572",
+    "num": 573,
+    "produto": "Camiseta Masculina Basica Malha Peruana Pima Algodão Premium",
+    "preco_video": 34.9,
+    "preco_atual": 34.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2027-01-01T21:07:33+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_82dcc4b28744_467",
+    "num": 468,
+    "produto": "Monopoly Jogo de tabuleiro para a família, jogos de estratégia, 2 a 6 jogadores, jogos para crianças",
+    "preco_video": 67.49,
+    "preco_atual": 108.99,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 61% (de R$ 67.49 para R$ 108.99)",
+    "conferido_em": "2027-01-01T21:07:41+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2027-01-01T21:08:02+00:00"
+  },
+  {
+    "deal_id": "queue_2bfd6a5c59bc_598",
+    "num": 599,
+    "produto": "Kit 2 Chinelos Antiderrapantes Polo Wear Sortido",
+    "preco_video": 48.9,
+    "preco_atual": 48.9,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2027-01-01T21:08:12+00:00",
+    "status": "ok"
   }
 ]
