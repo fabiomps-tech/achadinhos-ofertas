@@ -979,5 +979,30 @@
     "conferido_em": "2026-12-31T21:08:04+00:00",
     "status": "cancelado",
     "cancelado_em": "2026-12-31T21:08:26+00:00"
+  },
+  {
+    "deal_id": "queue_6fcaa8d6cf27_573",
+    "num": 574,
+    "produto": "Ventilador Torre Silencioso Sem Hélice Controle Remoto Display LED 5 Velocidades 4 Modos Oscilação 90° Ar Refrescante Verão Portátil Para Quarto Sala Escritório",
+    "preco_video": 409.88,
+    "preco_atual": 419.98,
+    "esgotado": false,
+    "decisao": "ok",
+    "motivo": "preço igual ou quase igual",
+    "conferido_em": "2027-01-01T13:07:17+00:00",
+    "status": "ok"
+  },
+  {
+    "deal_id": "queue_b52a126761a1_553",
+    "num": 554,
+    "produto": "Placa mãe LGA 1700 - Gigabyte B760M Aorus Elite DDR5 (Micro ATX)",
+    "preco_video": 664.05,
+    "preco_atual": 799.99,
+    "esgotado": false,
+    "decisao": "cancelar",
+    "motivo": "preço subiu 20% (de R$ 664.05 para R$ 799.99)",
+    "conferido_em": "2027-01-01T13:07:25+00:00",
+    "status": "cancelado",
+    "cancelado_em": "2027-01-01T13:07:45+00:00"
   }
 ]
