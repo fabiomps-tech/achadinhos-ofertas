@@ -1,11 +1,11 @@
 {
-  "updated_at_brt": "01/01/2027 14:47 BRT",
-  "updated_at_iso": "2027-01-01T14:47:18.918547-03:00",
+  "updated_at_brt": "02/01/2027 07:01 BRT",
+  "updated_at_iso": "2027-01-02T07:01:12.447245-03:00",
   "source_mode": "worker",
   "ga4_enabled": false,
-  "total_clicks": 279,
-  "last_7d_clicks": 243,
-  "unique_offers_clicked": 102,
+  "total_clicks": 290,
+  "last_7d_clicks": 227,
+  "unique_offers_clicked": 107,
   "top_offers": [
     {
       "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -75,6 +75,19 @@
         "2026-12-26": 2
       },
       "last_click_at": "2026-12-26T16:03:25.722Z"
+    },
+    {
+      "slug": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+      "deal_id": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+      "title": "Ventilador de Teto com Controle, 42\" e Luz LED para Ambientes Internos",
+      "store": "Mercado Livre",
+      "category": "Verão, Praia e Lazer",
+      "price": 229.99,
+      "clicks": 10,
+      "by_day": {
+        "2027-01-01": 10
+      },
+      "last_click_at": "2027-01-02T00:55:43.669Z"
     },
     {
       "slug": "camisa-nike-dri-fit-academy-masculina-preto",
@@ -246,19 +259,6 @@
       "last_click_at": "2026-12-26T15:51:29.577Z"
     },
     {
-      "slug": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
-      "deal_id": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
-      "title": "Ventilador de Teto com Controle, 42\" e Luz LED para Ambientes Internos",
-      "store": "Mercado Livre",
-      "category": "Verão, Praia e Lazer",
-      "price": 229.99,
-      "clicks": 5,
-      "by_day": {
-        "2027-01-01": 5
-      },
-      "last_click_at": "2027-01-01T16:40:18.992Z"
-    },
-    {
       "slug": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
       "deal_id": "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c",
       "title": "Fone De Ouvido Bluetooth Bateria de Longa Duração Pro 4 Branco Conecta Rápido Com Case Carregador E Microfone Fast Plug",
@@ -343,7 +343,7 @@
   "by_store": [
     {
       "store": "Mercado Livre",
-      "clicks": 233
+      "clicks": 243
     },
     {
       "store": "Magazine Luiza",
@@ -355,7 +355,7 @@
     },
     {
       "store": "Shopee",
-      "clicks": 4
+      "clicks": 5
     },
     {
       "store": "Amazon",
@@ -365,31 +365,31 @@
   "by_category": [
     {
       "category": "Ofertas em Destaque",
-      "clicks": 116
+      "clicks": 118
     },
     {
       "category": "Eletrônicos e Tecnologia",
-      "clicks": 61
+      "clicks": 62
     },
     {
       "category": "Casa, Cozinha e Utilidades",
       "clicks": 32
     },
     {
+      "category": "Verão, Praia e Lazer",
+      "clicks": 22
+    },
+    {
       "category": "Casa, Cozinha e Ferramentas",
       "clicks": 17
     },
     {
-      "category": "Verão, Praia e Lazer",
+      "category": "Moda, Tênis e Esporte",
       "clicks": 16
     },
     {
       "category": "Games e Consoles",
       "clicks": 15
-    },
-    {
-      "category": "Moda, Tênis e Esporte",
-      "clicks": 14
     },
     {
       "category": "Beleza e Cuidados",
@@ -439,7 +439,7 @@
     },
     {
       "date": "2027-01-01",
-      "clicks": 21
+      "clicks": 32
     }
   ],
   "clicks_by_slug": {
@@ -448,6 +448,7 @@
     "smartband-samsung-galaxy-fit3-grafite": 13,
     "kit-400-pecas-parafusos-e-buchas-p-parede-com-organizador": 11,
     "guarda-sol-praia-grande-gigante-2-40m-protecao-uv-corta-vento-re": 10,
+    "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte": 10,
     "camisa-nike-dri-fit-academy-masculina-preto": 9,
     "organizador-multiuso-com-2-andares-bambu-prateleira-cozinha": 7,
     "smartwatch-samsung-galaxy-watch8-40mm-grafite-32gb-bluetooth": 7,
@@ -461,7 +462,6 @@
     "purificador-electrolux-eletronico-compacto-efficient-painel-meca": 5,
     "tenda-personalizada-gazebo-3x3-tenda-articulada-sanfonada-reforc": 5,
     "tenis-sneaker-sandrini-spryte-masculino-urbano-casual": 5,
-    "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte": 5,
     "fone-de-ouvido-bluetooth-bateria-de-longa-duracao-pro-4-branco-c": 4,
     "impressora-3d-fdm-aberta-a1-bambu-lab-sem-ams": 4,
     "kit-8-camisas-sandrini-dry-fit-masculina-caminhada-academia": 4,
@@ -488,6 +488,7 @@
     "haier-ar-condicionado-portatil-12-000-btu-h-frio-gas-r32-desumid": 2,
     "iphone-16e-128-gb-preto-distribuidor-autorizado": 2,
     "kit-4-camiseta-dry-fit-sandrini-masculina-academia-caminhada": 2,
+    "kit-com-10-cuecas-box-microfibra-6-pares-meia-cano-alto": 2,
     "patinete-infantil-3-rodas-com-led-som-e-cesta-menino-menina-cor": 2,
     "sanduicheira-grill-eletrico-antiaderente-goo-go-750w-preto": 2,
     "tenis-fila-freestyle-2-masculino-esportivo-leve-confortavel": 2,
@@ -501,9 +502,11 @@
     "body-splash-masculino-vibration-200ml-primacial-perfume-bergamot": 1,
     "cafeteira-eletrica-arno-perfectta-inox-0-6l-cfpi": 1,
     "calca-masculina-sarja-premium-esporte-fino-bolso-faca-lycra": 1,
+    "camera-de-seguranca-mercusys-mc510-wi-fi-2k-3mp-externa": 1,
     "camisa-casual-masculina-texturizada-c-botoes-old-money": 1,
     "camisa-gola-polo-masculina-pique-premium-algodao-confortavel": 1,
     "carregador-inteligente-bateria-automotiva-12v-6a-bivolt-recupera": 1,
+    "churrasqueira-eletrica-elgin-bbq-show-chu20-preta": 1,
     "colchonete-autoinflavel-smart-solteiro-conforto-e-praticidade-gu": 1,
     "conjunto-6-pratos-fundos-oxford-ryo-maresia-22-5cm-porcelana": 1,
     "conjunto-de-broca-cortadora-de-furo-para-carpintaria-seis-pecas": 1,
@@ -543,6 +546,8 @@
     "tenis-asics-magic-speed-4-feminino-preto-azul": 1,
     "tenis-kappa-park-2-0-original-unissex-caminhada-academia": 1,
     "tenis-puma-turino-ii-branco": 1,
+    "ventiador-de-teto-120w-bivolt-6-pas-luz-led-integrada-controle-r": 1,
+    "ventilador-de-mesa-30cm-super-power-60w-preto-127v-6-pas": 1,
     "ventilador-de-mesa-40cm-super-power-mondial-preto-vsp-40-b": 1,
     "ventilador-de-teto-economico-6-pas-maxnova-bocal-com-controle-re": 1
   }

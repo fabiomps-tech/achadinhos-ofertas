@@ -1,25 +1,25 @@
 {
-  "generated_at_brt": "01/01/2027 14:47 BRT",
-  "today_brt": "2027-01-01",
+  "generated_at_brt": "02/01/2027 07:01 BRT",
+  "today_brt": "2027-01-02",
   "summary": {
-    "total_deals": 614,
-    "today_deals": 27,
-    "last_7d_deals": 190,
-    "days_tracked": 40,
+    "total_deals": 650,
+    "today_deals": 12,
+    "last_7d_deals": 207,
+    "days_tracked": 41,
     "by_store": {
       "Magazine Luiza": 19,
-      "Mercado Livre": 444,
-      "Amazon": 107,
-      "Shopee": 23,
+      "Mercado Livre": 458,
+      "Amazon": 125,
+      "Shopee": 27,
       "Outras": 21
     },
     "by_location": {
       "Vitrine": 0,
       "Fila": 0,
-      "Telegram": 614,
-      "YouTube": 307,
-      "Instagram": 270,
-      "TikTok": 334
+      "Telegram": 650,
+      "YouTube": 312,
+      "Instagram": 274,
+      "TikTok": 339
     }
   },
   "magalu": {
@@ -42,13 +42,13 @@
   },
   "curation": {
     "youtube": {
-      "updated_at_brt": "01/01/2027 14:47 BRT",
+      "updated_at_brt": "02/01/2027 07:01 BRT",
       "source_mode": "public_watch",
-      "total_videos": 314,
-      "videos_with_views": 284,
-      "total_views": 13244,
-      "avg_views": 46.6,
-      "median_views": 28.0,
+      "total_videos": 317,
+      "videos_with_views": 288,
+      "total_views": 13627,
+      "avg_views": 47.3,
+      "median_views": 29.0,
       "top_videos": [
         {
           "video_id": "fYifom2kSz0",
@@ -79,7 +79,7 @@
           "price": 393.3,
           "discount_percent": 44,
           "price_band": "R$ 150 a R$ 400",
-          "views": 493,
+          "views": 499,
           "likes": null,
           "comments": null,
           "yt_title": "Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros por R$ 393,30 (-44% OFF) #shorts"
@@ -96,7 +96,7 @@
           "price": 623.48,
           "discount_percent": 48,
           "price_band": "Acima de R$ 400",
-          "views": 440,
+          "views": 445,
           "likes": null,
           "comments": null,
           "yt_title": "Bicicleta Aro 26 Freeride X-rew Freios A Disco Coroa Única por R$ 623,48 (-48% OFF) #shorts"
@@ -226,41 +226,41 @@
           "slug": "verao-lazer",
           "category": "Verão, Praia e Lazer",
           "videos": 34,
-          "total_views": 3574,
+          "total_views": 3625,
           "best_views": 775,
           "best_title": "Ventilador Mondial Super Power VSP-30-B 30cm 6 Pas 3 Velocidades 60W",
           "best_url": "https://youtube.com/shorts/fYifom2kSz0",
-          "avg_views": 105.1
+          "avg_views": 106.6
         },
         {
           "slug": "eletronicos",
           "category": "Eletrônicos e Tecnologia",
           "videos": 54,
-          "total_views": 2488,
+          "total_views": 2504,
           "best_views": 267,
           "best_title": "Câmera Inteligente Intelbras iM5SC Wi-Fi Full HD Branca",
           "best_url": "https://youtube.com/shorts/6LM7HCjPTbQ",
-          "avg_views": 46.1
+          "avg_views": 46.4
         },
         {
           "slug": "ferramentas",
           "category": "Ferramentas e Automotivo",
           "videos": 20,
-          "total_views": 918,
+          "total_views": 919,
           "best_views": 121,
           "best_title": "Lavadora de Alta Pressão Mondial Aqua Power LAP-04 1400W",
           "best_url": "https://youtube.com/shorts/OGVkQ9-1ilk",
-          "avg_views": 45.9
+          "avg_views": 46.0
         },
         {
           "slug": "casa",
           "category": "Casa, Cozinha e Utilidades",
           "videos": 55,
-          "total_views": 2408,
+          "total_views": 2413,
           "best_views": 238,
           "best_title": "Colchão Inflável Casal Aveludado com Inflador até 200kg",
           "best_url": "https://youtube.com/shorts/XsA4zgjFe_8",
-          "avg_views": 43.8
+          "avg_views": 43.9
         },
         {
           "slug": "beleza",
@@ -273,16 +273,6 @@
           "avg_views": 38.0
         },
         {
-          "slug": "moda-esporte",
-          "category": "Moda, Tênis e Esporte",
-          "videos": 36,
-          "total_views": 1253,
-          "best_views": 246,
-          "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
-          "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
-          "avg_views": 34.8
-        },
-        {
           "slug": "games",
           "category": "Games e Consoles",
           "videos": 10,
@@ -293,46 +283,56 @@
           "avg_views": 33.9
         },
         {
+          "slug": "moda-esporte",
+          "category": "Moda, Tênis e Esporte",
+          "videos": 38,
+          "total_views": 1274,
+          "best_views": 246,
+          "best_title": "Barra Fixa de Parede Pull-up Completa Uso Interno e Externo Preta",
+          "best_url": "https://youtube.com/shorts/eJY0JmT-9Ts",
+          "avg_views": 33.5
+        },
+        {
           "slug": "ofertas-gerais",
           "category": "Ofertas em Destaque",
-          "videos": 57,
-          "total_views": 1580,
-          "best_views": 86,
-          "best_title": "Fechadura Digital de Sobrepor Intelbras FR 101",
-          "best_url": "https://youtube.com/shorts/cqOZZrL2AOA",
-          "avg_views": 27.7
+          "videos": 59,
+          "total_views": 1869,
+          "best_views": 129,
+          "best_title": "1/43 F-1 2025 MERCEDES - AMG W16#63 RUSSELL COM PILOTO",
+          "best_url": "https://youtube.com/shorts/foXDHJQ_Jpo",
+          "avg_views": 31.7
         }
       ],
       "by_store": [
         {
           "store": "Magazine Luiza",
           "videos": 12,
-          "total_views": 1110,
-          "avg_views": 92.5
+          "total_views": 1123,
+          "avg_views": 93.6
         },
         {
           "store": "Shopee",
-          "videos": 4,
-          "total_views": 278,
-          "avg_views": 69.5
+          "videos": 5,
+          "total_views": 401,
+          "avg_views": 80.2
         },
         {
           "store": "Mercado Livre",
-          "videos": 209,
-          "total_views": 9854,
+          "videos": 211,
+          "total_views": 9947,
           "avg_views": 47.1
         },
         {
           "store": "Amazon",
-          "videos": 46,
-          "total_views": 1675,
-          "avg_views": 36.4
+          "videos": 47,
+          "total_views": 1824,
+          "avg_views": 38.8
         },
         {
           "store": "Netshoes",
           "videos": 9,
-          "total_views": 231,
-          "avg_views": 25.7
+          "total_views": 236,
+          "avg_views": 26.2
         },
         {
           "store": "Outras",
@@ -344,27 +344,27 @@
       "by_price_band": [
         {
           "band": "Até R$ 50",
-          "videos": 41,
-          "total_views": 1503,
-          "avg_views": 36.7
+          "videos": 43,
+          "total_views": 1534,
+          "avg_views": 35.7
         },
         {
           "band": "R$ 50 a R$ 150",
-          "videos": 102,
-          "total_views": 4693,
-          "avg_views": 46.0
+          "videos": 104,
+          "total_views": 4977,
+          "avg_views": 47.9
         },
         {
           "band": "R$ 150 a R$ 400",
           "videos": 93,
-          "total_views": 4340,
-          "avg_views": 46.7
+          "total_views": 4350,
+          "avg_views": 46.8
         },
         {
           "band": "Acima de R$ 400",
           "videos": 44,
-          "total_views": 2612,
-          "avg_views": 59.4
+          "total_views": 2670,
+          "avg_views": 60.7
         },
         {
           "band": "Sem preço",
@@ -375,13 +375,13 @@
       ]
     },
     "clicks": {
-      "updated_at_brt": "01/01/2027 14:47 BRT",
+      "updated_at_brt": "02/01/2027 07:01 BRT",
       "source_mode": "worker",
       "ga4_enabled": false,
       "worker_configured": true,
-      "total_clicks": 279,
-      "last_7d_clicks": 243,
-      "unique_offers_clicked": 102,
+      "total_clicks": 290,
+      "last_7d_clicks": 227,
+      "unique_offers_clicked": 107,
       "top_offers": [
         {
           "slug": "carregador-super-rapido-25w-para-samsung-galaxy-s24-s23-s22-s21",
@@ -453,6 +453,19 @@
           "last_click_at": "2026-12-26T16:03:25.722Z"
         },
         {
+          "slug": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+          "deal_id": "ventilador-de-teto-com-controle-42-e-luz-led-para-ambientes-inte",
+          "title": "Ventilador de Teto com Controle, 42\" e Luz LED para Ambientes Internos",
+          "store": "Mercado Livre",
+          "category": "Verão, Praia e Lazer",
+          "price": 229.99,
+          "clicks": 10,
+          "by_day": {
+            "2027-01-01": 10
+          },
+          "last_click_at": "2027-01-02T00:55:43.669Z"
+        },
+        {
           "slug": "camisa-nike-dri-fit-academy-masculina-preto",
           "deal_id": "camisa-nike-dri-fit-academy-masculina-preto",
           "title": "Camisa Nike Dri-FIT Academy Masculina - Preto",
@@ -503,25 +516,12 @@
             "2026-12-30": 6
           },
           "last_click_at": "2026-12-30T20:40:48.578Z"
-        },
-        {
-          "slug": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
-          "deal_id": "camisa-termica-voker-segunda-pele-protecao-solar-uv-dry-fit",
-          "title": "Camisa Térmica Voker Segunda Pele Proteção Solar Uv Dry Fit",
-          "store": "Mercado Livre",
-          "category": "Moda, Tênis e Esporte",
-          "price": 38.9,
-          "clicks": 5,
-          "by_day": {
-            "2026-12-30": 5
-          },
-          "last_click_at": "2026-12-30T20:40:26.008Z"
         }
       ],
       "by_store": [
         {
           "store": "Mercado Livre",
-          "clicks": 233
+          "clicks": 243
         },
         {
           "store": "Magazine Luiza",
@@ -533,7 +533,7 @@
         },
         {
           "store": "Shopee",
-          "clicks": 4
+          "clicks": 5
         },
         {
           "store": "Amazon",
@@ -543,31 +543,31 @@
       "by_category": [
         {
           "category": "Ofertas em Destaque",
-          "clicks": 116
+          "clicks": 118
         },
         {
           "category": "Eletrônicos e Tecnologia",
-          "clicks": 61
+          "clicks": 62
         },
         {
           "category": "Casa, Cozinha e Utilidades",
           "clicks": 32
         },
         {
+          "category": "Verão, Praia e Lazer",
+          "clicks": 22
+        },
+        {
           "category": "Casa, Cozinha e Ferramentas",
           "clicks": 17
         },
         {
-          "category": "Verão, Praia e Lazer",
+          "category": "Moda, Tênis e Esporte",
           "clicks": 16
         },
         {
           "category": "Games e Consoles",
           "clicks": 15
-        },
-        {
-          "category": "Moda, Tênis e Esporte",
-          "clicks": 14
         },
         {
           "category": "Beleza e Cuidados",
@@ -581,26 +581,6 @@
     }
   },
   "last_7_days": [
-    {
-      "date": "2026-12-26",
-      "label": "26/12",
-      "total": 19,
-      "stores": {
-        "Magazine Luiza": 0,
-        "Mercado Livre": 14,
-        "Amazon": 5,
-        "Shopee": 0,
-        "Outras": 0
-      },
-      "locations": {
-        "Vitrine": 0,
-        "Fila": 0,
-        "Telegram": 19,
-        "YouTube": 9,
-        "Instagram": 9,
-        "TikTok": 9
-      }
-    },
     {
       "date": "2026-12-27",
       "label": "27/12",
@@ -704,21 +684,41 @@
     {
       "date": "2027-01-01",
       "label": "01/01",
-      "total": 27,
+      "total": 51,
       "stores": {
         "Magazine Luiza": 0,
-        "Mercado Livre": 5,
-        "Amazon": 9,
-        "Shopee": 13,
+        "Mercado Livre": 19,
+        "Amazon": 15,
+        "Shopee": 17,
         "Outras": 0
       },
       "locations": {
         "Vitrine": 0,
         "Fila": 0,
-        "Telegram": 27,
-        "YouTube": 2,
-        "Instagram": 2,
-        "TikTok": 2
+        "Telegram": 51,
+        "YouTube": 7,
+        "Instagram": 6,
+        "TikTok": 7
+      }
+    },
+    {
+      "date": "2027-01-02",
+      "label": "02/01",
+      "total": 12,
+      "stores": {
+        "Magazine Luiza": 0,
+        "Mercado Livre": 0,
+        "Amazon": 12,
+        "Shopee": 0,
+        "Outras": 0
+      },
+      "locations": {
+        "Vitrine": 0,
+        "Fila": 0,
+        "Telegram": 12,
+        "YouTube": 0,
+        "Instagram": 0,
+        "TikTok": 0
       }
     }
   ]
