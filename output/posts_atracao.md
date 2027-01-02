@@ -1,23 +1,23 @@
-# Roteiros de Atração de Público (2027-01-01 16:01:03)
+# Roteiros de Atração de Público (2027-01-02 02:12:00)
 
-### Roteiro de Atração — Câmera Ultra Thumb G6 Alta Definição 1080P Ângulo Amplo Pingente Portátil
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 34% de desconto real!"
-- **Corpo (3-12s):** "Câmera Ultra Thumb G6 Alta Definição 1080P Ângulo Amplo Pingente Portátil saiu de R$ 128,55 por apenas R$ 84,84 na Shopee."
+### Roteiro de Atração — Banqueta Plástica Dobrável, Preta, Altura 220 Mm, Vonder
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 51% de desconto real!"
+- **Corpo (3-12s):** "Banqueta Plástica Dobrável, Preta, Altura 220 Mm, Vonder saiu de R$ 78,00 por apenas R$ 38,27 na Amazon."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Câmera Ultra Thumb G6 Alta Definição 1080P Ângulo Amplo Pingente Portátil por R$ 84,84 (-34% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Banqueta Plástica Dobrável, Preta, Altura 220 Mm, Vonder por R$ 38,27 (-51% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Ventilador de Teto com Controle, 42" e Luz LED para Ambientes Internos
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 54% de desconto real!"
-- **Corpo (3-12s):** "Ventilador de Teto com Controle, 42" e Luz LED para Ambientes Internos saiu de R$ 499,00 por apenas R$ 229,99 na Mercado Livre."
+### Roteiro de Atração — Furadeira e Parafusadeira Sem Fio 48V com 2 Baterias Recarregáveis, Maleta e Kit de Acessórios, Controle de Torque, Velocidade Variável e LED – Uso Doméstico e Profissional
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 48% de desconto real!"
+- **Corpo (3-12s):** "Furadeira e Parafusadeira Sem Fio 48V com 2 Baterias Recarregáveis, Maleta e Kit de Acessórios, Controle de Torque, Velocidade Variável e LED – Uso Doméstico e Profissional saiu de R$ 199,99 por apenas R$ 104,50 na Amazon."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Ventilador de Teto com Controle, 42" e Luz LED para Ambientes Internos por R$ 229,99 (-54% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Furadeira e Parafusadeira Sem Fio 48V com 2 Baterias Recarregáveis, Maleta e Kit de Acessórios, Controle de Torque, Velocidade Variável e LED – Uso Doméstico e Profissional por R$ 104,50 (-48% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
 
 ---
 
-### Roteiro de Atração — Eletro Mex Caixa Caixinha De Som Bluetooth À prova d'água IPX5 Vem com ventosa, Para tomar banho, Pendrive Fm Sd TF BT TWS USB Portátil Caixa Vermelho
-- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 52% de desconto real!"
-- **Corpo (3-12s):** "Eletro Mex Caixa Caixinha De Som Bluetooth À prova d'água IPX5 Vem com ventosa, Para tomar banho, Pendrive Fm Sd TF BT TWS USB Portátil Caixa Vermelho saiu de R$ 99,90 por apenas R$ 47,49 na Mercado Livre."
+### Roteiro de Atração — Stanley Garrafa Térmica Quick Flip Frost 710ml
+- **Gancho (0-3s):** "Olha o preço que acabou de cair hoje! 45% de desconto real!"
+- **Corpo (3-12s):** "Stanley Garrafa Térmica Quick Flip Frost 710ml saiu de R$ 269,00 por apenas R$ 149,15 na Amazon."
 - **Chamada (CTA):** "O link com desconto já está no nosso canal gratuito de ofertas no Telegram (link na bio / comentários): https://t.me/achadinhos_ofertas_br_7316"
-- **Legenda pronta:** 🔥 Eletro Mex Caixa Caixinha De Som Bluetooth À prova d'água IPX5 Vem com ventosa, Para tomar banho, Pendrive Fm Sd TF BT TWS USB Portátil Caixa Vermelho por R$ 47,49 (-52% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
+- **Legenda pronta:** 🔥 Stanley Garrafa Térmica Quick Flip Frost 710ml por R$ 149,15 (-45% OFF)! Entre no canal gratuito de ofertas para receber promoções relâmpago antes de acabar 👉 https://t.me/achadinhos_ofertas_br_7316 #ofertas #promocao #achadinhos
